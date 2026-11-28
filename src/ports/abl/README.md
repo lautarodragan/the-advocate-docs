@@ -16,11 +16,6 @@ in the [divergences](../../divergences/README.md), not here.
   shown by switch 19): drawn into the background, its greys take a merge
   the map's palettes already make.
   Draft: [`posed-event-takes-a-merge-the-map-already-made`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/posed-event-takes-a-merge-the-map-already-made.md).
-* **Some characters stand mid-step** where the original shows them with
-  their feet together: a character whose page picks a side pattern and
-  whose graphic is not fixed stands on the middle one in RM2k, and on the
-  page's in the port. 78 pages, on 46 maps.
-  Draft: [`a-character-stands-on-its-middle-pattern`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-character-stands-on-its-middle-pattern.md).
 * **The Lazer Teeth's stones still hitch when they hit** (map 11): a
   stone at a lamp or at the PC loses a few frames —the animation on the
   lamp, the lamp's page sending its cone away, and each switch it turns
