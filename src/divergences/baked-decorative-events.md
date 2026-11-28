@@ -12,9 +12,10 @@ What changes with respect to RM2k:
   RM2k runs it through the cycle 0, 1, 2, 1 at the pace of `move_speed`;
   here it is the `water` family, which changes every `WATER_FRAMES`. The
   cycle is the same; the step is not.
-* **They all start in the same phase.** In RM2k each event starts on the
-  column of its `character_pattern`; here frame 0 of the family is column 0
-  for all of them.
+* **They all start on the first column.** In RM2k each event starts on
+  the middle one —the page's `character_pattern` counts only for a fixed
+  graphic or one that spins—; here frame 0 of the family is column 0 for
+  all of them.
 * **A translucency that does not fit blended gets dithered.** Blending each
   frame of the event with what is behind it adds extra colors to the
   background —the river in Weg, 100—; if that costs the ground more than
