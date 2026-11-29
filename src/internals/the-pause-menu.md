@@ -87,7 +87,11 @@ In mode 5 a tilemap word is a cell 16 pixels wide, two tiles side by side:
   items' white and grey, moved to palettes 2 and 3; the screen's upper
   half and its lower half take their quads from two pools, each its own
   1024 tiles of the VRAM, which an HDMA switches at line 112 —see
-  [VRAM](vram.md#the-debug-screen-is-512-wide)—;
+  [VRAM](vram.md#the-debug-screen-is-512-wide)—; a row is typeset in one
+  of two stages in WRAM while the last row's quads go up from the other,
+  twelve a vblank, since 2026-11-28: with one stage a row waited for them
+  with nothing to do, and a page took 45 frames to show where it takes
+  some 30;
 * **the windows are BG2, at 2bpp**: eight palettes of three colours in
   the first 32 entries of the colour memory, which Adeleine's
   `reduce_colors` fills from the System —one with more colours, or more
