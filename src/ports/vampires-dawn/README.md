@@ -42,6 +42,10 @@ as text.
   whole 8x8 cells; on the other maps the clouds do not wave, and in the
   forests the ground is coarser. See [What a veil does not
   model](../../divergences/what-a-veil-does-not-model.md).
+* **The world goes black under its night clouds** about three quarters of
+  the time: a parallel page fades the clouds, a big picture, in and out
+  over the map, and the console draws them instead of the map. Draft:
+  [`vampires-dawn-the-world-goes-black-under-its-night-clouds`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-the-world-goes-black-under-its-night-clouds.md).
 * **Eight maps show only clouds**: the mountains of maps 11, 12, 121,
   134, 135 and 136, the forest of 8 and 128's surface drift the same
   clouds over a panorama of their own, which takes the veil's layer, so
