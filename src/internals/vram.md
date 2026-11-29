@@ -355,6 +355,13 @@ BG2 names them —the window is at 128, as in "window", and the panorama
 after it—. That is why `load_above` uploads nothing to BG2's base in a map
 with the panorama in mode 3.
 
+**A veil is a panorama here**, since 2026-11-28: a translucent picture
+over the whole screen, which a map with no panorama of its own shows in
+BG2, flattened, in these same layouts and with the same record —bit 3 of
+its flags—; only its scroll is not the camera's but the picture's. See
+[What a veil does not model](../divergences/what-a-veil-does-not-model.md)
+and `runtime/veil.s` in the-advocate.
+
 **In mode 3 the panorama is BG2**, so it has to fit, together with the
 window, in what BG2's ten bits reach from its base: it goes before and
 after the window, and the window stays at index 256 —128 in the last

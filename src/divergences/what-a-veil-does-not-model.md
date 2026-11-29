@@ -1,0 +1,104 @@
+# What a veil does not model
+
+## What
+
+RM2k shows a picture over the whole screen half see-through —clouds that
+drift over a town, a fog, smoke, the light under water— and the map stays
+visible under it. Since 2026-11-28 the console draws such a picture as the
+map's **veil**: a layer of its own, BG2, blended with the map by the
+console's colour math, instead of as a [large
+picture](what-large-pictures-do-not-model.md), which takes the map off the
+screen.
+
+A picture is a map's veil —`veil_for_map` in `pictures.rs` of
+rm2k-snes-convert, in the-advocate— when every `ShowPicture` of its number
+on the map shows it by the same name, **with the screen and by a
+constant, translucent** —from 25 to 75—, all at the same zoom,
+transparency, tone and colour key; its `MovePicture`s go by a constant
+too and keep all that; it **covers the whole screen** wherever a show or a
+move puts it; and it is opaque in every pixel. One per map, on a map with
+no panorama of its own and no `ChangePBG`. Vampires Dawn's Tradan (map
+170), whose clouds drift over the town, was the first, and the same clouds
+are a veil on 33 more of its maps —forests, deserts, shrines, houses—, 18
+of them waving; eight more show them over a panorama of their own, which
+takes the veil's layer, and keep them as a big picture; Zounds' dream (map 30), whose fog hangs over it, is the
+other game's.
+
+How it is drawn: Wally makes the veil the map's panorama in mode 3,
+flattened —BG2 at 4 bits, the map's layer above raised into BG1, the map
+drawn over black so that BG1 hides the veil while it is not up—; the
+picture is scaled to the console's screen as any screen picture is, as a
+tile that repeats, so that a sky slid by one of its copies loops with no
+seam; and while it is up the runtime puts BG2 alone on the main screen and
+the map and the characters on the subscreen, and adds and halves the two.
+On the message window's lines HDMA channel 4 puts the screens back: there
+the colour math adds the black fixed colour without halving, which leaves
+the window as it is. See `runtime/veil.s` in the-advocate, and `OP_VEIL`.
+
+What is lost:
+
+* **The blend is half and half.** RM2k's transparency is any percentage;
+  the console adds and halves. Tradan's clouds are at 40, 60 % clouds, and
+  come out at 50 %.
+* **The hero hides under roofs and trees by whole 8x8 cells.** The veil
+  takes BG2, which is where the layer above the hero goes, so what the map
+  draws above him goes into BG1, raised in front of him by the cell: the
+  cells it covers at least half of. Tradan puts 4400 pixels on the wrong
+  side of the hero that way, and a forest far more: Vampires Dawn's 181,
+  54568. It is the [flattened
+  map's](../internals/vram.md#a-map-that-shows-its-panorama-uses-one-of-its-own)
+  loss.
+* **The ground is fused tighter.** The panorama's layouts leave the
+  background 448 tiles at most, and flattened the map has more distinct
+  cells: Tradan fuses 605 of them into 440 tiles, where it fused 263 into
+  480; the forest of 181, 991 into 422.
+* **Every sprite goes under the veil**: the characters, the rain, the timer
+  and every small picture, also the ones RM2k draws over it because their
+  number is higher. The objects are all on the subscreen.
+* **The translucent small pictures and the hero's feet in a bush are opaque
+  while it is up**: the colour math is the veil's.
+* **A wave is not done.** Zounds' fog and most of Vampires Dawn's cloud
+  veils wave in RM2k; the veil goes still.
+* **The black where the map draws nothing takes the screen's tint**: the
+  map is drawn over black so that BG1 is opaque, and that black is the
+  map's, which a tint that brightens brightens. Zounds' dream brightens to
+  110, and its fog over the dark comes out some 16 levels of 255 lighter
+  than RM2k's. The veil itself is not tinted, as RM2k does not tint a
+  picture. Draft:
+  [`a-veil-s-black-takes-a-brightening-tint`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-veil-s-black-takes-a-brightening-tint.md).
+* **A window without its background lifts the veil off its lines of
+  text**: there BG2 is the window and the screens go back to the map's, so
+  the map shows under the letters without the veil, in bands. Read from
+  the code, not seen: whether either map shows such a window was not
+  looked at.
+* **The game's windows of `ShowWindow` are blended**: only the message
+  window puts the screens back on its lines.
+* **A map with a veil and a large picture** puts the veil down while the
+  large one is up, and both share HDMA channel 4.
+
+## Why
+
+The two maps it was made for showed only the picture, still, where the town
+or the dream were. taro chose this over leaving the picture out:
+
+> Let's try (c)! The pictures look beautiful. It'll be hard, but it may be
+> worth it, and it's a nice effect to support in general (clouds, smoke,
+> fog, an "underwater effect", etc; all could be achieved with this
+> feature).
+
+The way to it, the original under Wine beside a mock-up, and its costs
+measured before it was built, are in the task
+[`vampires-dawn-tradan-is-hidden-under-its-clouds`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-tradan-is-hidden-under-its-clouds.md).
+
+**Why BG2 alone on the main screen, and not the map**: with the map on the
+main screen and the veil on the subscreen, the characters would be blended
+only in sprite palettes 4 to 7, and the others would come out over the
+veil. With the veil alone on the main screen everything under it is
+blended; and where the map draws nothing the subscreen would show nothing,
+which the hardware does not halve —the veil would come out whole—, so the
+map is drawn over black.
+
+**Why the panorama's machinery**: a veil is a picture in BG2 that scrolls,
+which is what a panorama in mode 3 already is —its layouts, its record, its
+ring and its loading—; only where it is comes from the veil's `OP_VEIL`
+and not from the camera.

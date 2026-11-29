@@ -288,12 +288,13 @@ current: whoever fixes one removes its line in the same change.
   the three songs still missing (`waltz`, `boat1`, `boat2`); and the
   EasyRPG RTP's charsets, faces and sounds look and sound unlike RPG Maker
   2003's. See above.
-* **The dream has no fog**: on map 30, after sleeping in Uname's bed, the
-  reddish fog the dream shows over the screen is missing, because it is
-  shown at 110% and the console only shrinks pictures. The dream itself
-  plays —the boss runs off, and two minutes later the story goes back to
-  the room— since 2026-10-17; until then the map was left out. Draft:
-  [`zounds-the-dreams-fog-is-not-shown`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/zounds-the-dreams-fog-is-not-shown.md).
+* **The dream's fog does not wave, and is lighter**: on map 30, after
+  sleeping in Uname's bed, the reddish fog hangs still over the screen,
+  where the original waves it, and the dark around the corridor comes out
+  a little lighter under it, from the dream's brightening tint. See [What
+  a veil does not model](../../divergences/what-a-veil-does-not-model.md);
+  draft:
+  [`a-veil-s-black-takes-a-brightening-tint`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-veil-s-black-takes-a-brightening-tint.md).
 * **The Kuak-Man mini-game has 108 of its 314 coins**: map 178 has more
   events than the console's 120, and the coins with the highest ids are
   left out. Draft:
