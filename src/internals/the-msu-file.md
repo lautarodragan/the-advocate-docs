@@ -335,7 +335,7 @@ menu](the-pause-menu.md#the-debug-screen)— is a tool for testing the port,
 and taro tests with the `.msu`; it is not needed to enjoy the game. So
 since 2026-11-16 **its bulk travels only in the `.msu`**: its font
 precomposed —eight phases of each letter—, the switches' and variables'
-names, and the windows' tilemap,
+names, each range's letters again, together, and the windows' tilemap,
 bars, tiles and colours. The ROM keeps the code, the geometry, each
 letter's advance and reach, and where each piece is.
 
@@ -361,18 +361,33 @@ when it opens       the windows' tilemap and bars, and their tiles and
                     colours, which go to VRAM
 when a page shows   its names: a hundred switches or variables, their
                     table and their strings, into one of two buffers
-when a letter       that letter at that phase, 156 bytes, into a cache of
-is composed         them —about a hundred and fifty— taken in turn
+when a range shows  its block: every letter, at every phase, that showing
+                    it composes, 104 bytes each, into the cache of them
+                    —some 140— from its first slot
+when a letter is    that letter at that phase, into the cache's ring, the
+composed and the    slots past what the blocks take —at least 32—, taken
+cache lacks it      in turn: a variable's value, and what a block that
+                    does not fit leaves out
 ```
 
 The names go to the buffer the screen does not show, and a page flip waits
 until the text on screen is the last one written: the text layer keeps a
 name as the address of its letters, so the page shown must not change
-under it. The font cannot go whole —121 KB is almost all the WRAM—, so a
-letter is read when the text layer composes it and it is not in the cache:
-a seek and a DMA each, in the frame's idle time. **How long that takes on
-the FX Pak, where a seek outside its buffer reads the SD card, is not
-measured**; in snes9x and bsnes seeking is instant.
+under it. The font cannot go whole —its eight phases are some 80 KB, and
+what A Blurred Line's names use of them 53 KB, where the screen has 32—,
+and until 2026-11-28 a letter was read when the text layer composed it and
+it was not in the cache: a seek each, 30 to 80 a step. A seek is instant
+in snes9x, bsnes and Mesen2, but **in Mednafen it held the screen's loop
+some three frames**, measured, and on the FX Pak a seek outside its buffer
+reads the SD card: two to five seconds a step. So **the converter writes,
+after each page's names, each range's block** —the letters, at the phases
+the text layer will put them, that showing the range composes, the most
+composed first— and the page's names carry a table of where each block
+is: a range step is one seek, a page flip two. See `block` in
+`rm2k-snes-screens`' `debug_screen.rs`, `block_load` in the runtime, and
+[the task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-debug-screen-takes-half-a-second-per-step.md). The
+blocks are most of what the screen puts in the `.msu`: 1.6 MB in A Blurred
+Line. **How long a seek takes on the FX Pak is still not measured.**
 
 Every seek here has the cap `msu_data_seek` has, not the uncapped one of
 "What does not fit in the ROM": a page that does not arrive in time shows
@@ -384,7 +399,9 @@ seeks slowly enough to run any of that.
 the ROM —`test_debug_screen_golden.py` in the ABL port and
 `test_debug_screen_room.py` at the ports' root—, and the walk over every
 range compares each page's names and every letter the cache holds with the
-`.msu`'s bytes. `test_without_the_msu_1_the_menu_does_not_offer_it` opens
+`.msu`'s bytes. `test_a_step_reads_its_letters_with_one_seek` counts the
+seeks a step makes on the log of the MSU-1's accesses the audited bsnes
+keeps. `test_without_the_msu_1_the_menu_does_not_offer_it` opens
 the pause menu without the MSU-1 and with a region from another build.
 The rest of the suite runs without the MSU-1, so its pause menu has no
 Debug row.
