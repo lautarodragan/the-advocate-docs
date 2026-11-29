@@ -11,9 +11,6 @@ as text.
   text where the original draws, a name where it has an icon —cut to its
   square: "Room No. 4" for the room key— and the full name in the box
   below. See [ShowWindow](../../decisions/show-window.md).
-* **After a note or a map is put away, the menu stands over the room
-  instead of the burning face**, until it is closed and opened again.
-  Task: [`desert-nightmare-the-menu-loses-its-face-after-a-note`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/desert-nightmare-the-menu-loses-its-face-after-a-note.md).
 * **A map from the menu shows no mark of where Sandra is** on some maps:
   the mark is a small picture, and the map she stands on has no room for
   it. Draft: [`desert-nightmare-the-map-cursor-is-shared-on-ten-maps`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/desert-nightmare-the-map-cursor-is-shared-on-ten-maps.md).

@@ -127,7 +127,16 @@ and they do not do everything they do in RM2k:
   cropped picture moves in the game.
 * **105 colors**: seven palettes of fifteen, distributed per 8x8 cell by
   Adeleine. The photos and `GTest4` lose gradients.
-* **Only one at a time**, and the ones tied to the map only if they cover
+* **Only one at a time on screen, and one remembered under it**: the
+  console shows the highest number and keeps the one below it —its image
+  and its tone, not its scroll—, which it shows again when the top one is
+  erased, as RM2k does with Desert Nightmare's notes over its menu's
+  burning face. Coming back it loads like any big picture, with the
+  screen off a moment; one at transparency 100 does not come back, the map
+  does. A third one under is lost, and the windows a picture covers are
+  the ones its own number covers, not the ones of the picture that comes
+  back (since 2026-11-29; until then the top one taken down left the map).
+  The ones tied to the map only if they cover
   the whole screen, which are drawn as if they belonged to the screen. The
   hovertram on 32, attached to the map and with the scene around it, is
   still not drawn.
