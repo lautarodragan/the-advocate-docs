@@ -109,6 +109,7 @@
         - [What pictures as sprites do not model](divergences/what-pictures-as-sprites-do-not-model.md)
         - [What large pictures do not model](divergences/what-large-pictures-do-not-model.md)
         - [Pictures drawn into the map](divergences/pictures-drawn-into-the-map.md)
+        - [What a veil does not model](divergences/what-a-veil-does-not-model.md)
         - [What `ChangeMapTileset` does not model](divergences/what-changemaptileset-does-not-model.md)
         - [What the sandstorm does not model](divergences/what-the-sandstorm-does-not-model.md)
     - [Events and movement]()

@@ -67,9 +67,13 @@ and they do not do everything they do in RM2k:
   the map instead —[Pictures drawn into the map](pictures-drawn-into-the-map.md)—;
   Sunset does, and since 2026-10-16 Desert Nightmare too, whose ~150
   `Lichteffekt_*` masks light its interiors and nights that way, and the
-  rest of their pictures are still big ones. A translucent big one the rule
-  does not take —zoomed, moved, placed by a variable— is listed in the
-  build's `degradations.json` as `translucent-picture-hides-the-map`.
+  rest of their pictures are still big ones. **And one translucent over
+  the whole screen is a veil**, since 2026-11-28: blended over the map in
+  BG2 —see [What a veil does not model](what-a-veil-does-not-model.md)—;
+  Vampires Dawn's Tradan drifts its clouds that way. A translucent big one
+  neither rule takes —placed by a variable, or not over the whole screen—
+  is listed in the build's `degradations.json` as
+  `translucent-picture-hides-the-map`.
   **And one that draws little is not a large one**, since 2026-11-21:
   a file of the whole screen that the objects take in sixteen of them or
   fewer —its transparent colour is no object— is a small picture, over the
