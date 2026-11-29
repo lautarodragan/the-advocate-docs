@@ -13,16 +13,20 @@ screen.
 A picture is a map's veil —`veil_for_map` in `pictures.rs` of
 rm2k-snes-convert, in the-advocate— when every `ShowPicture` of its number
 on the map shows it by the same name, **with the screen and by a
-constant, translucent** —from 25 to 75—, all at the same zoom,
-transparency, tone and colour key; its `MovePicture`s go by a constant
-too and keep all that; it **covers the whole screen** wherever a show or a
-move puts it; and it is opaque in every pixel. One per map, on a map with
-no panorama of its own and no `ChangePBG`. Vampires Dawn's Tradan (map
+constant, translucent** —from 25 to 75— **or unseen** —at 100—, all at
+the same zoom, tone and colour key; its `MovePicture`s go by a constant
+too and keep all that but the transparency, which goes between those —so
+a veil can fade in and out—; it is seen somewhere; and it **covers the
+whole screen** wherever a show or a move puts it and is opaque in every
+pixel, or it is a screen at least and its only holes are its colour key's.
+One per map, on a map with no panorama of its own and no `ChangePBG`. Vampires Dawn's Tradan (map
 170), whose clouds drift over the town, was the first, and the same clouds
 are a veil on 33 more of its maps —forests, deserts, shrines, houses—, 18
 of them waving; eight more show them over a panorama of their own, which
 takes the veil's layer, and keep them as a big picture; Zounds' dream (map 30), whose fog hangs over it, is the
-other game's.
+other game's. Vampires Dawn's world (map 1) has the first that fades and
+has holes, since 2026-11-29: sparse night clouds, faded in from 100 to 60,
+slid across the screen and faded out by a parallel page, now and then.
 
 How it is drawn: Wally makes the veil the map's panorama in mode 3,
 flattened —BG2 at 4 bits, the map's layer above raised into BG1, the map
@@ -35,11 +39,27 @@ On the message window's lines HDMA channel 4 puts the screens back: there
 the colour math adds the black fixed colour without halving, which leaves
 the window as it is. See `runtime/veil.s` in the-advocate, and `OP_VEIL`.
 
+A veil with holes goes the other way round: the map and the characters on
+the main screen, the veil alone on the subscreen, and the math on the
+map's side. Where the veil has a hole the subscreen has nothing, and the
+hardware adds the black fixed colour without halving: the map comes out as
+it is there, and halved with the veil everywhere else.
+
 What is lost:
 
 * **The blend is half and half.** RM2k's transparency is any percentage;
   the console adds and halves. Tradan's clouds are at 40, 60 % clouds, and
-  come out at 50 %.
+  come out at 50 %; the world's night clouds are at 60, 40 % clouds, and
+  come out at 50 % too.
+* **A fade is a step.** The console has nothing between no veil and half,
+  so a show at 100 leaves the veil up and unseen, and a move between 100
+  and a translucency changes it halfway through: the world's clouds, which
+  RM2k fades in and out over a third of a second, appear and go at once,
+  ten frames into the move. The colour math could fade the veil smoothly
+  by adding without halving and darkening its palette frame by frame, but
+  then the map under a cloud stays whole and the cloud is added on top,
+  which over a bright map is far from RM2k's mix; half and half is the
+  closer one where the veil is seen, which is most of the time.
 * **The hero hides under roofs and trees by whole 8x8 cells.** The veil
   takes BG2, which is where the layer above the hero goes, so what the map
   draws above him goes into BG1, raised in front of him by the cell: the
@@ -54,7 +74,11 @@ What is lost:
   480; the forest of 181, 991 into 422.
 * **Every sprite goes under the veil**: the characters, the rain, the timer
   and every small picture, also the ones RM2k draws over it because their
-  number is higher. The objects are all on the subscreen.
+  number is higher. The objects are all on the subscreen. **Under a veil
+  with holes it is the other way**: the objects are on the main screen,
+  and the colour math reaches only those in sprite palettes 4 to 7, so the
+  others come out over the veil, where RM2k draws a picture over the
+  characters.
 * **The translucent small pictures and the hero's feet in a bush are opaque
   while it is up**: the colour math is the veil's.
 * **A wave is not done.** Zounds' fog and most of Vampires Dawn's cloud
@@ -97,6 +121,16 @@ veil. With the veil alone on the main screen everything under it is
 blended; and where the map draws nothing the subscreen would show nothing,
 which the hardware does not halve —the veil would come out whole—, so the
 map is drawn over black.
+
+**And why a veil with holes goes the other way round**: with the veil
+alone on the main screen a hole shows the backdrop, black, and the map
+under it only halved; there is no setting of the colour math that halves
+on the veil's pixels and not on its holes. With the veil alone on the
+subscreen its holes are nothing, and the hardware's rule of not halving
+against nothing is what leaves the map whole there. What it costs is the
+sprite palettes, above. taro chose the fading veil for the world's night
+clouds in the task
+[`vampires-dawn-the-world-goes-black-under-its-night-clouds`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-the-world-goes-black-under-its-night-clouds.md).
 
 **Why the panorama's machinery**: a veil is a picture in BG2 that scrolls,
 which is what a panorama in mode 3 already is —its layouts, its record, its
