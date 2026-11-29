@@ -34,11 +34,6 @@ in the [divergences](../../divergences/README.md), not here.
   [`a-map-load-still-decompresses-inside-its-tick`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-map-load-still-decompresses-inside-its-tick.md)
   and
   [`the-fades-last-black-tick-uploads-songs-the-map-is-not-playing`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-fades-last-black-tick-uploads-songs-the-map-is-not-playing.md).
-* **An actor raised in battle gets up with its conditions**: one that fell
-  poisoned and is raised with a Phoenix Down in the same battle is still
-  poisoned, and its turns take HP; in the original the fall takes the
-  poison away. Draft:
-  [`a-revived-actor-keeps-its-conditions-in-battle`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-revived-actor-keeps-its-conditions-in-battle.md).
 * **The save slots show no HP**: each saved game says its leader's name
   and level, and the original also says its hit points ("HP 40") after the
   level. Draft: [`the-slot-screen-shows-no-hp`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-slot-screen-shows-no-hp.md).
