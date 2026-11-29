@@ -18,8 +18,11 @@ transparency, tone and colour key; its `MovePicture`s go by a constant
 too and keep all that; it **covers the whole screen** wherever a show or a
 move puts it; and it is opaque in every pixel. One per map, on a map with
 no panorama of its own and no `ChangePBG`. Vampires Dawn's Tradan (map
-170), whose clouds drift over the town, and Zounds' dream (map 30), whose
-fog hangs over it, are the two.
+170), whose clouds drift over the town, was the first, and the same clouds
+are a veil on 33 more of its maps —forests, deserts, shrines, houses—, 18
+of them waving; eight more show them over a panorama of their own, which
+takes the veil's layer, and keep them as a big picture; Zounds' dream (map 30), whose fog hangs over it, is the
+other game's.
 
 How it is drawn: Wally makes the veil the map's panorama in mode 3,
 flattened —BG2 at 4 bits, the map's layer above raised into BG1, the map
@@ -41,16 +44,21 @@ What is lost:
   takes BG2, which is where the layer above the hero goes, so what the map
   draws above him goes into BG1, raised in front of him by the cell: the
   cells it covers at least half of. Tradan puts 4400 pixels on the wrong
-  side of the hero that way. It is the [flattened
+  side of the hero that way, and a forest far more: Vampires Dawn's 181,
+  54568. It is the [flattened
   map's](../internals/vram.md#a-map-that-shows-its-panorama-uses-one-of-its-own)
-  loss, and its ground is fused tighter: the panorama's layouts leave the
-  background 448 tiles at most.
+  loss.
+* **The ground is fused tighter.** The panorama's layouts leave the
+  background 448 tiles at most, and flattened the map has more distinct
+  cells: Tradan fuses 604 of them into 441 tiles, where it fused 263 into
+  480; the forest of 181, 991 into 422.
 * **Every sprite goes under the veil**: the characters, the rain, the timer
   and every small picture, also the ones RM2k draws over it because their
   number is higher. The objects are all on the subscreen.
 * **The translucent small pictures and the hero's feet in a bush are opaque
   while it is up**: the colour math is the veil's.
-* **A wave is not done.** Zounds' fog waves in RM2k; the veil goes still.
+* **A wave is not done.** Zounds' fog and most of Vampires Dawn's cloud
+  veils wave in RM2k; the veil goes still.
 * **The black where the map draws nothing takes the screen's tint**: the
   map is drawn over black so that BG1 is opaque, and that black is the
   map's, which a tint that brightens brightens. Zounds' dream brightens to

@@ -34,11 +34,13 @@ as text.
   `[windows.background]` —the wood's grain and the stone's joints are
   lost—, and `Stone`'s frame loses most of its 57 colours to fit in the
   starting System's fifteen. See [What `ChangeSystemGraphics` does not model](../../divergences/what-changesystemgraphics-does-not-model.md).
-* **Tradan's clouds (map 170) are at half, and the hero hides under its
-  roofs and trees by squares**: the clouds drift over the town as in the
-  original, a bit fainter, and every character goes under them; where a
-  roof or a tree covers the hero, it covers him by whole 8x8 cells. See
-  [What a veil does not model](../../divergences/what-a-veil-does-not-model.md).
+* **The clouds over Tradan (map 170) and 33 other maps are at half, and
+  the hero hides under roofs and trees by squares**: the clouds drift over
+  the town as in the original, a bit fainter, and every character goes
+  under them; where a roof or a tree covers the hero, it covers him by
+  whole 8x8 cells; on the other maps the clouds do not wave, and in the
+  forests the ground is coarser. See [What a veil does not
+  model](../../divergences/what-a-veil-does-not-model.md).
 * **An event page that uses any variable past the 256th does nothing**:
   the game names more, and those pages are left out. Which scenes that
   touches was not looked at. Draft: [`variables-are-capped-at-256-slots`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/variables-are-capped-at-256-slots.md).
