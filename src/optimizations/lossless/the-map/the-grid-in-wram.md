@@ -49,10 +49,10 @@ there— will too.
   converter stopped, and a cell was always two bytes, so the limit was
   32,768 cells: Zounds' 200x200 dream was left out by hand. Since then a
   map with at most 256 blocks goes one byte a cell —65,536 cells less what
-  lives behind the grid— and one that fits neither way is left out with a
-  warning (see [Maps](../../../internals/maps.md)). RM2k goes up to
-  500×500, 250,000 cells: a map like that doesn't fit in any way without
-  chunks.
+  lives behind the grid—, and since 2026-11-29 one that fits neither way
+  keeps its grid in the cartridge, raw, which is this optimization reverted
+  for that map alone (see [Maps](../../../internals/maps.md)): Vampires
+  Dawn's world, 300x300, is 180,000 bytes of cartridge.
 
 ## How you would know it needs reverting
 
@@ -67,8 +67,9 @@ there— will too.
   the whole grid in WRAM** against the one the converter left, on each of
   the forty maps, in snes9x and in bsnes, and **on returning from a battle**
   on map 52. An intruder writing there on those paths makes it fail.
-* Or a map of the game still missing asks for more than 64 KB of grid, or
-  what is still missing of RM2k doesn't fit in the far RAM that is left.
+* Or what is still missing of RM2k doesn't fit in the far RAM that is
+  left. A map that asks for more than 64 KB of grid no longer is a reason:
+  it keeps its grid in the cartridge.
 
 ## How it is reverted
 

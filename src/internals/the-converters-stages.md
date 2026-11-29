@@ -174,9 +174,11 @@ at the end of the sprite bank.
 ### 6. The grid in WRAM
 
 After Wally, because it needs the block count: a map whose grid fits WRAM
-neither at two bytes a cell nor at one is left out (`map-left-out`), and
-teleports to it become a box. See `cell_bytes` in rm2k-snes-mapdata and
-[Maps](maps.md#the-grid-lives-in-wram-and-the-cartridge-carries-it-compressed).
+neither at two bytes a cell nor at one keeps it in the cartridge, and one
+whose block table does not fit in WRAM even then is left out
+(`map-left-out`), and teleports to it become a box. See `cell_bytes` in
+rm2k-snes-mapdata and
+[Maps](maps.md#a-grid-too-big-for-wram-stays-in-the-cartridge).
 
 ### 7. The big pictures, and the pages
 

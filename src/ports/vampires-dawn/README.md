@@ -22,11 +22,12 @@ as text.
 * **A skill that turns a switch on, used from the pause menu, is
   silent**: the original plays its sound effect. Draft:
   [`switch-skills-from-the-menu-play-no-sound`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/switch-skills-from-the-menu-play-no-sound.md).
-* **Ten maps are not in the cartridge**, the world map (1) among them, and
-  an event page that would take the hero to one of them is left out
-  whole. Drafts: [`vampires-dawn-s-world-grid-does-not-fit-in-wram`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-s-world-grid-does-not-fit-in-wram.md) (map 1)
-  and [`vampires-dawn-maps-that-dont-fit-in-vram`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-maps-that-dont-fit-in-vram.md) (15, 57, 99,
-  150, 165, 225, 399, 402 and 403).
+* **Two maps are not in the cartridge**, 402 and 403, whose panorama alone
+  is past what mode 1 has, and an event page that would take the hero to
+  one of them is left out whole. Draft:
+  [`vampires-dawn-maps-that-dont-fit-in-vram`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-maps-that-dont-fit-in-vram.md).
+  The world map, 1, is in since 2026-11-29, its grid read from the
+  cartridge: [`vampires-dawn-s-world-grid-does-not-fit-in-wram`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-s-world-grid-does-not-fit-in-wram.md).
 * **Only the message window follows the game's switches between its
   Systems**: the menu, the slot screen and the battle keep `VDBlutsys`, the
   one it starts with. The old man's three styles, the signs in `Wood` and

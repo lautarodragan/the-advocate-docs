@@ -26,7 +26,8 @@ that moves with him**, one cell or one row per step. That way nothing ever
 has to multiply or build a 24-bit address from scratch, which is awkward
 because the grid crosses banks and the banks are not contiguous: going past
 `$FFFF` leads to the next bank's `$8000`, and only `ptr_more` and
-`ptr_minus` know that.
+`ptr_minus` know that —and, on a grid that stays in the cartridge, that
+there the next bank's `$0000` follows (see below)—.
 
 #### The grid lives in WRAM, and the cartridge carries it compressed
 
@@ -49,13 +50,36 @@ one. The record says it in the fourth byte of the grid's pointer
 `cell_bytes` and `cell_mask`, and whoever reads a cell masks it with the
 second and whoever steps over the grid steps the first. The 64 KB then hold
 65,536 cells less what lives behind the grid, instead of 32,768 less half
-of it: Zounds' dream, 200x200, is 40,000 bytes. A map that fits neither way
-is left out of the cartridge with a warning and a `map-left-out` in
-`degradations.json`, and a teleport to it is the box that says the map is
-missing. Which maps go narrow and the limits: `cell_bytes` in
-`materials.rs` of `rm2k-snes/mapdata/`. It is decided after Wally converts
-the map, because it needs its blocks: see [the converter's
-stages](the-converters-stages.md#6-the-grid-in-wram).
+of it: Zounds' dream, 200x200, is 40,000 bytes. Which maps go narrow and
+the limits: `cell_bytes` in `materials.rs` of `rm2k-snes/mapdata/`. It is
+decided after Wally converts the map, because it needs its blocks: see
+[the converter's stages](the-converters-stages.md#6-the-grid-in-wram).
+
+#### A grid too big for WRAM stays in the cartridge
+
+**A map whose grid fits in WRAM neither way keeps it in the cartridge**,
+raw, since 2026-11-29: Vampires Dawn's world, 300x300 and more than 256
+blocks, is 180,000 bytes. One byte a cell if it has at most 256 blocks, as
+in WRAM; its two `map_cells` streams are empty, so what lives behind the
+grid starts at `$7F8000`, and bit 1 of the record's `M_GRID_NARROW` says
+where the grid is (`Map::grid_in_rom` in `request.rs`). It goes as one
+block of more than a bank, which the packing starts at a whole bank and
+continues into the next ones: **in the cartridge the grid is linear**,
+`$FFFF` followed by the next bank's `$0000`, not two upper halves. The
+grid is never written —a `TileSubstitution` is a pair applied after the
+read—, so reading it from the cartridge loses nothing; the one writer, an
+event drawn into the background, the converter refuses on such a map.
+
+What changes in the ROM is what builds or moves the pointer: `ptr_more`,
+`ptr_minus` and `ptr_more_far` skip the lower half only on a WRAM grid,
+`window_start` starts at the map's `grid_base`, and `cell_ptr` and
+`wrap_ptr`, whose sixteen-bit offset fits 64 KB, go to `grid_ptr`, which
+computes it in 24 bits (`runtime/rom_grid.s`). **Only a cartridge with
+such a map assembles any of it** —`rom_grids` in the `.inc`—: every other
+cartridge comes out byte for byte as before. A map is left out only when
+its block table does not fit in WRAM even with no grid in front of it, with
+a warning and a `map-left-out` in `degradations.json`, and a teleport to it
+is the box that says the map is missing.
 
 The same happens with the tiles of the background, of the layer above, of
 the sprites, and with the drawings of the ChipSet animation: they travel as
