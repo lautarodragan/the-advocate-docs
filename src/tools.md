@@ -567,8 +567,9 @@ split](internals/cgram.md), [The VRAM split](internals/vram.md),
 
 *For example*, the background half alone, on the meadow, with the
 message window's count from the screens —through the `wally` binary,
-which went on 2026-11-27: `stage::layers_of` is the same question as a
-function—:
+which went on 2026-11-27, and `stage::layers_of` after it, which went on
+2026-11-29: `draw_converted`, `blocks` and `files` in Wally's `layers.rs`
+are what both composed, and what a whole map calls—:
 
 ```text
 $ wally layers --data build/data --search-dir build/game \
@@ -615,10 +616,11 @@ actor, and each map's random encounters with the odds per step turned
 into integers the console shifts and compares. `model` answers what the
 battle is made of —which skills, to whom, what each enemy can do, which
 items, what a troop gives— and lays out its text screen on the grid of
-cells. `simulate` plays a battle turn by turn with the console's rules
-and randomness, which the model is built on; a game's tests compared the
-console against it until 2026-11-27, and expect RM2k's rules now —each
-hit in its formula's range, the books kept, exact where RM2k is—. More: [Lossless:
+cells. `simulate.rs` plays a battle turn by turn with the console's rules
+and randomness, which only the crate's own tests play now: a game's tests
+compared the console against it until 2026-11-27, and expect RM2k's rules
+now —each hit in its formula's range, the books kept, exact where RM2k
+is—. More: [Lossless:
 battle](optimizations/lossless/battle.md).
 
 **`rm2k-snes-screens`**, with `rm2k-snes-text` under it, draws once what
