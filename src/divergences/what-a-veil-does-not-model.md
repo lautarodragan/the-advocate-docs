@@ -50,7 +50,7 @@ What is lost:
   loss.
 * **The ground is fused tighter.** The panorama's layouts leave the
   background 448 tiles at most, and flattened the map has more distinct
-  cells: Tradan fuses 604 of them into 441 tiles, where it fused 263 into
+  cells: Tradan fuses 605 of them into 440 tiles, where it fused 263 into
   480; the forest of 181, 991 into 422.
 * **Every sprite goes under the veil**: the characters, the rain, the timer
   and every small picture, also the ones RM2k draws over it because their
@@ -64,7 +64,8 @@ What is lost:
   map's, which a tint that brightens brightens. Zounds' dream brightens to
   110, and its fog over the dark comes out some 16 levels of 255 lighter
   than RM2k's. The veil itself is not tinted, as RM2k does not tint a
-  picture.
+  picture. Draft:
+  [`a-veil-s-black-takes-a-brightening-tint`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-veil-s-black-takes-a-brightening-tint.md).
 * **A window without its background lifts the veil off its lines of
   text**: there BG2 is the window and the screens go back to the map's, so
   the map shows under the letters without the veil, in bands. Read from
