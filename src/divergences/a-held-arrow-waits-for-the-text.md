@@ -31,8 +31,9 @@ Waiting is `tl_pace`, in `runtime/text_layer.s`.
 
 ## Measured
 
-`test_holding_an_arrow_shows_every_row_s_item`, in ABL's
-`tests/rpgmaker/test_menu_items_drawing.py`, holds down over thirty items
-and up again, and requires every frame to show a whole list and a
+`test_holding_an_arrow_shows_every_row_s_item`, in the test game's
+`test-game/tests/test_items_screen.py` in the-advocate —until 2026-11-30
+in ABL's `tests/rpgmaker/test_menu_items_drawing.py`—, holds down over
+the camp's thirty-two items and up again, and requires every frame to show a whole list and a
 description the cursor was on together. If the composition gets faster,
 the pace gets closer to RM2k's on its own: nothing here counts frames.
