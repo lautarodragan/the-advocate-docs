@@ -106,9 +106,10 @@ conditions with their count are the model's.
 
 ## How to reproduce it
 
-`tests/rpgmaker/test_battle_conditions_golden.py` in the ABL port
-(the-advocate-ports/abl), with the cases `battle-control` and
-`battle-inscribe`. And `tests/test_zounds_veneno.py` in the ports,
+The test game's `tests/test_battle_conditions.py`, in the-advocate,
+at the annex's Tamer and Carver —the ABL port's
+`test_battle_conditions_golden.py`, with the cases `battle-control` and
+`battle-inscribe`, until 2026-11-30—. And `tests/test_zounds_veneno.py` in the ports,
 with the case `battle-veneno` of Zounds.
 
 ## When it stops being enough

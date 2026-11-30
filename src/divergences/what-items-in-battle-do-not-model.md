@@ -45,10 +45,11 @@ the battle tests predict the exact HP with; the console's side is
 
 Against easyrpg-player's source, on 2026-10-19: `Window_Item::CheckEnable`,
 `Game_Party::IsItemUsable`, `Scene_Battle::ItemSelected` and `AssignSkill`,
-and `Game_BattleAlgorithm::Skill::vStart` and `GetStartMessage`. A Blurred
-Line's `test_battle_special_items.py`, in the-advocate-ports, throws a
-Carbon Battery at a Junkbot and gives a Cloudy Potion to an ally, against
-the model and against easyrpg's arithmetic; the ports'
+and `Game_BattleAlgorithm::Skill::vStart` and `GetStartMessage`. The test
+game's `test_battle_special_items.py`, in the-advocate, throws a Firebomb
+at a Sentry and gives a Mending Draught to an ally, against easyrpg's
+arithmetic —A Blurred Line's, with a Carbon Battery and a Cloudy Potion,
+until 2026-11-30—; the ports'
 `test_zounds_special_items.py` has Kazar throw Zounds' Piedra at a Pez
 Shark, with the same two checks. The uses, on 2026-10-20 against
 `Game_Party::ConsumeItemUse` and `AddItem`: the ports'
