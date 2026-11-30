@@ -314,19 +314,19 @@ Mednafen, besides, each seek: a map of Vampires Dawn does zero to five for
 its streams —most, three or four—, one for its panorama, and one per sample
 of its package that is in the `.msu`. That was not measured frame by frame.
 
-**How it is tested**: A Blurred Line fits, so the suite runs this path on
-two cartridges of its own, `test-msu` —everything that may go, in the
-`.msu`, with the converter's `--msu-everything`— and `test-msu-rom`, its
-twin with everything in the ROM. `test_what_travels_in_the_msu_arrives_the_same_as_from_the_rom`
-checks VRAM and WRAM after each map load against the converter, like for
-the ROM; `tests/rpgmaker/test_msu_twins.py` compares the boot —with
-map 6's panorama— frame by frame, a battle with its battlers, and the
-music's envelope, with the samples zeroed as the control; and
-`tests/rpgmaker/test_msu_required.py` the screen, without the `.msu`
-and with a region from another build. **Not run by the suite**: a big
-picture from the `.msu` —no map of `test-msu` shows one—, a light backdrop
-from it —with the MSU-1 the battle uses the quality one—, the seeks'
-wait, and the console.
+**How it is tested**: the test game fits, so it runs this path on two
+cartridges of its own, `test-msu` —everything that may go, in the `.msu`,
+with the converter's `--msu-everything`— and `test-msu-rom`, its twin with
+everything in the ROM; until 2026-11-29 A Blurred Line carried the pair.
+`test-game/tests/test_msu_load.py` checks VRAM and WRAM after each map
+load against the converter, like for the ROM; `test_msu_twins.py`
+compares the boot frame by frame, a battle with its battler, and the
+bandstand's music's envelope, with the samples zeroed as the control; and
+`test_msu_required.py` the screen, without the `.msu` and with a region
+from another build. **Not run by the tests**: a big picture from the
+`.msu` —no map of `test-msu` shows one—, a light backdrop from it —with
+the MSU-1 the battle uses the quality one—, the seeks' wait, and the
+console.
 
 ## The debug screen
 
