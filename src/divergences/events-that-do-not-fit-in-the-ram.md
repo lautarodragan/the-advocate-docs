@@ -122,17 +122,22 @@ and 0 rows more, and it is not done.
 
 `trim.rs` has the rule's tests; `events/tests/command_line.rs` and
 `wally/tests/too_many_npcs.rs` check that a stage reads the map without
-the events left out. A Blurred Line's suite has `test_twins.py`, on a
-cartridge that tells the converter the RAM holds 16 events
-(`--test-events-max`): the bridge of map 255 keeps two rows for its 61
-creaking boards —one of them is named by a common event—, and stepping on
-one that has no row still counts. The ports' `tests/test_invisible_walls.py` checks that neither Desert
+the events left out. The test game's `tests/test_past_the_ram.py` plays
+its map 18, the bridge, past the real cap: 146 events, twenty of them a
+road home that is the same page twenty times, which keeps one row, and 126
+rotten planks, each an exit to a different shore cell, of which the eight
+easternmost are left out. Stepping on a twin of the road still goes home,
+the last kept plank still drops the hero, and the first left out, and its
+twin, show the box. The ports' `tests/test_invisible_walls.py` checks that neither Desert
 Nightmare nor Vampires Dawn loses a wall, and walks into one of Desert
 Nightmare's map 4 that is left out; `wally/tests/decorative.rs` checks
 that the cells the converter passes are closed. The ports' `tests/test_zounds.py` walks
-into an exit of Zounds' map 47 that the cap used to leave out, and, on a
-cartridge that tells the converter the RAM holds 12 events, into one left
-out, which shows the box.
+into an exit of Zounds' map 47 that the cap used to leave out.
+
+Until 2026-11-29 the twins and the box were tested on cartridges that told
+the converter the RAM held fewer events (`--test-events-max`): A Blurred
+Line's `test-twins`, map 255's bridge of 61 creaking boards with 16, and
+Zounds' `test-exits`, its maps 47 and 51 with 12.
 
 ## When it stops being enough
 
