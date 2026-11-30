@@ -32,8 +32,9 @@ What was decided, and is commented there:
   already gives 5.
 * **It is switched off without touching the runtime**, with
   `--no-speed-keys` in a cartridge's `flags`: the converter emits
-  `HERO_SPEED_KEYS = 0` and the loop does not read them. `test-special`
-  carries it, so that the switched-off path has its test.
+  `HERO_SPEED_KEYS = 0` and the loop does not read them. No port does; the
+  test game's `no-speed-keys` cartridge carries it, so that the switched-off
+  path has its test.
 
 ## Measured
 
@@ -44,8 +45,10 @@ At each speed the hero crosses a cell in 64, 32, 16, 8, 4 and 2 frames.
 still 64. Also: the press from the cap, that it carries over after a
 teleport, that `route-speed` with an offset of +2 walks its steps at 4, 4, 4, 8
 and 8 frames —those of speeds 5 and 4, as without it— and the pad afterwards
-at 2, that R with a message open does nothing, and that `test-special`,
-built without L and R, does not read them.
+at 2, and that R with a message open does nothing. The test game's
+`tests/test_no_speed_keys.py`, in the-advocate, measures that its
+`no-speed-keys` cartridge, built without L and R, does not read them: after
+three Rs, still 8.
 
 ## How to reproduce it
 
