@@ -230,6 +230,16 @@ bandstand, and the `.msu`'s sound effects on the yard and on the kiosk,
 map 55, a silent room with a jukebox and a speaker. The task is
 [`the-pages-the-msu-kiosk`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-pages-the-msu-kiosk.md).
 
+**And on 2026-11-30, the step into the gaps** (Cardón): the last of A
+Blurred Line's package cases but the title's, a song from no package that
+does not fit with the map's even in an empty ARAM, uploaded into the gaps
+beside what is up without moving it. It needs a song that weighs between
+two sizes the SoundFont decides, so the shed got a flautist whose theme,
+a fourth of Vivaldi's with its instruments changed, is tuned to land
+there with FluidR3_GM; out of them the test says the case looks at
+nothing instead of passing. The task is
+[`abl-s-step-to-3-becomes-a-test-game-case`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/abl-s-step-to-3-becomes-a-test-game-case.md).
+
 ## What is next
 
 In the order the research gives, each a task of its own:
