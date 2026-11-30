@@ -42,9 +42,10 @@ RTP themes the `System` names are numbered after the game's: see
 `track_numbers` in `rm2k-snes/rm2k-snes-audio/src/game.rs` in
 the-advocate.
 
-It is covered by `tests/rpgmaker/test_game_over.py` in the ABL port
-(the-advocate-ports/abl) —the three paths, the golden, the key and the title—
-and by `test_game_over` in `test_cores.py`.
+It is covered by the test game's `tests/test_game_over.py`, in
+the-advocate —the three paths, the golden, the key and the title, at the
+arena since 2026-11-30, when it left the ABL port—, and by `test_game_over`
+in the ABL port's `test_cores.py`.
 
 ## When it stops being enough
 
