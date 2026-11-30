@@ -62,14 +62,13 @@ and the bar still on `new_game`. `exit_game` fades to black in about half
 a second and the program closes. The other seven games' titles were
 captured the same way, with the 2015 RPG_RT, and the port's look like them.
 
-It is covered in the ABL port by `test_title_golden.py` —the title with and
-without a save, the bar on each option, A on the greyed one, the slots and
-the way back, in 8 and 4 bits per pixel— and by `test_title_drawing.py`,
-which compares the menu with the cursor on each option against its
-goldens, with and without a save, and checks that `exit_game` leaves the
-screen black and the game not started. The other games are covered only by
-`tests/test_boot.py` at the root of the ports, which passes the title by
-its first option.
+It is covered by the test game's `test_title.py` —the title at 4 bits per
+pixel, with and without a save, the bar on each option, A on the greyed
+one, the slots and the way back, and `exit_game` leaving the screen black
+and the game not started—, and in the ABL port by `test_title_golden.py`,
+the title at 8 bits with and without a save and its slots. The other games
+are covered only by `tests/test_boot.py` at the root of the ports, which
+passes the title by its first option.
 
 ## When it stops being enough
 
