@@ -61,14 +61,12 @@ the whole game 15 pages ask for it; the ones that use the cut for showing or
 ports, Sunset Over Imdahl, Dooms 2 and The Frozen World show with the cut
 (1, 8 and 2 commands).
 
-It is covered by `test_transition` in `tests/rpgmaker/test_commands_golden.py`
-in the ABL port (the-advocate-ports/abl) —goldens halfway through the mosaic
-and halfway through the zoom—, by `test_erase_with_the_cut` in the same
-file —brightness at zero and the map loaded on the first tick of the fade,
-against the fade's whole ramp—, by `test_show_with_the_cut`, also
-there —the fade over and full brightness on the tick of the load, with a
-golden of the next one—, by the mosaic and the zoom in
-`test_cores.py` too, and by `test_playthrough_lashe_wick_golden.py` and
+It is covered by the test game's `test_transitions.py`, in the-advocate
+—goldens halfway down and up the mosaic and the zoom; brightness at zero
+and the map loaded on the first tick of the fade with the cut, against the
+fade's whole ramp; and the fade over at full brightness on the tick of the
+load with the cut to show, with a golden of the next one—, in snes9x and
+in bsnes; and in the ABL port (the-advocate-ports/abl) by `test_playthrough_lashe_wick_golden.py` and
 `test_playthrough_chapter_golden.py`, which check through RAM what each page
 leaves chosen.
 
