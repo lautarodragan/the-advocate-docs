@@ -151,7 +151,11 @@ and they do not do everything they do in RM2k:
 On the `release` cartridge, on 2026-10-02, with the test pages of
 `test_big_pictures_golden.py`, against captures of the six scenes from
 the 2015 RPG_RT under Wine: see the task [`large-pictures-on-bg1-in-mode-1`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/large-pictures-on-bg1-in-mode-1.md),
-in `tasks/` in the-advocate-work.
+in `tasks/` in the-advocate-work. Since 2026-11-30 what those scenes showed
+of the engine —the zoom, the scroll, the tone, the waves and the map left
+the same— is measured by the test game's `tests/test_big_pictures.py`, in
+the-advocate, with pictures of its own; A Blurred Line's test keeps its
+photos and its race sign.
 
 ## As an optimization
 
