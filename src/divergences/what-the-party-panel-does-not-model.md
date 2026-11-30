@@ -60,7 +60,8 @@ tasks.
 
 The condition is `MENU_STATE_COL` and `StateInks` in `slots.rs` of
 `rm2k-snes-screens`, and `runtime/menu_states.s` on the console, with
-`tests/rpgmaker/test_menu_conditions.py` of A Blurred Line and the task
+`test-game/tests/test_party_panel.py` in the-advocate —until 2026-11-30,
+`tests/rpgmaker/test_menu_conditions.py` of A Blurred Line— and the task
 [`the-menu-shows-the-partys-conditions`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-menu-shows-the-partys-conditions.md).
 The geometry is `MENU_LIST_ROWS`, `MENU_SHOWN`, `MENU_ARROW_Y`,
 `MENU_BAR`, `TARGET_BAR`, `MENU_EXP_X` and `MENU_SP_X` in `layout.rs` of
@@ -69,9 +70,11 @@ The geometry is `MENU_LIST_ROWS`, `MENU_SHOWN`, `MENU_ARROW_Y`,
 and kept in WRAM, so a scroll is one vblank's upload, and the SP line in
 cells, `menu_sp_cells`— and `menu_exp_build` in
 `runtime/menu_experience.s`. The tests are
+`test-game/tests/test_party_panel.py` and `test-game/tests/test_medicines.py`
+in the-advocate, on the test game camp's party of four —until 2026-11-30,
 `tests/rpgmaker/test_menu_party_scroll.py` and
 `tests/rpgmaker/test_menu_heal_drawing.py` of A Blurred Line, on the debug
-map's full party. The tasks are
+map's full party—. The tasks are
 [`sp-in-the-menu-and-the-item-target-picker`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/sp-in-the-menu-and-the-item-target-picker.md)
 and
 [`the-main-menu-scrolls-its-party-for-sp`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-main-menu-scrolls-its-party-for-sp.md).

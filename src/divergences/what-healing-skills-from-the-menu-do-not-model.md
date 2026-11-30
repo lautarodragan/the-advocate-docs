@@ -38,5 +38,7 @@ The choice is `target_screen` in `runtime/menu.s` and the skill's part of
 it in `runtime/actor_choice.s`; the effect is `sk_heal_use` in
 `runtime/skills_screen.s`, over the battle's `ba_skill_effect` and
 `ba_variance`. The tests are
-`tests/rpgmaker/test_healing_skills.py` of A Blurred Line. The task is
+`test-game/tests/test_skills_menu.py` in the-advocate, at the test
+game's camp —until 2026-11-30, `tests/rpgmaker/test_healing_skills.py` of A
+Blurred Line—. The task is
 [`healing-skills-from-the-menu`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/healing-skills-from-the-menu.md).
