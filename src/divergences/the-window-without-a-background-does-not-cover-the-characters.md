@@ -220,32 +220,42 @@ kept outside the repositories, for review.
 ABL asks for the window without a background in more than a third of its
 `MessageOptions`, almost always in cutscenes over the black screen or a
 picture, where neither difference shows. Where it does show —Core and
-Manta's memory, over the island's trees—, ABL's
-`test_the_layer_above_shows_off_the_text` looks at a message of one line:
-on the window's lines without text the screen is the same as with the
-window closed, and on the bottom row too but for the arrow's sixteen
-columns, where it is up some frames and not others. The arrow as objects
-lands on the same pixels as it did in the cells, measured against the
-cells on 2026-10-18.
+Manta's memory, over the island's trees— is what the tests looked at, in
+ABL, until 2026-11-29: a message of one line, on whose window's lines
+without text the screen is the same as with the window closed, and on the
+bottom row too but for the arrow's sixteen columns, where it is up some
+frames and not others. The arrow as objects lands on the same pixels as it
+did in the cells, measured against the cells on 2026-10-18.
 
-The layer carried on the lines with text, since 2026-11-14:
-`test_message_layer_above.py`, in ABL, looks at taro's two scenes of the
-memory —map 5's "I can tell." over a treetop, map 6's first box over the
-fence at the screen's left edge—, and at map 5's under the memory's sepia
-tone: with the box up, every pixel of its lines is the map's as it was
-before it opened or one of the text's untinted greys, and the bottom row
-is the map's but for the arrow's two cells. Before that day 243 pixels of
-the tree and 1237 of the fence were neither.
+The layer carried on the lines with text, since 2026-11-14, was measured on
+taro's two scenes of the memory —map 5's "I can tell." over a treetop, map
+6's first box over the fence at the screen's left edge—, and on map 5's
+under the memory's sepia tone: with the box up, every pixel of its lines is
+the map's as it was before it opened or one of the text's untinted greys,
+and the bottom row is the map's but for the arrow's two cells. Before that
+day 243 pixels of the tree and 1237 of the fence were neither.
 
-Since 2026-11-29 both tests are the test game's, in the-advocate, and no
-longer over ABL's memory: its reading room's grove sign shows a one-line
-box and two of three lines —the last under the same sepia— over the
-crowns of the grove's trees, on a cartridge of the reading room alone,
-`no-ink`, because a cartridge whose boxes type a colour does not carry the
-layer under the letters. There the crowns' palette has no room for the
-text's colours, so two of them give way inside the cells with letters,
-and eight pixels of a crown's outline come out its green: the draft
-[`a-crown-s-outline-turns-green-under-a-box-s-letters`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-crown-s-outline-turns-green-under-a-box-s-letters.md).
+**Where the tests are now.** Since 2026-11-29 they are the test game's, in
+the-advocate, and no longer over ABL's memory:
+
+* `test-game/tests/test_message_layer_above.py`: the reading room's grove
+  sign shows a one-line box —`test_a_single_line_takes_the_layer_only_where_it_writes`,
+  the window's lines without text and the arrow's band— and two of three
+  lines, the last under the same sepia, over the crowns of the grove's
+  trees —`test_the_layer_shows_beside_and_under_the_text`—, on a cartridge
+  of the reading room alone, `no-ink`, because a cartridge whose boxes
+  type a colour does not carry the layer under the letters. There the
+  crowns' palette has no room for the text's colours, so two of them give
+  way inside the cells with letters, and eight pixels of a crown's outline
+  come out its green: the draft
+  [`a-crown-s-outline-turns-green-under-a-box-s-letters`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-crown-s-outline-turns-green-under-a-box-s-letters.md).
+* `test-game/tests/test_message_window.py`: the reading room's notice
+  board puts a box at the top, in the middle and at the bottom, with the
+  window and without it —`test_the_notice_boards_six_places`, what was
+  ABL's `window-middle-no-background` page, the one compared against the
+  original—, and the clerk's choice and number follow a box without it.
+* `test-game/tests/test_arrow_and_bar.py`: the arrow of a box at the top
+  without the window, over the map, and the bar of a choice without it.
 
 ## When it stops being enough
 
