@@ -64,4 +64,9 @@ stroke near two edges of A Blurred Line's.
   message window](change-system-graphics-changes-the-message-window.md).
 * The message window's text area, when all its lines come out the same,
   goes in the cartridge as one line that `prime_line` copies under each of
-  them.
+  them. The test game's own System is a gradient, so its `plain-window`
+  cartridge starts with `Dusk`, a System whose window is one colour, with
+  the cartridge key `system = "Dusk"` —a cartridge's System over the
+  project's—, and `test-game/tests/test_plain_window.py`, in the-advocate,
+  looks at its boxes. taro's, 2026-11-30: the key and not a converter flag,
+  said where the project's other `system` is.
