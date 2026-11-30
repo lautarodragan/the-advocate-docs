@@ -50,11 +50,13 @@ others carry one with ten or more points less than the attack, and would
 never use it: the Scrapped Droid, the Trash Hauler and the plant's Junkbot,
 among them.
 
-It is enforced by `test_the_troop_is_the_expected_one` and
-`test_the_tangle_wire_uses_short_circuit_and_leaves_the_models_hp`, in
-`tests/rpgmaker/test_ag7_and_the_plant.py` in the ABL port
-(the-advocate-ports/abl), and by `test_the_plant_battle` in
-`test_cores.py`.
+It is enforced by the test game's `tests/test_battle_sp.py`, in
+the-advocate —an Imp whose Hex is paid for out of its SP and left out
+once the SP cannot pay; A Blurred Line's Tangle Wire, in its
+`tests/rpgmaker/test_ag7_and_the_plant.py`, until 2026-11-30—, by its
+`tests/test_battle_scene.py`'s Drake, which chooses between two actions
+rated alike, and by `test_the_plant_battle` in A Blurred Line's
+`test_cores.py` (the-advocate-ports/abl).
 
 ## How it looks today
 

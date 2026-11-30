@@ -418,9 +418,10 @@ own, whole. The same with a battle in the
 world, whose backdrop is that of the terrain the hero stands on
 —`msu-world-rom`, its fallback, and `msu-world-msu`, the quality one—, and
 that each backdrop is in its fixed place with the same bytes in the `.msu`
-of every cartridge. The fallback is covered by
-`test_scene_a_battle_whose_backdrop_is_missing_uses_the_fallback`, in
-`tests/rpgmaker/test_battle_scene_drawing.py` in the ABL port.
+of every cartridge. The fallback is covered by the test game's
+`tests/test_inn.py`, in the-advocate: a battle on a map all of one
+terrain, whose backdrop the ROM does not carry, draws the project's
+`fallback_backdrop`.
 
 **The wait is not covered by the test suite**, because the three libretro
 cores the suite uses seek instantly, and the harness can't simulate the

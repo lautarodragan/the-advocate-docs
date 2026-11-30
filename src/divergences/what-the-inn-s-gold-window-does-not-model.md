@@ -58,4 +58,5 @@ grey's entries; `arrow_obj` in rm2k-snes-mapdata says which maps have room;
 and `runtime/gold_window.s`, in the-advocate, composes the number, puts the
 objects up and refuses the greyed option. A Blurred Line's
 `tests/rpgmaker/test_inn.py` and `test_inn_golden.py` cover it, the goldens
-compared with the 2015 RPG_RT under Wine.
+compared with the 2015 RPG_RT under Wine, and the test game's
+`tests/test_inn.py`, in the-advocate, the window after a battle.
