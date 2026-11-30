@@ -221,6 +221,16 @@ A Blurred Line's title hid: a game booting into a silent map played its
 sound effects mute until the first song. The task is
 [`the-move-music-and-the-msu-pair`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-move-music-and-the-msu-pair.md).
 
+**And on 2026-11-30, the step into the gaps** (Cardón): the last of A
+Blurred Line's package cases but the title's, a song from no package that
+does not fit with the map's even in an empty ARAM, uploaded into the gaps
+beside what is up without moving it. It needs a song that weighs between
+two sizes the SoundFont decides, so the shed got a flautist whose theme,
+a fourth of Vivaldi's with its instruments changed, is tuned to land
+there with FluidR3_GM; out of them the test says the case looks at
+nothing instead of passing. The task is
+[`abl-s-step-to-3-becomes-a-test-game-case`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/abl-s-step-to-3-becomes-a-test-game-case.md).
+
 ## What is next
 
 In the order the research gives, each a task of its own:
