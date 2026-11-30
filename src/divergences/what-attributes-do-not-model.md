@@ -44,8 +44,9 @@ far RAM, a byte per combatant and attribute, only for the attributes some
 carried skill can shift. The tests are the test game's
 `tests/test_battle_attributes.py`, in the-advocate —A Blurred Line's
 `test_battle_attributes.py` and `test_battle_attribute_shift.py` until
-2026-11-30—, and A Blurred Line's `tests/rpgmaker/test_skills_weapons_drawing.py`,
-against easyrpg's arithmetic. The tasks are
+2026-11-30—, against easyrpg's arithmetic, and its `tests/test_skills_weapons.py`
+for a skill that asks for its weapon's attribute —A Blurred Line's
+`tests/rpgmaker/test_skills_weapons_drawing.py` until 2026-11-30—. The tasks are
 [`elemental-attributes-are-not-applied-in-battle`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/elemental-attributes-are-not-applied-in-battle.md),
 [`skills-that-shift-an-attribute-rank-do-not-shift-it`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/skills-that-shift-an-attribute-rank-do-not-shift-it.md),
 and
