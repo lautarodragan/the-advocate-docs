@@ -39,10 +39,11 @@ on the way in, B and "No" back to the menu with the cursor on End Game.
 The drawing from `fin_del_juego.dibujar` at 320x240 lands in those same
 boxes.
 
-It is covered by `tests/rpgmaker/test_end_game.py` in the ABL port
-(the-advocate-ports/abl) —the screen against `fin_del_juego.render` with the
-cursor on each command, "No", B, and "Yes" all the way to the `title`
-golden— and by the `end` and `end-no` goldens of `test_menu_golden.py`.
+It is covered by `test-game/tests/test_pause_menu.py` in the-advocate, at
+the test game's camp —the `end` and `end-no` goldens, "No" and B back to
+the menu, and "Yes" on the bandstand fading its song all the way to the
+title—; until 2026-11-30 by `tests/rpgmaker/test_end_game.py` in the ABL
+port.
 
 ## When it stops being enough
 
