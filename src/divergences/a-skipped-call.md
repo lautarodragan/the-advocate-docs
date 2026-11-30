@@ -46,9 +46,9 @@ variables only it names —the 53 for the summons and for Talan's HP—, which
 had no slot in the save because the variable sweep did not look at common
 events. Now it does (`variables`, in the indices of `rm2k-snes-events`), and
 the common event compiles in place of its `CallEvent`. It is guarded by
-`test_after_the_battle_lerle_rejoins_the_party`, in
-`tests/rpgmaker/test_troop_systems.py` in the ABL port
-(the-advocate-ports/abl).
+`test_after_the_battle_mira_rejoins_the_party`, in the test game's
+`tests/test_troop_systems.py`, in the-advocate —A Blurred Line's
+`test_after_the_battle_lerle_rejoins_the_party` until 2026-11-30—.
 
 Until 2026-10-02 that cost space: the whole common event was copied into
 every map with encounters, because `CallEvent` compiled in place. Since that

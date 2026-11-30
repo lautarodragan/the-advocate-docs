@@ -119,9 +119,9 @@ because losing belongs to the battle.
 
 ## How to reproduce it
 
-`tests/rpgmaker/test_troop_events.py` in the ABL port
-(the-advocate-ports/abl), with the `battle-86` and `battle-102` cases; and
-`tests/rpgmaker/test_troop_systems.py` in the ABL port, with
-`battle-summon` and `battle-radio`; and
-`tests/rpgmaker/test_battle_flash_golden.py` in the ABL port, with
-`battle-inscribe` and `battle-captain`.
+The test game's `tests/test_troop_events.py`, `tests/test_troop_systems.py`
+and `tests/test_battle_flash.py`, in the-advocate, at its arena and its
+annex: the Skiff, the Statues, the Trial's summon and radio, the Carver
+and the Captain. Until 2026-11-30 they were the ABL port's
+`test_troop_events.py`, `test_troop_systems.py` and
+`test_battle_flash_golden.py`.

@@ -18,7 +18,7 @@ the using lines staying above —`Scene_Battle_Rpg2k`'s
     Droid was not affected.          the failure, by the skill's `failure_message`
 
 The model says the same lines —`results` in `rm2k-snes-battle`'s answer—
-and A Blurred Line's `test_battle_skill_results.py`, in the-advocate-ports,
+and the test game's `test_battle_skill_results.py`, in the-advocate,
 holds the console to them. See `ba_res_add` in `runtime/battle_skills.s` and
 `result` in `ba_message`, `runtime/battle_message.s`, in the-advocate. A medicine's
 recovery line writes the points with `health_points` and `spirit_points`
@@ -59,11 +59,13 @@ What is not the same yet:
 
 Against easyrpg-player's source, on 2026-10-20: `Scene_Battle_Rpg2k`'s
 `ProcessBattleAction*`, `Game_BattleAlgorithm::Skill::vExecute` and
-`GetStartMessage`, and `BattleMessage` in `game_message_terms.cpp`. A
-Blurred Line's `test_battle_skill_results.py` has Talan's MinorFire hit a
-Junkbot, Kersh throw a Carbon Battery and give a Cloudy Potion, and Kersh's
-Agency Badge lower a droid's attack, defense and agility, against the
-model; its golden `battle-skill-damage` is MinorFire's line.
+`GetStartMessage`, and `BattleMessage` in `game_message_terms.cpp`.
+The test game's `test_battle_skill_results.py` has Mira's Fire Bolt hit a
+Golem, Kael throw a Firebomb and give a Mending Draught, and Kael's Hex
+lower a Wisp's attack, defense and agility; its golden
+`battle-skill-damage` is Fire Bolt's line. Until 2026-11-30 it was A
+Blurred Line's, with Talan's MinorFire, Kersh's Carbon Battery and Agency
+Badge.
 
 ## When it stops being enough
 

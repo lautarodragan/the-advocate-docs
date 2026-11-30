@@ -41,10 +41,11 @@ The tables are the converter's (`attributes` in `emit.rs` of
 rm2k-snes/mapdata), outside bank 0, and only for the attributes a carried
 skill or weapon can carry; the scratch is the zero page's. The shifts take
 far RAM, a byte per combatant and attribute, only for the attributes some
-carried skill can shift. The tests are `tests/rpgmaker/test_battle_attributes.py`,
-`tests/rpgmaker/test_battle_attribute_shift.py` and
-`tests/rpgmaker/test_skills_weapons_drawing.py` of A Blurred Line,
-against the model and against easyrpg's arithmetic. The tasks are
+carried skill can shift. The tests are the test game's
+`tests/test_battle_attributes.py`, in the-advocate —A Blurred Line's
+`test_battle_attributes.py` and `test_battle_attribute_shift.py` until
+2026-11-30—, and A Blurred Line's `tests/rpgmaker/test_skills_weapons_drawing.py`,
+against easyrpg's arithmetic. The tasks are
 [`elemental-attributes-are-not-applied-in-battle`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/elemental-attributes-are-not-applied-in-battle.md),
 [`skills-that-shift-an-attribute-rank-do-not-shift-it`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/skills-that-shift-an-attribute-rank-do-not-shift-it.md),
 and

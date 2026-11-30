@@ -34,9 +34,9 @@ there is one, does: it is a background layer.
 
 ## Measured
 
-`test_the_entrance_covers_the_map_with_the_exits_mosaic`, in
-`tests/rpgmaker/test_battle_fade.py` in the ABL port
-(the-advocate-ports/abl), measures the size of the blocks on each frame
+`test_the_entrance_covers_the_map_with_the_exits_mosaic`, in the
+test game's `tests/test_battle_fade.py`, in the-advocate —the ABL port's
+until 2026-11-30—, measures the size of the blocks on each frame
 **by looking at the screen** —in which columns each line's color changes—
 and requires the map's ramp down on the way in to be the same sequence as
 the battle's on the way out. With the fade it found the way in empty.
