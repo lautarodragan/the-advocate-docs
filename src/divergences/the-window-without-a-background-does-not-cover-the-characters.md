@@ -237,6 +237,16 @@ before it opened or one of the text's untinted greys, and the bottom row
 is the map's but for the arrow's two cells. Before that day 243 pixels of
 the tree and 1237 of the fence were neither.
 
+Since 2026-11-29 both tests are the test game's, in the-advocate, and no
+longer over ABL's memory: its reading room's grove sign shows a one-line
+box and two of three lines —the last under the same sepia— over the
+crowns of the grove's trees, on a cartridge of the reading room alone,
+`no-ink`, because a cartridge whose boxes type a colour does not carry the
+layer under the letters. There the crowns' palette has no room for the
+text's colours, so two of them give way inside the cells with letters,
+and eight pixels of a crown's outline come out its green: the draft
+[`a-crown-s-outline-turns-green-under-a-box-s-letters`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-crown-s-outline-turns-green-under-a-box-s-letters.md).
+
 ## When it stops being enough
 
 In a game that talks without a background over a map with roofs or trees
