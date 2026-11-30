@@ -196,6 +196,19 @@ window—; one is still there —the cartridge has to be called `release`—,
 and two were not measured again, because the way the game is built does
 not reach them. The task says which.
 
+**And on 2026-11-29, the music** (Cardón), with the move of A Blurred
+Line's test cartridges: the bandstand, map 41, with its theme at 80, a
+fiddler, a singer and a ledger, and its lawn, shed and hall —42, 44 and
+45—, each a way a map's music goes. The game's first music is Vivaldi's,
+the [Mutopia Project](https://www.mutopiaproject.org)'s public domain
+sequences —one of them with its instruments changed, so that no two themes
+share a sample— and its first sounds EasyRPG's RTP's. A Blurred Line's map
+song, volume and tempo, fade and package tests moved there, and its
+`test-msu` pair became the test game's. Moving the fade test found a bug
+A Blurred Line's title hid: a game booting into a silent map played its
+sound effects mute until the first song. The task is
+[`the-move-music-and-the-msu-pair`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-move-music-and-the-msu-pair.md).
+
 ## What is next
 
 In the order the research gives, each a task of its own:
@@ -210,5 +223,4 @@ In the order the research gives, each a task of its own:
    `tester/`, each offered by the tester's menus and with goldens born anew —and looked at once, since a new
    golden defends whatever the ROM drew that day—.
 3. **What the moved tests need**, as they need it: more maps, a title,
-   battles —with backdrops and enemies made for it—, music from
-   public-domain scores.
+   battles —with backdrops and enemies made for it—.

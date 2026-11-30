@@ -27,6 +27,12 @@ writes            --dsp_music-->        the SPC700 driver
   estimate for the boot map's package, whichever is larger. See [boot is
   sized for the boot
   package](../optimizations/lossless/audio.md#boot-is-sized-for-the-boot-package).
+  The DSP is set up —FLG without the mute the SPC700 boots with, the master
+  volume, the directory— by the start of a stream; a boot with no song
+  starts none, so `music_boot` sets it up by hand (`dsp_set_up`, in
+  `runtime/music.s`), as the MSU-1 path does. Until 2026-11-29 it did not,
+  and a game without a title that booted into a silent map played its
+  sound effects mute until the first `PlayBGM`.
 - **The stream is per note**: notes, releases, changes of volume or pitch,
   and waits, which the 65816 expands into the same writes that used to go
   in the stream. The format is in "the per-note format" in `stream.rs`, and
@@ -191,7 +197,11 @@ writes            --dsp_music-->        the SPC700 driver
   `.msu`, the usual. The split is in `msu.rs`; the ROM side, in
   `runtime/msu_effects.s`. See also [the `.msu` file](the-msu-file.md).
 
-Which test covers what: `tests/rpgmaker/test_musica_*.py` in the ABL port
-run the ROM —the writes, the voice assignment, the package, the ceilings—
-and the tests of `rm2k-snes-audio` (`just crate-test
-rm2k-snes-audio`, in the-advocate) look at the stream without a ROM.
+Which test covers what: the test game's bandstand, in the-advocate
+—`test-game/tests/test_bandstand.py`, `test_music_package.py` and
+`test_song_fade.py`—, runs the ROM: a map's song and its level, a
+`PlayBGM`'s volume, tempo and fade-in, the package beside what plays, the
+sound effects through a fade. A Blurred Line's suite keeps what runs over
+its own songs —the writes, the drum kit— and its title's song. The tests
+of `rm2k-snes-audio` (`just crate-test rm2k-snes-audio`, in the-advocate)
+look at the stream without a ROM.
