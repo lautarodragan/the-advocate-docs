@@ -221,6 +221,15 @@ A Blurred Line's title hid: a game booting into a silent map played its
 sound effects mute until the first song. The task is
 [`the-move-music-and-the-msu-pair`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-move-music-and-the-msu-pair.md).
 
+**And on 2026-11-30, the MSU-1 tracks** (Hurón), with A Blurred Line's
+test pages: the test game's `release` builds with its MSU-1 tracks,
+rendered from its own public domain MIDIs with the same free SoundFont,
+so nothing third party goes into them. A track's fade, its volume, the
+same song asked twice and its loop are listened to on the meadow and the
+bandstand, and the `.msu`'s sound effects on the yard and on the kiosk,
+map 55, a silent room with a jukebox and a speaker. The task is
+[`the-pages-the-msu-kiosk`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-pages-the-msu-kiosk.md).
+
 ## What is next
 
 In the order the research gives, each a task of its own:

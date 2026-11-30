@@ -231,8 +231,9 @@ power-on, at the first package load (`se_msu_prepare`, in
 `runtime/msu_effects.s`). Without the signature, the effects come
 from the ROM as always. A seek that doesn't arrive in time leaves that
 effect not uploaded: it doesn't sound, because the ROM's version has a
-different pitch. `tests/abl/test_msu_effects.py` in the ABL port covers
-it, except for that wait, for the same reason as the backdrops'.
+different pitch. `tests/test_msu_effects.py` in the test game covers it,
+except for that wait, for the same reason as the backdrops'; until
+2026-11-30 it was `tests/abl/test_msu_effects.py` in the ABL port.
 
 ## What does not fit in the ROM
 
