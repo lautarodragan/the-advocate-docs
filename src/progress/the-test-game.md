@@ -38,8 +38,8 @@ tests.
   because nothing can be drawn in a window without one, and the console's
   limits on it are the converter's to meet: it merges what does not fit and
   says so in the build.
-* **The cartridge** is built with no RTP —an empty `--rtp-dir`— and without
-  a title screen, and the SoundFont comes in `SOUNDFONT` like for the audio
+* **The cartridge** is built with no RTP —an empty `--rtp-dir`— and, until
+  2026-11-29, without a title screen, and the SoundFont comes in `SOUNDFONT` like for the audio
   tests: once the game has music, its samples go into the cartridge, so it
   has to be a free one.
 * **The test**, `test_meadow.py`: the cartridge boots on the meadow, the
@@ -174,6 +174,18 @@ with `advocate export` and brings them back into `build/data/` with
 `advocate import`, which checks the round trip itself, as a port's `just
 dump` does
 —[`ditto-becomes-advocate-import`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ditto-becomes-advocate-import.md)—.
+
+**And on 2026-11-29, the title and saving**, moved from A Blurred Line's
+suite: the cartridge that gets played has its title now, and its picture,
+a dusk of ours drawn by a script so that no two of its tiles are alike,
+does not fit the console's 8-bit title, so the 4bpp path is the game's
+own and A Blurred Line's `test-title-4bpp` cartridge went. The tests start
+with "New Game" and load with "Continue". The camp, map 33, has a save
+point and two campers with faces who join the party; with them came a
+Game Over picture, a custom menu of the engine —the camp's journal— and
+the party emptied by `ChangePartyMembers`, which A Blurred Line tested on
+a cartridge of its own. The task is
+[`the-move-menu-shop-title-and-saving`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-move-menu-shop-title-and-saving.md).
 
 Of the seven assumptions about A Blurred Line the research found in the
 tools when it first wrote a game from scratch, four are gone —a debug map
