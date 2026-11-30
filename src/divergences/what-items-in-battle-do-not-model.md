@@ -57,7 +57,9 @@ times and gives a throw back with a failed escape. The conditions a
 medicine removes, on 2026-11-01 against `Item::vExecute` and the order of
 `Scene_Battle_Rpg2k::ProcessBattleAction`: A Blurred Line's
 `test_medicine_conditions.py` has Kersh cure his Poison with an Antidote
-and Talan his Blind with an OmniAntidote, each line under the item's.
+and Talan his Blind with an OmniAntidote, each line under the item's;
+since 2026-11-30 it is the test game's, with Kael and Mira, an Antidote and
+a Remedy.
 
 ## When it stops being enough
 

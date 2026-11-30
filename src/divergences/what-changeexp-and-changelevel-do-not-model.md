@@ -27,9 +27,10 @@ What is not the same:
 
 ## Measured
 
-Against easyrpg's `ChangeExp` and `ChangeLevel` in Python, ABL's
-`tests/harness/experience.py`, in `tests/rpgmaker/test_event_experience.py`
-in the ABL port (the-advocate-ports/abl); until 2026-11-27 against the
+Against easyrpg's `ChangeExp` and `ChangeLevel` in Python, the test
+game's `tests/experience.py`, in its `tests/test_event_experience.py`
+(`test-game/` of the-advocate) since 2026-11-30, and before that the same
+in the ABL port; until 2026-11-27 against the
 battle model, `rm2k-snes-battle experience`, which is easyrpg's in
 `rm2k-rules`. It was not measured against RPG_RT: the game
 does not use the commands, and the order of two skills at the same level
