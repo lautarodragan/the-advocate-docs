@@ -175,6 +175,19 @@ with `advocate export` and brings them back into `build/data/` with
 dump` does
 —[`ditto-becomes-advocate-import`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ditto-becomes-advocate-import.md)—.
 
+**And on 2026-11-29, the heaviest vblank**: the grove, map 43, a pond of
+animated water under a canopy of crowns, where six boxes without their
+window go over the crowns, carried in the window's cells, under a sepia
+tint —`test_grove.py`, the case `grove`—. It is A Blurred Line's memory,
+whose window writes ran past the vblank on the console on 2026-11-15, made
+here: built against the runtime from before that fix, its test goes red,
+the writes ending on the screen's first lines, so A Blurred Line's
+`test-vblank` cartridge and its two tests, the vblank's budget and the
+window's ceiling, came here with it. And it is the first box over the
+layer above in the test game: until then a colour typed in a common event
+kept every cartridge from carrying it
+—[`the-test-game-s-vblank-probe-as-heavy-as-abl-s-memory`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-test-game-s-vblank-probe-as-heavy-as-abl-s-memory.md)—.
+
 Of the seven assumptions about A Blurred Line the research found in the
 tools when it first wrote a game from scratch, four are gone —a debug map
 the project had to carry, a single-map game not building, a fallback
