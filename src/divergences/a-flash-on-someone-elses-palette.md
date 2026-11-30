@@ -17,10 +17,11 @@ which the player shows up invisible in Rat Tracks B2 and the game cannot go
 on. There the one that flashes is `BumGuardingEntrance` and the one tinted
 with it is `InnBum`: both are `Future3:1`.
 
-It is covered by the `flash-shared` case of the test run, on map 6,
-where the target is the Kersh NPC and the one tinted with him is the hero.
-Apart from that one, no case has a second visible sprite sharing the palette
-of the one that flashes.
+It is seen in the test game's `test_flash.py`, in the-advocate: on the
+workshop the Mover flashes red, and his Twin, the same graphic two cells
+away, flashes with him —the golden `flash-mover`—. Until 2026-11-29 it was
+A Blurred Line's `flash-shared` case, on its map 6, where the target was the
+Kersh NPC and the one tinted with him the hero.
 
 ## How it looks today
 
