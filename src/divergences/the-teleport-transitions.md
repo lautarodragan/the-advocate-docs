@@ -109,9 +109,11 @@ in `runtime/teleport_transition.s` in the-advocate. What else is different:
   2026-10-19: RM2k's inn always fades, whatever the transitions say, and
   so does the port's, with the teleport's ramps.
 
-It is covered by `tests/rpgmaker/test_erase_screen.py` in the ABL
-port: the black that stays with the page running, the teleport that loads
-in the black without showing it, and goldens halfway through the mosaic.
+It is covered by the test game's `tests/test_erase_screen.py`, in
+`test-game/` of the-advocate, since 2026-11-30 —until that day
+`tests/rpgmaker/test_erase_screen.py` in the ABL port—: the black that
+stays with the page running, the teleport that loads in the black without
+showing it, and goldens halfway through the mosaic.
 What is between —the menus and the battle over an erased screen— is not
-covered: see `UNTESTED.md` there.
+covered: see `UNTESTED.md` in the ABL port.
 

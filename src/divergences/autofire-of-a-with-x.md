@@ -37,11 +37,12 @@ per second. taro asked for between 3 and 4 to start with, and it is a named
 constant to be tuned while playing; it has to be a power of two, and an
 `.assert` guards that.
 
-It is covered by `tests/rpgmaker/test_autofire.py` in the ABL port
-(the-advocate-ports/abl): the rhythm frame by frame, that the real A wins,
-releasing X in each of the eight phases, and the `autofire` case —five
-messages in a row— closed entirely with X held and only one with A held.
-`test_cores.py` runs the same case on both cores.
+It is covered by the test game's `tests/test_autofire.py`, in
+`test-game/` of the-advocate, since 2026-11-30: the rhythm frame by frame,
+that the real A wins, releasing X in each of the eight phases, and the
+`autofire` case —five boxes in a row on the workshop— closed entirely with
+X held and only one with A held, in snes9x and in bsnes. Until that day it
+was `tests/rpgmaker/test_autofire.py` in the ABL port.
 
 ## How to reproduce it
 
