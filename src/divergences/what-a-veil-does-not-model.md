@@ -23,7 +23,7 @@ One per map, on a map with no panorama of its own and no `ChangePBG`. Vampires D
 170), whose clouds drift over the town, was the first, and the same clouds
 are a veil on 33 more of its maps —forests, deserts, shrines, houses—, 18
 of them waving; eight more show them over a panorama of their own, which
-takes the veil's layer, and keep them as a big picture; Zounds' dream (map 30), whose fog hangs over it, is the
+takes the veil's layer, and leave them out; Zounds' dream (map 30), whose fog hangs over it, is the
 other game's. Vampires Dawn's world (map 1) has the first that fades and
 has holes, since 2026-11-29: sparse night clouds, faded in from 100 to 60,
 slid across the screen and faded out by a parallel page, now and then.
@@ -99,6 +99,16 @@ What is lost:
   window puts the screens back on its lines.
 * **A map with a veil and a large picture** puts the veil down while the
   large one is up, and both share HDMA channel 4.
+* **On a map with a panorama of its own the veil is left out**, since
+  2026-12-01: the panorama takes BG2, and the map and its panorama are
+  seen without the picture —Vampires Dawn's mountains (maps 11, 12, 121,
+  134, 135 and 136), its forest (8) and its surface (128) lose their
+  drifting clouds—. The converter's log says it for each map, and the
+  build's `degradations.json` lists it as `veil-left-out`. Until that day
+  such a picture stayed the big one it was, and the map was not seen at
+  all: taro chose leaving it out over that, and over baking the panorama
+  into the map to free the layer, in the task
+  [`vampires-dawn-clouds-over-a-panorama-still-hide-the-map`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-clouds-over-a-panorama-still-hide-the-map.md).
 
 ## Why
 
