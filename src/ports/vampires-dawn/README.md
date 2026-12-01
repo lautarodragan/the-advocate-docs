@@ -48,11 +48,12 @@ as text.
   the fade, and the characters in some palettes are not blended with
   them. See [What a veil does not
   model](../../divergences/what-a-veil-does-not-model.md).
-* **Eight maps show only clouds**: the mountains of maps 11, 12, 121,
-  134, 135 and 136, the forest of 8 and 128's surface drift the same
-  clouds over a panorama of their own, which takes the veil's layer, so
-  the clouds stay a big picture and the map is not drawn. Draft:
-  [`vampires-dawn-clouds-over-a-panorama-still-hide-the-map`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-clouds-over-a-panorama-still-hide-the-map.md).
+* **Eight maps have no clouds**: the mountains of maps 11, 12, 121, 134,
+  135 and 136, the forest of 8 and 128's surface drift the same clouds as
+  Tradan in the original, over a panorama of their own; here the map and
+  its panorama are seen without them, because the panorama takes the
+  layer the clouds would go in. See [What a veil does not
+  model](../../divergences/what-a-veil-does-not-model.md).
 * **An event page that uses any variable past the 256th does nothing**:
   the game names more, and those pages are left out. Which scenes that
   touches was not looked at. Draft: [`variables-are-capped-at-256-slots`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/variables-are-capped-at-256-slots.md).
