@@ -363,8 +363,17 @@ put it and nothing is disassembled by guessing.
   that put no bytes in this cartridge —an `.if` left it out—: that one is
   judged in the cartridges that assemble it.
 
-It runs over every built cartridge in a game's suite: [How it is
-tested](testing.md).
+It is a lint and not a test: the-advocate's `just lint` runs it over every
+cartridge of the test game, and no game's suite runs it. Since it sees only
+what was assembled, one of those cartridges, `lint`, carries every flag the
+runtime assembles code on —and `--slot-text-last`, which puts the slot
+screen's text last in the menu's bank, the branch only a bank too full
+for the names takes on its own—, the others carry what those flags leave
+out, and the runtime's branches on what a game has are content of the test
+game —except the few only other ports have, a painted map or a sandstorm,
+which nothing lints yet: the task
+[`the-test-game-lacks-content-abl-s-runtime-branches-need`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-test-game-lacks-content-abl-s-runtime-branches-need.md)
+names them—. What it lints is the runtime the tools were installed from.
 
 ## RPG Maker's side: `rm2k/`
 

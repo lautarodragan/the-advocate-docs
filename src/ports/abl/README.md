@@ -167,7 +167,7 @@ ABL doesn't know where they live: it knows executables on the PATH, and
 nothing in this repository names the path of the other one —
 `tests/tooling/test_abl_side.py` makes sure of it—.
 
-- **The executables**, by name: `advocate`, `goombario`… They
+- **The executables**, by name: `advocate`… They
   find this project by looking for `advocate.toml` from where they run,
   and what belongs to the machine reaches them through flags, which the
   `justfile` sets.
