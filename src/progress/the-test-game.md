@@ -240,6 +240,18 @@ there with FluidR3_GM; out of them the test says the case looks at
 nothing instead of passing. The task is
 [`abl-s-step-to-3-becomes-a-test-game-case`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/abl-s-step-to-3-becomes-a-test-game-case.md).
 
+**And on 2026-11-30, the parallels' sounds and the parallel common
+events** (Hurón), from A Blurred Line's maps no playthrough reaches: the
+belfry, map 62, whose bell rings again before its last ring dies out and
+whose messenger sends an errand that turns its own switch off between two
+messages; the street, map 63, fourteen doors each with a parallel page
+that the frame has to hold while the camera scrolls, and a drizzle, a
+parallel common event whose chime goes into the street's package because
+the guide turns its switch on right before going there; and two pure
+parallel common events, one with no switch, that forbid and allow saving.
+The task is
+[`the-b-twins-sound-and-parallel-commons`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-b-twins-sound-and-parallel-commons.md).
+
 ## What is next
 
 In the order the research gives, each a task of its own:

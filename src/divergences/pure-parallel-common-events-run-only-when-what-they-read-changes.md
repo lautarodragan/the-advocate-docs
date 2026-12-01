@@ -50,11 +50,16 @@ for the whole table.
 
 ## Measured
 
-It is enforced by ABL's `tests/rpgmaker/test_parallel_commons.py` (2
-and 8: saving prohibited with 236 off, enabled with it on even after a
-page's `ChangeSaveAccess`, and prohibited again when 236 turns off) and
+It is enforced by the test game's `tests/test_parallel_commons.py`, in
+`test-game/` of the-advocate (its 33, with no switch, forbids saving when
+1957 turns on; its 34 allows it with 1958 on, even after a page's
+`ChangeSaveAccess`), and `tests/test_map_permissions.py` there (34 gives
+saving back on entering a map that forbids it); and by ABL's
 `test_ag7_and_the_plant.py` (37: on joining, after changing the weapon and
-closing the menu, and nothing with the switch off), in the ABL port.
+closing the menu, and nothing with the switch off), in the ABL port. Until
+2026-11-30 ABL's own 2 and 8 were looked at in its
+`tests/rpgmaker/test_parallel_commons.py`, on a map no playthrough
+reaches.
 
 ## How it looks today
 
