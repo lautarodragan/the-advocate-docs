@@ -70,8 +70,8 @@ and they do not do everything they do in RM2k:
   rest of their pictures are still big ones. **And one translucent over
   the whole screen is a veil**, since 2026-11-28: blended over the map in
   BG2 —see [What a veil does not model](what-a-veil-does-not-model.md)—;
-  Vampires Dawn's Tradan drifts its clouds that way. On a map with a
-  panorama of its own, which takes that layer, such a picture is left out
+  Vampires Dawn's Tradan drifts its clouds that way. On a map whose own
+  panorama is seen, and takes that layer, such a picture is left out
   since 2026-12-01, and not left a big one: the map and its panorama are
   seen without it. A translucent big one
   neither rule takes —placed by a variable, or not over the whole screen—
