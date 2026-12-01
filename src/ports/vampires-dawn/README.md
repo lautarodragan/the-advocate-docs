@@ -35,7 +35,7 @@ as text.
   `[windows.background]` —the wood's grain and the stone's joints are
   lost—, and `Stone`'s frame loses most of its 57 colours to fit in the
   starting System's fifteen. See [What `ChangeSystemGraphics` does not model](../../divergences/what-changesystemgraphics-does-not-model.md).
-* **The clouds over Tradan (map 170) and 33 other maps are at half, and
+* **The clouds over Tradan (map 170) and 34 other maps are at half, and
   the hero hides under roofs and trees by squares**: the clouds drift over
   the town as in the original, a bit fainter, and every character goes
   under them; where a roof or a tree covers the hero, it covers him by
@@ -48,11 +48,11 @@ as text.
   the fade, and the characters in some palettes are not blended with
   them. See [What a veil does not
   model](../../divergences/what-a-veil-does-not-model.md).
-* **Eight maps have no clouds**: the mountains of maps 11, 12, 121, 134,
-  135 and 136, the forest of 8 and 128's surface drift the same clouds as
-  Tradan in the original, over a panorama of their own; here the map and
-  its panorama are seen without them, because the panorama takes the
-  layer the clouds would go in. See [What a veil does not
+* **Seven maps have no clouds**: the mountains of maps 11, 12, 121, 134,
+  135 and 136 and 128's surface drift the same clouds as Tradan in the
+  original, over a panorama of their own; here the map and its panorama
+  are seen without them, because the panorama takes the layer the clouds
+  would go in. See [What a veil does not
   model](../../divergences/what-a-veil-does-not-model.md).
 * **An event page that uses any variable past the 256th does nothing**:
   the game names more, and those pages are left out. Which scenes that
