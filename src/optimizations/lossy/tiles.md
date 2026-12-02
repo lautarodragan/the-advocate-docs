@@ -69,6 +69,24 @@ at 2 bits in BG3.
 - **More**: [Mode 3 by default](../../internals/mode-3.md),
   [Panoramas](../../research/2026-10-05-panoramas.md).
 
+## A veil over a map's own panorama goes at 2 bits, in mode 1
+
+A translucent picture over the whole screen is a map's veil, in BG2 —see
+[What a veil does not model](../../divergences/what-a-veil-does-not-model.md)—;
+on a map whose own panorama is seen, BG2 is the panorama's. Such a map
+goes in mode 1 instead, if it fits: the map flattened at 4 bits in BG1,
+the panorama at 4 bits in BG2, and the veil at 2 bits in BG3.
+
+- **Loses**: the veil's colours, to three a cell in four palettes
+  —Vampires Dawn's clouds keep 12 of 31, in bands—; the map's, to fifteen
+  a cell; a palette of the panorama's, which the veil takes; and what a
+  flattened map loses.
+- **Where**: `Way::Veiled` in
+  `rm2k-snes/wally/src/background/panorama.rs` and
+  `rm2k-snes/wally/src/background/veiled.rs`; `LAYOUT_PANORAMA_VEIL` in
+  `rm2k-snes/mapdata/src/vram.rs`.
+- **More**: [The converter decides the VRAM split](../../internals/vram.md#a-map-that-shows-its-panorama-uses-one-of-its-own).
+
 ## A ChipSet animation that does not fit in WRAM stands still in part
 
 The drawings of the water and the animated tiles have a fixed WRAM area;
