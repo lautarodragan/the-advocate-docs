@@ -24,8 +24,8 @@ everywhere, which is never seen— and no `ChangePBG`; or, since 2026-12-01,
 over a panorama of the map's own that is seen, in BG3 —see below—.
 Vampires Dawn's Tradan (map 170), whose clouds drift over the town, was
 the first, and the same clouds are a veil on 34 more of its maps
-—forests, deserts, shrines, houses—, 18 of them waving; five more show
-them over a panorama of their own, in BG3, and two leave them out; Zounds'
+—forests, deserts, shrines, houses—, 18 of them waving; six more show
+them over a panorama of their own, in BG3, and one leaves them out; Zounds'
 dream (map 30), whose fog hangs over it, is the other game's. Vampires Dawn's world (map 1) has the first that fades and
 has holes, since 2026-11-29: sparse night clouds, faded in from 100 to 60,
 slid across the screen and faded out by a parallel page, now and then.
@@ -105,8 +105,7 @@ What is lost:
   does not go in BG3 —see "Over a panorama of the map's own, in BG3",
   above—, since 2026-12-01: the panorama takes the veil's layer, and the
   map and its panorama are seen without the picture —Vampires Dawn's
-  surface (128) and its peak (136) lose their drifting clouds; the peak
-  misses BG3's layout by two tiles—. The converter's log says it for each
+  surface (128) loses its drifting clouds—. The converter's log says it for each
   map, and the build's `degradations.json` lists it as `veil-left-out`. Until that day
   such a picture stayed the big one it was, and the map was not seen at
   all: taro chose leaving it out over that, and over baking the panorama
@@ -139,27 +138,37 @@ adds and halves the two, as with the veil in BG2; down, BG3 is off the
 main screen. Where it is goes to BG3's scroll, BG2's being the panorama's.
 The VRAM layout is [the last of the panorama's](../internals/vram.md#a-map-that-shows-its-panorama-uses-one-of-its-own).
 
-It fits on Vampires Dawn's mountains (maps 11, 12, 121, 134 and 135),
-whose clouds drift over a night sky or a valley that scrolls on its own,
-and on the test game's haze (68). Besides what any veil loses, above:
+It fits on Vampires Dawn's mountains (maps 11, 12, 121, 134 and 135) and
+their peak (136), whose clouds drift over a night sky or a valley that
+scrolls on its own, and on the test game's haze (68). The map's tiles and
+the veil's share 16 KB of VRAM, the veil's right after the map's, so the
+veil gets what each map leaves —see [the
+layout](../internals/vram.md#a-map-that-shows-its-panorama-uses-one-of-its-own)—;
+since 2026-12-02, when the peak, whose map spends two tiles more than the
+fixed split of the day before left it, took it too. Besides what any veil loses, above:
 
 * **The veil at 2 bits**: three colours a cell, in four palettes, twelve
   in all; Vampires Dawn's `cloudsky` keeps 12 of its 31 and bands, which
-  the blend at half softens. RM2k shows it at 60 % and the console at 50,
+  the blend at half softens. And in the tiles the map leaves: a veil with
+  more distinct cells than fit is grouped, the cells that differ least
+  sharing a tile, so a map that spends more leaves it coarser. RM2k shows it at 60 % and the console at 50,
   as any veil.
 * **The map at 4 bits**: fifteen colours a cell, five palettes at most;
-  the mountains fit one and lose nothing.
+  the mountains fit one and lose nothing, and the peak its 33 in four.
 * **The panorama loses a palette**: the veil takes one of the six the map
   and the panorama shared in mode 3, so a panorama of many colours keeps
-  fewer —a few per cent more of the mountains' valley's pixels are off—.
+  fewer —a few per cent more of the mountains' valley's pixels are off—;
+  and it gets what the map leaves of the rest: on the peak, whose map
+  takes four, the valley keeps 30 of its 255 colours in two, where the
+  mountains below keep 63 in five.
 * **The map is flattened**, as under any veil: what it draws above the
   hero goes in front of him by whole cells, and a map that puts more than
   `ABOVE_LOST_MAX` pixels on the wrong side of him that way does not go
   in BG3.
 
 What still leaves a veil out over a panorama that is seen: a map whose
-background does not fit the layout at 4 bits —Vampires Dawn's peak (136),
-by two tiles—; one that puts too much on
+background at 4 bits leaves the veil fewer tiles than it can be grouped
+into, of the 16 KB they share; one that puts too much on
 the wrong side of the hero flattened —Vampires Dawn's surface (128),
 27,047 pixels, where 1,024 are the limit—; a veil with holes, which the
 layer would have to repeat; a veil bigger than BG3's 512x256; a map whose
