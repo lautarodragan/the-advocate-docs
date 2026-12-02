@@ -332,7 +332,7 @@ from a battle, which overwrites the same words. See
 ## A map that shows its panorama uses one of its own
 
 Since 2026-10-05, the maps whose panorama Wally gives a layer of its own
-—see `Way` in `background/panorama.rs`—. There are five, and a map takes
+—see `Way` in `background/panorama.rs`—. There are six, and a map takes
 the first one of its mode where its background, its sprites and its
 panorama fit: Wally converts the panorama with the tiles left by the first
 one that is enough for the background.
@@ -343,11 +343,12 @@ panorama_m1              sprites 256 | map $1000 | window_map | bg 512 at 4 bits
 panorama_bg              sprites 384 | map $1800 | bg 384 | panorama 256 | window 256 | window_map | panorama 64 | its tilemap $7800
 panorama_bg_sprite       sprites 256 | map $1000 | window_map | bg 384 | panorama 256 | window 256 | panorama 128 | its tilemap $7800
 panorama_bg_ceiling      sprites 256 | map $1000 | window_map | bg 448 | window 256 | panorama 256 | its tilemap $7800
+panorama_veil            sprites 256 | map $1000 | veil map $1800 | bg 96 at 4 bits | veil 832 at 2 bits | panorama 256 | window 256 | panorama 320 | window_map | its tilemap $7800
 ```
 
 In the code they are `LAYOUT_PANORAMA_MODE3`, `LAYOUT_PANORAMA_MODE1`,
-`LAYOUT_PANORAMA_MODE3_BG`, `LAYOUT_PANORAMA_MODE3_BG_SPRITE` and
-`LAYOUT_PANORAMA_MODE3_BG_CEILING`.
+`LAYOUT_PANORAMA_MODE3_BG`, `LAYOUT_PANORAMA_MODE3_BG_SPRITE`,
+`LAYOUT_PANORAMA_MODE3_BG_CEILING` and `LAYOUT_PANORAMA_VEIL`.
 
 **The last one moves BG2's base**, which is at `$5000`, inside the
 background tiles: BG2's first 128 belong to the background, and nobody in
@@ -361,6 +362,23 @@ BG2, flattened, in these same layouts and with the same record —bit 3 of
 its flags—; only its scroll is not the camera's but the picture's. See
 [What a veil does not model](../divergences/what-a-veil-does-not-model.md)
 and `runtime/veil.s` in the-advocate.
+
+**A veil over a panorama of the map's own has the last one**, since
+2026-12-01, which is mode 1 and the only one of its mode, 5 in the code:
+the panorama in BG2 at 4 bits as in mode 3, around the window at 256; the
+map flattened at 4 bits in BG1, 96 tiles; and the veil at 2 bits in BG3,
+832 tiles numbered 192 to 1023 from BG3's base at `$2000`, and a tilemap
+of its own that holds it whole —a veil is 512 wide at most, and is not a
+ring—. Not a word of VRAM is left: the bank the screens over the map
+overwrite, `$2000` to `$4FFF`, is BG1's tiles, the veil's and the
+panorama's first stretch, all of which come back with `load_above`
+—`pano_load` and `veil3_load`—; the window and the four tilemaps are
+outside it. The map's record is a mode-3 panorama's with bit 5 of its
+flags, and BG3SC and BG34NBA its veil's; the veil's tiles and tilemap are
+`veil3_table`'s. Which maps get it, and what they lose, in [What a veil
+does not model](../divergences/what-a-veil-does-not-model.md); the layout
+byte by byte, measured against Vampires Dawn's five mountains, in the task
+[`a-veil-over-a-scrolling-panorama-in-mode-1`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-veil-over-a-scrolling-panorama-in-mode-1.md).
 
 **In mode 3 the panorama is BG2**, so it has to fit, together with the
 window, in what BG2's ten bits reach from its base: it goes before and
