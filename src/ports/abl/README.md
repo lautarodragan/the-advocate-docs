@@ -120,6 +120,25 @@ redistribute either: see [its RTP](rtp.md).
 The game's starting map is 4, an empty room that only teleports. The first
 real map is 1.
 
+## The debug map
+
+**"Begin the Story" starts in a room of the port's own**, map 1000 of
+`abl/patches/manual/maps/`, with a door to each key point of the game
+—each one leaves what someone who played up to there has— and an NPC per
+companion; the comments of each door's page say what it sets. Its JSON
+brings a `start`, the party's map and cell in the shape of the map tree's
+start position, and while `[debug] debug_map` is on the tools write it
+over the game's: `release` boots on the room, as RM2k's editor does when
+the party's start is moved. An autostart page of the room puts Talan in
+the party, once, so that the hero shows. The first door is the game's own
+start, map 4.
+
+With `debug_map = false`, for a clean delivery, the room leaves the
+cartridge and "Begin the Story" starts on map 4 like the game. Until
+2026-12-02 the room was entered by a test page on map 4, a `Teleport`,
+and the project carried cases only for that: see
+[`a-project-with-a-debug-map-needs-no-cases`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-project-with-a-debug-map-needs-no-cases.md).
+
 **The port changes one thing the game does, on purpose**: a bug of the
 original on Mountain Path, where the guard that chases Talan never changes
 his route when Talan goes down to the planks. See [The chasing guard
