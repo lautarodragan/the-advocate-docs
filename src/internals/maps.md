@@ -231,6 +231,24 @@ of its attributes say 3 —no character's object has it—, its palette bits
 which of its characters it shows, and its tile byte its number in the
 record.
 
+Still events that come and go together, each drawn past its cell, are
+drawn in as a **group** —`group.rs` in Wally—: every cell any of them
+draws on gets one block with all of them, built in the same rows below the
+map after the posed events' cells, and the grid starts with the map's own
+blocks, without them. Their rows leave the table; one of them, the
+leader, has its page record say its graphic follows the page, so
+`pick_by_ev` notes its active page on every refresh though it has no row.
+`group_apply_l` in `runtime/posed.s` compares that with what each
+group's cells show and, when they differ, writes every cell of the group
+into the grid through the WRAM port: on entering the map, after
+`page_routes` and before the window is filled (`group_enter`); after a
+refresh in `map_events` (`group_refresh`), which also asks `sub_bulk`
+for the window again, as a `TileSubstitution` does, at the end of the
+same tick; and back from a battle (`group_sync`), next to `posed_sync`.
+The record, `group_table` in `posed.rs` of rm2k-snes-mapdata, has each
+group's leader and each cell's place in the grid, with its block with the
+group and without it.
+
 #### A map with another ChipSet
 
 `ChangeMapTileset` draws and walks the same cells with another ChipSet,

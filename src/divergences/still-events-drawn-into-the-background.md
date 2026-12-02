@@ -131,8 +131,73 @@ panorama's. (Since then a patch of the map bakes its whole still crowd:
 on 9 maps, about 12 KB of its gaps and no whole bank. The Frozen World turns
 it on only on map 128, its market, since 2026-11-22: its sixteen stalls
 and crates put eleven characters on one line as objects, and the hero
-walking past them lost her head. The other games do not turn
-`baked_events` on.
+walking past them lost her head. Vampires Dawn turns it on only on map
+6, Klennar, since 2026-12-02, for its blood trail: see [Coming and going
+together: groups](#coming-and-going-together-groups). The other games do
+not turn `baked_events` on.
+
+## Coming and going together: groups
+
+What an event draws past its cell is drawn around it once, so one that
+can go away cannot do it alone: its spill would stay. But many such
+events go away *together* —Vampires Dawn's blood trail on Klennar is 72
+events on one switch, each a piece drawn past its cell so that the pieces
+join— and then the whole set can be drawn into the background as one
+thing with two states. Since 2026-12-02, on a map that takes
+`baked_events`:
+
+* **a group is every still event of one page that asks for the same
+  condition** —every field of it— and draws something, with at least one
+  of them drawn past its cell: one that fits its cell alone is drawn a
+  block per pose as above; and two of them at least: each change of the
+  condition builds the window again, a frame's worth of work once, which
+  for a single event costs more than its object —A Blurred Line's map 118
+  has one such, and it stays an object—. What keeps an event from being drawn into its
+  cell keeps it out of a group too, and so does a route that turns it, a
+  translucent page, and a command of its own that erases it or calls a
+  common event that may: it would go away without the others. Its other
+  commands stay: the trail's touch pages still run;
+* **every cell any of them draws on gets one more block**, with all of
+  them over the cell's tiles, back to front in RM2k's order; the map's own
+  block is the cell without them. The members leave the table of drawn
+  events —their pages still run from the page tables, they still
+  trigger—, and the ones the console's RAM leaves out of a full map are
+  drawn with their group, which is all they were;
+* **one member, the leader, is the one the console asks**: its page record
+  says its graphic follows the page, so every refresh notes whether its
+  page is active even with no row to draw; when that changes, the group's
+  cells are written into the grid, with it or without it, and the window
+  is built again from the grid the way a `TileSubstitution` builds it,
+  the whole screen in one frame. The grid is written too when the map is
+  entered —before the window is filled— and back from a battle, which
+  overwrote it;
+* **nobody RM2k would draw under a member can stand where it is drawn**:
+  the rule of [Drawn past its cell](#drawn-past-its-cell), counting, of
+  each event that can stand there, only the layers of the pages that draw
+  something —a page with no graphic draws nothing under the trail— or all
+  of them if a route dresses it. Not on a cell a substitution swaps, one
+  something else is drawn into —a baked event, a decoration—, nor past the
+  map's edge; a still event drawn into its cell does not go on a group's
+  cell either;
+* **what it costs the ground in colour**: a group brings colours a
+  switch's poses do not —the trail is eight reds the map did not have—,
+  so the background may merge as many pixels of the ground's own colours
+  as a decoration may, four RM2k cells' worth, even on a map that merged
+  colours already; the most numerous group first, each on top of the
+  ones kept. The converter's log names every group, its leader and its
+  cells, and the colours merged for it, as a WARNING that
+  `degradations.json` keeps as `ground-merged-for-a-group`. On Klennar
+  eight colours of the ground move a step or two of 31, 121 pixels of the
+  map's 614,400 —taro accepted it on 2026-12-02 in
+  [`vampires-dawn-the-hero-s-legs-vanish-on-a-crowded-night-map`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-the-hero-s-legs-vanish-on-a-crowded-night-map.md)—.
+
+What changes with respect to RM2k is what changes for any of these
+events, above, and two things of its own. The group's cells change in
+the frame after the refresh, all of them, as the objects did. And a
+group is the same at every member: a still event drawn over a member's
+spill on another layer, or a character walking behind it, keeps the whole
+group as objects. Not over a panorama that shows, nor on a map that swaps
+its ChipSet, yet.
 
 ## Why the background and not the layer above
 

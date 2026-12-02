@@ -184,7 +184,8 @@ screen's image (`SCREEN_BUFFER`, the whole of `$7F`). Nothing of the map runs wh
 battle lasts —its intro composes the scene with the map stopped—, and
 `back_from_battle` puts it back: `lz2_grid` decompresses the grid and
 what lives behind it again, the bytecode and the page table included;
-`posed_sync` writes the drawn-in events' cells back into the grid and
+`posed_sync` writes the drawn-in events' cells back into the grid, and
+`group_sync` the cells of the groups that showed, and `posed_sync`
 empties their runs —`GRID_TOP` is not put back: its tenants rebuild
 themselves—; and `back_to_map` uploads the tiles through
 `LZ2_BUFFER` and decompresses the carried bytecode again. What is in
