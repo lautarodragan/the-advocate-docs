@@ -48,15 +48,14 @@ as text.
   the fade, and the characters in some palettes are not blended with
   them. See [What a veil does not
   model](../../divergences/what-a-veil-does-not-model.md).
-* **The mountains' clouds band, and two maps have none**: the mountains
-  of maps 11, 12, 121, 134 and 135 drift the same clouds as Tradan over a
-  sky or a valley of their own, and here the clouds go in a layer of 2
-  bits, twelve colours, in bands the blend softens. The peak of map 136
-  and 128's surface have no clouds: the map and its panorama are seen
-  without them, because there is no room for the clouds' layer; the
-  peak's misses it by two tiles. See [What a veil does not
-  model](../../divergences/what-a-veil-does-not-model.md). Draft:
-  [`vampires-dawn-map-136-misses-the-veil-layout-by-two-tiles`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-map-136-misses-the-veil-layout-by-two-tiles.md).
+* **The mountains' clouds band, and one map has none**: the mountains
+  of maps 11, 12, 121, 134 and 135 and their peak, 136, drift the same
+  clouds as Tradan over a sky or a valley of their own, and here the
+  clouds go in a layer of 2 bits, twelve colours, in bands the blend
+  softens; under them the peak's valley keeps fewer colours than the
+  others'. 128's surface has no clouds: the map and its panorama are seen
+  without them, because there is no room for the clouds' layer. See [What
+  a veil does not model](../../divergences/what-a-veil-does-not-model.md).
 * **An event page that uses any variable past the 256th does nothing**:
   the game names more, and those pages are left out. Which scenes that
   touches was not looked at. Draft: [`variables-are-capped-at-256-slots`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/variables-are-capped-at-256-slots.md).

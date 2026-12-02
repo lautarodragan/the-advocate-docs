@@ -343,7 +343,7 @@ panorama_m1              sprites 256 | map $1000 | window_map | bg 512 at 4 bits
 panorama_bg              sprites 384 | map $1800 | bg 384 | panorama 256 | window 256 | window_map | panorama 64 | its tilemap $7800
 panorama_bg_sprite       sprites 256 | map $1000 | window_map | bg 384 | panorama 256 | window 256 | panorama 128 | its tilemap $7800
 panorama_bg_ceiling      sprites 256 | map $1000 | window_map | bg 448 | window 256 | panorama 256 | its tilemap $7800
-panorama_veil            sprites 256 | map $1000 | veil map $1800 | bg 96 at 4 bits | veil 832 at 2 bits | panorama 256 | window 256 | panorama 320 | window_map | its tilemap $7800
+panorama_veil            sprites 256 | map $1000 | veil map $1800 | bg at 4 bits + veil at 2 bits, 16 KB | panorama 256 | window 256 | panorama 320 | window_map | its tilemap $7800
 ```
 
 In the code they are `LAYOUT_PANORAMA_MODE3`, `LAYOUT_PANORAMA_MODE1`,
@@ -366,12 +366,30 @@ and `runtime/veil.s` in the-advocate.
 **A veil over a panorama of the map's own has the last one**, since
 2026-12-01, which is mode 1 and the only one of its mode, 5 in the code:
 the panorama in BG2 at 4 bits as in mode 3, around the window at 256; the
-map flattened at 4 bits in BG1, 96 tiles; and the veil at 2 bits in BG3,
-832 tiles numbered 192 to 1023 from BG3's base at `$2000`, and a tilemap
-of its own that holds it whole —a veil is 512 wide at most, and is not a
-ring—. Not a word of VRAM is left: the bank the screens over the map
-overwrite, `$2000` to `$4FFF`, is BG1's tiles, the veil's and the
-panorama's first stretch, all of which come back with `load_above`
+map flattened at 4 bits in BG1; and the veil at 2 bits in BG3, with a
+tilemap of its own that holds it whole —a veil is 512 wide at most, and is
+not a ring—.
+
+**The map's tiles and the veil's share 16 KB with no fixed boundary**,
+since 2026-12-02: `$2000` to `$3FFF` in words, where BG1 and BG3 both
+have their base. The map's 4-bit tiles go first, and the veil's 2-bit ones
+right after them, numbered from there up to 1023, the last BG3's ten bits
+reach: a map of *n* 64-byte units leaves the veil 1024 − 4*n* tiles. Wally
+converts the map first and the veil in what it leaves; the veil's record
+in `veil3_table` carries the VRAM word its tiles go to, which `veil3_load`
+uploads them at. `VeilPieces` in `vram.rs` is the split, and
+`check_splits` asks what the hardware does: the region is BG1's tiles
+piece, BG3's base in a step of `$1000` words and not past the region's
+start, its last tile 1023 at most, and its tilemap in a step of `$400`;
+the map's tiles go in units of 32 words, so the veil always starts on a
+2-bit tile. Until that day the boundary was fixed at 96 map tiles and 832
+of the veil's, numbered 192 to 1023, and Vampires Dawn's peak (136) missed
+it by two tiles —the task
+[`vampires-dawn-map-136-misses-the-veil-layout-by-two-tiles`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-map-136-misses-the-veil-layout-by-two-tiles.md)—.
+
+Not a word of VRAM is left: the bank the screens over the map overwrite,
+`$2000` to `$4FFF`, is BG1's tiles, the veil's and the panorama's first
+stretch, all of which come back with `load_map` and `load_above`
 —`pano_load` and `veil3_load`—; the window and the four tilemaps are
 outside it. The map's record is a mode-3 panorama's with bit 5 of its
 flags, and BG3SC and BG34NBA its veil's; the veil's tiles and tilemap are
