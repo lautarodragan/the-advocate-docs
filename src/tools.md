@@ -740,7 +740,9 @@ request; the text they are written as is this library's. Until
 
 - **`advocate build`** knows which cartridges the project declares
   —`release`, the one that is played, is required and carries every
-  case— and builds the stale ones: it calls the converter, the assembler
+  case, in a project that has them: `[paths] cases`, `[cases]` and a
+  cartridge's `cases` are all there or none is— and builds the stale
+  ones: it calls the converter, the assembler
   and the MSU-1 tracks for each. A cartridge is stale when its **stamp**
   no longer matches: the converter's flags, its cases, and a fingerprint
   of everything that goes into the ROM by content, never by date —the

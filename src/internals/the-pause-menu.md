@@ -187,7 +187,16 @@ the rest of the file:
 
 * **`debug_map`**: a map of the port's own, with a door to each key point of
   the game, where "Begin the Story" starts —see A Blurred Line's project
-  file—. It has to be the only new map of the manual patches.
+  file—. It has to be the only new map of the manual patches. It is
+  entered in one of two ways, never both: by a **`start`** in its JSON, the
+  party's map and cell in the shape of the map tree's start position
+  —`{"party_map_id": 1000, "party_x": 13, "party_y": 9}`—, which the tools
+  write over the game's while the map is in, so that a cartridge starting
+  where the game does boots on it, as RM2k's editor does when the party's
+  start is moved; or by `[cases] debug_map_entry`, a test page that
+  teleports there, which needs the project to carry cases. A Blurred Line
+  uses the first since 2026-12-02 and carries no cases; Zounds, the
+  second.
 * **`enemy_hp`**: the battle writes the enemies' HP, which RM2k never shows;
   the converter's `--enemy-hp`.
 * **`debug_screen`**: the pause menu's last option opens the debug screen,
