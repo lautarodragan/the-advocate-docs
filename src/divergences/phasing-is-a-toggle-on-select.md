@@ -10,6 +10,9 @@ the-advocate. taro asked for it on 2026-11-02, for Zounds (translated):
 
 > Maybe we could use it to toggle phasing on/off, no?
 
+A Blurred Line got it on 2026-11-16, and every other port on 2026-12-03,
+also at taro's request.
+
 ## Why
 
 Select is taro's choice, and nothing in the runtime reads it: A and B
