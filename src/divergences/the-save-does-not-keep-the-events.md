@@ -12,6 +12,14 @@ as when entering through a door. Switches do come back, so the active pages
 are the right ones: an open door stays open if what opens it is a switch, and
 goes back to its place if what moved it was a `MoveEvent`.
 
+Nor does it carry the events' parallel pages, which RM2k saves halfway
+like everything else of an event: on loading they start over, as after
+any teleport. The page in the foreground **is** carried, since
+2026-12-03: one that saved with `OpenSaveMenu` goes on with the command
+after it, as RM2k's `SaveEventExecState` does (see `fg_capture` in
+`runtime/save_game.s`, and the task
+[`a-saved-game-does-not-resume-the-page-that-saved-it`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-saved-game-does-not-resume-the-page-that-saved-it.md)).
+
 There are four slots, not fifteen: see `SRAM_SLOTS`.
 
 ## Measured

@@ -80,9 +80,12 @@ What does not come out as in RM2k:
   the last one it saw: a line laid out for the whole window under a face is
   cut at the window's edge, where the composer cuts every letter that would
   paint past it.
-* **The face does not travel in the saved game.** RM2k saves `Game_System`'s
-  face; here a loaded game starts with none, until the next
-  `ChangeFaceGraphic`. The window's other options do not travel either.
+* **The face travels in the saved game only with a page.** RM2k saves
+  `Game_System`'s face; here it goes with the page an `OpenSaveMenu` saved
+  in, which goes on when the game is loaded (`fg_capture` in the
+  runtime's `save_game.s`), and a game saved from the menu loads with
+  none, until the next `ChangeFaceGraphic` —a face a parallel page left
+  is lost—. The window's other options do not travel either.
 * **The colours written back after the face are the ones on screen when the
   box opened.** A tint that changes while a box with a face is up —a
   parallel event's— reaches the map above and below the window at once, and
