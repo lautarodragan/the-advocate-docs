@@ -90,6 +90,12 @@ as text.
   whole**: in the original they are half transparent, as they are on map
   435 in the port. Draft:
   [`a-bush-on-a-map-with-more-than-four-character-palettes`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-bush-on-a-map-with-more-than-four-character-palettes.md).
+* **Loading the game saved in the intro, after Valnar falls, leaves the
+  screen black**: the save comes in the middle of a page, with the screen
+  tinted black, and RM2k goes on with that page on loading —the tint
+  that brings the screen back, a change of party— where the console does
+  not. Task:
+  [`a-saved-game-does-not-resume-the-page-that-saved-it`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-saved-game-does-not-resume-the-page-that-saved-it.md).
 
 ## Its own System again (2026-10-12)
 
