@@ -148,7 +148,7 @@ pipeline](internals/pipeline.md) under Internals.
 | the emission, `stage::emit` in `rm2k-snes-mapdata` | everything above | `mapdata.inc`: the constants the runtime is built with and every table it reads, the shared blocks as LZ2 streams |
 | what was decided to lose, `stage::patches` in `rm2k-snes-patches` | what the converter decided | `patches/`: the merged colours, the shrunk animations, the battlers' palettes, as TOML |
 | the music, `stage::cartridge` in `rm2k-snes-audio` | the MIDIs, the SoundFont, the sound effects | `musicdata.inc`: the sample bank, a stream per song, a package per map; and the `.msu` |
-| the assembling | the runtime and both `.inc` | the ROM, its symbols and its debug file; how much it has left, `space.json` |
+| the assembling | the runtime and both `.inc` | each `.inc`'s data as bytes, in a `.bin` beside it; the ROM, its symbols and its debug file; how much it has left, `space.json` |
 | the MSU-1 tracks | each song's MIDI, or a replacement recording | one `.pcm` track per song, for an MSU-1 |
 | `advocate build`, at the end | every cartridge, the versioned patches | `build/advocate.json` |
 
