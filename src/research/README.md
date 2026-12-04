@@ -55,3 +55,5 @@ By date:
   — 2026-10-15
 - [Where a cold build spends its time](2026-12-04-where-a-cold-build-spends-its-time.md)
   — 2026-12-04
+- [A panorama seen only through a band of the map](2026-12-04-a-panorama-seen-only-through-a-band.md)
+  — 2026-12-04
