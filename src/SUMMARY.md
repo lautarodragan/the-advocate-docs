@@ -203,6 +203,7 @@
     - [Maps that wrap around](research/2026-10-19-maps-that-wrap.md)
     - [The SRAM as slow WRAM](research/2026-11-16-the-sram-as-slow-wram.md)
     - [Far RAM in the SRAM](research/2026-11-17-far-ram-in-the-sram.md)
+    - [Where a cold build spends its time](research/2026-12-04-where-a-cold-build-spends-its-time.md)
 
 - [Ports](ports/README.md)
     - [A Blurred Line](ports/abl/README.md)

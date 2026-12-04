@@ -53,3 +53,5 @@ By date:
   — 2026-10-15
 - [The WRAM and SRAM map, measured](2026-10-15-the-wram-and-sram-map.md)
   — 2026-10-15
+- [Where a cold build spends its time](2026-12-04-where-a-cold-build-spends-its-time.md)
+  — 2026-12-04
