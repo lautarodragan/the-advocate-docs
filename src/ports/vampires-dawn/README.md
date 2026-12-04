@@ -11,6 +11,9 @@ as text.
   back are cut** —a column missing, or gone—: the console draws 34
   slivers of 8 pixels a line and each character takes four. On 58 maps, the worst 347, 429, 341, 350 and 228.
   Draft: [`vampires-dawn-characters-cut-on-crowded-lines`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-characters-cut-on-crowded-lines.md).
+* **In Introhaus, map 27, the boy in bed is drawn wrong**: a tile covers
+  part of his face and the piece of bed over his arm is missing. Task:
+  [`vampires-dawn-introhaus-the-boy-in-bed-is-drawn-wrong`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-introhaus-the-boy-in-bed-is-drawn-wrong.md).
 * **The Healing Powder and the Vampire Stone heal one member from the
   menu**: the original heals the whole party with them, and puts the bar
   over everyone. Draft:
