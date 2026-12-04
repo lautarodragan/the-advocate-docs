@@ -170,7 +170,7 @@ justfile install`, in the-advocate—, and with them a libretro core,
 `ca65` and `ld65`: what each one needs, in that repository's README.
 
 ```sh
-just cartridges     # builds the ROMs: release and the test ones
+just build     # builds the ROMs: release and the test ones
 just tests       # the whole suite; builds first whatever is needed
 ```
 

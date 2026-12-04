@@ -15,9 +15,9 @@ abl.sfc + MIDI or replacements    --the MSU-1 tracks-------------> abl-N.pcm
                                     (fluidsynth, ffmpeg)
 every cartridge                   --at the end-------------------> build/advocate.json
 
-just cartridges release  advocate build release: all of it, with the MSU-1 tracks,
+just build release  advocate build release: all of it, with the MSU-1 tracks,
                          in build/release/
-just cartridges release --write-patches
+just build release --write-patches
                          and copies release's decisions to patches/auto/
 ```
 
