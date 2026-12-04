@@ -43,6 +43,7 @@ redirect table of `book.toml` (see [Contributing](../contributing/README.md)).
 - [The MSU-1 is required only when the ROM does not reach](the-msu-1-is-required-only-when-the-rom-does-not-reach.md)
 - [The cartridge goes to 8 MB](the-cartridge-goes-to-8-mb.md)
 - [The tools split from ABL, into two repos](the-tools-split-from-abl.md)
+- [Third-party code the tools are built with](third-party-code-the-tools-are-built-with.md)
 - [data/ is the resolved view](data-is-the-resolved-view.md)
 - [The binary emitter ships with a sourcemap](the-binary-emitter-ships-with-a-sourcemap.md)
 - [A long case at zero proves nothing](a-long-case-at-zero-proves-nothing.md)

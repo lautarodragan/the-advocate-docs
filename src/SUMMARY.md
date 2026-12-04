@@ -61,6 +61,7 @@
     - [The MSU-1 is required only when the ROM does not reach](decisions/the-msu-1-is-required-only-when-the-rom-does-not-reach.md)
     - [The cartridge goes to 8 MB](decisions/the-cartridge-goes-to-8-mb.md)
     - [The tools split from ABL, into two repos](decisions/the-tools-split-from-abl.md)
+    - [Third-party code the tools are built with](decisions/third-party-code-the-tools-are-built-with.md)
     - [data/ is the resolved view](decisions/data-is-the-resolved-view.md)
     - [The binary emitter ships with a sourcemap](decisions/the-binary-emitter-ships-with-a-sourcemap.md)
     - [A long case at zero proves nothing](decisions/a-long-case-at-zero-proves-nothing.md)
