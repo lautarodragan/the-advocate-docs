@@ -137,6 +137,36 @@ ROM of the last build (taro's, 2026-11-25)—. Until that day the tests
 asked `rm2k-snes-cartridges --list --json`, with the machine flags of
 building.
 
+## Where a build's time went
+
+**Each cartridge built says it twice.** Its line at the end of the build
+—`release: built in …`— gives the total and the three dearest phases,
+each with `(from the cache)` when the cache answered all it asked, and
+how many of all the answers asked the cache gave: on a warm build the
+dearest phases are what the cache does not keep. A cartridge that was up
+to date says only that. And the end of its `converter.log` has the whole
+of it: every phase with its wall time and what the cache gave it, then
+the map requests Wally took longest over —a map, or a map with one of
+the ChipSets its pages swap in—, of those the cache did not answer. The
+MSU-1 tracks' line says how long they took.
+
+The phases are the converter's, in order —reading and scanning the
+game, preparing the maps, Wally's maps, the maps' pictures and battles,
+compiling the events, the screens, the pictures and the battle, the
+emission, and the music with the `.msu`—, then the assembling's: the
+bank packing, `ca65` —its object from the cache or not— and `ld65`.
+What the cache gave a converter's phase is counted in the stages'
+answers it asked for (`stage::call` in rm2k-snes-convert); the music
+keeps its own cache of volume ceilings, and its own line in the log
+says how many were new.
+
+It costs an `Instant` at each phase's boundary, one around each of
+Wally's requests and two counters a stage call, and nothing inside a
+stage: see `timings.rs` in rm2k-snes-convert. It was added on
+2026-12-04, after finding out where a cold build of Vampires Dawn spent
+its time had taken spans patched in by hand: see [where a cold
+build spends its time](../research/2026-12-04-where-a-cold-build-spends-its-time.md).
+
 ## The conversion cache
 
 What a build computes and another can reuse goes into one directory,
