@@ -3,12 +3,13 @@
 > **Snapshot from 2026-12-04**, at the-advocate `0b9a27d1` and the ports
 > `300d21d1`. Measured by Carpintero for
 > [`where-a-cold-build-spends-its-time`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/where-a-cold-build-spends-its-time.md).
-> The machine: a laptop with 16 hardware threads (8 cores). With the 16
-> busy they ran at 3.4–3.6 GHz, with one or two busy at about 4.5 GHz,
-> as sampled in the runs that recorded the clock (the probe and ABL's);
-> the fans run near their maximum through any build. The Vampires Dawn
-> runs the numbers below come from had the machine to themselves; the
-> ones that did not are marked.
+> The machine: a laptop with 16 hardware threads (8 cores). Sampled
+> every second in the last Vampires Dawn run, with the 16 threads busy
+> they ran at 3.4–3.9 GHz (3.5 on average), and with one to three busy
+> the fastest core at 4.0–4.6 GHz (4.4 on average): near the chip's
+> turbo, not throttled below its base clock, though the fans run near
+> their maximum through any build. The runs the numbers come from had
+> the machine to themselves, unless marked.
 
 ## The question
 
@@ -39,8 +40,9 @@ sampled every second beside them.
 A cold build is `just build` in the game's directory with an empty
 `--cache` of its own: every stage runs, every song's volume ceiling is
 played, `ca65` assembles. The instrumented runs took the same time as
-the plain one (2,169 s and 2,130 s against 2,132 s), and the two gave
-the same ROM.
+the plain one —2,169 s, 2,130 s and, after everything else, 2,162 s,
+against 2,132 s— and the three gave the same ROM. Between runs the
+numbers below move by 1–3%.
 
 ## Vampires Dawn: the whole
 
@@ -175,20 +177,21 @@ variant (237 s) is the longest pole, ahead of map 1 (207 s).
 
 ## A Blurred Line
 
-The same cold build of ABL's `release`, without its tracks —while the
-machine was in use, one or two threads of it taken—: **382 s wall,
-1,891 s of user CPU**. The same picture, smaller:
+The same cold build of ABL's `release`, without its tracks: **372 s
+wall, 1,891 s of user CPU** (382 s in a first run while the machine was
+in use). The same picture, smaller:
 
 | phase | s |
 |---|---:|
-| preparing the maps | 14.8 |
-| Wally, every map | 225.8 |
-| the music | 99.0 |
-| `ca65` | 32.5 |
+| preparing the maps | 13.2 |
+| Wally, every map | 220.7 |
+| the music | 98.8 |
+| `ca65` | 30.6 |
 
-Wally's 308 requests sum 419 s, and map 3 alone is 226 s of them: the
+Wally's 308 requests sum 399 s, and map 3 alone is 221 s of them: the
 phase lasts what it lasts. Its `layered` is 21 calls for 7 distinct
-requests; without the repeats it would be 86 s. ABL's music is a larger
+requests; without the repeats it would be 83 s, and ABL's build about
+235 s. ABL's music is a larger
 share, because it has more songs and its maps are lighter.
 
 ## What it adds up to
