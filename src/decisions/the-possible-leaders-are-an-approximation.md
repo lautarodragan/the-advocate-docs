@@ -31,14 +31,17 @@ walked undrawn
 
 And a fourth way, since 2026-12-03: each page on its own from **the party
 it presumes** —the actors it takes out before it puts them in, in that
-order—, where only an actor the page itself puts in counts as its leader.
+order—, where only a hand-over counts: an actor the page puts in behind
+someone, and its removals then leave in front.
 It came with Vampires Dawn: its intro leaves the Boy alone through pages
 of two other maps, and the Introhaus' page puts Asgar in and takes the Boy
 out; played from the cartridge's party, Unsichtbar stayed in front, and
 Asgar walked undrawn from there on
 ([the task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-asgar-is-not-drawn.md)).
 The presumed actors do not count for being presumed, since in which order
-they stood is not known. Playing every page from every party some page
+they stood is not known; nor does one put in after the presumed are all
+gone —"take out whoever of these is there, then put this one in", which
+ABL's debug room does to pick a companion, presumes nothing—. Playing every page from every party some page
 leaves, to a fixed point, found Asgar too, but ignoring the story's order
 it made eight of ABL's actors leaders the game never puts first.
 
