@@ -57,7 +57,10 @@ block—; the still walls, which lose nothing (see below); on a map whose
 still pieces are painted into it —`[graphics] painted_events`, see [the
 VRAM split](../internals/vram.md#the-still-pieces-painted-in)—, the pieces
 that are only seen, which Wally paints from the whole map, so they lose
-nothing either; the ones that are only seen; the ones that are seen and are a still wall; invisible walls on
+nothing either; on a game with `[graphics] decorative_events`, the
+decorative ones (see [Baked decorative events](baked-decorative-events.md)),
+which Wally paints from the whole map if they fit, and which lose their
+looks if they do not; the ones that are only seen; the ones that are seen and are a still wall; invisible walls on
 the hero's layer that can stop being one; the ones that are seen and block
 that way; the ones with pages that run; the exits,
 whose pages carry a `Teleport`; and last the ones something names
@@ -142,11 +145,11 @@ Zounds' `test-exits`, its maps 47 and 51 with 12.
 ## When it stops being enough
 
 When what is left out is decoration that matters, or a wall that can go
-away. The decoration has an answer that loses nothing and is not done: it
-could be baked into the background, as `decorative_events` does (see
-[Baked decorative events](baked-decorative-events.md)); but the cut
-happens before Wally sees the map, so an event left out is not baked
-either. A wall under a switch has none: it needs its row.
+away. The decoration has an answer, in a game that turns it on: the
+decorative ones go first and Wally paints them from the whole map (see
+[Baked decorative events](baked-decorative-events.md)); what is not a
+decoration by that page's rules, or does not fit painted, still loses its
+looks. A wall under a switch has none: it needs its row.
 
 The still walls could also go to the passability **before** the cut, in
 every map and not only in the ones over the cap: they would free rows for

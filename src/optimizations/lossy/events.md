@@ -32,8 +32,8 @@ With `[graphics] decorative_events`, an event that is only a drawing is
 painted into the background and stops being an event.
 
 - **Loses**: its animation follows the ChipSet water's rhythm and phase;
-  a translucency that does not fit gets dithered; blocking moves to the
-  grid.
+  a translucency that does not fit gets dithered, and one above the hero
+  goes under the characters; blocking moves to the grid.
 - **Saves**: sprite tiles, rows and slots.
 - **Where**: `rm2k-snes/wally/src/decor.rs`.
 - **More**: [Baked decorative events](../../divergences/baked-decorative-events.md).
