@@ -262,9 +262,17 @@ tilemap at $4000. The window tilemap falls in that range in "window"
 lasts it moves to $4800, which in none of them belongs to anything used
 meanwhile —in some they are map or panorama tiles, which are reloaded—;
 the window's tiles are from $5000 upwards in all of them, and so are
-BG2's but in "panorama", whose base is the panorama's first tile, at
-$4000. What it overwrites is restored, when it is erased, by the same
-load as returning from a battle: see `runtime/big_picture.s`.
+BG2's but in "panorama" and the veil's, whose base is the panorama's
+first tile, at $4000. BG2 stays on for the window, and the layer above it
+is emptied: every entry names BG2's tile 0, blank in every layout but
+those two, where it is the first sixteen entries of the picture's
+tilemap. There the entries name a tile at $4C00 instead —past the
+window's moved tilemap, in the panorama's first stretch—, which the load
+empties; until 2026-12-04 a picture that reached the screen's top left
+and did not cover it drew a field of short dashes around it, Vampires
+Dawn's Alaine on map 17. What it overwrites is restored, when it is
+erased, by the same load as returning from a battle: see
+`runtime/big_picture.s`.
 
 Since it is the same on every map, **nothing of it is a map's**, and two
 things follow from that, both since 2026-10-19:
