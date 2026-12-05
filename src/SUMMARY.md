@@ -206,6 +206,7 @@
     - [Far RAM in the SRAM](research/2026-11-17-far-ram-in-the-sram.md)
     - [Where a cold build spends its time](research/2026-12-04-where-a-cold-build-spends-its-time.md)
     - [A panorama seen only through a band of the map](research/2026-12-04-a-panorama-seen-only-through-a-band.md)
+    - [What a map does when its planes do not fit](research/2026-12-04-what-a-map-does-when-its-planes-do-not-fit.md)
 
 - [Ports](ports/README.md)
     - [A Blurred Line](ports/abl/README.md)
