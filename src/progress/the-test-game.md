@@ -252,6 +252,16 @@ parallel common events, one with no switch, that forbid and allow saving.
 The task is
 [`the-b-twins-sound-and-parallel-commons`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-b-twins-sound-and-parallel-commons.md).
 
+**And on 2026-12-04, the game opens in RPG_RT** (Mulita): its `src/db/`
+skips ids, as each group of the move took the numbers handed out to it,
+and RPG_RT 2015 stopped on New Game with "Invalid Common Event was
+specified". `advocate export` now writes every list of the database in
+order and contiguous, each hole the entry RM2k's editor leaves for an
+untouched one, so New Game lands on the meadow and every map of the guide
+opens but the depot, whose chipset is a manual patch the RM2k files do
+not have. The task is
+[`the-test-game-does-not-open-in-rpg-rt`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-test-game-does-not-open-in-rpg-rt.md).
+
 ## What is next
 
 In the order the research gives, each a task of its own:
