@@ -32,10 +32,6 @@ end under Wine (see "Its walkthrough"):
   converter leaves out one the scene only shows and takes away; the one
   that stays to be fought is there, and the battle plays to its end. See
   [A battle holds eight enemies](../../divergences/a-battle-holds-eight-enemies.md).
-* **Fades are cuts**: where a scene fades the screen to black, to night or
-  back to day, the port jumps to the end of the fade and waits its time.
-  Task:
-  [`tint-screen-snaps-instead-of-fading`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/tint-screen-snaps-instead-of-fading.md).
 * **The map's place names are dimmer**: the map item shows the whole land,
   but its place names, white and already blurred in the original, come out
   grey and are harder to read. Task:

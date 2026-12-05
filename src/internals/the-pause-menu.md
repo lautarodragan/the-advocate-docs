@@ -123,7 +123,8 @@ lost in the Lazer Teeth HQ, and the timer on screen three more —see [the
 task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/debug-switches-for-the-global-state.md)—.
 
 * **`Tint`** forced off leaves the screen neutral, so the palettes and the
-  flashes take their untinted paths.
+  flashes take their untinted paths. A fade it catches halfway, or one the
+  game asks for meanwhile, is kept as where the fade was going.
 * **`Timer`** forced off hides its digits; the count runs on, and still
   fires the pages that ask for it.
 * **`Weather`** forced off is no weather: no raindrops, no sand grains and
