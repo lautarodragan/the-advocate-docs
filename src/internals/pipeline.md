@@ -16,9 +16,9 @@ data/ + patches/manual/
                                                                   patches/ (decisions),
                                                                   degradations.json
 runtime/*.s + those .inc    --the cartridge library's assemble-> <rom>.sfc + <rom>.sfc.sym
-                                    (bank packing, ca65 + ld65)   and, with [rom] msu = "required",
-                                                                  what does not fit, behind <rom>.msu;
-                                                                  space.json, what it has left
+                                    (their data's bytes into      and, with [rom] msu = "required",
+                                     a .bin beside each, bank     what does not fit, behind <rom>.msu;
+                                     packing, ca65 + ld65)        space.json, what it has left
 <rom>.sfc + MIDI or replacements  --rm2k-snes-audio's tracks----> <rom>-N.pcm
                                     (fluidsynth, ffmpeg)
 every cartridge                   --advocate build, at the end--> build/advocate.json
@@ -166,6 +166,25 @@ stage: see `timings.rs` in rm2k-snes-convert. It was added on
 2026-12-04, after finding out where a cold build of Vampires Dawn spent
 its time had taken spans patched in by hand: see [where a cold
 build spends its time](../research/2026-12-04-where-a-cold-build-spends-its-time.md).
+
+## `ca65` reads the data's bytes as bytes
+
+The converter and the music write every data block as text, sixteen
+`$xx` to a `.byte` line, and parsing those lines was most of what `ca65`
+spent on a big game. So the assembling, before packing, takes the bytes
+of each run of them into a `.bin` beside the generated file
+—`mapdata.inc` into `mapdata.bin`, `musicdata.inc` into
+`musicdata.bin`— and leaves the block's label and, under it, an
+`.incbin` with where its bytes start in the `.bin` and how many they
+are: the same bytes at the same place. What the linker resolves
+—pointers, tables of labels—, the constants and anything with a comment
+stay text, and so does a run of up to four bytes, which Mesen2 would
+take for an instruction under an `.incbin`. The bank packing counts and
+splits an `.incbin` from its line, and opens the `.bin` only for what
+goes to the `.msu`; `ca65`'s object in the cache is keyed by the `.bin`s
+too. See `incbin.rs` in rm2k-snes-cartridge. Since 2026-12-04: see
+[`ca65` reads the cartridge's data as
+text](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ca65-reads-the-cartridge-s-data-as-text.md).
 
 ## The conversion cache
 
