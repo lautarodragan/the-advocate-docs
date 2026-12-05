@@ -149,6 +149,21 @@ colour, runs only when the tint asks for it.
   `apply_tint` in `runtime/tint.s`.
 - **More**: the comments of those routines.
 
+## The tint's tables are walked, and go straight to the shadow
+
+Each entry of a channel's table is `j * value / 100`, so it is walked from
+the one before it with a remainder instead of multiplied and divided; and
+with neutral saturation the colours are written straight into the shadow
+of CGRAM, without building them apart and copying them after. A fade does
+both every other frame.
+
+- **Saves**: CPU on every step of a fade, and on every tint: about half
+  the tables' time and a third of the colours'.
+- **Where**: `channel_table`, `tint_palette` and `neutral_colors` in
+  `runtime/tint.s`.
+- **More**: the comments there, and
+  [A tint fade moves every other frame](../../divergences/a-tint-fade-moves-every-other-frame.md).
+
 ## The screen flash walks its table
 
 A flash moves every channel toward its colour by a fraction that only

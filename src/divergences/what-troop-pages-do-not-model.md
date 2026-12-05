@@ -79,9 +79,11 @@ and the empty message window stays black. What is not the same:
 
 * **The plain background does not flash**: a battle with no background has
   colour 0 behind the battlers, which is also the text's, and it stays black.
-* **`TintScreen` in battle is applied at once**, without its gradient, as on
-  the map: see `TINT_SCREEN` in the event compiler. The page's wait is
-  respected.
+* **A troop page's `TintScreen` with a duration takes its first step one
+  frame early**: in RM2k `Scene_Battle::Update` moves the screen's tint
+  before the pages run, and on the console `ba_tone_tick` moves it after
+  them, so the fade starts on the frame it is asked for and ends one frame
+  before the page's wait does. On the map it is in RM2k's place.
 * **A flash still going when the battle ends is cut**; in RM2k it would
   finish over the map. The tint does carry on, both ways: the battle starts
   with the map's —the agency captain's battle (troop 240) is fought after a
