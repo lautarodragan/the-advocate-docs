@@ -14,8 +14,8 @@ as text.
 * **In Schauerwald, maps 8 and 10, some tiles above the hero are drawn
   wholly in front of him or wholly behind him**, 8x8 at a time: the fog
   takes the second background, so what goes above the hero shares the
-  first with the ground. Task:
-  [`what-a-map-does-when-its-planes-do-not-fit`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/what-a-map-does-when-its-planes-do-not-fit.md).
+  first with the ground. Draft:
+  [`a-veil-over-mode-1-the-layer-above-in-bg2`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-veil-over-mode-1-the-layer-above-in-bg2.md).
 * **In Introhaus, map 27, the boy in bed is drawn wrong**: a tile covers
   part of his face and the piece of bed over his arm is missing. Task:
   [`vampires-dawn-introhaus-the-boy-in-bed-is-drawn-wrong`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-introhaus-the-boy-in-bed-is-drawn-wrong.md).
