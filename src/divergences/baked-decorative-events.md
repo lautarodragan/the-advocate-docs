@@ -31,6 +31,24 @@ the order RM2k draws them in. What changes with respect to RM2k:
   walking through it does not. In a map whose background goes at 4 bits
   —one with a panorama, in mode 1— they go dithered straight away: five
   palettes of fifteen do not take a blend's shades.
+* **Above the hero on a map whose layer above shares BG1, a mask.** A map
+  whose panorama goes flattened or veiled draws its layer above into BG1
+  with the ground, in front of the characters or behind them a whole 8x8
+  cell at a time. There an opaque decoration above the hero is painted
+  into the background **below** him and also kept as an event, at object
+  priority 0 and before the hero in the object table: between objects the
+  console keeps, at each pixel, the opaque one with the lowest index with
+  its own priority, so where the piece is opaque the mask takes the
+  hero's pixel and loses it to BG1, which draws the piece. The hero goes
+  under it to the pixel, as in RM2k, and the piece keeps the background's
+  colours. What it costs is what the event cost as an object —its row,
+  its object, its sprite tiles—, but no palette: its colours are never
+  seen, so it borrows any. What differs: the rain's drops and the
+  sandstorm's grains, which go after the hero in the object table,
+  vanish under a piece; one past the rows the table has left, or on a
+  map whose pictures stop fitting the sprite tiles with the masks, is
+  painted into the layer above as before, flattened. Vampires Dawn's
+  Introhaus (map 27) and Tradan (170) are such maps.
 * **A decorative event on the lower layer always stays under the objects**,
   also under an object on its same layer that is higher up on screen; RM2k
   sorts them by y.

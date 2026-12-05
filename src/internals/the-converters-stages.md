@@ -126,7 +126,12 @@ this, in this order, in `convert_with`:
    (`bake_unless_split_moves`).
 5. **The decoration**: all of it if the split holds (`same_split`), or
    dithered (`translucent-dithered`), or CharSet by CharSet, the most
-   numerous first, keeping what fits.
+   numerous first, keeping what fits. On a flattened or veiled map an
+   opaque one above the hero is painted below him and kept as a mask
+   behind BG1 (`Decoration::mask` in `decor.rs`), while the table has a
+   row for it (`mask-no-row`); a map whose pictures do not fit with the
+   masks' sprite tiles is converted again without them
+   (`masks-for-pictures`, in `convert_fitting`).
 6. **The rows a route dresses** (events that draw nothing until a route
    gives them a graphic), each a hidden row.
 7. **The object table**: past `NPC_MAX`, some are not drawn

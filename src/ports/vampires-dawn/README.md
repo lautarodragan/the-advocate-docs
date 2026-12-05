@@ -16,9 +16,6 @@ as text.
   takes the second background, so what goes above the hero shares the
   first with the ground. Draft:
   [`a-veil-over-mode-1-the-layer-above-in-bg2`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-veil-over-mode-1-the-layer-above-in-bg2.md).
-* **In Introhaus, map 27, the boy in bed is drawn wrong**: a tile covers
-  part of his face and the piece of bed over his arm is missing. Task:
-  [`vampires-dawn-introhaus-the-boy-in-bed-is-drawn-wrong`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-introhaus-the-boy-in-bed-is-drawn-wrong.md).
 * **The Healing Powder and the Vampire Stone heal one member from the
   menu**: the original heals the whole party with them, and puts the bar
   over everyone. Draft:
