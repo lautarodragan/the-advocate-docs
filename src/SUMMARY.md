@@ -105,6 +105,7 @@
         - [A flash on someone else's palette](divergences/a-flash-on-someone-elses-palette.md)
         - [The flash does not reach pictures](divergences/the-flash-does-not-reach-pictures.md)
         - [A long flash fades out sooner](divergences/a-long-flash-fades-out-sooner.md)
+        - [A tint fade moves every other frame](divergences/a-tint-fade-moves-every-other-frame.md)
         - [Screen ticks run after the interpreter](divergences/screen-ticks-run-after-the-interpreter.md)
         - [The teleport transitions](divergences/the-teleport-transitions.md)
         - [What pictures as sprites do not model](divergences/what-pictures-as-sprites-do-not-model.md)
