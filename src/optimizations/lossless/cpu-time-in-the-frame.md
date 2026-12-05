@@ -67,6 +67,20 @@ through the WRAM port.
 - **Where**: `rain_tick` and `rain_oam` in `runtime/rain.s`.
 - **More**: the comments there.
 
+## The timer goes straight to OAM too
+
+The timer's ten objects —five glyphs of two halves— are always on screen,
+8x8, at priority 3 and the first in the frame, so nothing `emit_object`
+checks for them can come out another way: they are written to OAM
+directly, and the count and the small table are left where it would
+have left them. The OAM comes out the same, byte for byte.
+
+- **Saves**: CPU on every frame a timer is shown —through `emit_object`
+  it cost a few frames on each stone of A Blurred Line's Lazer Teeth, and
+  a timer on screen now costs them none—.
+- **Where**: `timer_oam` and `timer_glyph_oam` in `runtime/timer.s`.
+- **More**: the comment at the top of `timer_oam`.
+
 ## A DSP write the register already has is skipped
 
 The music decoder keeps a copy of what it wrote to each DSP register, and
