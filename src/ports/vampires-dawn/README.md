@@ -11,6 +11,11 @@ as text.
   back are cut** —a column missing, or gone—: the console draws 34
   slivers of 8 pixels a line and each character takes four. On 58 maps, the worst 347, 429, 341, 350 and 228.
   Draft: [`vampires-dawn-characters-cut-on-crowded-lines`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-characters-cut-on-crowded-lines.md).
+* **In Schauerwald, maps 8 and 10, some tiles above the hero are drawn
+  wholly in front of him or wholly behind him**, 8x8 at a time: the fog
+  takes the second background, so what goes above the hero shares the
+  first with the ground. Task:
+  [`what-a-map-does-when-its-planes-do-not-fit`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/what-a-map-does-when-its-planes-do-not-fit.md).
 * **In Introhaus, map 27, the boy in bed is drawn wrong**: a tile covers
   part of his face and the piece of bed over his arm is missing. Task:
   [`vampires-dawn-introhaus-the-boy-in-bed-is-drawn-wrong`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-introhaus-the-boy-in-bed-is-drawn-wrong.md).
@@ -93,6 +98,11 @@ as text.
   whole**: in the original they are half transparent, as they are on map
   435 in the port. Draft:
   [`a-bush-on-a-map-with-more-than-four-character-palettes`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-bush-on-a-map-with-more-than-four-character-palettes.md).
+* **The characters' portraits never appear**: in the introductions
+  —Alaine and Asgar on map 17, and others— the original slides each
+  portrait in from the left edge as it appears, over the panorama; the
+  port plays the scene's text on a black screen, with no portrait. Draft:
+  [`vampires-dawn-portraits-do-not-slide-in`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-portraits-do-not-slide-in.md).
 
 ## Its own System again (2026-10-12)
 
