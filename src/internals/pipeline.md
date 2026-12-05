@@ -66,7 +66,7 @@ back, as it takes its texts back, so what is listed is what reaches the
 cartridge.
 
 Each entry has a `kind`, a stable slug to count by —`system-bgm-not-changed`,
-`route-repeat-dropped`, `tint-gradient-dropped`…—, a `text` that says what
+`route-repeat-dropped`, `flash-shared-palette`…—, a `text` that says what
 is lost, and where, as precisely as whoever lost it knows:
 
 - **a map's page**: `map`, `event`, `page` (RM2k's numbers), the event's
