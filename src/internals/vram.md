@@ -494,7 +494,7 @@ different, more than any layout holds, so VRAM holds only the ones the
 screen can show:
 
 ```text
-VENTANA_PINTADA  sprites 256 | slots 990 + blank, BG1 | map $5000 | window_map $5800 | (free) | above 128 | window 256
+WINDOW_PAINTED   sprites 256 | slots 990 + blank, BG1 | map $5000 | window_map $5800 | (free) | above 128 | window 256
 ```
 
 The screen is 256x224, so with the scroll halfway through a cell it shows

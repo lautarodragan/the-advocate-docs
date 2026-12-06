@@ -79,8 +79,8 @@ and not from the maps that are carried (see "The backdrops"). In version 1
 they went right behind the index, and the index grows with each
 cartridge's effects: a backdrop's place moved with any audio change. How
 many backdrops there are and how much the `.msu` weighs is printed by the
-converter, in `converter.log` ("`.msu:` N fondo(s) y M efecto(s) en B
-bytes", that is, N backdrop(s) and M effect(s) in B bytes).
+converter, in `converter.log` ("`.msu:` N backdrop(s) and M sound
+effect(s) in B B").
 
 The converter writes it —it is the one that has the bytes and decides the
 order—, next to each `.sfc` and with its name: `advocate build` passes
@@ -147,7 +147,7 @@ the hero will be standing on. With MSU-1 each battle reads its own from the
 which is the one looked up in the `.msu`, and `SCN_FALLBACK`, the ROM's.
 
 What each backdrop the ROM carries costs is printed by the converter
-("fondo de batalla … en la ROM … B"): 4,096 bytes of tiles and 32 of
+("battle backdrop … in the ROM … B"): 4,096 bytes of tiles and 32 of
 colors, which is a property of the format, plus 4 of pointer.
 
 ## How long it takes
