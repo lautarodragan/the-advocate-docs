@@ -97,14 +97,13 @@ as text.
   [`vampires-dawn-portraits-do-not-slide-in`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-portraits-do-not-slide-in.md).
 * **Shannar still stutters now and then**, near its centre, standing or
   walking: a frame lost every so often, where the original runs at full
-  speed. It is its walking people —drawing them and deciding their
-  steps—. The garden of Asgars Schloss in the rain, and Shannar at half
-  speed, were the rain's common event refreshing the map's pages every
-  frame, and that is gone. Measured in [Where Shannar and Asgars Schloss
+  speed. It is drawing its walking people. The garden of Asgars Schloss
+  in the rain, and Shannar at half speed, were the rain's common event
+  refreshing the map's pages every frame, and that is gone. Measured in [Where Shannar and Asgars Schloss
   spend their
   frames](research/2026-12-06-where-shannar-and-asgars-schloss-spend-their-frames.md),
-  and the cuts since in each task's log. What is left to try:
-  [`walkers-off-screen-decide-their-steps-less-often`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/walkers-off-screen-decide-their-steps-less-often.md).
+  and the cuts since in each task's log. Draft:
+  [`shannar-still-loses-a-frame-now-and-then-drawing-its-villagers`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/shannar-still-loses-a-frame-now-and-then-drawing-its-villagers.md).
 
 ## Its own System again (2026-10-12)
 
