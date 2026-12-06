@@ -95,16 +95,16 @@ as text.
   portrait in from the left edge as it appears, over the panorama; the
   port plays the scene's text on a black screen, with no portrait. Draft:
   [`vampires-dawn-portraits-do-not-slide-in`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-portraits-do-not-slide-in.md).
-* **Shannar, and the garden of Asgars Schloss while it rains, run at half
-  speed or slower**: the original runs at full speed in both. In the
-  garden it is the rain's common event, which in most of its states makes
-  the map look at every event's page again every frame; in Shannar it is
-  its walking people, and the same common event on top.
-  Measured in [Where Shannar and Asgars Schloss spend their
-  frames](research/2026-12-06-where-shannar-and-asgars-schloss-spend-their-frames.md).
-  Drafts:
-  [`a-common-event-s-variable-write-refreshes-pages-no-one-looks-at`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-common-event-s-variable-write-refreshes-pages-no-one-looks-at.md)
-  and the others that page lists.
+* **Shannar still stutters now and then**, near its centre, standing or
+  walking: a frame lost every so often, where the original runs at full
+  speed. It is its walking people —drawing them and deciding their
+  steps—. The garden of Asgars Schloss in the rain, and Shannar at half
+  speed, were the rain's common event refreshing the map's pages every
+  frame, and that is gone. Measured in [Where Shannar and Asgars Schloss
+  spend their
+  frames](research/2026-12-06-where-shannar-and-asgars-schloss-spend-their-frames.md),
+  and the cuts since in each task's log. What is left to try:
+  [`walkers-off-screen-decide-their-steps-less-often`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/walkers-off-screen-decide-their-steps-less-often.md).
 
 ## Its own System again (2026-10-12)
 
