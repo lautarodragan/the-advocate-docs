@@ -235,6 +235,34 @@ different pitch. `tests/test_msu_effects.py` in the test game covers it,
 except for that wait, for the same reason as the backdrops'; until
 2026-11-30 it was `tests/abl/test_msu_effects.py` in the ABL port.
 
+## The music's samples, per package
+
+With `[music] samples_per_package_in_msu` —or `--msu-versions` for one
+cartridge—, behind the effects go **each package's own versions of its
+music's samples**: one entry of the `.msu` per package that has any, so
+the signature covers them, with its versions in directory order —the
+order `upload_placed` uploads them in—. A version that came out equal to
+the bank's is not there: the ROM uploads that one from itself. A package's
+run also carries its exit songs' versions, each allocated alone, so it can
+be longer than the ARAM: they go up one at a time.
+
+`cartridge::msu` writes them and emits `msv_pkg` —per package, where its
+list starts and where its run starts in the `.msu`— and `msv_list` —per
+package, (entry, version, where in the run) by entry, closed with $FF—;
+`emit::musicdata` emits the versions' rows behind the bank's in
+`sample_table` —their pointer at zero: their bytes are here—, `msv_first`
+and `msv_factor`; and `audio.json` says each version's rate and each
+package's list under `versions`.
+
+The ROM reads a version whole (`msv_upload`, in
+`runtime/msu_versions.s`): when the port was left behind it and less than
+8 KB before, it reads the gap and throws it away instead of seeking; a seek
+otherwise. Since every seek moves the port, `msu_data_seek` forgets where
+the uploads left it, under the key. **It is only taken without tracks**:
+with them, the effects' versions are the ones that go, as above. The test
+game's `tests/test_msu_versions.py` covers it, on its `test-msu-versions`
+cartridge.
+
 ## What does not fit in the ROM
 
 A game whose ROM does not reach —Vampires Dawn, on 2026-10-11: 12.6 MB of

@@ -196,6 +196,22 @@ writes            --dsp_music-->        the SPC700 driver
   (`rates_per_package`, in `effects.rs`). Without MSU-1, or with another
   `.msu`, the usual. The split is in `msu.rs`; the ROM side, in
   `runtime/msu_effects.s`. See also [the `.msu` file](the-msu-file.md).
+- **Each package's own samples, from the `.msu`**: with `[music]
+  samples_per_package_in_msu` (off by default; `--msu-versions` for one
+  cartridge), each audio package also gets its own version of its music's
+  samples, allocated alone at the rate its ARAM allows, in the `.msu`
+  (`versions.rs`). The ROM takes them only with its `.msu` and **no
+  tracks** —track `MSV_PROBE` missing from the card, asked once at the
+  first package (`msv_prepare`)—; then no song asks for its track, the
+  effects come from the ROM, and the bank is what plays without the
+  `.msu`. **The directory numbers stay the bank's**: what changes is
+  which version each entry holds (`FAR_VID`), so `sample_row` gives the
+  version's row, and the IRQ multiplies every pitch a note or a bend
+  writes by the version's rate over the bank's (`msv_pitch_l`): a song
+  that goes on through a door keeps its samples and its pitch. The ROM
+  side is `runtime/msu_versions.s`; what it measured, the research [Each
+  package at its own quality, in the
+  `.msu`](../research/2026-12-06-each-package-at-its-own-quality-in-the-msu.md).
 
 Which test covers what: the test game's bandstand, in the-advocate
 —`test-game/tests/test_bandstand.py`, `test_music_package.py` and
