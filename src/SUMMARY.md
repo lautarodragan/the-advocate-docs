@@ -251,6 +251,8 @@
     - [Vampires Dawn](ports/vampires-dawn/README.md)
         - [Decisions](ports/vampires-dawn/decisions/README.md)
             - [Schauerwald goes over mode 1](ports/vampires-dawn/decisions/schauerwald-goes-over-mode-1.md)
+        - [Research]()
+            - [Where Shannar and Asgars Schloss spend their frames (2026-12-06)](ports/vampires-dawn/research/2026-12-06-where-shannar-and-asgars-schloss-spend-their-frames.md)
     - [Zounds](ports/zounds/README.md)
 
 - [Contributing](contributing/README.md)
