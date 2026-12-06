@@ -63,7 +63,7 @@
     - [The tools split from ABL, into two repos](decisions/the-tools-split-from-abl.md)
     - [Third-party code the tools are built with](decisions/third-party-code-the-tools-are-built-with.md)
     - [data/ is the resolved view](decisions/data-is-the-resolved-view.md)
-    - [The binary emitter ships with a sourcemap](decisions/the-binary-emitter-ships-with-a-sourcemap.md)
+    - [A map of the data by field is born where the tables are written](decisions/the-binary-emitter-ships-with-a-sourcemap.md)
     - [A long case at zero proves nothing](decisions/a-long-case-at-zero-proves-nothing.md)
     - [RAM is placed by the linker](decisions/ram-is-placed-by-the-linker.md)
     - [Events trigger with two bits](decisions/events-trigger-with-two-bits.md)

@@ -716,8 +716,8 @@ runtime that says where a map's tiles, tilemap, sprites and window go: the
 maps and the screens read them from here, and `vram` publishes them. A
 ChipSet animation whose drawings do not fit their WRAM area is cut here,
 and said. More: [The VRAM split](internals/vram.md), [The
-cartridge](optimizations/lossless/the-cartridge.md), [The binary emitter
-ships with a sourcemap](decisions/the-binary-emitter-ships-with-a-sourcemap.md).
+cartridge](optimizations/lossless/the-cartridge.md), [A map of the data by
+field is born where the tables are written](decisions/the-binary-emitter-ships-with-a-sourcemap.md).
 
 ### `rm2k-snes-patches`: what was decided to lose
 
