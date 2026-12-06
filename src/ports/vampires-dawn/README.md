@@ -11,11 +11,6 @@ as text.
   back are cut** —a column missing, or gone—: the console draws 34
   slivers of 8 pixels a line and each character takes four. On 58 maps, the worst 347, 429, 341, 350 and 228.
   Draft: [`vampires-dawn-characters-cut-on-crowded-lines`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-characters-cut-on-crowded-lines.md).
-* **In Schauerwald, maps 8 and 10, some tiles above the hero are drawn
-  wholly in front of him or wholly behind him**, 8x8 at a time: the fog
-  takes the second background, so what goes above the hero shares the
-  first with the ground. Draft:
-  [`a-veil-over-mode-1-the-layer-above-in-bg2`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-veil-over-mode-1-the-layer-above-in-bg2.md).
 * **The Healing Powder and the Vampire Stone heal one member from the
   menu**: the original heals the whole party with them, and puts the bar
   over everyone. Draft:

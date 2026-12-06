@@ -69,7 +69,8 @@ What is lost:
   side of the hero that way, and a forest far more: Vampires Dawn's 181,
   54568. It is the [flattened
   map's](../internals/vram.md#a-map-that-shows-its-panorama-uses-one-of-its-own)
-  loss.
+  loss; unless the project puts the map's veil over mode 1 —see "Over
+  mode 1, by the project's choice", below—.
 * **The ground is fused tighter.** The panorama's layouts leave the
   background 448 tiles at most, and flattened the map has more distinct
   cells: Tradan fuses 605 of them into 440 tiles, where it fused 263 into
@@ -179,6 +180,43 @@ no layer of their own. The converter's log says which and why
 veil as `veil-left-out`. taro chose to build it, after the mock-ups, in the
 task
 [`a-veil-over-a-scrolling-panorama-in-mode-1`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-veil-over-a-scrolling-panorama-in-mode-1.md).
+
+### Over mode 1, by the project's choice
+
+Since 2026-12-05, a veil's map with no panorama of its own that the
+project lists in `[graphics] veil_over_mode1` goes in **mode 1** instead
+of flattened: `UnderTheVeil::Mode1` in Wally's `request.rs`, in
+the-advocate. BG1 the ground alone at 4 bits; BG2 the layer above at 4
+bits, a background of its own, so the hero goes under roofs and trees to
+the pixel; and BG3 the veil, as the map's mode-1 panorama at 2 bits. The
+runtime blends it as a veil in BG3: BG3 alone on the main screen, the rest
+on the subscreen, added and halved —and on the backdrop too, which as in
+any mode-1 panorama carries the colour the veil draws most; with the math
+off there it showed as an opaque grey along the veil's bands—. The VRAM
+layout is [its own](../internals/vram.md#a-map-that-shows-its-panorama-uses-one-of-its-own).
+
+It is not chosen by what each map loses but by the project, map by map:
+the maps of one path should look alike (taro's). A listed map that cannot
+go so stops the build saying why —no veil, a veil with holes, which BG3
+behind everything cannot blend the other way round, or a ground past the
+128 units the layout leaves it— rather than going flattened in silence.
+Vampires Dawn lists Schauerwald, maps 8 and 10: see [its
+decision](../ports/vampires-dawn/decisions/schauerwald-goes-over-mode-1.md).
+What it loses, against flattened, besides what any veil loses:
+
+* **The veil at 2 bits**: four colours a cell —three and the backdrop—,
+  in four palettes; it bands where it is thick, without the 4-bit veil's
+  soft gradient. On Schauerwald it is what is seen first.
+* **The ground at 4 bits**: fifteen colours a cell; Schauerwald's screen
+  shows about half the 15-bit colours it does flattened (map 8, 535 to
+  294 in the open), which under the fog is hard to see.
+* **The ground's room**: 128 units, so a map whose ground needs more
+  —Vampires Dawn's 179, 322— cannot take it.
+
+What it gains is the map's own layer above, drawn over the characters as
+RM2k draws it. The prototype, the captures taro judged and the grey's
+cause are in the task
+[`a-veil-over-mode-1-the-layer-above-in-bg2`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-veil-over-mode-1-the-layer-above-in-bg2.md).
 
 ## Why
 
