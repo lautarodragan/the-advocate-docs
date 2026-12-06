@@ -25,7 +25,8 @@ What is still different:
 * **The screen fades in 20 frames** along a brightness ramp; the theme in
   400 ms, which is easyrpg's `BgmFade(400)`. The 2015 RPG_RT takes about
   330 ms to reach black, measured with captures every 18 ms.
-* **The lettering and the background strip** are those of `ventana.py` and
+* **The lettering and the background strip** are those of the message
+  window —`rm2k-snes/screens/src/message_window.rs` in the-advocate— and
   the port's font, which apply to every window: compared against the
   original's capture at 320x240, a couple of glyphs differ —the "g"— and the
   light strip of the stretched background lands a few rows off.
