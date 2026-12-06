@@ -95,6 +95,16 @@ as text.
   portrait in from the left edge as it appears, over the panorama; the
   port plays the scene's text on a black screen, with no portrait. Draft:
   [`vampires-dawn-portraits-do-not-slide-in`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-portraits-do-not-slide-in.md).
+* **Shannar, and the garden of Asgars Schloss while it rains, run at half
+  speed or slower**: the original runs at full speed in both. In the
+  garden it is the rain's common event, which in most of its states makes
+  the map look at every event's page again every frame; in Shannar it is
+  its walking people, and the same common event on top.
+  Measured in [Where Shannar and Asgars Schloss spend their
+  frames](research/2026-12-06-where-shannar-and-asgars-schloss-spend-their-frames.md).
+  Drafts:
+  [`a-common-event-s-variable-write-refreshes-pages-no-one-looks-at`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-common-event-s-variable-write-refreshes-pages-no-one-looks-at.md)
+  and the others that page lists.
 
 ## Its own System again (2026-10-12)
 
