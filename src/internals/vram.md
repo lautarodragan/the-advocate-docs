@@ -438,6 +438,37 @@ In both, the panorama tiles that fall after BG1's come back with
 `load_above` —`pano_load`— just as BG1 does with `load_map`, so the screens
 can overwrite them. The details, in `LAYOUT_PANORAMA_MODE*` in `vram.rs`.
 
+## A map with shades has two of its own
+
+Since 2026-12-07, a map whose translucent decorations above the hero go
+in BG3 —its **shades**, `Decoration::shade` in Wally, blended over the
+map by the colour math: see `runtime/shade.s` in the-advocate and [Baked
+decorative events](../divergences/baked-decorative-events.md)—. It goes
+in mode 1: the ground at 4 bits in BG1, the layer above at 4 bits in BG2
+from `$5000` as in `panorama_m1_veil`, the window at 256 as everywhere,
+and the shades at 2 bits in BG3, right after the ground's tiles.
+
+```text
+shade                    sprites 256 | map $1000 | shade map $1800 | bg 352 at 4 bits | shade 128 at 2 bits | above 256 | window 256 | window_map | its tilemap $7800
+shade_sprite             sprites 384 | map $1800 | bg 352 at 4 bits | above 128 | shade map $5800 | window 256 | window_map | shade 128 at 2 bits | its tilemap $7800
+```
+
+`LAYOUT_SHADE` and `LAYOUT_SHADE_SPRITE` in `vram.rs`, with their
+`ShadePieces`; a map with shades gets the first of the two it fits
+—`shade_layout`—, and no other map gets either. BG3's base is `$4000`
+in the first, the shades tiles 384 to 511 right after the ground's, and
+`$6000` in the second, the shades tiles 640 to 767 between the window's
+tilemap and the layer above's: there the ground keeps its 352 units,
+since the screens over the map write BG1's bank up to `$4C00` in every
+layout, and the sprites' third 128 come out of the layer above. **BG3's tilemap is the window's**, 64x32 and at a multiple of
+2048 words as the ground's, since `build_column` and `build_row` build
+its strips with the ground's and `shade_push` finds a strip's slot in it
+by a mask; the cells come from each block, eight bytes more per block in
+WRAM behind its passability. The shades' tiles and BG3's tilemap fall
+outside BG1's bank, which the screens over the map overwrite; a battle,
+which overwrites `$4000` upwards, takes them, and `load_above` and
+`fill_window` put them back —`shade_load`, `shade_clear`—.
+
 ### A `ChangePBG` to another picture swaps it in the same tiles
 
 Since 2026-10-19, the pictures a map's own pages name with `ChangePBG`

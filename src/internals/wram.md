@@ -125,6 +125,7 @@ the whole half but `GRID_TOP`—:
 ```text
 GRID_HIGH   the grid past 32 KB, if it goes that far
             the block table and each block's passability
+            each block's BG3 cells, on a map with shades (shade.s)
             the event bytecode                  (map_code)
             the event page table                (map_pages)
             ...free...

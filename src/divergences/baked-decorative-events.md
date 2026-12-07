@@ -18,33 +18,37 @@ the order RM2k draws them in. What changes with respect to RM2k:
   the middle one —the page's `character_pattern` counts only for a fixed
   graphic or one that spins—; here frame 0 of the family is column 0 for
   all of them.
-* **A translucency that does not fit blended takes the map's own
-  colors.** Blending each frame of the event with what is behind it adds
-  extra colors to the background —the river in Weg, 100—; if that costs
-  the ground more than `GROUND_LOST_MAX` pixels of its own colors, each
-  pixel of the blend is drawn with the nearest color, in Lab, its palette
-  already has —any of the layer's at 8 bits—. That brings no color, but at
-  4 bits the palettes are packed again with each conversion, and a tile
-  that takes a color of its palette it did not use can make the packing
-  lose more of the ground: then each pixel takes the nearest of the colors
-  its own 8x8 tile already draws, which asks nothing new of any palette.
-  The shade is coarser than RM2k's —a few steps instead of a smooth
-  blend— but it has no checker. Only if neither fits do the translucent
-  ones switch to the dither pattern (`five_of_eight`) the sprites already
-  use, and if even then it does not fit, those events remain objects.
-* **A translucent one above the hero is under the characters.** RM2k
-  draws a shadow or a beam of light above the hero over him too; here it is
-  blended —or drawn with the map's colors, or dithered— into what each
-  layer draws on its cell, so the ground and the ChipSet's tiles above
-  come out shaded and a character walking through it does not. In a map
-  whose background goes at 4 bits —one with a panorama, in mode 1— the
-  plain blend is not tried: five palettes of fifteen do not take its
-  shades.
+* **A translucency that does not fit blended is dithered.** Blending each
+  frame of the event with what is behind it adds extra colors to the
+  background —the river in Weg, 100—; if that costs the ground more than
+  `GROUND_LOST_MAX` pixels of its own colors, the translucent ones switch
+  to the dither pattern (`five_of_eight`) the sprites already use, and if
+  even then it does not fit, those events remain objects. That is for the
+  ones below the hero or with him; the ones above him are shades, next.
+* **A translucent one above the hero is a shade, in BG3, under the
+  characters.** RM2k draws a shadow or a beam of light above the hero at
+  62 % —opacity 159 of 255— over everything, the hero included. Here the
+  map goes in mode 1 —the ground at 4 bits in BG1, the layer above in BG2—
+  and the shades alone at 2 bits in BG3, which the console's colour math
+  adds to the map and halves, as a veil with holes: 50 % over the ground,
+  the layer above and the backdrop, and nothing over the characters, the
+  hero or anyone (taro's, 2026-12-04 and 2026-12-07). What it costs: the
+  ground goes at 4 bits, five palettes of fifteen, and a map that does
+  not fit loses colours; the one colour math is the shades', so the
+  translucent pictures and the hero's feet in a bush are opaque there, as
+  under a veil. **A map that cannot have that layer does not draw them
+  at all** —not in one or two colours, not dithered, not as a black bar,
+  which is what painting them into the map gave, and taro found them
+  unplayable—: one with a panorama or a veil, which take BG3; one that
+  loops or swaps ChipSets, whose strips the runtime builds elsewhere; and
+  one whose ground, sprites or layer above fit no layout for shades. The
+  converter says so with `shades-left-out`. See `runtime/shade.s` in
+  the-advocate, and the layouts in [the VRAM split](../internals/vram.md#a-map-with-shades-has-two-of-its-own).
 * **A translucent one above the hero with commands keeps them.** A shadow
   that is also a door —two on Asgars Schloss, map 28 of Vampires Dawn—
-  has its looks painted like any other's and stays an event with no
-  graphics and no row, its page in the table, triggered as an invisible
-  one is. Only a translucent one, which as an object RM2k's translucency
+  has its looks drawn like any other shade's —or not drawn, on a map that
+  cannot have them— and stays an event with no graphics and no row, its
+  page in the table, triggered as an invisible one is. Only a translucent one, which as an object RM2k's translucency
   would be lost on anyway; not one on the hero's layer, whose row is what
   blocks; and none whose commands erase it, call another event or name it.
 * **Above the hero on a map whose layer above shares BG1, a mask.** A map
@@ -104,24 +108,30 @@ painted, and the table draws every event left; 19 translucent ones stay
 objects, drawn opaque, where 46 did: the ones that are not decorations.
 The shadows go dithered: the map's background is at 4 bits.
 
-On 2026-12-07, at the-advocate `2517c560`: the 179 the RAM leaves out had
-reached the painter without their translucency, and were painted opaque,
-black over the castle's walls. With it, and with the shades drawn with
-each tile's own colors, the 207 decorations fit whole, the two shadows
-that are doors among them, under the 121,401 pixels of the ground the
-map loses without them.
+On 2026-12-07, at the-advocate `2517c560`, the shadows were drawn with each
+tile's own colours, and taro found them unplayable. Since the shades went
+to BG3 the castle draws none: it swaps ChipSets, and its panorama, the
+valley, is BG3.
+
+The same day, at the-advocate `5a029b61`, of Vampires Dawn's 17 maps with
+shades 15 have them in BG3, blended; Asgars Schloss and Asdion (166),
+whose veil is BG3, draw none. Their grounds pay for the 4 bits: Shannar
+(15) had its 96 entries of CGRAM and gets 52 of 75, with 278 colours
+merged where it had 43; on all 15 the ground keeps 42 to 58 entries. The
+cartridge's tightest bank, bank 1, stays as it was; the shades' code takes
+306 bytes of bank 0 —the walk of the grid for BG3's strips— and 613 of a
+far bank, and their variables 405 bytes of far RAM.
 
 ## When it stops being enough
 
 A background with its palette full —Uruya, map 165, with 8— does not take a
-single color more without losing its own, and its decorative events remain
-objects. Uruya and Iranis (167) do not take even the shadows drawn with
-their tiles' own colors: on 2026-12-07 21 of 43 and 37 of 60 remain
-objects, drawn opaque over the hero.
+single color more without losing its own, and its decorative events below
+the hero remain objects.
 
 ## How to reproduce it
 
-`[graphics] decorative_events = true` in the project's `advocate.toml`,
+`[graphics] decorative_events = true` in the project's `advocate.toml` —or
+a list of maps—,
 which reaches Wally's map stage —`stage::map` in `wally`— as
 `"decorative": true` in the map's request.
 
