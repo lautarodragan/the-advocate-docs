@@ -15,12 +15,15 @@ to; the rest are ignored.
 An event whose page walks by a movement type —random, toward the hero,
 back and forth— walks on one of the map's route slots, the same ones a
 `MoveEvent` uses, and takes one only while a few stay free for those. On
-a map with more walkers than that, the rest stand at their cell.
+a map with more walkers than that, the ones out of sight give theirs to
+the ones in sight, and stand at their cell until they come back into it;
+past eight in sight at once, the rest stand.
 
-- **Loses**: those events' walking.
+- **Loses**: the walking of those out of sight, and of those in sight past
+  eight.
 - **Saves**: bank 0's RAM —a route slot per walker on the map— and a
   `MoveEvent` that finds no slot.
-- **Where**: `walk_may_take` and `WALK_RESERVE` in
+- **Where**: `walk_may_take`, `WALK_RESERVE` and `walk_rotate` in
   `runtime/walk_by_type.s`.
 - **More**: [What walking by a movement type does not model](../../divergences/what-walking-by-a-movement-type-does-not-model.md#when-it-stops-being-enough).
 
