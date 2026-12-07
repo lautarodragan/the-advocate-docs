@@ -257,7 +257,10 @@ the map hidden —[big pictures in mode
 1](../decisions/large-pictures-in-mode-1.md)—, and **takes the same
 place in every layout**: its 4bpp tiles from word 0 up to $3FFF —the
 1024 a tilemap entry can name—, over the sprites and the map tiles, and its
-tilemap at $4000. The window tilemap falls in that range in "window"
+tilemap at $4000: two screens, one under the other for a picture taller
+than the screen, or side by side, the second empty but for the edges a
+wave brings in —which is what lets the layer scroll sideways a whole
+screen, for a picture that slides—. The window tilemap falls in that range in "window"
 ($1C00) and in three of the panorama ones ($1800), so while the picture
 lasts it moves to $4800, which in none of them belongs to anything used
 meanwhile —in some they are map or panorama tiles, which are reloaded—;
