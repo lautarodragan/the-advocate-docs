@@ -59,14 +59,12 @@ as text.
 * **An event page that uses any variable past the 256th does nothing**:
   the game names more, and those pages are left out. Which scenes that
   touches was not looked at. Draft: [`variables-are-capped-at-256-slots`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/variables-are-capped-at-256-slots.md).
-* **Summoning and turning into a wolf or a bat do nothing**: their
-  parallel common events do not compile, nor do `Lebensstatus`, `Geschick`
-  and `Staerke`. Drafts:
-  [`vampires-dawn-summons-dont-compile`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-summons-dont-compile.md)
-  and [`vampires-dawn-transformations-dont-compile`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-transformations-dont-compile.md).
-  When the bat compiles, on the castle's maps (28, 56, 89, 90) it will fly
-  over every cell, as the game swaps the map's tileset for that, but what the
-  castle draws above the hero will stay above it and the rest below: the
+* **Summoning does nothing**: its parallel common events do not compile,
+  nor do `Geschick` and `Staerke`. Draft:
+  [`vampires-dawn-summons-dont-compile`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-summons-dont-compile.md).
+* **The bat, on the castle's maps (28, 56, 89, 90), flies over every
+  cell**, as the game swaps the map's tileset for that, but what the
+  castle draws above the hero stays above it and the rest below: the
   console takes only that tileset's passability. See
   [What `ChangeMapTileset` does not model](../../divergences/what-changemaptileset-does-not-model.md).
 * **Coloured words have fewer shades than RM2k's gradient, and a second
