@@ -104,6 +104,32 @@ over the captain missing or the pump's red light—.
   `rm2k-snes/wally/src/sprites/extras.rs`.
 - **More**: the task [`rain-drops-cost-a-cache-its-slots`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/rain-drops-cost-a-cache-its-slots.md).
 
+## A veil at 2 bits can be dithered
+
+A veil in BG3 —a fog over mode 1, or over a panorama of the map's own—
+keeps three colours a cell, some thirteen in all, so its gradients come
+out in flat bands with a hard edge. A project can ask for it **dithered**
+between the colours its palettes keep, `[graphics] veil_dither`:
+`"ordered"`, Bayer's 8x8 matrix, or `"diffused"`, Floyd and Steinberg's
+error diffusion; `"off"`, the default, sends each colour to the nearest
+one kept. Either way each pixel is drawn with one of the pair of palette
+colours its own falls between, inside its 8x8 cell and never across its
+edge, so the same cell dithers the same and the veil keeps to the cells
+the grouping chose —across the edges, Vampires Dawn's fog had 1452
+distinct cells where BG3 names 1024—. The veil still blends at half as
+any veil does: the grain is in its texture, not a checkerboard faking the
+translucency. Nothing changes at run time.
+
+- **Loses**: the bands, for a grain, and a few per cent more of the
+  veil's tiles, inside the region its layout already reserves; where two
+  neighbouring cells got different palettes the grain changes at their
+  edge.
+- **Where**: `dither_tile` in `snes/adeleine/src/dither.rs`, called by
+  `dithered_palettes` in `rm2k-snes/wally/src/background/panorama.rs`.
+- **More**: the task
+  [`vampires-dawn-the-fog-at-2-bits-dithered`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-the-fog-at-2-bits-dithered.md),
+  with the measurements and the captures of both ways.
+
 ## Seven palettes on a map with battle animations
 
 The battle animation's box needs a sprite palette to itself, so on maps

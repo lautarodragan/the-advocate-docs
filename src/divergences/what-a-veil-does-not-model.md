@@ -206,7 +206,10 @@ What it loses, against flattened, besides what any veil loses:
 
 * **The veil at 2 bits**: four colours a cell —three and the backdrop—,
   in four palettes; it bands where it is thick, without the 4-bit veil's
-  soft gradient. On Schauerwald it is what is seen first.
+  soft gradient. On Schauerwald it is what is seen first. A project can
+  trade the bands for a grain, `[graphics] veil_dither`: see [A veil at 2
+  bits can be dithered](../optimizations/lossy/colours.md#a-veil-at-2-bits-can-be-dithered),
+  which reaches the veil over a panorama of the map's own too.
 * **The ground at 4 bits**: fifteen colours a cell; Schauerwald's screen
   shows about half the 15-bit colours it does flattened (map 8, 535 to
   294 in the open), which under the fog is hard to see.
