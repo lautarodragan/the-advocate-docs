@@ -36,10 +36,21 @@ What differs from RM2k:
   takes one of the ROM's twelve route slots, which are also those of the
   pages' own routes and of `MoveEvent`. It only takes one while at least
   four others are free —the page that sends the most events walking at once
-  in ABL moves four—, so a map with more walkers than that has the rest
-  standing at their cell; and a walker never gives its slot to a forced
+  in ABL moves four—, so on a map with more walkers than eight the rest
+  stand at their cell; and a walker never gives its slot to a forced
   route that finds none, as an own route does not. See
   [Finished routes give up their slot](finished-routes-give-up-their-slot.md).
+* **On such a map, the ones in sight walk.** The eight go to the first
+  eight walkers in the map's order when it loads, wherever they are. Since
+  2026-12-07, while all eight are taken, the ROM looks at a few events a
+  frame, in turns, and a walker in sight —on screen or within two cells of
+  it— with no slot takes one: a slot whose route ended first, and if none,
+  that of a walker out of sight that stands between two steps. The one out
+  of sight stays where it was, facing where it faced, until it comes into
+  sight and takes a slot back. RM2k walks them all, so a walker met again
+  is found where it was left, not where its walk would have taken it. More
+  than eight in sight at once still leaves the rest standing. See
+  `walk_rotate` in `runtime/walk_by_type.s`, in the-advocate.
 
 ## Measured
 
@@ -54,11 +65,18 @@ flee.
 
 The maps that have more walkers than slots: Tasgarde Mainframe in ABL
 (285), which the cartridge does not carry, with 27 skeletons that run at
-the hero; and nine of Vampires Dawn, up to 56 on Limm (141).
+the hero; and nine of Vampires Dawn, up to 56 on Limm (141). Until
+2026-12-07 the ones that found no slot stood still in sight too: on
+Shannar Hinrichtung (57) the nine villagers that flee from Asgar once he
+is found out, behind eighteen vampires and four animals far from the
+square. The test game's flight (map 72, `tests/test_flight.py`) has three
+that flee in sight behind ten wanderers out of it.
 
 ## When it stops being enough
 
-On a map with more walkers than slots —Vampires Dawn's towns—, where the
-ones that find none stand still. And when a scene sends one of them walking
-with `MoveEvent` on a map whose slots are all taken: the route is lost, as
-always.
+When more than eight walkers are in sight at once: the window of the
+screen holds up to fourteen of them on some of Vampires Dawn's maps
+—Shannar, Limm, Shannar Hinrichtung—, and the ones past eight stand until
+another walks out of sight or its route ends. And when a scene sends one
+of them walking with `MoveEvent` on a map whose slots are all taken: the
+route is lost, as always.

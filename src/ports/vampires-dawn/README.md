@@ -11,6 +11,10 @@ as text.
   back are cut** —a column missing, or gone—: the console draws 34
   slivers of 8 pixels a line and each character takes four. On 58 maps, the worst 347, 429, 341, 350 and 228.
   Draft: [`vampires-dawn-characters-cut-on-crowded-lines`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-characters-cut-on-crowded-lines.md).
+* **At the execution in Shannar, once Asgar is found out, the villagers on
+  the scaffold above him are not drawn** until others run off the screen:
+  the map has more characters on screen at once than its sprite slots.
+  Draft: [`vampires-dawn-shannar-hinrichtung-s-villagers-wait-for-a-sprite-slot`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-shannar-hinrichtung-s-villagers-wait-for-a-sprite-slot.md).
 * **The Healing Powder and the Vampire Stone heal one member from the
   menu**: the original heals the whole party with them, and puts the bar
   over everyone. Draft:
