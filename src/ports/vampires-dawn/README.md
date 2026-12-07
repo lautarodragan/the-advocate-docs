@@ -7,9 +7,6 @@ current: whoever fixes one removes its line in the same change. The work
 behind each one is a draft or a task in the tasks repository, named here
 as text.
 
-* **On Shannar, the road in front of the house covers the hero**: from
-  (14, 10) to (17, 10) only his hair shows over the cobbles. Task:
-  [`vampires-dawn-shannar-s-road-is-drawn-over-the-hero`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-shannar-s-road-is-drawn-over-the-hero.md).
 * **Where nine or more characters stand on one line, the ones further
   back are cut** —a column missing, or gone—: the console draws 34
   slivers of 8 pixels a line and each character takes four. On 58 maps, the worst 347, 429, 341, 350 and 228.
