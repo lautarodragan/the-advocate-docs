@@ -99,6 +99,20 @@ as text.
   frames](research/2026-12-06-where-shannar-and-asgars-schloss-spend-their-frames.md),
   and the cuts since in each task's log. Draft:
   [`shannar-still-loses-a-frame-now-and-then-drawing-its-villagers`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/shannar-still-loses-a-frame-now-and-then-drawing-its-villagers.md).
+* **Some shadows, the windows' beams of light and the torches' glow are
+  drawn opaque, over the hero**: in the original they are half
+  transparent and the hero walks under them. The houses' shadows are
+  painted under him on most maps, but not on Uruya (165) and Iranis
+  (167), where some do not fit; the beams change with night and indoor
+  rain, and the torches animate. Drafts:
+  [`vampires-dawn-shades-stay-opaque-on-uruya-and-iranis`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-shades-stay-opaque-on-uruya-and-iranis.md),
+  [`vampires-dawn-window-lights-stay-opaque-over-the-hero`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-window-lights-stay-opaque-over-the-hero.md),
+  [`vampires-dawn-torches-glow-opaque-over-the-hero`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-torches-glow-opaque-over-the-hero.md).
+* **A few tiles under the houses' shadows are drawn wrong** —Melsan's
+  barrels flat grey, a piece of wall in Asran—: those maps fuse the tiles
+  that do not fit, and the painted shadows make more of them. The
+  question is in
+  [`vampires-dawn-lights-and-shadows-over-the-hero`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-lights-and-shadows-over-the-hero.md).
 
 ## Its own System again (2026-10-12)
 
