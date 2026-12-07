@@ -21,7 +21,7 @@ in one frame, as RPG_RT does with fewer than ten thousand commands.
 
 **The wait counts even when what comes with it is not done.** A
 `MovePicture` the console cannot do —a picture the map does not carry, a
-move longer than its byte, a big picture slid sideways— is accepted
+small picture's move longer than its byte— is accepted
 without being done, and since 2026-10-20 its wait still compiles, as in
 easyrpg's `CommandMovePicture`, which waits whatever happened to the
 picture. Until then the wait went with the move, and a loop counted as

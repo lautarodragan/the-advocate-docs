@@ -90,11 +90,6 @@ as text.
   whole**: in the original they are half transparent, as they are on map
   435 in the port. Draft:
   [`a-bush-on-a-map-with-more-than-four-character-palettes`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-bush-on-a-map-with-more-than-four-character-palettes.md).
-* **The characters' portraits never appear**: in the introductions
-  —Alaine and Asgar on map 17, and others— the original slides each
-  portrait in from the left edge as it appears, over the panorama; the
-  port plays the scene's text on a black screen, with no portrait. Draft:
-  [`vampires-dawn-portraits-do-not-slide-in`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-portraits-do-not-slide-in.md).
 * **Shannar still stutters now and then**, near its centre, standing or
   walking: a frame lost every so often, where the original runs at full
   speed. It is drawing its walking people. The garden of Asgars Schloss

@@ -112,9 +112,25 @@ and they do not do everything they do in RM2k:
   not apply to pictures either—: both are the map's palette, and the
   picture's is another one. The white on 213, 214 and 216, which starts
   right before the photo, is cut when it appears.
-* **It does not move sideways**: its place is where the conversion drew it.
-  `MovePicture` moves it up or down —the layer is taller than the screen if
-  the picture is— and changes its tone, transparency, saturation and waves.
+* **It moves by scrolling its layer**: `MovePicture` moves it up or down
+  —the layer is taller than the screen if the picture is— and, since
+  2026-12-07, sideways, and changes its tone, transparency, saturation and
+  waves. Its pixels are where the conversion drew them: where its
+  `ShowPicture` puts it, or, if the screen's sides cut it there, where a
+  move of its number leaves it whole —Vampires Dawn shows its portraits half
+  off the left edge at transparency 100 and slides them to the middle as
+  they appear—. So what the sides cut where it is drawn is not in the
+  cartridge: a picture cut where every move of its number leaves it, or
+  that hangs past the screen's top or bottom, that has a texture for the
+  zoom, or that keeps the map's small pictures up over it, does not slide —it fades and moves up or down where it was drawn—,
+  and one that slides further than a screen is off it. Until 2026-12-07 a
+  move to another x was left out whole, its fade with it, and the portraits
+  never appeared: see the task
+  [`vampires-dawn-portraits-do-not-slide-in`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-portraits-do-not-slide-in.md).
+* **A move longer than 255 frames steps every second frame**, up to 510:
+  the ramp's arithmetic is a byte's. One longer than that arrives at 510
+  frames, early, and the page still waits its whole time. Until 2026-12-07
+  a big picture's move past 255 frames was left out.
 * **Waves show the edges mirrored**, if the picture goes past the sides of
   the screen: RM2k shows what the picture has beyond them, and the console
   has no room for that. `GTest4` is 389 wide. If it does not go past them,
