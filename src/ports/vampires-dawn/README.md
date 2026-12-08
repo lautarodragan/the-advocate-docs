@@ -60,12 +60,10 @@ as text.
   others'. 128's surface has no clouds: the map and its panorama are seen
   without them, because there is no room for the clouds' layer. See [What
   a veil does not model](../../divergences/what-a-veil-does-not-model.md).
-* **An event page that uses any variable past the 256th does nothing**:
-  the game names more, and those pages are left out. Which scenes that
-  touches was not looked at. Draft: [`variables-are-capped-at-256-slots`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/variables-are-capped-at-256-slots.md).
-* **Summoning does nothing**: its parallel common events do not compile,
-  nor do `Geschick` and `Staerke`. Draft:
-  [`vampires-dawn-summons-dont-compile`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-summons-dont-compile.md).
+* **The summon's "Skeleton summoned" box carries a black band** under its
+  text, at the left, where the face of the box before it was; it is not
+  the same in every emulator. Draft:
+  [`vampires-dawn-a-black-band-in-a-message-after-an-erased-face`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-a-black-band-in-a-message-after-an-erased-face.md).
 * **The bat, on the castle's maps (28, 56, 89, 90), flies over every
   cell**, as the game swaps the map's tileset for that, but what the
   castle draws above the hero stays above it and the rest below: the
@@ -83,11 +81,6 @@ as text.
   people walk around on their own takes at most eight of them walking
   —Limm (141) has fifty-six, Thessa (164) thirty-six—, and the rest stay
   at their cell. See [What walking by a movement type does not model](../../divergences/what-walking-by-a-movement-type-does-not-model.md).
-* **Talking to the people the vampire can bite does nothing**: their
-  "Talk / Suck Blood / Convert / Leave" choice compiles, but its pages
-  are still left out, most for variables past the 256 the cartridge
-  keeps. Read in the data, not played. Task:
-  [`variables-are-capped-at-256-slots`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/variables-are-capped-at-256-slots.md).
 * **In the Giftwasser of maps 201, 236 and 240 the hero's feet are drawn
   whole**: in the original they are half transparent, as they are on map
   435 in the port. Draft:
