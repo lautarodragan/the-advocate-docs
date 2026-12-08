@@ -60,10 +60,6 @@ as text.
   others'. 128's surface has no clouds: the map and its panorama are seen
   without them, because there is no room for the clouds' layer. See [What
   a veil does not model](../../divergences/what-a-veil-does-not-model.md).
-* **The summon's "Skeleton summoned" box carries a black band** under its
-  text, at the left, where the face of the box before it was; it is not
-  the same in every emulator. Draft:
-  [`vampires-dawn-a-black-band-in-a-message-after-an-erased-face`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-a-black-band-in-a-message-after-an-erased-face.md).
 * **The bat, on the castle's maps (28, 56, 89, 90), flies over every
   cell**, as the game swaps the map's tileset for that, but what the
   castle draws above the hero stays above it and the rest below: the
