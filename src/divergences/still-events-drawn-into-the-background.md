@@ -131,10 +131,13 @@ panorama's. (Since then a patch of the map bakes its whole still crowd:
 on 9 maps, about 12 KB of its gaps and no whole bank. The Frozen World turns
 it on only on map 128, its market, since 2026-11-22: its sixteen stalls
 and crates put eleven characters on one line as objects, and the hero
-walking past them lost her head. Vampires Dawn turns it on only on map
-6, Klennar, since 2026-12-02, for its blood trail: see [Coming and going
-together: groups](#coming-and-going-together-groups). The other games do
-not turn `baked_events` on.
+walking past them lost her head. Vampires Dawn turned it on on map 6,
+Klennar, on 2026-12-02, for its blood trail —see [Coming and going
+together: groups](#coming-and-going-together-groups)—, and on every map
+on 2026-12-07, when the doors of a house came and went on Shannar: it does
+not reach those —they turn toward the hero, which keeps them objects—, but
+it takes many other crowded lines back under the PPU's limit. The other
+games do not turn `baked_events` on.
 
 ## Coming and going together: groups
 
