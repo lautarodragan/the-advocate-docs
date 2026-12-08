@@ -104,11 +104,17 @@ as text.
   that do not fit, and the painted shadows make more of them. The
   question is in
   [`vampires-dawn-lights-and-shadows-over-the-hero`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-lights-and-shadows-over-the-hero.md).
-* **The "Asgar's Castle" title on Eingang Schloss (map 56) shows with
-  pieces missing**: it is drawn as objects, a whole line of them, and the
-  hero and the doors under it put the line past what the console draws.
-  Task:
-  [`vampires-dawn-asgar-s-castle-title-picture-is-cut`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-asgar-s-castle-title-picture-is-cut.md).
+* **The place titles —"Asgar's Castle" and the others— show with the hero
+  and the characters in front of their letters**, and appear and go at
+  once in the middle of their fade: they are a band of BG2, which the
+  characters' objects go over. Draft:
+  [`the-characters-show-in-front-of-a-band`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-characters-show-in-front-of-a-band.md);
+  the fade is a question in
+  [`a-picture-too-wide-for-the-objects-shows-as-a-band-of-bg2`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-picture-too-wide-for-the-objects-shows-as-a-band-of-bg2.md).
+* **The titles of Tranak, Klennar, Shannar, the earth shrine and the ice
+  forest, and the ending's pictures, are not shown**: those maps have no
+  room for their tiles. Draft:
+  [`a-title-the-vram-cannot-hold-is-not-drawn`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-title-the-vram-cannot-hold-is-not-drawn.md).
 * **At the execution in Shannar some of the crowd is not drawn**: the
   scene has more characters on screen than the map's sprite slots, and
   the ones furthest from the hero wait for one —until 2026-12-08 those

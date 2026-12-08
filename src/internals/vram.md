@@ -711,6 +711,36 @@ A message that opens takes the windows off the screen —its line writes
 their tiles— and they are drawn again, text and all, when it closes. The
 runtime side is `runtime/show_window.s`.
 
+## A picture too wide for the objects is a band of BG2
+
+Since 2026-12-08 a small picture that takes more than 18 of a line's 34
+slivers goes, when it can, as **a band of BG2** —see [its
+decision](../decisions/a-picture-too-wide-for-the-objects-is-a-band-of-bg2.md)—,
+and it takes **no VRAM the objects did not**:
+
+- **The tiles** are the map's sprite bank's, at the end of it with the
+  other pictures', as for the objects: the converter cuts the picture on
+  the screen's 8-pixel grid into 8x8 cells there —the same pixels take
+  their tiles once— instead of 32x32 blocks. BG2 reaches them past its
+  base, which wraps at 32K words: with BG2 at `$6000`, as in the window
+  layouts, every sprite tile, from BG2's tile 512; at `$5000`, the first
+  256. A layout that leaves a band's tile out of reach stops the
+  conversion, which has not happened.
+- **The tilemap** is rows 20 and up of the message window's, past the
+  message's two planes, as ShowWindow's: a band inks twelve rows or
+  fewer. Its rows are the layer above's tilemap rows under it, read out
+  of VRAM with the camera at rest, with the picture's cells put over
+  them, a row at a time, each up in its vblank; HDMA points BG2 at them
+  on the band's lines, with a scroll of its own, `hdma_ofs_band`. While
+  the camera moves they are the cells alone.
+
+A message's window and the band use different rows of the same tilemap,
+so a box whose lines miss the band's leaves it up, and its HDMA tables
+cut the map's stretch around it; a box over its lines, or one whose
+palette the band borrowed, takes it off until it closes. A game with
+`ShowWindow` gets no band: both take the same rows. The runtime side is
+`runtime/band.s`.
+
 ## Battle doesn't use the layout
 
 A battle overwrites the whole VRAM and `back_from_battle` restores it:

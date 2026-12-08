@@ -86,6 +86,7 @@
     - [The windows' background is the project's, by System](decisions/the-windows-background-is-the-projects-by-system.md)
     - [`ChangeSystemGraphics` changes the message window](decisions/change-system-graphics-changes-the-message-window.md)
     - [Large pictures in mode 1](decisions/large-pictures-in-mode-1.md)
+    - [A picture too wide for the objects is a band of BG2](decisions/a-picture-too-wide-for-the-objects-is-a-band-of-bg2.md)
     - [The playing track wins, and the sound effects wait](decisions/the-playing-track-wins-and-the-sound-effects-wait.md)
     - [A port's own files replace the game's, by name](decisions/a-ports-own-files-replace-the-games-by-name.md)
     - [The manual patches are one folder per kind of asset](decisions/the-manual-patches-are-one-folder-per-kind-of-asset.md)
