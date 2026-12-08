@@ -46,8 +46,9 @@ even if `MessageOptions` asked for none, because without it the map took
 the face's colours across the screen —see [What faces do not
 model](../divergences/what-faces-do-not-model.md)—. The channel runs
 in indirect mode: its tables are in ROM, one per window position, and what
-one of the vblanks of the box's first lines fills is the 120 bytes of
-colours they point at, in far RAM —`runtime/message_face.s`; a table with
+the main loop fills between two of the box's first vblanks, while no
+window is up and the channel is off, is the 120 bytes of colours they
+point at, in far RAM —`runtime/message_face.s`; a table with
 the colours inline would have been 166, and A Blurred Line's release
 cartridge had 12 to spare before the pool grew—; the
 channel is one the map leaves free —the battle's shake uses it, with no
