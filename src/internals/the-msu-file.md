@@ -62,12 +62,12 @@ they go to WRAM and CGRAM. The ROM has something else in `backdrop_dir` and
 `backdrop_cgram`: the light fallback, which `scn_fill` and `scn_double`
 expand to 8bpp and double in size.
 
-The layout, since version 2 (2026-09-27):
+The layout, since version 3 (2026-12-07):
 
 ```text
-$000000  the header and the index, padded with zeros up to $10000
-$010000  the game's backdrops, by number: backdrop k takes $8200
-         bytes from $10000 + k × $8200 —its tiles, and $8000
+$000000  the header and the index, padded with zeros up to $20000
+$020000  the game's backdrops, by number: backdrop k takes $8200
+         bytes from $20000 + k × $8200 —its tiles, and $8000
          further on its colors; the rest is padding up to the
          512-byte sector—
 behind   the effects, from the end of the last backdrop place
@@ -77,7 +77,10 @@ behind   the effects, from the end of the last backdrop place
 `.msu` of any cartridge, because a backdrop's number comes from the game
 and not from the maps that are carried (see "The backdrops"). In version 1
 they went right behind the index, and the index grows with each
-cartridge's effects: a backdrop's place moved with any audio change. How
+cartridge's effects: a backdrop's place moved with any audio change. In
+version 2 (2026-09-27) the region started at $10000, room for some eight
+thousand entries in the index: Vampires Dawn went past it when its
+summons compiled, whose sound effects every audio package carries. How
 many backdrops there are and how much the `.msu` weighs is printed by the
 converter, in `converter.log` ("`.msu:` N backdrop(s) and M sound
 effect(s) in B B").
@@ -221,7 +224,8 @@ asked for, seeking again whenever another reader moved the stream: see
 [a teleport's sound effects go up when they are
 needed](../optimizations/lossless/audio.md#a-teleports-sound-effects-go-up-when-they-are-needed). `cartridge::msu` in `rm2k-snes-audio` writes it, and also emits
 what the ROM needs: `se_msu_pkg` and `se_msu_rows` —where each effect of
-each package is and how long it is— and `se_msu_pitch_pkg` and
+each package is and how long it is, six bytes a row; each table takes at
+most a 64 KB bank— and `se_msu_pitch_pkg` and
 `se_msu_pitch` —the pitch of each sound with each package's version, only
 for the sounds whose effect comes from there, and two packages with the
 same list share it—, and next to it a readable `effects.json`.
