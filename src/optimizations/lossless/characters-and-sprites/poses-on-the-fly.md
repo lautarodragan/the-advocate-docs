@@ -89,7 +89,10 @@ or not; the pose is uploaded through the same queue; and the slot nobody
 drew in two frames is taken by the next one. Still characters showing the
 same pose share theirs. If the cache fills up, the one asking **waits
 without being drawn** until someone leaves the screen: it doesn't hang, and
-the one waiting is the last one `build_oam` reaches. How, in
+since 2026-12-08 the one waiting is the furthest from the hero —until then
+it was the last one `build_oam` reached—: see
+[A full sprite cache makes the furthest wait](../../../divergences/a-full-sprite-cache-makes-the-furthest-wait.md).
+How, in
 `runtime/cache_slots.s`; what was measured and what was ruled out
 —the mirrors, the margin in cells—, in the task [`sprite-slot-cache`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/sprite-slot-cache.md)
 in the-advocate-work.

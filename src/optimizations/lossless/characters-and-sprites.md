@@ -70,8 +70,9 @@ poses, and the pose of the one that comes on screen is uploaded.
 
 On a map that does not fit even with turns, and only there, nobody owns a
 slot: whoever comes on screen asks for one, and a slot not drawn for two
-frames goes to the next. The exception: if the cache is full, the one
-asking waits without being drawn until someone leaves the screen.
+frames goes to the next. The exception: if the cache is full, the
+furthest from the hero wait without being drawn until a slot is theirs
+([A full sprite cache makes the furthest wait](../../divergences/a-full-sprite-cache-makes-the-furthest-wait.md)).
 
 - **Saves**: sprite VRAM on crowded scenes.
 - **Where**: `Mode::Cache` in `rm2k-snes/wally/src/map.rs`, `cache_table`

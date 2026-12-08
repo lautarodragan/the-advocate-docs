@@ -149,6 +149,19 @@ and what the ROM does is in `runtime/cache_slots.s`. Map 127 ends up
 with the hero, the spin slot and 29 in the cache, and the raindrops where
 the thirty-second block would go: 512 tiles, in "+sprite".
 
+When more come on screen than the cache has slots, **the furthest from the
+hero wait**, whole. Each `build_oam` pass notes the nearest one that
+waited and, when the slots are measured, how near each slot's nearest
+row is —a slot several rows draw marked as shared—; at the end of the pass
+`cache_claim` reserves the furthest slot that is at least `CACHE_MARGIN`
+cells further than that one, shared slots last, and in the next pass the
+row drawing it waits and the nearer one takes it. One slot a pass, so
+`build_oam_settled` runs passes until no claim is left, as it does for the
+queue. The slots are measured only after a pass where someone waited, and
+of those only after a handover, when the hero changes cell or every eighth
+tick: a crowd full on every frame does not pay for it on every frame. The
+rule and why: [A full sprite cache makes the furthest wait](../divergences/a-full-sprite-cache-makes-the-furthest-wait.md).
+
 ## The timer and the raindrops
 
 The timer's glyphs and the raindrops are a strip two tiles tall at the end
