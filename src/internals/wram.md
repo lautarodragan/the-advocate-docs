@@ -20,6 +20,8 @@ $7E0100  RAM      BSS        bank 0's RAM
 $7E2000  FARRAM   FARBSS     far RAM: every subsystem's state
                   SWITCHES   the switch table, at FARBSS's end
 $7E8000  GRIDLO   GRID       the map's grid, its first 32 KB
+$7EF800  BATTLETOP BATTLETOP the battle's own far RAM, over the top of
+                             the grid's first half
 $7F0000  LOADBUF  LOADBUF    LZ2_BUFFER, where a map's streams are
                              decompressed, and ANIM_DRAWINGS, the
                              ChipSet animation's drawings
@@ -176,7 +178,7 @@ used it up.
 ## What a battle borrows, and what comes back
 
 A battle borrows the upper halves: the troop's battlers go to the grid's
-half of `$7E` (`SCN_BATTLERS`, which is `GRID`), the clean background to
+half of `$7E` (`SCN_BATTLERS`, which is `GRID`) but its top 2 KB, the clean background to
 the whole of `LOADBUF` (`SCN_CLEAN`, which is `LZ2_BUFFER`) and the
 composed scene to the whole of `GRIDHI` (`SCN_SCENE`, which is
 `GRID_HIGH`), over the grid and everything behind it. Each is named after
@@ -192,6 +194,19 @@ themselves—; and `back_to_map` uploads the tiles through
 `LZ2_BUFFER` and decompresses the carried bytecode again. What is in
 `FARBSS` and the `BSS` is not touched by the battle unless it is the
 battle's own.
+
+**The battle's own far RAM** is not in `FARBSS` since 2026-12-07, when
+Vampires Dawn's variables did not fit in the pool with it: it is the
+`BATTLETOP` segment, in an area of the same name over the top 2 KB of
+`GRIDLO` —two areas of the `.cfg` over the same bytes, which `ld65`
+allows—, above the battlers, which the converter's `BATTLERS_CAP` keeps
+under it and `battle_scene.s` asserts. What may live there is what no
+code reads or writes outside `battle_run`: `battle_start` enters it with
+the map already black and leaves it before `back_from_battle`, which
+decompresses the grid over it. `battle_run` zeroes it first. What the
+map writes before a battle or reads after it —the troop, the result, the
+map's song, `SCN_ORIGIN`— stays in `FARBSS`; see `BATTLETOP` in
+`runtime/far_ram.s`.
 
 The same happens, smaller, with every screen that goes through
 `LZ2_BUFFER` —the menu, the shop, the save slots—: `back_to_map`
