@@ -57,6 +57,28 @@ line is what commercial games wrote to CGRAM in the horizontal blank; what
 the console can take was measured in section 2 of [The windows, made
 cheaper](../research/2026-10-11-the-windows-made-cheaper.md).
 
+## A band takes a background palette while it shows
+
+Since 2026-12-08, a small picture shown as [a band of
+BG2](../decisions/a-picture-too-wide-for-the-objects-is-a-band-of-bg2.md)
+takes **no sprite palette**: its fifteen colours go in a background
+palette, which the converter chooses per map —the first one past the
+map's colours, if the layer above's palettes leave it, or else palette
+0, the window's, but only in a game whose window leaves it all fifteen
+entries, `CGRAM_BASE` at 16, as Vampires Dawn's—. A game whose window
+does not leave palette 0 whole gets no band: its wide pictures stay
+objects. The colours are written in
+every vblank the band shows: the tint uploads the map's palettes from
+`cgram_shadow`, which does not have them, and the band is not tinted, as
+RM2k leaves pictures out of the screen's tone. A band in palette 0 goes
+when a message opens, which needs it; one in a free palette from 2 up can
+stay beside the box —palette 1 a face writes on the window's lines—.
+When it goes, palette 0
+gets the System's colours back, from entry 1 as `ChangeSystemGraphics`
+writes them; a box's ink, the window's last entry, is written again by
+the next box that types a colour. See `band_words` in rm2k-snes-convert's
+`pictures.rs` and `runtime/band.s`, in the-advocate.
+
 ## A box's colour takes the window's last entry
 
 Since 2026-10-20, in a game whose message boxes type a colour other than
