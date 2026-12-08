@@ -65,8 +65,9 @@ takes **no sprite palette**: its fifteen colours go in a background
 palette, which the converter chooses per map —the first one past the
 map's colours, if the layer above's palettes leave it, or else palette
 0, the window's, but only in a game whose window leaves it all fifteen
-entries, `CGRAM_BASE` at 16, as Vampires Dawn's—. A map that has
-neither for a band stops the conversion. The colours are written in
+entries, `CGRAM_BASE` at 16, as Vampires Dawn's—. A game whose window
+does not leave palette 0 whole gets no band: its wide pictures stay
+objects. The colours are written in
 every vblank the band shows: the tint uploads the map's palettes from
 `cgram_shadow`, which does not have them, and the band is not tinted, as
 RM2k leaves pictures out of the screen's tone. A band in palette 0 goes

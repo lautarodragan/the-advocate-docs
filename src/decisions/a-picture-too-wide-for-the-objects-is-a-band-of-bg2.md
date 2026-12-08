@@ -23,9 +23,13 @@ objects, as before:
 - its map's BG2 is **the layer above**: no panorama of its own, no veil,
   no painting;
 - it inks **twelve rows or fewer** of the screen's 8-pixel grid;
-- and its map has **a background palette for it**: one past the map's
-  colours that the layer above's leave, or else palette 0, the window's,
-  if the window leaves it all fifteen colours.
+- and its game's window leaves **palette 0 its fifteen colours** —Vampires
+  Dawn's, Zounds', Desert Nightmare's and Dooms 2's do; A Blurred Line's
+  and The Book of Three's do not—: the band takes a background palette
+  past the map's colours that the layer above's leave, or else palette 0.
+  Whether the map leaves one free is known only once its colours are,
+  after its pictures are cut, so without palette 0 to fall back on a band
+  could find none, and the picture would be lost instead of cut.
 
 ## Why
 
