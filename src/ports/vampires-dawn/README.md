@@ -115,6 +115,19 @@ as text.
   that do not fit, and the painted shadows make more of them. The
   question is in
   [`vampires-dawn-lights-and-shadows-over-the-hero`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-lights-and-shadows-over-the-hero.md).
+* **On Shannar the doors of a house come and go as the hero walks past**,
+  whole, one or both: more characters come on screen there than the map
+  has sprite slots for, and the ones drawn last wait for one. Task:
+  [`vampires-dawn-a-house-s-doors-come-and-go`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-a-house-s-doors-come-and-go.md).
+* **The "Asgar's Castle" title on Eingang Schloss (map 56) shows with
+  pieces missing**: it is drawn as objects, a whole line of them, and the
+  hero and the doors under it put the line past what the console draws.
+  Task:
+  [`vampires-dawn-asgar-s-castle-title-picture-is-cut`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-asgar-s-castle-title-picture-is-cut.md).
+* **At the execution in Shannar the fire, the body and some of the crowd
+  vanish while the Mayor talks**: the scene has more characters on screen
+  than the map's sprite slots, and the last ones wait for one. Task:
+  [`vampires-dawn-the-execution-s-crowd-vanishes-under-a-message`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-the-execution-s-crowd-vanishes-under-a-message.md).
 
 ## Its own System again (2026-10-12)
 
