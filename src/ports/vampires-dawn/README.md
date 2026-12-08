@@ -11,6 +11,10 @@ as text.
   back are cut** —a column missing, or gone—: the console draws 34
   slivers of 8 pixels a line and each character takes four. On 58 maps, the worst 347, 429, 341, 350 and 228.
   Draft: [`vampires-dawn-characters-cut-on-crowded-lines`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-characters-cut-on-crowded-lines.md).
+* **At the execution in Shannar, once Asgar is found out, the villagers on
+  the scaffold above him are not drawn** until others run off the screen:
+  the map has more characters on screen at once than its sprite slots.
+  Draft: [`vampires-dawn-shannar-hinrichtung-s-villagers-wait-for-a-sprite-slot`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-shannar-hinrichtung-s-villagers-wait-for-a-sprite-slot.md).
 * **The Healing Powder and the Vampire Stone heal one member from the
   menu**: the original heals the whole party with them, and puts the bar
   over everyone. Draft:
@@ -59,14 +63,12 @@ as text.
 * **An event page that uses any variable past the 256th does nothing**:
   the game names more, and those pages are left out. Which scenes that
   touches was not looked at. Draft: [`variables-are-capped-at-256-slots`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/variables-are-capped-at-256-slots.md).
-* **Summoning and turning into a wolf or a bat do nothing**: their
-  parallel common events do not compile, nor do `Lebensstatus`, `Geschick`
-  and `Staerke`. Drafts:
-  [`vampires-dawn-summons-dont-compile`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-summons-dont-compile.md)
-  and [`vampires-dawn-transformations-dont-compile`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-transformations-dont-compile.md).
-  When the bat compiles, on the castle's maps (28, 56, 89, 90) it will fly
-  over every cell, as the game swaps the map's tileset for that, but what the
-  castle draws above the hero will stay above it and the rest below: the
+* **Summoning does nothing**: its parallel common events do not compile,
+  nor do `Geschick` and `Staerke`. Draft:
+  [`vampires-dawn-summons-dont-compile`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-summons-dont-compile.md).
+* **The bat, on the castle's maps (28, 56, 89, 90), flies over every
+  cell**, as the game swaps the map's tileset for that, but what the
+  castle draws above the hero stays above it and the rest below: the
   console takes only that tileset's passability. See
   [What `ChangeMapTileset` does not model](../../divergences/what-changemaptileset-does-not-model.md).
 * **Coloured words have fewer shades than RM2k's gradient, and a second
