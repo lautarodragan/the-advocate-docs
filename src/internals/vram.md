@@ -207,7 +207,13 @@ Each object of a picture says its tile and its size in the map's
 `runtime/picture_far.s`, in the-advocate. A map whose pictures do not fit any
 layout is converted again without them; since 2026-10-19 the ones it shows
 **over a black screen** go to the big pictures' layer instead —see
-below—. Since 2026-10-20 a thin block —up to eight cells in no more than
+below—. Since 2026-12-08 a map whose background is fused anyway tries its
+pictures beside the same fusion before dropping them, and one with place
+titles —pictures that go as a band of BG2, see below— beside other
+pictures tries **its titles alone** before none: the title goes last
+(taro's, in the task
+[`a-title-the-vram-cannot-hold-is-not-drawn`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-title-the-vram-cannot-hold-is-not-drawn.md)). Dropping any picture but titles, round by round, is still
+[`a-map-s-small-pictures-go-in-all-or-none`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-map-s-small-pictures-go-in-all-or-none.md). Since 2026-10-20 a thin block —up to eight cells in no more than
 two of its rows, not two whole rows side by side— goes as 8x8 objects too:
 a 32x32 costs four of the line's 34 slivers on each of its lines, drawn or
 not. See `as_cells` in `pictures.rs` of rm2k-snes-convert.
@@ -724,8 +730,18 @@ and it takes **no VRAM the objects did not**:
   their tiles once— instead of 32x32 blocks. BG2 reaches them past its
   base, which wraps at 32K words: with BG2 at `$6000`, as in the window
   layouts, every sprite tile, from BG2's tile 512; at `$5000`, the first
-  256. A layout that leaves a band's tile out of reach stops the
-  conversion, which has not happened.
+  256. Wally does not take a fit whose band ends past that
+  —`bands_reached` in its `map.rs`—: Vampires Dawn's Tranak, map 126,
+  fits its title alone only at tile 192 of a "+above" layout, and stays
+  without it. A layout that still leaves a band's tile out of reach stops
+  the conversion.
+- **The palette** is a background one past every palette the map's cells
+  use —not past its colours counted, since its palettes repeat colours of
+  one another—, if the layer above's leave one; or else palette 0, the
+  window's, if the window leaves it all fifteen colours; never 0 or 1 on a
+  map with shades, whose 2-bit BG3 takes CGRAM's first 32 colours in mode
+  1. A map with none stops the conversion. See `band_palette` in
+  `pictures.rs` of rm2k-snes-convert.
 - **The tilemap** is rows 20 and up of the message window's, past the
   message's two planes, as ShowWindow's: a band inks twelve rows or
   fewer. Its rows are the layer above's tilemap rows under it, read out
@@ -740,6 +756,30 @@ cut the map's stretch around it; a box over its lines, or one whose
 palette the band borrowed, takes it off until it closes. A game with
 `ShowWindow` gets no band: both take the same rows. The runtime side is
 `runtime/band.s`.
+
+### A title the bank has no room for borrows the cache's slots
+
+Since 2026-12-08, on a map with a slot cache whose bank has no room for its
+titles even alone, **the titles borrow the cache's last slots while one
+shows**: as many as their tiles fill, sixteen to a slot, and never all of
+them. The converter cuts their tiles into those slots' 4x4s
+—`pictures::lend` in rm2k-snes-convert—, and the cartridge carries them
+apart from the bank, per slot a pose as `vram_drain`'s queue uploads one,
+in `picture_lent`; the band's entry says how many slots and which tiles.
+Which slots is the converter's to choose, since a row asks for any by
+its key: the lowest in the bank that BG2 reaches, put last in the cache's
+table. And only if the map has a background palette for the band (see
+above): otherwise the titles stay out. Shown, the cache counts that many
+fewer —`cache_lend` in `runtime/band.s`—, so the rows that held them ask
+again and the furthest from the hero wait; the tiles go up a few slots a
+frame through the queue, and the band shows once they are up. Erased, the
+cache has them back —`cache_unlend`—. A battle, the menu or a big picture
+reloads the bank, and `lend_reload` borrows and uploads again. Vampires
+Dawn's Klennar title goes so: on map 6 it borrows six of seventeen slots
+for the seconds it shows. What waits meanwhile:
+[A full sprite cache makes the furthest wait](../divergences/a-full-sprite-cache-makes-the-furthest-wait.md#while-a-title-borrows-its-slots).
+The task:
+[`a-title-the-vram-cannot-hold-is-not-drawn`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-title-the-vram-cannot-hold-is-not-drawn.md).
 
 ## Battle doesn't use the layout
 

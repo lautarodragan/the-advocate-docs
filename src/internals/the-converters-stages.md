@@ -156,8 +156,14 @@ the first that fits—:
 
 1. as it is;
 2. if it shows pictures: fewer still events animating
-   (`still-animation-dropped`), and if that is not enough, without the
-   pictures (`pictures-not-drawn`);
+   (`still-animation-dropped`); then, if the map without them fuses its
+   background anyway, the pictures beside the same fusion; then its place
+   titles alone, the pictures that go as bands of BG2, if it has others
+   too (`picture_title`; the others are a `pictures-not-drawn`); and if
+   that is not enough, without the pictures (`pictures-not-drawn`). A map
+   with a slot cache then lends its titles the cache's last slots while
+   one shows, in the converter after Wally (`pictures::lend`; see [the VRAM
+   split](vram.md#a-title-the-bank-has-no-room-for-borrows-the-caches-slots));
 3. the still events taking turns on a slot ([lossless](../optimizations/lossless/characters-and-sprites.md#distant-still-characters-take-turns-on-one-slot));
 4. a slot cache ([lossless](../optimizations/lossless/characters-and-sprites.md#the-sprite-slots-as-a-cache)),
    where events may wait for a slot (`events-wait-for-a-slot`);
