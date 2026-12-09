@@ -2,8 +2,11 @@
 
 ## What
 
-`data/` is the **resolved view** of the game —every field written out and
-enums as numbers— and the exact dump **isn't versioned**.
+`data/` is the **resolved view** of the game —every field written out,
+its default applied, and enums **by liblcf's names**, as the exact dump
+writes them: a page's `"trigger": "parallel"`, a command's
+`"code": "ShowPicture"`, `{"Other": n}` for a value liblcf does not name—
+and the exact dump **isn't versioned**.
 
 ## Why
 
@@ -12,8 +15,19 @@ ABL's `build/ditto-exacto/`, shaped like the binary. With that,
 `tools/rpgmaker/lcf.py` doesn't know any rule of the format, which was the
 goal.
 
-Losing the names in `data/` is accepted: they come back the day the
-pipeline is Rust and Ditto is a library.
+**The enums were numbers until 2026-12-09**, the number the binary
+stores: the reader of `data/` was Python then, with no tables, and losing
+the names was accepted until the pipeline was Rust and Ditto a library.
+That day came —the converter reads `data/` through Ditto's own types,
+whose `Deserialize` takes a name, `{"Other": n}` or a bare number—, and
+the numbers were left with a cost and no reason: a page read `4` and a
+command `11110`, and nobody could find a `ShowPicture` without liblcf's
+tables at hand. So the names came back, and `data/` reads and greps as the
+game does in the editor (taro's, that day; the task is
+[data-names-its-enums-again](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/data-names-its-enums-again.md)).
+What stays a number is what liblcf does not name either: a command's
+`parameters`. A port's manual patches, whole records in the same shape,
+name them too.
 
 Not versioning the exact dump is what makes **the game the only source of
 the binary**, which is what `ditto pack` already needed to have alongside
