@@ -394,8 +394,9 @@ else reads what it wrote.
   which sections are always there, three of an actor's defaults—.
 - **Writes**: the same document as JSON, in **two views from one run**: the
   *exact dump*, with the binary's own shape, which is the one it can write
-  back; and the *resolved view*, every field written and every enum a
-  number, which needs no schema to read. And the schema itself, as data.
+  back; and the *resolved view*, every field written, which needs no
+  schema to read. Both write an enum by liblcf's name. And the schema
+  itself, as data.
 - **Decides**: nothing: it copies somebody else's shape, which is why it
   is called that. Unpacking a game and packing it again gives the same
   bytes.
