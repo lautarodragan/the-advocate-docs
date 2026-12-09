@@ -18,11 +18,15 @@ almost pure black, and dithering punches holes in the flame.
 
 - **Loses**: nothing is seen through them; over an animated tile the
   blend is right for one frame; two over different backgrounds are two
-  graphics. The CharSets in the project's `[graphics] opaque` —the save
-  point— go opaque instead.
+  graphics; and, on a map where those take the palettes a character
+  needs, the ones that only stand there as a drawing share palettes and
+  lose colours first. The CharSets in the project's `[graphics] opaque`
+  —the save point— go opaque instead.
 - **Where**: `decorate_translucent` in `rm2k-snes/convert/src/game.rs`,
   which names the graphic; `rm2k-snes/wally/src/sheets.rs`, which draws it
-  with `translucent` from `rm2k-render`.
+  with `translucent` from `rm2k-render`; `drawable_npcs` in
+  `rm2k-snes/wally/src/sprites/split.rs`, which makes them yield their
+  palettes.
 - **More**: [Translucent events end up opaque](../../divergences/translucent-events-end-up-opaque.md),
   the divergence, with what was measured and when it stops being enough.
 

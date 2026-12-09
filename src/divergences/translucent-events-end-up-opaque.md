@@ -14,7 +14,18 @@ What is lost:
 * **If there is an animated tile behind it, the blend is right for one frame
   only.**
 * **Two events with the same CharSet over different backgrounds are two
-  graphics**, and therefore two palettes.
+  graphics**, and therefore two palettes. Where that would leave a
+  character drawn with someone else's palette, the ones that are only a
+  drawing standing still —a window's light, a torch's glow: one page, no
+  command, nothing that moves or names them— **share palettes among
+  themselves first**, and lose the colours: a colour off in a beam of light
+  shows less than a character in another one's colours, since the carpet
+  under the light is already not the carpet. taro's, on 2026-12-08, after
+  Vampires Dawn drew Asgar in a zombie's greens on Inneres Schloß, whose
+  ten window lights took four palettes —
+  [the task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-asgar-turns-green-beside-a-zombie.md)—.
+  The converter's log says each such join, with the colours and the
+  pixels it cost.
 
 ## Measured
 
