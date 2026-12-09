@@ -397,6 +397,9 @@ when a page shows   its names: a hundred switches or variables, their
 when a range shows  its block: every letter, at every phase, that showing
                     it composes, 104 bytes each, into the cache of them
                     —some 140— from its first slot
+when the state's    the map's record: its name, and the letters its row
+page shows          composes that the page's block lacks, into the cache
+                    from its first slot, and the page's block after them
 when a letter is    that letter at that phase, into the cache's ring, the
 composed and the    slots past what the blocks take —at least 32—, taken
 cache lacks it      in turn: a variable's value, and what a block that
@@ -416,7 +419,9 @@ reads the SD card: two to five seconds a step. So **the converter writes,
 after each page's names, each range's block** —the letters, at the phases
 the text layer will put them, that showing the range composes, the most
 composed first— and the page's names carry a table of where each block
-is: a range step is one seek, a page flip two. See `block` in
+is: a range step is one seek, a page flip two. The state's page has no
+names to load and three seeks: the map's place in `dbg_maps`, its record
+—its name, then its letters—, and the page's block. See `block` in
 `rm2k-snes-screens`' `debug_screen.rs`, `block_load` in the runtime, and
 [the task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-debug-screen-takes-half-a-second-per-step.md). The
 blocks are most of what the screen puts in the `.msu`: 1.6 MB in A Blurred
