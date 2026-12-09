@@ -73,13 +73,17 @@ show at all. The window's tables are cut around the band instead.
   cells over them. While the camera moves, or off the 8-pixel grid, they
   are the cells alone, and the layer above is lost on the band's lines
   until it rests.
-- **A message's box and the band share the screen** when the band has a
-  palette of its own —not 0, the window's, nor 1, which a face writes on
-  the window's lines— and its lines are all above or all below the
-  window's: the window's HDMA tables carry it. Otherwise **the message
-  wins**: while it is composed or up the band is off, and palette 0 the
-  window's again; it comes back when it closes. A choice and a big
-  picture always win.
+- **A message's box and the band share the screen** when the band's
+  lines are all above or all below the window's —the window's HDMA tables
+  carry it— and its palette is its own, or is 0, the window's, with
+  fifteen lines between the two: on those, HDMA channel 5 writes the
+  lower one's colours into palette 0, a colour a line, as a face's go
+  into palette 1 (since 2026-12-09: Vampires Dawn's Klennar fades its
+  title in under Valnar's first box, and with the box winning it showed
+  for the end of its fade out alone). Never in palette 1, which a face
+  writes on the window's lines. Otherwise **the message wins**: while it
+  is composed or up the band is off, and palette 0 the window's again; it
+  comes back when it closes. A choice and a big picture always win.
 - **Its rows are made one at a time** and go up one per vblank, since the
   line being typed holds the message's buffer: made again while it shows
   —the camera started or stopped— they change one by one over a few

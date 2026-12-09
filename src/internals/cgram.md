@@ -70,10 +70,16 @@ does not leave palette 0 whole gets no band: its wide pictures stay
 objects. The colours are written in
 every vblank the band shows: the tint uploads the map's palettes from
 `cgram_shadow`, which does not have them, and the band is not tinted, as
-RM2k leaves pictures out of the screen's tone. A band in palette 0 goes
-when a message opens, which needs it; one in a free palette from 2 up can
-stay beside the box —palette 1 a face writes on the window's lines—.
-When it goes, palette 0
+RM2k leaves pictures out of the screen's tone. A band in a free palette
+from 2 up can stay beside a message's box —palette 1 a face writes on the
+window's lines—. **A band in palette 0 shares it with the box by lines**
+when fifteen lines part the two: palette 0 holds the higher one's colours
+from the vblank, and on those fifteen lines HDMA channel 5 writes the
+lower one's, a colour a line —with the box's ink, which a colour typed
+put in the window's last entry—, and then the face's palette if the box
+has one, the face's own entries in the same table. A box closer to the
+band than that takes palette 0 back and the band goes. When it goes,
+palette 0
 gets the System's colours back, from entry 1 as `ChangeSystemGraphics`
 writes them; a box's ink, the window's last entry, is written again by
 the next box that types a colour. See `band_words` in rm2k-snes-convert's
