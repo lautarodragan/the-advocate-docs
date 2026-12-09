@@ -111,10 +111,21 @@ as text.
   [`the-characters-show-in-front-of-a-band`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-characters-show-in-front-of-a-band.md);
   the fade is a question in
   [`a-picture-too-wide-for-the-objects-shows-as-a-band-of-bg2`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-picture-too-wide-for-the-objects-shows-as-a-band-of-bg2.md).
-* **The titles of Tranak, Klennar, Shannar, the earth shrine and the ice
-  forest, and the ending's pictures, are not shown**: those maps have no
-  room for their tiles. Draft:
-  [`a-title-the-vram-cannot-hold-is-not-drawn`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-title-the-vram-cannot-hold-is-not-drawn.md).
+* **The titles of Tranak, Shannar and the ice forest are not shown**:
+  Tranak's tiles land where the layer above cannot reach them, and
+  Shannar and the ice forest have no background palette left for their
+  colours. Draft:
+  [`tranak-shannar-and-the-ice-forest-titles-are-still-not-shown`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/tranak-shannar-and-the-ice-forest-titles-are-still-not-shown.md).
+* **Under Klennar's title a strip of roof goes black**: where the title's
+  letters cross the layer above, the roof around them is not drawn while
+  the title shows. Draft:
+  [`a-band-s-inked-cell-hides-the-layer-above-under-it`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-band-s-inked-cell-hides-the-layer-above-under-it.md).
+* **While Klennar's title shows, the villagers furthest from the hero are
+  not drawn**: the title borrows their sprite slots for those seconds. See
+  [A full sprite cache makes the furthest wait](../../divergences/a-full-sprite-cache-makes-the-furthest-wait.md#while-a-title-borrows-its-slots).
+* **The ending's pictures are not shown**: the map has no room for their
+  tiles. Draft:
+  [`vampires-dawn-the-ending-s-pictures-are-not-drawn`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-the-ending-s-pictures-are-not-drawn.md).
 * **At the execution in Shannar some of the crowd is not drawn**: the
   scene has more characters on screen than the map's sprite slots, and
   the ones furthest from the hero wait for one —until 2026-12-08 those

@@ -71,6 +71,19 @@ that the doorkeeper by the hero is drawn, that nobody drawn is two cells
 further than someone waiting, and that the same ones stay drawn. In the
 ports, `tests/test_vampires_dawn_shannar_doors.py` walks Shannar's row 10.
 
+## While a title borrows its slots
+
+A place title the map's bank has no room for borrows the cache's last
+slots while it shows (see [the VRAM
+split](../internals/vram.md#a-title-the-bank-has-no-room-for-borrows-the-caches-slots)):
+for those seconds the cache has fewer slots, and **more of the furthest
+wait**, by the same rule. On Vampires Dawn's Klennar, map 6, the title
+takes six of seventeen slots on arrival: the villagers furthest from the
+hero are not drawn until it is erased. RM2k draws everyone and the title
+too; without this the title was not drawn at all (taro chose it, the (b)
+of
+[`a-title-the-vram-cannot-hold-is-not-drawn`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-title-the-vram-cannot-hold-is-not-drawn.md)).
+
 ## When it stops being enough
 
 A scene whose subject stands far from the hero on a crowded screen: there
