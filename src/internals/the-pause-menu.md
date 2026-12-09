@@ -173,6 +173,27 @@ The counts are for what a played game meets, a scene that brings people in.
 Each map as it is entered is counted without the ROM by the ports'
 `tests/objects_per_line.py`, which enters every map of every game.
 
+### The map the hero is on
+
+**The page's last row says which map the hero is on**, since 2026-12-09:
+`Map 0054: Outfitter`, its RM2k id —the number the events see, not the
+cartridge's index— and its name in the map tree. It is not a row the cursor
+reaches. taro asked for it —see [the
+task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-debug-screen-shows-the-map-s-name-and-id.md)—.
+
+**The names travel in the `.msu`** with the rest of the screen: a record
+per map of the cartridge, read when the page shows —see [the `.msu`
+file](the-msu-file.md#the-debug-screen)—. The ROM keeps only the label and
+the code; the id comes from the table of RM2k ids every cartridge already
+carries. So a ROM without the debug screen does not change.
+
+**What a name can show**: the debug font's letters, ASCII and Latin-1 —so
+Vampires Dawn's `ß` and umlauts are drawn as they are—; a letter it does
+not draw goes as its plain stand-in, as the switches' names do, and one
+with none as `?`. A name is cut at the last letter that fits before the
+window's frame: the row runs from the list's numbers to its right edge,
+and the converter cuts the name there, measured with the font.
+
 **A row of the list is the screen's whole row** for the text layer —the
 range's label beside it is the same record—, so a step that changes the
 list would compose the ranges again. The layer keeps a record's head when
