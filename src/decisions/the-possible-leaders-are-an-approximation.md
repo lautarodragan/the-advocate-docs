@@ -45,6 +45,19 @@ ABL's debug room does to pick a companion, presumes nothing—. Playing every pa
 leaves, to a fixed point, found Asgar too, but ignoring the story's order
 it made eight of ABL's actors leaders the game never puts first.
 
+**The common events count where they can run**, since 2026-12-10: a
+`CallEvent` to a common event is played in place, in the page that calls
+it and from the party that page left, and so are the calls inside it, at
+any depth; a loop of calls is walked once, cut where it closes. The
+parallel and autostart common events, which run on whatever map their
+switch is on in, are played as one more map's pages. One nothing runs
+adds no leader. Until then only the maps' pages counted, and an actor
+only a common event puts first walked undrawn
+([the task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/an-actor-who-joins-only-through-a-common-event-is-left-out.md)).
+Which maps call it does not narrow who gets a row: the leaders are one
+list for the whole cartridge, because the party outlives the map, and a
+leader one map's page puts first still leads on the next.
+
 Counting too many is not free either: a leader that stands as an event on
 a map takes a sprite palette of its own there, and the other events may
 lose theirs. That is why the empty start asks for a page that **ends**
