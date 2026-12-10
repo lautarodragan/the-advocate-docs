@@ -39,7 +39,7 @@ The ports:
 | [`el-dorado/`](el-dorado/README.md) | El Dorado | from the survey |
 | [`frozen-world/`](frozen-world/README.md) | The Frozen World | from the survey |
 | [`sunset-over-imdahl/`](sunset-over-imdahl/README.md) | Sunset Over Imdahl | from the survey |
-| [`the-way/`](the-way/README.md) | The Way, Episode 1 | brought in on 2026-12-10, at taro's request; it does not build yet |
+| [`the-way/`](the-way/README.md) | The Way, Episode 1 | brought in on 2026-12-10, at taro's request |
 | [`vampires-dawn/`](vampires-dawn/README.md) | Vampires Dawn | from the survey |
 | [`zounds/`](zounds/README.md) | Zounds | taro's own game, made in RPG Maker 2003: the first 2003 game, since 2026-10-15 |
 

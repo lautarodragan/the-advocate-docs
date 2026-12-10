@@ -15,18 +15,25 @@ Its license, as its installer carries it:
 
 ## Known issues
 
-What keeps the port from being played today. It is kept current: whoever
-fixes one removes its line in the same change.
+What playing the port shows today that the original does not. It is kept
+current: whoever fixes one removes its line in the same change. The work
+behind each one is a draft or a task in the tasks repository.
 
-* **It does not build.** Its start map, the black screen where the
-  difficulty is chosen, uses a chipset with no graphic, and two more maps
-  turn on a panorama with no name; RM2k draws nothing for either, and the
-  tools stop. Draft:
-  [`an-empty-chipset-or-panorama-name-stops-the-build`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/an-empty-chipset-or-panorama-name-stops-the-build.md).
-* **Its opening stops the build too**: its logos are shown at 1% zoom and
-  grow from a point, and a picture smaller than a pixel on the console is
-  taken as an error. Draft:
-  [`a-picture-zoomed-under-a-pixel-stops-the-build`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-picture-zoomed-under-a-pixel-stops-the-build.md).
+* **The opening's logos and the title are not seen**: the opening is a
+  white screen where "Crestfallen Studios", "Proudly Presents" and "Lun
+  Calsari Productions" grow out of a point. A little later the title "The
+  Way" is missing over the hill, and the hill's picture stays at half its
+  size. The console grows no picture. Draft:
+  [`the-way-pictures-that-grow-are-not-drawn`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-pictures-that-grow-are-not-drawn.md).
+* **Rhue is not drawn when the player first walks**, on the riverbank
+  after the intro: a few dark dots stand where he is. Draft:
+  [`the-way-the-hero-is-not-drawn-on-e1map1`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-the-hero-is-not-drawn-on-e1map1.md).
+* **The main menu opens unseen** on almost every map: it is five pictures,
+  and the maps have no room for them. Draft:
+  [`the-way-its-main-menu-is-not-drawn-on-52-maps`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-its-main-menu-is-not-drawn-on-52-maps.md).
+* **The biggest map leaves events out**: E1Map14 has 372 events and the
+  console holds 120, so 194 are not there, some of them walls. Draft:
+  [`the-way-map-47-leaves-194-events-out`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-map-47-leaves-194-events-out.md).
 
 ## The game
 
@@ -36,6 +43,8 @@ fixes one removes its line in the same change.
 converted once with EasyRPG's `xyz2png`, in its `patches/manual/`. Its
 biggest map, 47, is 170 by 142 cells with 372 events.
 
-What fits and what compiles, measured with the six maps the two drafts
-stop left out, is in the task's log: it is a floor until the game builds
-whole.
+The start map is the tree's, a black screen with no ChipSet graphic where
+the difficulty is chosen. The intro after it plays on parallel pages
+across ten maps, and the player first walks on E1Map1. The boot test plays
+through those maps before it looks for control (`PARALLEL_INTRO` in the
+ports' `tests/test_boot.py`).
