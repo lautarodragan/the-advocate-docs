@@ -675,7 +675,11 @@ goes up as always; the 36 cells' tilemap words say palette 1 while a face is
 up, rewritten when the side changes over the vblanks of the box's first
 lines —one side per vblank, next to the line's own upload, and the line
 starts earlier in the vblank when its vblank carries a side, so that both
-fit (`LINE_LATEST_FACE` in `runtime/messages.s`)—.
+fit (`LINE_LATEST_FACE` in `runtime/messages.s`)—. A box that takes a
+window kept up with another face blanks its lines with no face, clearing
+the old side's cells row by row with them, and then puts the new face's 36
+tiles straight from the ROM into the text area's and its side's cells in
+palette 1, in one vblank (`face_swap_begin` and `msg_face_put`).
 Its colours are in [the CGRAM split](cgram.md#a-messages-face-borrows-palette-1-on-the-windows-lines).
 Each face the game names is in ROM once, drawn by `faces.rs` in
 `rm2k-snes-screens`, and the runtime side is `runtime/message_face.s`. What
