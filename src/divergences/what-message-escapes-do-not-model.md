@@ -65,6 +65,15 @@ letters a frame; at speed `n`, one every `n / 2 + 1` frames —easyrpg's
 * **The window opens after four frames, without an animation**: the box's
   four lines are blanked first, a frame each, and RPG_RT's window opens
   over some eight frames with its contents already clear.
+* **A box the page opens on the frame the one before it closed keeps the
+  window up**, as RPG_RT's does —a choice picked and a number entered
+  close the same way—, and its four lines are blanked in it, a frame
+  each, where RPG_RT clears them at once. Something that ends the frame
+  between them, a wait, lets the window close, as there. **Not when the
+  box draws another face, another side, another place or another
+  background**: that one closes the window and opens it again, where
+  RPG_RT keeps it up and redraws or moves it at once. Draft:
+  [`a-box-with-another-face-closes-the-window-between`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-box-with-another-face-closes-the-window-between.md).
 * **A box is done on the frame its last line is typed**: RPG_RT waits two
   more frames after the last letter before the page takes its tail.
 * **A box drawn again with its window up is not typed**: a choice's cursor
