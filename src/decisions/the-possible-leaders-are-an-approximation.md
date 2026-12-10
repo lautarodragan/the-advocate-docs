@@ -41,9 +41,27 @@ Asgar walked undrawn from there on
 The presumed actors do not count for being presumed, since in which order
 they stood is not known; nor does one put in after the presumed are all
 gone —"take out whoever of these is there, then put this one in", which
-ABL's debug room does to pick a companion, presumes nothing—. Playing every page from every party some page
+ABL's debug room does to pick a companion, presumes nothing—; nor does a
+page that takes out more actors than a party holds, who never stood
+together: ABL's common event 35 takes each of Lerle's eighteen battle
+shapes out and puts her back after each, and cut to four presumed shapes
+it made her a leader, a row in every map that cost the cartridge its
+last free bank. Playing every page from every party some page
 leaves, to a fixed point, found Asgar too, but ignoring the story's order
 it made eight of ABL's actors leaders the game never puts first.
+
+**The common events count where they can run**, since 2026-12-10: a
+`CallEvent` to a common event is played in place, in the page that calls
+it and from the party that page left, and so are the calls inside it, at
+any depth; a loop of calls is walked once, cut where it closes. The
+parallel and autostart common events, which run on whatever map their
+switch is on in, are played as one more map's pages. One nothing runs
+adds no leader. Until then only the maps' pages counted, and an actor
+only a common event puts first walked undrawn
+([the task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/an-actor-who-joins-only-through-a-common-event-is-left-out.md)).
+Which maps call it does not narrow who gets a row: the leaders are one
+list for the whole cartridge, because the party outlives the map, and a
+leader one map's page puts first still leads on the next.
 
 Counting too many is not free either: a leader that stands as an event on
 a map takes a sprite palette of its own there, and the other events may
