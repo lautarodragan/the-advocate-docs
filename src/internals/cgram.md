@@ -72,17 +72,22 @@ every vblank the band shows: the tint uploads the map's palettes from
 `cgram_shadow`, which does not have them, and the band is not tinted, as
 RM2k leaves pictures out of the screen's tone. A band in a free palette
 from 2 up can stay beside a message's box —palette 1 a face writes on the
-window's lines—. **A band in palette 0 shares it with the box by lines**
-when fifteen lines part the two: palette 0 holds the higher one's colours
-from the vblank, and on those fifteen lines HDMA channel 5 writes the
-lower one's, a colour a line —with the box's ink, which a colour typed
-put in the window's last entry—, and then the face's palette if the box
-has one, the face's own entries in the same table. A box closer to the
-band than that takes palette 0 back and the band goes. When it goes,
-palette 0
-gets the System's colours back, from entry 1 as `ChangeSystemGraphics`
-writes them; a box's ink, the window's last entry, is written again by
-the next box that types a colour. See `band_words` in rm2k-snes-convert's
+window's lines—. **A band in palette 0 shares it with the box by lines**:
+HDMA channel 5 writes the band's colours into palette 0 on the fifteen
+lines above the band, a colour a line, and the window's back on the
+fifteen below it —with the box's ink, which a colour typed put in the
+window's last entry—, so palette 0 is the window's everywhere but on the
+band's lines; and the face's palette if the box has one, the face's own
+entries in the same table. Every one of those colours is the HDMA's,
+written on every frame at its lines: a colour written from the vblank is
+lost when the vblank runs out, which a tint fade's halves do. The channel
+runs while the band is up, with a box or not, so that a box that opens
+finds its colours already written. It needs fifteen lines above the band
+and below it, and fifteen between the band and the box: a box closer
+than that takes palette 0 back and the band goes. When it goes, palette
+0 gets the System's colours back, from entry 1 as `ChangeSystemGraphics`
+writes them, and the box's ink over them if a box is up; with no box,
+the ink is written again by the next box that types a colour. See `band_words` in rm2k-snes-convert's
 `pictures.rs` and `runtime/band.s`, in the-advocate.
 
 ## A box's colour takes the window's last entry
