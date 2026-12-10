@@ -69,11 +69,15 @@ letters a frame; at speed `n`, one every `n / 2 + 1` frames —easyrpg's
   window up**, as RPG_RT's does —a choice picked and a number entered
   close the same way—, and its four lines are blanked in it, a frame
   each, where RPG_RT clears them at once. Something that ends the frame
-  between them, a wait, lets the window close, as there. **Not when the
-  box draws another face, another side, another place or another
-  background**: that one closes the window and opens it again, where
-  RPG_RT keeps it up and redraws or moves it at once. Draft:
-  [`a-box-with-another-face-closes-the-window-between`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-box-with-another-face-closes-the-window-between.md).
+  between them, a wait, lets the window close, as there. **With another
+  face, the face on the other side, or none**, the window stays up too,
+  and the old face goes with its lines, a frame each, as the text does;
+  the new one comes up whole two or three frames after the four lines are
+  blank, and then the box is typed. RPG_RT draws the new face at once.
+  **Not when the box goes to another place or has another background**:
+  that one closes the window and opens it again, where RPG_RT keeps it up
+  and moves it at once. Draft:
+  [`a-box-elsewhere-closes-the-window-between`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-box-elsewhere-closes-the-window-between.md).
 * **A box is done on the frame its last line is typed**: RPG_RT waits two
   more frames after the last letter before the page takes its tail.
 * **A box drawn again with its window up is not typed**: a choice's cursor
