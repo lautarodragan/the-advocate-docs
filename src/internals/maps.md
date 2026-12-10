@@ -21,6 +21,13 @@ cells that are drawn the same could have different permissions if they came
 from different ChipSet tiles, so passability goes into the key blocks are
 deduplicated by, and those two separate on their own.
 
+The block's passability byte carries the four sides, one bit each, and
+**the counter**, RM2k's own `0x40` of the upper tile's passages, which the
+action key reaches across (`PASS_COUNTER`, `counter_cell` in
+`runtime/action_key.s`). It rides in a byte that already went to the
+cartridge, so it costs no ROM, and a `TileSubstitution`, which swaps
+blocks, carries the new tile's as RM2k does.
+
 Where the hero is inside the grid isn't an index either but a **pointer
 that moves with him**, one cell or one row per step. That way nothing ever
 has to multiply or build a 24-bit address from scratch, which is awkward

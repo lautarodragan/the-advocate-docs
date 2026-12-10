@@ -13,3 +13,11 @@ chipset's passability flags (`0x30` in the lower layer, `0x10` in the upper
 one mark what goes above the player). Events are interleaved according to
 their own layer: lower tiles → events in layers 0 and 1 → upper tiles →
 events in layer 2.
+
+**An upper tile can be a counter**, the editor's Counter button: `0x40` of
+its passages. It says nothing about crossing it; the action key, when
+nothing answers in front and the upper tile there is a counter, asks the
+cell beyond, up to three cells past the one in front, for action pages
+only —`Game_Player::CheckActionEvent` and `Game_Map::IsCounter` in
+easyrpg-player—. `IsCounter` reads the tile through the map's
+substitutions.
