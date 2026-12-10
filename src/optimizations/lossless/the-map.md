@@ -300,13 +300,13 @@ goes narrow, not only those that need it, so every map plays that path.
 RM2k asks, on every step, for the passability of the cell's lower and
 upper tiles and which of the two rules; the converter answers that for
 each cell, with both layers resolved as the hero meets them, and the
-block carries the answer as four bits, one per side. A step reads one
-byte.
+block carries the answer as four bits, one per side —and a fifth, the
+upper tile's counter, for the action key—. A step reads one byte.
 
 - **Saves**: CPU on every step and every passability question, and the
   ChipSet's passability tables in the cartridge.
 - **Where**: `blocks_of` in `rm2k-snes/wally/src/layers.rs`, with
-  `rm2k_rules::passability::cell`; `pass_of_ptr`, `can_leave` and
+  `blocks::passability` and `rm2k_rules::passability::cell`; `pass_of_ptr`, `can_leave` and
   `can_enter` in `runtime/hero.s`.
 - **More**: the header of `runtime/hero.s`.
 
