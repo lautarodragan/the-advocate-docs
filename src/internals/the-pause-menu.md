@@ -169,6 +169,22 @@ forced blank keeps the last frame's flags, so a load right after a frame
 that went over counts its black frames too; bsnes and snes9x clear them
 anyway.
 
+**Mesen2 evaluates one line more than bsnes and snes9x**: line 224, whose
+objects would be drawn on line 225, which is not shown. Until 2026-12-10
+every OAM of the runtime hid its unused objects at Y 224, so on Mesen2 both
+counts went up every frame of every map and screen with nothing crowded
+—taro, in Vampires Dawn, see [the
+task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-debug-screen-counts-range-over-on-itself.md)—.
+Now they hide where no emulator evaluates: an 8x8 object at Y 240 where the
+small size is 8x8 —the map, the pause menu, the shop's party—, and off the
+left edge, X -128, where it is 32 tall —the custom menus— or not known
+—the skills screen—; `oam_hide` in the runtime's `far_npcs.s` says why.
+Whether the console evaluates line 224 is not measured. And a screen that
+shows no objects, the debug screen itself or a battle, is counted all the
+same: the PPU evaluates the OAM whatever `TM` says, and they keep the one
+the pause menu or the map uploaded last, which goes over only if what it
+covered did.
+
 The counts are for what a played game meets, a scene that brings people in.
 Each map as it is entered is counted without the ROM by the ports'
 `tests/objects_per_line.py`, which enters every map of every game.
