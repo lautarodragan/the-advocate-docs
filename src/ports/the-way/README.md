@@ -1,0 +1,50 @@
+# The Way
+
+*The Way*, Episode 1, by Lun Calsari (Luke Wacholtz): an RPG Maker 2000
+freeware game, version 2.0, last updated in 2006. Brought into the ports on
+2026-12-10, at taro's request, as `the-way/` in the-advocate-ports, without
+MSU-1 tracks of its own. Task:
+[`the-way-ported`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-ported.md).
+
+Its license, as its installer carries it:
+
+> Redistributions of any form whatsoever must retain the following
+> information: All intellectual properties pertaining to the storyline,
+> characters, and locations of The Way are the property of Luke Wacholtz.
+> The Way is freeware and may be freely distributed.
+
+## Known issues
+
+What playing the port shows today that the original does not. It is kept
+current: whoever fixes one removes its line in the same change. The work
+behind each one is a draft or a task in the tasks repository.
+
+* **The opening's logos and the title are not seen**: the opening is a
+  white screen where "Crestfallen Studios", "Proudly Presents" and "Lun
+  Calsari Productions" grow out of a point. A little later the title "The
+  Way" is missing over the hill, and the hill's picture stays at half its
+  size. The console grows no picture. Draft:
+  [`the-way-pictures-that-grow-are-not-drawn`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-pictures-that-grow-are-not-drawn.md).
+* **Rhue is not drawn when the player first walks**, on the riverbank
+  after the intro: a few dark dots stand where he is. Draft:
+  [`the-way-the-hero-is-not-drawn-on-e1map1`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-the-hero-is-not-drawn-on-e1map1.md).
+* **The main menu opens unseen** on almost every map: it is five pictures,
+  and the maps have no room for them. Draft:
+  [`the-way-its-main-menu-is-not-drawn-on-52-maps`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-its-main-menu-is-not-drawn-on-52-maps.md).
+* **The biggest map leaves events out**: E1Map14 has 372 events and the
+  console holds 120, so 194 are not there, some of them walls. Draft:
+  [`the-way-map-47-leaves-194-events-out`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-map-47-leaves-194-events-out.md).
+
+## The game
+
+53 maps, in English, with 19 MIDI songs and its own System graphic,
+`WaySystem`. It ships a `Harmony.dll`. 68 of its images are in RM2k's
+`.xyz` format, which the tools do not read: the port carries them as PNG,
+converted once with EasyRPG's `xyz2png`, in its `patches/manual/`. Its
+biggest map, 47, is 170 by 142 cells with 372 events.
+
+The start map is the tree's, a black screen with no ChipSet graphic where
+the difficulty is chosen. The intro after it plays on parallel pages
+across ten maps, and the player first walks on E1Map1. The boot test plays
+through those maps before it looks for control (`PARALLEL_INTRO` in the
+ports' `tests/test_boot.py`).
