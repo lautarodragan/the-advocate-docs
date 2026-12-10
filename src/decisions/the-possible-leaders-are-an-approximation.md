@@ -41,7 +41,12 @@ Asgar walked undrawn from there on
 The presumed actors do not count for being presumed, since in which order
 they stood is not known; nor does one put in after the presumed are all
 gone —"take out whoever of these is there, then put this one in", which
-ABL's debug room does to pick a companion, presumes nothing—. Playing every page from every party some page
+ABL's debug room does to pick a companion, presumes nothing—; nor does a
+page that takes out more actors than a party holds, who never stood
+together: ABL's common event 35 takes each of Lerle's eighteen battle
+shapes out and puts her back after each, and cut to four presumed shapes
+it made her a leader, a row in every map that cost the cartridge its
+last free bank. Playing every page from every party some page
 leaves, to a fixed point, found Asgar too, but ignoring the story's order
 it made eight of ABL's actors leaders the game never puts first.
 
