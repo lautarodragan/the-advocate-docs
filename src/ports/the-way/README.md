@@ -25,9 +25,6 @@ behind each one is a draft or a task in the tasks repository.
   Way" is missing over the hill, and the hill's picture stays at half its
   size. The console grows no picture. Draft:
   [`the-way-pictures-that-grow-are-not-drawn`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-pictures-that-grow-are-not-drawn.md).
-* **Rhue is not drawn when the player first walks**, on the riverbank
-  after the intro: a few dark dots stand where he is. Draft:
-  [`the-way-the-hero-is-not-drawn-on-e1map1`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-the-hero-is-not-drawn-on-e1map1.md).
 * **The main menu opens unseen** on almost every map: it is five pictures,
   and the maps have no room for them. Draft:
   [`the-way-its-main-menu-is-not-drawn-on-52-maps`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-its-main-menu-is-not-drawn-on-52-maps.md).
