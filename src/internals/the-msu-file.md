@@ -35,8 +35,8 @@ doesn't finish seeking in time, the ROM uses its own.
 project's decision, not the converter's: see [the MSU-1 is required only
 when the ROM does not reach](../decisions/the-msu-1-is-required-only-when-the-rom-does-not-reach.md)
 and "What does not fit in the ROM" below. **And the other is the debug
-screen**, which is not the game: without the MSU-1 the pause menu does not
-offer it, and the rest is the same game. See "The debug screen" below.
+screen**, which is not the game: without the MSU-1 START does not open
+it, and the rest is the same game. See "The debug screen" below.
 
 ## The port, from the console's side
 
@@ -363,7 +363,7 @@ console.
 
 ## The debug screen
 
-The pause menu's debug screen —see [the pause
+The debug screen START opens —see [the pause
 menu](the-pause-menu.md#the-debug-screen)— is a tool for testing the port,
 and taro tests with the `.msu`; it is not needed to enjoy the game. So
 since 2026-11-16 **its bulk travels only in the `.msu`**: its font
@@ -379,15 +379,16 @@ packing sends those always, whether the game needs the MSU-1 or not —see
 `rm2k-snes-cartridge`—. In a game that does not need it, the region holds
 only those; in Vampires Dawn, those and what did not fit.
 
-**The pause menu asks each time it is drawn** —`dbg_available`, in
+**START asks each time it opens it** —`dbg_available`, in
 `runtime/debug_screen.s`—: whether there is an MSU-1, whether the `.msu`
 is this cartridge's and whether the region is this build's, the same three
-questions the boot of a game that needs it asks. If any fails, the Debug
-row is not there and End Game is the last. Two seeks each time: nothing
-without an MSU-1, and one or two frames each in Mednafen.
+questions the boot of a game that needs it asks. If any fails, START does
+nothing. Two seeks each time: nothing without an MSU-1, and one or two
+frames each in Mednafen. Until 2026-12-11, when the screen was the pause
+menu's last row, the menu asked each time it was drawn.
 
 **What the screen reads, and when**, into `LZ2_BUFFER`, which is free
-while it is open —the map reloads it when the pause menu closes—:
+while it is open —the map reloads it when the screen closes—:
 
 ```text
 when it opens       the windows' tilemap and bars, and their tiles and
@@ -434,15 +435,14 @@ time, and the windows go without their tiles. No emulator of the suite
 seeks slowly enough to run any of that.
 
 **How it is tested**: the debug screen's tests run with the `.msu` next to
-the ROM —`test_debug_screen_golden.py` in the ABL port and
+the ROM —`test_debug_screen.py` in the test game,
+`test_debug_screen_ranges.py` in the ABL port and
 `test_debug_screen_room.py` at the ports' root—, and the walk over every
 range compares each page's names and every letter the cache holds with the
 `.msu`'s bytes. `test_a_step_reads_its_letters_with_one_seek` counts the
 seeks a step makes on the log of the MSU-1's accesses the audited bsnes
-keeps. `test_without_the_msu_1_the_menu_does_not_offer_it` opens
-the pause menu without the MSU-1 and with a region from another build.
-The rest of the suite runs without the MSU-1, so its pause menu has no
-Debug row.
+keeps. `test_without_the_msu_1_start_does_not_open_it` presses START
+without the MSU-1 and with a region from another build.
 
 ## How it is tested
 
