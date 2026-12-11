@@ -866,6 +866,19 @@ person runs by hand:
 * `advocate build NAME --into DIR -- FLAGS`: one cartridge converted and
   assembled somewhere else, with more flags for the converter, without a
   stamp and without touching `build/advocate.json`.
+* `advocate build-id FILE`: which build a `.sfc`, a save or an emulator's
+  savestate comes from —see [A build says which it
+  is](decisions/a-build-says-which-it-is.md)—.
+* `advocate compare BEFORE.sfc AFTER.sfc`: whether two builds are the same
+  program, which is how a mechanical change is shown harmless. Byte for
+  byte, but for the build's id each ROM carries and the header's checksum,
+  which change with every commit; where the id is, each side's `.dbg`
+  says, the one `ld65` leaves beside the ROM; and the `.msu` beside each,
+  whole. What differs past them is told with its address, segment and
+  nearest label. A cartridge with the debug screen differs past them too
+  when the two ids are written with different letters, which its block
+  in the `.msu` carries: it compares built with the same `[rom]
+  fixed_build_id` on both sides.
 
 The steps of the road the converter alone takes —a whole map, the
 battle's tables, the compilation of every page, the screens, the full
