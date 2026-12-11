@@ -57,3 +57,5 @@ By date:
   — 2026-12-04
 - [A panorama seen only through a band of the map](2026-12-04-a-panorama-seen-only-through-a-band.md)
   — 2026-12-04
+- [Room for a menu of pictures](2026-12-11-room-for-a-menu-of-pictures.md)
+  — 2026-12-11
