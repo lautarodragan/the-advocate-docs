@@ -863,7 +863,7 @@ asserts it is what `items_pool` gives.
 
 ## The debug screen is 512 wide
 
-The pause menu's debug screen —see [the pause
+The debug screen START opens —see [the pause
 menu](the-pause-menu.md#the-debug-screen)— is the only one in mode 5,
 where a tilemap word is a cell 16 pixels wide, tiles N and N + 1 side by
 side:

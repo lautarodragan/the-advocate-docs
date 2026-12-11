@@ -19,23 +19,29 @@ knowing. In order:
 | RM2k's first three | Items, Skills, Equipment | the item screen, and the skills and equipment screens after choosing whom on the menu itself; grey with the party empty |
 | one per custom menu | the game's custom menus | a full-screen menu the game describes as data, while its condition holds —the console in A Blurred Line; see [the custom menu](../research/2026-10-04-the-custom-menu.md)— |
 | RM2k's last two | Save, End Game | the slot screen, grey while `ChangeSaveAccess` forbids it; the End Game screen |
-| the last one | Debug | the debug screen, only with `[debug] debug_screen` and the MSU-1 (below) |
 
-RM2k's five are commands 0 to 4, the custom menus 5 and on, and the debug
-screen the one after the last custom menu. The labels are drawn by
-`rm2k-snes-screens` into the menu's bank, two blocks each —the normal one
-and the grey one—, by command; the row they go on is the runtime's. Every
-option that opens a full screen —the custom menus, the skills screen, the
-debug screen— takes the whole VRAM, and the map comes back as from a big
+RM2k's five are commands 0 to 4, and the custom menus 5 and on. The labels
+are drawn by `rm2k-snes-screens` into the menu's bank, two blocks each
+—the normal one and the grey one—, by command; the row they go on is the
+runtime's. Every option that opens a full screen —the custom menus, the
+skills screen— takes the whole VRAM, and the map comes back as from a big
 picture when the menu closes: `CM_DIRTY`, and `big_back_far`.
+
+Until 2026-12-11 the debug screen, below, was one more row, the last; now
+START opens it from the map, and the menu of a cartridge with it is the
+same as one without.
 
 ## The debug screen
 
 RPG_RT's F9 —`Scene_Debug`, only in a test play—, which the console has no
 key for: the switches and the variables of the database, turned on and off
-and changed by hand. It is `runtime/debug_screen.s` and
-`rm2k-snes/screens/src/debug_screen.rs`, and it is what RPG_RT 2000 shows,
-measured under Wine:
+and changed by hand. **START opens it from the map**, since 2026-12-11,
+whatever the game does with the pause menu: see [The debug screen opens on
+START](../divergences/the-debug-screen-opens-on-start.md), which says when
+it waits and when it does not open. It is not part of the pause menu any
+more, and it lives on this page because it was. It is
+`runtime/debug_screen.s` and `rm2k-snes/screens/src/debug_screen.rs`, and
+it is what RPG_RT 2000 shows, measured under Wine:
 
 * the ranges on the left, ten rows of `S[0001-0010]`, and the list on the
   right, ten rows of `0001: Name` with `[ON]` or `[OFF]`, or a variable's
@@ -49,16 +55,15 @@ measured under Wine:
 
 **A change takes effect when the map comes back**, as in RPG_RT: a switch
 or a variable that changes asks for the pages' refresh, and the pure
-parallel common events run again when the menu closes. Where it differs
+parallel common events run again when the screen closes. Where it differs
 from RPG_RT is in [What the debug screen does not
 model](../divergences/what-the-debug-screen-does-not-model.md).
 
 **It is there only with the MSU-1**, since 2026-11-16: its font, its
 names and its windows travel only in the `.msu` —taro tests with it, and
 the screen is not needed to enjoy the game—, so without the MSU-1, or with
-another build's `.msu`, the pause menu does not offer it and End Game is
-its last row. What it reads from there and when, in [the `.msu`
-file](the-msu-file.md#the-debug-screen).
+another build's `.msu`, START does not open it. What it reads from there
+and when, in [the `.msu` file](the-msu-file.md#the-debug-screen).
 
 **It runs in the console's 512-wide mode**, mode 5, since 2026-10-20
 —taro's: at 256 wide a third of A Blurred Line's switch names were cut—.
@@ -99,13 +104,14 @@ In mode 5 a tilemap word is a cell 16 pixels wide, two tiles side by side:
 * **the main screen and the subscreen show both layers**, which is what
   mode 5 needs to show every pixel of the 512; no objects.
 
-When B leaves, mode 3 and no subscreen again, which is what the pause menu
-draws in. The VRAM, in [VRAM](vram.md#the-debug-screen-is-512-wide).
+When B leaves, mode 3 and no subscreen again, and the map comes back whole,
+as from a custom menu: `big_back_far`. The VRAM, in
+[VRAM](vram.md#the-debug-screen-is-512-wide).
 
 The converter measures the screen with that width: the ranges' window is
 as wide as its widest label, and a name is cut only if it does not fit in
 what is left —none of A Blurred Line's—. The names go in a block of their
-own in a far bank, by reference; the code is in `FAR3`. A cartridge that
+own in a far bank, by reference; the code is in `FAR4`. A cartridge that
 does not ask for the screen carries none of it: the code is inside an `.if
 DEBUG_SCREEN`, and the converter writes only `DEBUG_SCREEN = 0`.
 
@@ -135,8 +141,8 @@ switch goes on again, so turning a switch off and on changes nothing the
 game sees: what the game asks for meanwhile —a `TintScreen`, a timer that
 starts, a `WeatherEffects`— is kept, not shown, and a save made meanwhile
 saves the game's tint and timer, not the forced ones. A reset turns them
-all on again. The map takes a change when the pause menu closes, as it
-takes a switch's.
+all on again. The map takes a change when the screen closes, as it takes
+a switch's.
 
 **They cost nothing per frame**: the forced state is the game's own off
 state, so the main loop asks nothing; the three commands look at the
@@ -181,10 +187,11 @@ small size is 8x8 —the map, the pause menu, the shop's party—, and off the
 left edge, X -128, where it is 32 tall —the custom menus— or not known
 —the skills screen—; `oam_hide` in the runtime's `far_npcs.s` says why.
 Whether the console evaluates line 224 is not measured. And a screen that
-shows no objects, the debug screen itself or a battle, is counted all the
-same: the PPU evaluates the OAM whatever `TM` says, and they keep the one
-the pause menu or the map uploaded last, which goes over only if what it
-covered did.
+shows no objects is counted all the same: the PPU evaluates the OAM
+whatever `TM` says, and a battle keeps the one the map uploaded last, which
+goes over only if the map did. The debug screen does not: START hides the
+map's objects before opening it, as the pause menu does, so the counts on
+its page are the map's up to that frame.
 
 The counts are for what a played game meets, a scene that brings people in.
 Each map as it is entered is counted without the ROM by the ports'
@@ -238,8 +245,8 @@ the rest of the file:
   second.
 * **`enemy_hp`**: the battle writes the enemies' HP, which RM2k never shows;
   the converter's `--enemy-hp`.
-* **`debug_screen`**: the pause menu's last option opens the debug screen,
-  above, when the MSU-1 is there —its state's switches included—; the
+* **`debug_screen`**: START opens the debug screen from the map, above,
+  when the MSU-1 is there —its state's switches included—; the
   converter's `--debug-screen`. Off,
   the ROM is the same byte for byte as one built before the screen existed,
   and the `.msu` carries nothing of it.
