@@ -70,6 +70,16 @@ it: an emission, a `ca65` and an `ld65` each.
 * **The id is ASCII**, letters, digits and `+ - . _`, up to nine a half: the
   debug screen writes it with the console's glyphs, and its letters go in
   the state's page's block, so the page still reads with one seek.
+* **Two commits' ROMs are no longer equal byte for byte**: they differ in
+  the id and in the header's checksum, which adds it up. A mechanical
+  change is shown harmless with `advocate compare BEFORE.sfc AFTER.sfc`
+  instead, which compares everything else byte for byte, the `.msu`
+  too, and takes where the id is from each side's `.dbg` —taro's way, in
+  [two-commits-roms-differ-in-the-build-s-id](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/two-commits-roms-differ-in-the-build-s-id.md)—. Except with the debug
+  screen: the id's letters going in its block move what follows it in the
+  `.msu`, so such a cartridge compares built with the same `[rom]
+  fixed_build_id` on both sides
+  ([a-debug-screen-cartridge-moves-with-the-build-s-id](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-debug-screen-cartridge-moves-with-the-build-s-id.md)).
 * **The save's header grew by the id**, so the saves of before 2026-12-11
   do not load: saves are not a problem to break.
 * **Where it is**: `runtime/build_id.s` and `SRAM_BUILD` in
@@ -77,5 +87,6 @@ it: an emission, a `ca65` and an `ld65` each.
   `rm2k-snes/mapdata/src/build_id.rs`, whose numbers the runtime asserts
   its own against; who fills each half in
   `rm2k-snes/cartridge/src/build_id.rs`; the reader in
-  `rm2k-snes/advocate/src/build_id.rs`; and the game's half in each port's
+  `rm2k-snes/advocate/src/build_id.rs`; the comparison in
+  `rm2k-snes/advocate/src/compare.rs`; and the game's half in each port's
   `game.just`, in the-advocate-ports.
