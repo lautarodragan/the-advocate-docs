@@ -16,10 +16,13 @@ not do everything they do in RM2k:
   is the battle animation's box if it lands there: the hardware blends
   palettes 4 to 7 entirely. It is the `pic_blend` experiment, in
   `runtime/picture.s`, and it comes out with its commit.
-* **`MovePicture` does not enlarge**: it changes tone, transparency and
+* **`MovePicture` does not zoom**: it changes tone, transparency and
   place —since 2026-10-16; until then not the place—, each picture with its
   own ramp. One that asks for another zoom does not compile and is accepted
-  without being done. One that goes with the map stays where it is, as in
+  without being done; but a picture that grows is shown, since 2026-12-11,
+  at the size it is seen best at, and its moves keep it: see [Pictures that
+  grow are shown at one size](pictures-that-grow-are-shown-at-one-size.md).
+  One that goes with the map stays where it is, as in
   RM2k 2000; RM2k 2003 would move it. But for one that goes with the
   screen and that the console puts with the map, because on a map RM2k
   never scrolls it is placed by the same variables as one with the map
@@ -47,7 +50,7 @@ not do everything they do in RM2k:
   272 pixels of objects. Zounds' skill screen goes in only without its
   selector's fill, which its port leaves out —see its
   `patches/manual/README.md` in the-advocate-ports—.
-* **No rotation or waving, no enlarging, no saturation**, and nothing wider
+* **No rotation or waving, no saturation**, and nothing wider
   than 256 —nor taller than 128 if it is placed by a constant with the
   screen, which is then a big one; one placed by variables, or with the map,
   goes up to 256 tall since 2026-10-20—: those belong to the BG1 plane.

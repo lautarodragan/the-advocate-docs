@@ -19,17 +19,18 @@ What playing the port shows today that the original does not. It is kept
 current: whoever fixes one removes its line in the same change. The work
 behind each one is a draft or a task in the tasks repository.
 
-* **The opening's logos and the title are not seen**: the opening is a
-  white screen where "Crestfallen Studios", "Proudly Presents" and "Lun
-  Calsari Productions" grow out of a point. A little later the title "The
-  Way" is missing over the hill, and the hill's picture stays at half its
-  size. The console grows no picture. Draft:
-  [`the-way-pictures-that-grow-are-not-drawn`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-pictures-that-grow-are-not-drawn.md).
 * **The moving mist is missing**: on the intro's misty field and on five
   more maps, the original lays a translucent, enlarged mist over the map
   and slides it. The port shows only the mist painted into the
   background. Draft:
   [`the-way-the-mist-pictures-are-not-drawn`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-the-mist-pictures-are-not-drawn.md).
+* **The opening's logo and the title are over black**: "Crestfallen
+  Studios" comes up over a black screen where the original's is white,
+  and on the intro's hill, when "The Way" comes up, the hill and the sky
+  behind it go for a second and a half, and come back when it goes. Both
+  are large pictures, which the console draws over black, one at a time.
+  Draft:
+  [`the-way-the-logo-and-the-title-are-shown-over-black`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-the-logo-and-the-title-are-shown-over-black.md).
 * **The screens the main menu opens draw nothing**, on every map: the
   sword notches, the auras and the stats are full-screen pictures with
   panels and numbers over them, more than the console holds at once.
