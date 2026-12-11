@@ -228,10 +228,14 @@ pool only for the list's columns.
 ### Which build it is
 
 **Two rows above the map's say which build the ROM is**, since
-2026-12-11: `Build 8efe7300 5dabb80b`, the tools' commit and the game's,
-each with a `+` if its tree had uncommitted changes; and under it, only
-when a save was loaded and another build wrote it, `Save` and that build's
-id. Neither is a row the cursor reaches. What the id is, who fills it and
+2026-12-11: `Build 8efe 7300 / 5dab b80b`, the tools' commit and the
+game's, each with a `+` if its tree had uncommitted changes, and each that
+is a commit in two groups of four, so two builds are told apart at a
+glance (taro's). Between the halves goes a `/` and not the `·` the
+request gave as an example, which the screen's font does not carry: its
+letters are the console's ASCII and each game's names' Latin-1. And under
+it, only when a save was loaded and another build wrote it, `Save` and
+that build's id. Neither is a row the cursor reaches. What the id is, who fills it and
 where else the ROM keeps it, in [A build says which it
 is](../decisions/a-build-says-which-it-is.md).
 
