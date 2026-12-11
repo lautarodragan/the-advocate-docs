@@ -212,6 +212,7 @@
     - [A panorama seen only through a band of the map](research/2026-12-04-a-panorama-seen-only-through-a-band.md)
     - [What a map does when its planes do not fit](research/2026-12-04-what-a-map-does-when-its-planes-do-not-fit.md)
     - [Each package at its own quality, in the `.msu`](research/2026-12-06-each-package-at-its-own-quality-in-the-msu.md)
+    - [Room for a menu of pictures](research/2026-12-11-room-for-a-menu-of-pictures.md)
 
 - [Ports](ports/README.md)
     - [A Blurred Line](ports/abl/README.md)
