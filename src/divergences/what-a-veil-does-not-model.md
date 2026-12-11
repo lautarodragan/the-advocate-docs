@@ -172,7 +172,8 @@ background at 4 bits leaves the veil fewer tiles than it can be grouped
 into, of the 16 KB they share; one that puts too much on
 the wrong side of the hero flattened —Vampires Dawn's surface (128),
 27,047 pixels, where 1,024 are the limit—; a veil with holes, which the
-layer would have to repeat; a veil bigger than BG3's 512x256; a map whose
+layer would have to repeat; a veil of which the screen shows more than
+BG3's 512x256 —see below—; a map whose
 `ChangePBG`s name other pictures, or whose pictures are drawn into its
 panorama; and a panorama baked into the map, painted or black, which have
 no layer of their own. The converter's log says which and why
@@ -180,6 +181,56 @@ no layer of their own. The converter's log says which and why
 veil as `veil-left-out`. taro chose to build it, after the mock-ups, in the
 task
 [`a-veil-over-a-scrolling-panorama-in-mode-1`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-veil-over-a-scrolling-panorama-in-mode-1.md).
+
+### Enlarged past BG3's tilemap
+
+Since 2026-12-11 a veil goes up to the zoom any picture goes to —until
+then 200 %—, and **of one bigger than BG3's 512x256, only the part the
+screen ever shows is drawn**: the screen at every place its shows and
+moves put it, all together —`veil_window` in `pictures.rs` of
+rm2k-snes-convert, in the-advocate—. The layer starts at that part's
+corner. The Way's mist, `cloudsky` at 175 % on map 7, is 896x396 on the
+console and still in the middle of the screen: BG3 holds the 256x224 of it
+that is seen.
+
+**A part wider than the tilemap, of a picture that repeats across**, is
+drawn at the zoom nearest its own at which whole repeats of it are 512 of
+the console's pixels, or 256, or 128: then the tilemap's own wrap carries
+the slide on. The Way's intro (its map 29) slides `cloudsky`, two copies of
+a 320-pixel mist, at 250 % from (500, 141) to (0, 120) every sixteen
+seconds, and the screen shows 656 of its columns on the way; at 200 % a
+copy is 512, and the mist slides as far and as fast. Besides what any veil
+in BG3 loses:
+
+* **The mist is a fifth smaller than RM2k's** on The Way's intro, where it
+  goes at 200 % instead of 250 %. The build's `picture-as-veil` says it.
+* **What changes in its zoom is not done**: a veil is shown at one size, as
+  [any picture that grows](pictures-that-grow-are-shown-at-one-size.md).
+  The Way's maps 3 and 7 breathe their mist between two zooms every three
+  seconds (260-290 %, 175-210 %); the console shows it still at the
+  smallest.
+* **The zoom's scale is smooth**: the veil is scaled as a tile that
+  repeats, with LANCZOS, where RPG_RT repeats each pixel of the file —a
+  mist at 250 % is made of blocks two and a half pixels wide—. At 2 bits
+  the blocks would not be seen.
+
+**A veil in BG3 that RM2k shows under half is pulled toward what is
+under it**, since the same day: its colours go `2a·veil + (1 − 2a)·mean`
+for RM2k's opacity `a`, the mean of its panorama's, so that halved with the
+map it comes out as RM2k's blend on average —`pull_toward` in Wally's
+`layers.rs`—. What is lost is the contrast of what is under it, at half
+where RM2k keeps `1 − a`. On The Way's map 7, `cloudsky` at 30 % over its
+panorama, measured over one screen against RM2k's blend at 15 bits: 0.67
+levels of 31 off, where the veil at half as it is came 2.72 off —a mist
+twice as thick— and added without halving 1.35, clipping over the bright
+ground. A veil at half or over, and one in BG2, are drawn as they were.
+
+What still does not take it, on The Way: map 3, a forest whose mode 1 takes
+every layer —flattened, its trees put 3,453 pixels on the wrong side of the
+hero, where 1,024 are the limit—, and maps 36 to 38, whose mist is shown
+fixed to the map, which a veil is not, under two numbers that take turns
+fading. Their drafts, and the measures of each map, are in the task
+[`the-way-the-mist-pictures-are-not-drawn`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-the-mist-pictures-are-not-drawn.md).
 
 ### Over mode 1, by the project's choice
 

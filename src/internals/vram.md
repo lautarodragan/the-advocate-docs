@@ -400,7 +400,9 @@ and `runtime/veil.s` in the-advocate.
 the panorama in BG2 at 4 bits as in mode 3, around the window at 256; the
 map flattened at 4 bits in BG1; and the veil at 2 bits in BG3, with a
 tilemap of its own that holds it whole —a veil is 512 wide at most, and is
-not a ring—.
+not a ring—, or, of one bigger, the part the screen ever shows, since
+2026-12-11: see [Enlarged past BG3's
+tilemap](../divergences/what-a-veil-does-not-model.md#enlarged-past-bg3s-tilemap).
 
 **The map's tiles and the veil's share 16 KB with no fixed boundary**,
 since 2026-12-02: `$2000` to `$3FFF` in words, where BG1 and BG3 both

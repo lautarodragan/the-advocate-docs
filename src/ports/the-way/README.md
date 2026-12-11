@@ -19,11 +19,14 @@ What playing the port shows today that the original does not. It is kept
 current: whoever fixes one removes its line in the same change. The work
 behind each one is a draft or a task in the tasks repository.
 
-* **The moving mist is missing**: on the intro's misty field and on five
-  more maps, the original lays a translucent, enlarged mist over the map
-  and slides it. The port shows only the mist painted into the
-  background. Draft:
-  [`the-way-the-mist-pictures-are-not-drawn`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-the-mist-pictures-are-not-drawn.md).
+* **The mist is missing on ForestRun**: the original lays a translucent
+  mist over the dream forest, and the port shows the forest and its sky
+  without it. Draft:
+  [`the-way-the-mist-on-forestrun-has-no-layer`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-the-mist-on-forestrun-has-no-layer.md).
+* **The mist is missing on the bridge, E1Map6 to E1Map8**: the original
+  lays a pale, tinted mist over the whole map, and the port shows the
+  bridge without it. Draft:
+  [`the-way-the-mist-on-maps-36-to-38-is-fixed-to-the-map`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-the-mist-on-maps-36-to-38-is-fixed-to-the-map.md).
 * **The opening's logo and the title are over black**: "Crestfallen
   Studios" comes up over a black screen where the original's is white,
   and on the intro's hill, when "The Way" comes up, the hill and the sky
