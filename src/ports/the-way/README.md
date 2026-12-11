@@ -40,6 +40,13 @@ behind each one is a draft or a task in the tasks repository.
 * **The biggest map leaves events out**: E1Map14 has 372 events and the
   console holds 120, so 194 are not there, some of them walls. Draft:
   [`the-way-map-47-leaves-194-events-out`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-map-47-leaves-194-events-out.md).
+* **Bands across E1Map1 while walking**: rows 8 px tall of the river's
+  blue cross the grass, or rows of the map show shifted, where the camera
+  just uncovered them, and stay until it goes over them again. Seen on
+  Mesen2, likely on the console too, not on snes9x: the river's ripples
+  fill a vblank with their poses and the panorama's new row goes up after
+  it ends. Draft:
+  [`a-vblank-s-poses-can-push-a-panorama-strip-past-it`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-vblank-s-poses-can-push-a-panorama-strip-past-it.md).
 
 ## Its own files
 
