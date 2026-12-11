@@ -50,6 +50,7 @@ redirect table of `book.toml` (see [Contributing](../contributing/README.md)).
 - [RAM is placed by the linker](ram-is-placed-by-the-linker.md)
 - [A port's own files replace the game's, by name](a-ports-own-files-replace-the-games-by-name.md)
 - [The manual patches are one folder per kind of asset](the-manual-patches-are-one-folder-per-kind-of-asset.md)
+- [A build says which it is](a-build-says-which-it-is.md)
 
 ## Events and the interpreter
 

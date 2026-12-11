@@ -1,0 +1,81 @@
+# A build says which it is
+
+## What
+
+**Every ROM carries the build it is**: the commit of the tools it was
+built with and the commit of the game's project, eight characters each,
+each with a `+` when its tree had uncommitted changes in what goes into the
+ROM —`8efe7300+ 5dabb80b`—. It is in four places, one for each file a report
+travels with:
+
+* **the ROM**, after the magic `BUILD:`: the `.sfc`;
+* **the WRAM**, copied at boot, followed by the id of the build that wrote
+  the save that was loaded, if one was: every emulator's savestate;
+* **each save's header**, beside its length and its signature: the `.srm`;
+* **the debug screen**, on the state's page above the map's row —`Build`
+  and the id—, and under it `Save` and the save's, when another build wrote
+  it: what is on screen —see [the pause menu](../internals/the-pause-menu.md#which-build-it-is)—.
+
+`advocate build-id <file>` reads it back from a `.sfc`, a save or a
+savestate, compressed or not, so a report is matched to its commits without
+asking. **It is to read, not to refuse**: a save from another build still
+loads if its format is this one's.
+
+**Who fills each half**:
+
+* **the game's**, its project's `justfile`, from `git` in the game's
+  directory, through `advocate build --game-commit`. The tools never run
+  `git` in a game's directory: a game is not theirs to look at.
+* **the tools'**, `advocate` itself, from **its own checkout**, the one its
+  runtime comes from —the path is compiled into the binary—. It is the one
+  `git` the tools run. A release's archive has no `.git`, and carries its
+  commit in a `COMMIT` file beside its runtime.
+* With neither, `unknown`.
+* **A project can fix both**, `[rom] fixed_build_id`: the test game does,
+  so that its debug screen's goldens do not move on every commit of the
+  tools.
+
+Decided on 2026-12-11, in the task
+[`a-build-does-not-say-which-it-is`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-build-does-not-say-which-it-is.md).
+
+## Why
+
+taro's, that day: testing several builds of Vampires Dawn they were never
+sure which one the emulator had open, took screenshots again so as not to
+send wrong information, and thinks they sent some anyway. The commits were
+only in the README that the delivery leaves beside the build, which says
+nothing of the ROM an emulator has open, nor of the `.srm` or the savestate
+sent with a report.
+
+**The tools' half is `advocate`'s and not the game's `justfile`'s**
+because only `advocate` knows which checkout its runtime comes from, and a
+game's recipes must not name where the tools live. And it is the checkout
+and not the binary: the runtime, which is most of what changes from one
+build to the next, is read from the checkout at every build. The price is
+that a binary not installed again after a change to a crate builds with
+the old code and says the new commit.
+
+**Nothing in the id changes between two builds of the same commits** —no
+date, no machine—: the ROMs of the same commits are the same byte for byte,
+and the conversion's cache still answers. The id reaches the ROM through
+the emission, which is not cached, and goes into the cartridge's stamp, so
+a commit with nothing else changed rebuilds the cartridges once, to say
+it: an emission, a `ca65` and an `ld65` each.
+
+## How it applies
+
+* **The `+` covers what goes into the ROM**, not the whole tree: for the
+  tools, the runtime and the crates without the games' test harness; for a
+  game, its directory without its tests, its scripts and its prose.
+* **The id is ASCII**, letters, digits and `+ - . _`, up to nine a half: the
+  debug screen writes it with the console's glyphs, and its letters go in
+  the state's page's block, so the page still reads with one seek.
+* **The save's header grew by the id**, so the saves of before 2026-12-11
+  do not load: saves are not a problem to break.
+* **Where it is**: `runtime/build_id.s` and `SRAM_BUILD` in
+  `runtime/save_game.s` in the-advocate; the id and its layout in
+  `rm2k-snes/mapdata/src/build_id.rs`, whose numbers the runtime asserts
+  its own against; who fills each half in
+  `rm2k-snes/cartridge/src/build_id.rs`; the reader in
+  `rm2k-snes/advocate/src/build_id.rs`; and the game's half in each port's
+  `game.just`, in the-advocate-ports.
