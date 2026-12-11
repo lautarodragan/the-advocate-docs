@@ -2,16 +2,18 @@
 
 ## What
 
-The pause menu's debug screen —see [The pause menu and its
-options](../internals/the-pause-menu.md)— is RPG_RT 2000's F9 screen, and
-differs from it in:
+The debug screen —see [The pause menu and its
+options](../internals/the-pause-menu.md#the-debug-screen)— is RPG_RT
+2000's F9 screen, and differs from it in:
 
-* **How it is reached**: the pause menu's last option, Debug, and not F9,
-  which the console does not have. RPG_RT opens it from the map only in a
-  test play; here it is in any cartridge built with `[debug]
-  debug_screen`, **and only with the MSU-1**: its font and names travel in
-  the `.msu` —see [the `.msu` file](../internals/the-msu-file.md#the-debug-screen)—,
-  so without it the option is not there.
+* **How it is reached**: START on the map, and not F9, which the console
+  does not have —see [The debug screen opens on
+  START](the-debug-screen-opens-on-start.md); until 2026-12-11 it was the
+  pause menu's last option—. RPG_RT opens it only in a test play; here it
+  is in any cartridge built with `[debug] debug_screen`, **and only with
+  the MSU-1**: its font and names travel in the `.msu` —see [the `.msu`
+  file](../internals/the-msu-file.md#the-debug-screen)—, so without it
+  START does nothing.
 * **A variable is changed by steps**: left and right by one, L and R by ten.
   RPG_RT opens a number input over the list, a sign and seven digits.
 * **A variable is sixteen bits**, as everywhere in the port —see [Variables
