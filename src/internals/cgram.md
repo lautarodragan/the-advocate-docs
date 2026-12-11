@@ -80,7 +80,10 @@ lines above the band, a colour a line, and the window's back on the
 fifteen below it —with the box's ink, which a colour typed put in the
 window's last entry—, so palette 0 is the window's everywhere but on the
 band's lines; and the face's palette if the box has one, the face's own
-entries in the same table. Every one of those colours is the HDMA's,
+entries in the same table. While the band has the channel nothing else
+points it: the face's own table waits until the band gives it back, or
+a vblank that runs into the screen leaves the HDMA to read its address
+from the halves of two. Every one of those colours is the HDMA's,
 written on every frame at its lines: a colour written from the vblank is
 lost when the vblank runs out, which a tint fade's halves do. The channel
 runs while the band is up, with a box or not, so that a box that opens
