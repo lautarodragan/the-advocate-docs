@@ -33,6 +33,11 @@ behind each one is a draft or a task in the tasks repository.
 * **The main menu opens unseen** on almost every map: it is five pictures,
   and the maps have no room for them. Draft:
   [`the-way-its-main-menu-is-not-drawn-on-52-maps`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-its-main-menu-is-not-drawn-on-52-maps.md).
+* **The screens the main menu opens draw nothing**, on every map: the
+  sword notches, the auras and the stats are full-screen pictures with
+  panels and numbers over them, more than the console holds at once.
+  Draft:
+  [`the-way-its-menu-s-screens-are-not-drawn`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-its-menu-s-screens-are-not-drawn.md).
 * **The biggest map leaves events out**: E1Map14 has 372 events and the
   console holds 120, so 194 are not there, some of them walls. Draft:
   [`the-way-map-47-leaves-194-events-out`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-map-47-leaves-194-events-out.md).
