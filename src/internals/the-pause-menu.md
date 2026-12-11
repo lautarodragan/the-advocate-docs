@@ -225,6 +225,23 @@ it did not change and the rest starts further right —`tl_split`—, so
 within a page the ranges are never composed again, and a step asks the
 pool only for the list's columns.
 
+### Which build it is
+
+**Two rows above the map's say which build the ROM is**, since
+2026-12-11: `Build 8efe7300 5dabb80b`, the tools' commit and the game's,
+each with a `+` if its tree had uncommitted changes; and under it, only
+when a save was loaded and another build wrote it, `Save` and that build's
+id. Neither is a row the cursor reaches. What the id is, who fills it and
+where else the ROM keeps it, in [A build says which it
+is](../decisions/a-build-says-which-it-is.md).
+
+**The ROM's id is read with the rest of the page**: the emission, which
+is the one that knows it, adds its letters to the state's block in the
+`.msu` —`state_with_row` in `rm2k-snes/screens/src/debug_screen.rs`—, and
+the cache holds as many more, so the page still reads with three seeks. A
+save's id can be any, and its letters go through the cache's ring, a seek
+each, only when that row shows.
+
 ## The `[debug]` knobs
 
 The project file's `[debug]` table holds what a port turns on while it is
