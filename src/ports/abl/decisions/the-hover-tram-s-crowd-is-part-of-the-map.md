@@ -69,10 +69,12 @@ the whole trip.
 
 ## How it applies
 
-The map's fork and its ChipSet, 57, are `abl/patches/manual/maps/Map0013.*`
-and `abl/patches/manual/ChipSet/0057.json` in the ports, with the recipe's
-`cells` (`from_charset` composing over a background) described in its
-`patches/manual/README.md`. RPG_RT running the same patch under Wine shows
+The map and its ChipSet, 57, are edits of `abl/data/` in the ports
+—`maps/Map0013.*`, the record in `db/chipsets.json` and
+`ChipSet/BLchp1_13.png`—, described in its `data/README.md`. Until
+2026-12-12 they were a fork and a recipe in `abl/patches/manual/`, the
+image built on every build by `from_charset` composing over a
+background. RPG_RT running the same patch under Wine shows
 every stop of the scene as the original does, but for `Leave2`'s two
 pixels. The task:
 [`abl-the-hover-tram-s-crowd-is-cut`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/abl-the-hover-tram-s-crowd-is-cut.md).

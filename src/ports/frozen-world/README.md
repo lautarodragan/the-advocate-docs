@@ -43,27 +43,26 @@ nothing was drawn. The port redoes common event 15, `BringUpMenu`, as
 RM2k's own `ShowChoice` —"Equip Plates / Item Management / Party
 Stats"—, which is the message window and fits on every map; each option
 does what the original's did. It is less pretty than the window the
-original drew, and the same on every map, taro's choice. It lives in
-`frozen-world/patches/manual/commonevents/0015.json` of the-advocate-ports:
-see [A port's own common events, in the
-dump](../../internals/pipeline.md#a-ports-own-common-events-in-the-dump).
+original drew, and the same on every map, taro's choice. It is an edit
+of `frozen-world/data/db/commonevents.json` in the-advocate-ports, whose
+`data/README.md` says why: see [A port edits its game in
+`data/`](../../decisions/a-port-edits-its-game-in-data.md).
 The task:
 [`frozen-world-the-b-menu-is-blind-on-the-maps-without-room`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/frozen-world-the-b-menu-is-blind-on-the-maps-without-room.md);
 a window of our own for menus like this one, measured and left to do:
 [`show-window-a-window-command-of-our-own`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/show-window-a-window-command-of-our-own.md).
 
 Before that, the same day, the B menu's three pictures —`MenuEquipPlates`,
-`MenuItemManage`, `MenuPartyStats`— became the port's, in
-`frozen-world/patches/manual/Picture/` of the-advocate-ports: the
+`MenuItemManage`, `MenuPartyStats`— became the port's, today in
+`frozen-world/data/Picture/` of the-advocate-ports: the
 same window and the same text where the original has them, redrawn flat in
 the original's colours with the console's font, at the console's
 resolution, and shown unscaled (`[graphics] console_pictures`). The
 original's gradient and anti-aliased text came out of the scaling and the
 sprite palette blurred, and the lit row's text vanished into its bar. Why
-and how: [A port's own files replace the game's, by
-name](../../decisions/a-ports-own-files-replace-the-games-by-name.md), and
-`patches/manual/README.md` in the port. Since the menu became a choice
-nothing shows them; they stay in the patches.
+and how: [A port edits its game in `data/`](../../decisions/a-port-edits-its-game-in-data.md), and
+`data/README.md` in the port. Since the menu became a choice nothing
+shows them; they stay in `data/`.
 
 ## What it leaves out (2026-10-11)
 

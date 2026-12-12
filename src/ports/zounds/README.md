@@ -174,7 +174,7 @@ fix too:
 ## The debug map
 
 **"New Game" starts in a room of the port's own**, map 1000 of
-`zounds/patches/manual/maps/`, so the parts being tested are reached
+`zounds/data/maps/`, so the parts being tested are reached
 without replaying the way there: it costs one menu option and nothing
 else. "Continue" is untouched. Its eight doors are the gaps in the bottom
 wall, and each asks before jumping:
@@ -253,7 +253,7 @@ current: whoever fixes one removes its line in the same change.
   its numbers since 2026-10-16, and the skill screen on map 190 its panels,
   list, selector and face since 2026-10-20 —without the selector's
   half-transparent fill, which the port leaves out: see its
-  `patches/manual/README.md`—. Drafts:
+  `data/README.md`—. Drafts:
   [`zounds-pick-axe-and-notebook-fit-beside-no-map`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/zounds-pick-axe-and-notebook-fit-beside-no-map.md),
   [`zounds-menu-pictures-on-map-136-need-512-tiles`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/zounds-menu-pictures-on-map-136-need-512-tiles.md).
   The intro itself goes by: the credits on map 106 for five seconds,

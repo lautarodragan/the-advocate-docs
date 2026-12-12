@@ -6,9 +6,9 @@ crates that do each step and what each one leaves behind; from the dump
 on, it is all one process, `advocate build`, calling them as libraries:
 
 ```text
---game-dir (.lmu .ldb .lmt)       --advocate import, with Ditto-->  data/ (JSON)
-data/ + patches/manual/
-+ images, MIDI and WAV            --the converter, rm2k-snes-convert--> build/<rom>/
+--game-dir (.lmu .ldb .lmt         --advocate import, with Ditto-->  data/ (JSON
+  and the images)                                                    and the images)
+data/ + MIDI and WAV              --the converter, rm2k-snes-convert--> build/<rom>/
   (--game-dir, --rtp-dir)           (its stages compiled in: wally,   mapdata.inc, musicdata.inc,
                                      events, screens, images,
                                      battle, mapdata, patches, audio)
@@ -105,10 +105,9 @@ into the ROM. The fingerprint looks at contents, never at dates:
 - the whole `runtime/`, and the binaries that build: `ca65`, `ld65`, and
   the running `advocate` —the converter, its stages and the assembler are
   libraries compiled into it—, not whichever is first on the PATH;
-- the game's dump, `data/`, whole, and its hand-made patches —with each
-  name, for the files of `patches/manual/`'s RM2k folders, below—, its project
-  file and the files that file names —custom menus, its own font, its
-  ExFont's sheet—;
+- the game's dump, `data/`, whole —each file with its name, since the
+  images are looked up by it, below—, its project file and the files that
+  file names —custom menus, its own font, its ExFont's sheet—;
 - **the original game's resources**: every file below `--game-dir` with an
   extension the stages read —`.png`, `.bmp`, `.xyz`, `.mid`, `.wav`—, with
   its name. Not the `.lmu`, `.ldb` and `.lmt`, which reach the ROM through
@@ -240,53 +239,54 @@ game: a lookup that finds nothing in the game falls back to the RTP without
 a word.
 
 `advocate import` unpacks it into the same `zip/`, but not through
-`Environment::unpack`, which also puts the port's own files in front of
-the game's (see below): what is imported is the game as its author left
-it. A game's tests take the directory a build read it from, the
-`machine` of `build/advocate.json`, the same copy. Until 2026-11-25 both
-asked `rm2k-snes-project --unpacked game_dir`, and until 2026-11-27 a
-game's `dump` recipe read the `.zip` itself, with a script of the
-ports.
+`Environment::unpack`, which also puts the dump's images in place of the
+game's (see below): what is imported is the game as its author left it.
+A game's tests take the directory a build read it from, the `machine` of
+`build/advocate.json`, the same copy. Until 2026-11-25 both asked
+`rm2k-snes-project --unpacked game_dir`, and until 2026-11-27 a game's
+`dump` recipe read the `.zip` itself, with a script of the ports.
 
 A `.zip` is what keeps the original game untouched: what the port changes
-goes in its patches, not in the game.
+it edits in its dump, not in the game —see [A port edits its game in
+`data/`](../decisions/a-port-edits-its-game-in-data.md)—.
 
-## A port's own files, in front of the game's
+## The game's images, from the dump
 
-The RM2k folders of `patches/manual/`, in the game's project
-—`Picture/`, `ChipSet/`…—, hold files that replace the game's with the
-same folder and name without extension, without regard to case —see [A
-port's own files replace the game's, by
-name](../decisions/a-ports-own-files-replace-the-games-by-name.md)—. What
-else lives in `manual/` —the maps, the `NNNN.json` records, the common
-events— is not a file of the game, and is skipped here: see [The manual
-patches are one folder per kind of
-asset](../decisions/the-manual-patches-are-one-folder-per-kind-of-asset.md).
-`Environment::unpack` does it too, right after the `.zip`: it builds the
-game with ours on top in `own-files/` in the project's cache —links to the
-game's files, ours copied—, named by the game's identity and by our files'
-names and contents, and from there on `--game-dir` is that directory, also
-for the tools it runs. A copy is never half of two versions: it is written
-aside and renamed, like the `.zip`'s.
+`advocate import` copies the game's image folders —RM2k's, `ChipSet/`,
+`Picture/`, `System/`…, as the game spells them— into the dump beside
+`maps/` and `db/`, and a port edits them there. The lookups that open an
+image are several, in several processes, and all of them look in
+`--game-dir`; so `Environment::unpack` does, right after the `.zip`, what
+it does with it: it builds the game with the dump's images in place of
+its own, in `game/` in the project's cache —links to the game's other
+files, its music and sounds, and the dump's images copied—, named by the
+game's identity and by the images' names and contents, and from there on
+`--game-dir` is that directory, also for the tools it runs. A copy is
+never half of two versions: it is written aside and renamed, like the
+`.zip`'s. A dump without images, from before 2026-12-12, is refused when
+the game has some: it would build a cartridge with none.
 
-The directory carries `.rm2k-own-files.json`, what it replaced: a tool that
-receives one already built keeps it, and the converter prints it in
-`converter.log`. `build/advocate.json` names the same directory as the
-one the game is read from, so a game's tests see the port's files too.
+The directory carries `.rm2k-game.json`: a tool that receives one already
+built keeps it. `build/advocate.json` names the same directory as the one
+the game is read from, so a game's tests see the dump's images too. See
+`images.rs` in `rm2k-project`.
 
-## A port's own common events, in the dump
+## A port's edits, in the dump
 
-`patches/manual/commonevents/NNNN.json` is a common event of the game,
-redone: the whole record as Ditto dumps it, with its id inside, and it
-replaces the game's of that number —a number the game lacks is refused,
-since nothing would call it—. The common events are not a file of the
-game but a section of the dump, and five stages read them on their own
-—the converter, the event compiler, Wally, the screens and the music—,
-so the converter does what `Environment::unpack` does with the files: it
-asks Ditto for a dump that is the game's with that section replaced
-(`Dump::with_section`, every other file a link to the game's), in
-`build/patches-manual/dump-<hash>/` of the project, named by the game's
-common events and ours, written aside and renamed; and from there on
-`--data` is that dump for every stage it calls. See
-`fork::with_common_events` in rm2k-snes-convert. Frozen World's B menu
-was the first, on 2026-10-19.
+A port's maps, common events and ChipSets are the dump's own, edited:
+every stage reads them where it reads the game's, and nothing is put over
+the dump. The one thing the converter still writes over it is the debug
+map's `start`, when the cartridge boots on that map: it asks Ditto for a
+dump that is the game's with the tree's start position replaced
+(`Dump::with_changes`, every other file a link to the game's), in
+`build/start/dump-<hash>/` of the project, written aside and renamed; and
+from there on `--data` is that dump for every stage it calls. See
+`start.rs` in rm2k-snes-convert.
+
+Until 2026-12-12 a port's edits were **manual patches**: whole files in
+`patches/manual/` that went over the dump —a map, a common event, in a
+dump of their own like the start's; a file that replaced the game's by
+name, in a game of its own in `own-files/` of the cache; a ChipSet added
+as a record and a recipe its image was built from, into the project's
+`build/patches-manual/`—. The task that folded them into the dump is
+[`the-ports-edit-data-instead-of-patching-it`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-ports-edit-data-instead-of-patching-it.md).
