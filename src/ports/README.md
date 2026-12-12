@@ -10,7 +10,15 @@ game, and each one is a whole project**:
   project by looking for this file upwards from where they run, the way
   cargo finds its `Cargo.toml`, so everything is run from the game's
   directory.
-- **`justfile`**: where the original game is, `GAME_DIR`, and the recipes
+- **`<game>.zip`**: the original game, as it came, never edited —see [A
+  port edits its game in `data/`](../decisions/a-port-edits-its-game-in-data.md)—.
+  The RTP the games use, Don Miguel's, is `rtp.zip` at the root of the
+  repository. Neither is ours to redistribute, and they are in it because
+  the repository is private: a clone builds every game with nothing from
+  outside but the SoundFont. Zounds is the exception, read from a clone of
+  its own repository: its README says why.
+- **`justfile`**: where the original game is, `GAME_DIR` —its `.zip`
+  beside it unless the variable says otherwise—, and the recipes
   that are the game's own; the ones every game shares —dump the game,
   build the cartridges, measure the space, list which pages don't
   compile— are in `game.just`, at the root, which each `justfile`
@@ -23,8 +31,7 @@ game, and each one is a whole project**:
   `.zip`](../internals/pipeline.md#a-game-or-an-rtp-as-a-zip).
 - **`data/`**: the game dumped to JSON by `advocate import` (`just
   dump`), which is where the port reads the game from (see [From a game
-  to a ROM](../pipeline.md)). The original game isn't in the repository: it
-  isn't ours to redistribute.
+  to a ROM](../pipeline.md)), and where it edits it.
 - **`build/`**: what the tools leave, cartridges included. It isn't
   versioned.
 
