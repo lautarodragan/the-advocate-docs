@@ -51,6 +51,9 @@ two views from the same run:
   field written out, defaults applied, so whoever reads it needs to know
   nothing about the format; its enums go by liblcf's names, as in the
   exact dump —a page's `"parallel"`, a command's `"ShowPicture"`—;
-- **the exact dump**, with the binary's own shape, which is the one Ditto
-  can write back: unpacking a game and packing it again gives the same
-  files, byte for byte.
+- **the exact dump**, with the binary's own shape.
+
+Ditto writes the binaries back from either, the same bytes from both:
+unpacking a game and packing it again gives the same files, byte for
+byte, and a port's `data/` with its edits opens in RPG Maker through
+`advocate export`.
