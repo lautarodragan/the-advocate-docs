@@ -109,13 +109,15 @@ What is **not** here:
 
 ## The original game
 
-**It is not in the repository**: it is read from the folder or the `.zip`
-`GAME_DIR` says —which the `justfile` passes to the tools as
-`--game-dir`—, and from
+**It is in the repository as it came**, `abl.zip`, untouched —the ports
+repository is private, and that is what lets it carry a game that isn't
+ours to redistribute—. It is read from the folder or the `.zip`
+`GAME_DIR` says, that one by default —the `justfile` passes it to the
+tools as `--game-dir`—, and from
 there come the maps (`.lmu`), the database (`RPG_RT.ldb`), the map tree
 (`RPG_RT.lmt`), the pictures, the MIDIs and the WAVs. What the game
-doesn't bring is supplied by Don Miguel's RTP, which isn't ours to
-redistribute either: see [its RTP](rtp.md).
+doesn't bring is supplied by Don Miguel's RTP, at the root of the same
+repository: see [its RTP](rtp.md).
 
 The game's starting map is 4, an empty room that only teleports. The first
 real map is 1.

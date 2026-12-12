@@ -10,10 +10,13 @@ exist in the Japanese one —`Future1-3`, for example—. EasyRPG's free RTP
 (`Actor1-4` instead of `Chara1-4`). What an RTP is in general: [The
 RTP](../../reference/rpgmaker/rtp.md).
 
-It isn't in the repository, for the same reason as the original game —it
-isn't ours to redistribute—: it is read from the folder `RTP_DIR` says. To
-restore it, from `RTPE.EXE` (a RAR self-extractor):
+It is in the ports repository, as `rtp.zip` at its root, for every
+port: `RTP_DIR` points to it unless it is set otherwise. Like the original
+game, it isn't ours to redistribute, and it can be there only because that
+repository is private. It was taken from `RTPE.EXE` (a RAR
+self-extractor), zipping the folder it leaves with its folders at the root
+of the archive:
 
 ```sh
-7z x -oRTP-tmp RTPE.EXE && mv RTP-tmp/Data/RTP "$RTP_DIR" && rm -rf RTP-tmp
+7z x -oRTP-tmp RTPE.EXE && (cd RTP-tmp/Data/RTP && 7z a -tzip ../../../rtp.zip .) && rm -rf RTP-tmp
 ```
