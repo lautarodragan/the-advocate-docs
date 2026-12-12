@@ -57,9 +57,9 @@ Stats"—, which is the message window and fits on every map; each option
 calls the screen its arrow called. Blade Arts and Links are not in it:
 in Episode 1 they only beep, their pictures tinted red, and a choice
 holds four options. The same on every map, as The Frozen World's B menu,
-taro's choice. It lives in `the-way/patches/manual/commonevents/0135.json`
-of the-advocate-ports: see [A port's own common events, in the
-dump](../../internals/pipeline.md#a-ports-own-common-events-in-the-dump).
+taro's choice. It is an edit of `the-way/data/db/commonevents.json` in
+the-advocate-ports, whose `data/README.md` says why: see [A port edits
+its game in `data/`](../../decisions/a-port-edits-its-game-in-data.md).
 The task:
 [`the-way-its-main-menu-is-not-drawn-on-52-maps`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-its-main-menu-is-not-drawn-on-52-maps.md).
 What it would take to draw the original's pictures instead, by giving
@@ -71,7 +71,8 @@ pictures](../../research/2026-12-11-room-for-a-menu-of-pictures.md).
 53 maps, in English, with 19 MIDI songs and its own System graphic,
 `WaySystem`. It ships a `Harmony.dll`. 68 of its images are in RM2k's
 `.xyz` format, which the tools do not read: the port carries them as PNG,
-converted once with EasyRPG's `xyz2png`, in its `patches/manual/`. Its
+converted once with EasyRPG's `xyz2png`, in its `data/` in place of the
+`.xyz`. Its
 biggest map, 47, is 170 by 142 cells with 372 events.
 
 The start map is the tree's, a black screen with no ChipSet graphic where

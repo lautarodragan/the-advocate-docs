@@ -123,7 +123,7 @@ real map is 1.
 ## The debug map
 
 **"Begin the Story" starts in a room of the port's own**, map 1000 of
-`abl/patches/manual/maps/`, with a door to each key point of the game
+`abl/data/maps/`, with a door to each key point of the game
 —each one leaves what someone who played up to there has— and an NPC per
 companion; the comments of each door's page say what it sets. Its JSON
 brings a `start`, the party's map and cell in the shape of the map tree's

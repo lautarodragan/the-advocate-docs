@@ -40,13 +40,15 @@ below).
 
 ## How it applies
 
-ChipSet 56, `ChipSet1_3`, in `abl/patches/manual/ChipSet/0056.json` in
-the-advocate-ports: `Future1`'s record with its own id and name, and a
-recipe with a single operation, `recolor`, which repaints upper tile 123
-by colour. The operation is in `rm2k-snes/convert/src/chipsets.rs` of
-the-advocate, with its test. Map 3 is forked to use it: the fork is the
-dump's map with `chipset_id` 56 and the `id`, and its `.tiles` is the
-dump's byte for byte.
+ChipSet 56, `ChipSet1_3`, in `abl/data/` in the-advocate-ports: its
+record in `db/chipsets.json`, `Future1`'s with its own id and name, and
+its image in `ChipSet/`, `Future1` with upper tile 123 repainted by
+colour. Map 3 is edited to use it: the game's map with `chipset_id` 56,
+its `.tiles` the game's byte for byte. The port's `data/README.md` says
+so. Until 2026-12-12 the image was built on every build from a recipe
+with a single operation, `recolor`, in `rm2k-snes/convert/src/chipsets.rs`
+of the-advocate, and the map was a fork in `patches/manual/`: see [A port
+edits its game in `data/`](../../../decisions/a-port-edits-its-game-in-data.md).
 
 The task is
 [`abl-core-s-blood-turns-brown`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/abl-core-s-blood-turns-brown.md).

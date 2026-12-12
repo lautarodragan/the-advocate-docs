@@ -26,8 +26,9 @@ tables at hand. So the names came back, and `data/` reads and greps as the
 game does in the editor (taro's, that day; the task is
 [data-names-its-enums-again](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/data-names-its-enums-again.md)).
 What stays a number is what liblcf does not name either: a command's
-`parameters`. A port's manual patches, whole records in the same shape,
-name them too.
+`parameters`. What a port edits in its game it edits here, so its edits
+read by name as well: see [A port edits its game in
+`data/`](a-port-edits-its-game-in-data.md).
 
 Not versioning the exact dump is what makes **the game the only source of
 the binary**, which is what `ditto pack` already needed to have alongside

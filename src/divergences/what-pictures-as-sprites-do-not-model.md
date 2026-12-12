@@ -48,8 +48,8 @@ not do everything they do in RM2k:
   drawn or not. Pictures over many characters, or several wide ones on the
   same lines, can still lose some of their pieces: what a line holds is
   272 pixels of objects. Zounds' skill screen goes in only without its
-  selector's fill, which its port leaves out —see its
-  `patches/manual/README.md` in the-advocate-ports—.
+  selector's fill, which its port leaves out —see its `data/README.md` in
+  the-advocate-ports—.
 * **No rotation or waving, no saturation**, and nothing wider
   than 256 —nor taller than 128 if it is placed by a constant with the
   screen, which is then a big one; one placed by variables, or with the map,
@@ -66,8 +66,8 @@ not do everything they do in RM2k:
   on the console the map is not shrunk, so a picture attached to it keeps
   its pixels and only its zoom is applied. Nor are a port's own pictures
   drawn for the console, which its project names in `[graphics]
-  console_pictures`: see [A port's own files replace the game's, by
-  name](../decisions/a-ports-own-files-replace-the-games-by-name.md).
+  console_pictures`: see [A port edits its game in
+  `data/`](../decisions/a-port-edits-its-game-in-data.md).
 * **The screen shake** moves the map's pictures —`screen_x` is subtracted
   from them, as from the characters— but not the screen's.
 * **A common event's pictures show only where their set fits beside the

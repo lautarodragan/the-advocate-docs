@@ -111,8 +111,9 @@ The game's night is two pictures the size of the map, a dark mask with the
 lamps' cones and a canvas with the lit windows. On the eight night maps
 that scroll they are placed at an anchor event's screen position, which the
 converter does not draw, and the town showed as day. Since this day the
-port's manual patches turn the mask into an RM2k `TintScreen` on those
-maps, `desert-nightmare/patches/manual/` in the ports: the console comes
+port's edits turn the mask into an RM2k `TintScreen` on those maps
+—manual patches until 2026-12-12, edits of `desert-nightmare/data/` in
+the ports since, its README says each—: the console comes
 within 0.1 to 0.3 of 31 of EasyRPG running the same patches, and the lamps
 and windows are what is left. Why, the fit, and the ways of lighting a
 tinted night, measured: [Nights with a tint of their own](research/2026-11-19-nights-with-a-tint-of-their-own.md).

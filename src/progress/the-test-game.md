@@ -261,6 +261,11 @@ untouched one, so New Game lands on the meadow and every map of the guide
 opens but the depot, whose chipset is a manual patch the RM2k files do
 not have. The task is
 [`the-test-game-does-not-open-in-rpg-rt`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-test-game-does-not-open-in-rpg-rt.md).
+**Since 2026-12-12 the depot's ChipSet is the game's too**, its record in
+`src/db/` and its image in `ChipSet/`, as the ports' edits went into their
+dumps ([A port edits its game in
+`data/`](../decisions/a-port-edits-its-game-in-data.md)); that the depot
+opens in RPG_RT was not tried.
 
 ## What is next
 

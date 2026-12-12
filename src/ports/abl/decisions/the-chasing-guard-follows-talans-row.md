@@ -48,10 +48,11 @@ the guard now heads down after him first.
 
 ## How it applies
 
-The fork is `abl/patches/manual/maps/Map0105.json` and its `.tiles`, in
-the-advocate-ports: the dump's map with the two `ControlSwitches` added and
-nothing else changed, which `diff` against `abl/data/maps/` shows; its
-`README.md` lists it with the others.
+The edit is `abl/data/maps/Map0105.json`, in the-advocate-ports: the
+game's map with the two `ControlSwitches` added and nothing else changed,
+which `git diff` shows after `just dump`; the port's `data/README.md`
+lists it with the others. Until 2026-12-12 it was a fork in
+`abl/patches/manual/maps/`.
 
 The patched game was measured too: the same two commands applied to the
 original's map 105 and run in RPG_RT, against the ROM, over six walks —one

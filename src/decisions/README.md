@@ -48,8 +48,7 @@ redirect table of `book.toml` (see [Contributing](../contributing/README.md)).
 - [A map of the data by field is born where the tables are written](the-binary-emitter-ships-with-a-sourcemap.md)
 - [A long case at zero proves nothing](a-long-case-at-zero-proves-nothing.md)
 - [RAM is placed by the linker](ram-is-placed-by-the-linker.md)
-- [A port's own files replace the game's, by name](a-ports-own-files-replace-the-games-by-name.md)
-- [The manual patches are one folder per kind of asset](the-manual-patches-are-one-folder-per-kind-of-asset.md)
+- [A port edits its game in `data/`](a-port-edits-its-game-in-data.md)
 - [A build says which it is](a-build-says-which-it-is.md)
 
 ## Events and the interpreter

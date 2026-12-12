@@ -6,10 +6,10 @@ Desert Nightmare draws its message box with two pictures of its own,
 `TextboxInnen` —a black panel— and `TextboxRahmen` —a double frame—,
 320x84 at the bottom of the screen. Common event 2 fades them in before a
 message, with the message transparent, and common event 3 fades them out.
-On the console the box is **the message window itself**: the port's
-manual patches fork both common events to turn the message's window on
-and off instead, and replace the game's `Systemset_Spiel` with a copy
-whose window frame is cut from the two pictures. Nothing in the tools is
+On the console the box is **the message window itself**: the port
+edits both common events to turn the message's window on and off
+instead, and replaces the game's `Systemset_Spiel` with a copy whose
+window frame is cut from the two pictures. Nothing in the tools is
 specific to it.
 
 It is taro's, from 2026-10-20: the frame becomes the game's window look,
@@ -25,8 +25,9 @@ already, in one frame, behind its own text, and costs no sprite tile.
 
 ## How it applies
 
-The forks and how the System was made are told in
-`desert-nightmare/patches/manual/README.md`, in the ports. What is lost:
+The edits and how the System was made are told in
+`desert-nightmare/data/README.md`, in the ports; until 2026-12-12 they
+were manual patches. What is lost:
 the fade, 0.3 seconds each way; four lines of the box's height, since the
 window is 80 high; and the box stays up only while a message does. The
 menu's windows, which [ShowWindow](../../../decisions/show-window.md)

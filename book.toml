@@ -19,6 +19,8 @@ enable = true
 level = 0
 
 [output.html.redirect]
+"/decisions/a-ports-own-files-replace-the-games-by-name.html" = "a-port-edits-its-game-in-data.html"
+"/decisions/the-manual-patches-are-one-folder-per-kind-of-asset.html" = "a-port-edits-its-game-in-data.html"
 "/fitting.html" = "optimizations/lossy.html"
 "/decisions/a-window-with-a-gradient-is-fused-until-it-fits.html" = "../optimizations/lossy/tiles/a-window-with-a-gradient.html"
 "/decisions/poses-are-uploaded-on-the-fly.html" = "../optimizations/lossless/characters-and-sprites/poses-on-the-fly.html"

@@ -257,7 +257,8 @@ the rest of the file:
 
 * **`debug_map`**: a map of the port's own, with a door to each key point of
   the game, where "Begin the Story" starts —see A Blurred Line's project
-  file—. It has to be the only new map of the manual patches. It is
+  file—. It is the map of the project's `data/` numbered from 1000 on, and
+  has to be the only one. It is
   entered in one of two ways, never both: by a **`start`** in its JSON, the
   party's map and cell in the shape of the map tree's start position
   —`{"party_map_id": 1000, "party_x": 13, "party_y": 9}`—, which the tools
