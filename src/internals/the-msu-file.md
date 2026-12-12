@@ -316,9 +316,11 @@ rest:
 
 ```text
 start          8 bytes: the region's signature, from the sha256 of
-               everything from start + 256 on
+               everything from start + 256 up to the tail
 start + 256    the pieces, each from a multiple of 256 —its "unit"—
                and padded with zeros to the next one
+tail           the pieces marked `.msu_last`, the same way: what
+               changes with the build's id and nothing else
 ```
 
 It is not in the index, and **the `.msu`'s signature covers up to where
@@ -329,6 +331,15 @@ constant: bank `$3D` —in `$00-$3F`, where the cartridge has no data— and
 its unit. The ROM seeks `MSU_SPILL_AT + unit`, times 256, and a stream
 asked for at unit `$FFFF` goes on from where the port was left: that is how
 `lz2_grid` and `lz2_backdrop` chain the streams of one piece.
+
+**The tail is not signed**, since 2026-12-12: what goes there is the debug
+screen's letters of the build's id —below—, which the packing puts after
+every other piece and outside the signature, so that two builds of one
+program differ only in the id and the tail, which `advocate compare`
+leaves out; it publishes where the tail starts as `MSU_SPILL_TAIL`, in
+units from the region's start, which the `.dbg` carries. A `.msu` whose
+tail is another build's of the same program still passes the boot's
+question, and the screen reads the letters it lacks one by one.
 
 **The boot asks first**, before loading anything: whether there is an
 MSU-1, whether the `.msu` is this cartridge's —its signature— and whether
@@ -400,7 +411,9 @@ when a range shows  its block: every letter, at every phase, that showing
                     —some 140— from its first slot
 when the state's    the map's record: its name, and the letters its row
 page shows          composes that the page's block lacks, into the cache
-                    from its first slot, and the page's block after them
+                    from its first slot, the page's block after them, and
+                    after that the block of the build id's letters the
+                    page's lacks, the `.msu`'s last piece
 when a letter is    that letter at that phase, into the cache's ring, the
 composed and the    slots past what the blocks take —at least 32—, taken
 cache lacks it      in turn: a variable's value, and what a block that
@@ -421,8 +434,11 @@ after each page's names, each range's block** —the letters, at the phases
 the text layer will put them, that showing the range composes, the most
 composed first— and the page's names carry a table of where each block
 is: a range step is one seek, a page flip two. The state's page has no
-names to load and three seeks: the map's place in `dbg_maps`, its record
-—its name, then its letters—, and the page's block. See `block` in
+names to load and four seeks: the map's place in `dbg_maps`, its record
+—its name, then its letters—, the page's block, and the id's —three until
+2026-12-12, when the id's letters went after the page's block's own and
+moved, with the id, everything after it in the `.msu`: see [A build says
+which it is](../decisions/a-build-says-which-it-is.md)—. See `block` in
 `rm2k-snes-screens`' `debug_screen.rs`, `block_load` in the runtime, and
 [the task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-debug-screen-takes-half-a-second-per-step.md). The
 blocks are most of what the screen puts in the `.msu`: 1.6 MB in A Blurred

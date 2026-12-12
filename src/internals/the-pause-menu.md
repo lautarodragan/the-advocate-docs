@@ -240,9 +240,12 @@ where else the ROM keeps it, in [A build says which it
 is](../decisions/a-build-says-which-it-is.md).
 
 **The ROM's id is read with the rest of the page**: the emission, which
-is the one that knows it, adds its letters to the state's block in the
-`.msu` —`state_with_row` in `rm2k-snes/screens/src/debug_screen.rs`—, and
-the cache holds as many more, so the page still reads with three seeks. A
+is the one that knows it, writes the letters of its row that the state's
+block lacks in a block of their own, the `.msu`'s last piece —`row_block`
+in `rm2k-snes/screens/src/debug_screen.rs`—, and the cache keeps room for
+the most any id can have, so the page reads with four seeks and nothing
+else in the `.msu` or the ROM moves with the id: since 2026-12-12, see [A
+build says which it is](../decisions/a-build-says-which-it-is.md). A
 save's id can be any, and its letters go through the cache's ring, a seek
 each, only when that row shows.
 
