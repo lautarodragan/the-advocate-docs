@@ -67,10 +67,22 @@ since 2026-11-25: no test runs a binary of ours—.
 - **Each port's** `just dump`: over the game's original, it proves Ditto
   reads what RPG Maker wrote —2003 too—, every time `data/` is written.
 
-Until that day both were a `test_round_trip.py`, one in `just test-game`
+Until 2026-11-25 both were a `test_round_trip.py`, one in `just test-game`
 and one in the ports' `just boot`, once per game; until 2026-11-27 the
 recipes ran `ditto unpack` and `ditto pack` and compared the files
 themselves.
+
+**The way through the editor** —a port's `data/` exported as RPG Maker's
+files and imported again, see [The
+tools](tools.md#a-ports-game-in-rpg-maker-and-back)— is held by tests of
+the crates, which need somebody's game and skip without it, as Ditto's
+take theirs from `DITTO_CORPUS`: Ditto's directory round trip packs each
+game from both views and compares them with the original, and `advocate`'s
+`through_the_editor` tests take a port's `data/` in `EXPORT_DATA` and its
+game unzipped in `EXPORT_GAME`, and check that `data/` comes back
+identical and that every file of the game the port did not edit comes back
+byte for byte. They run by hand, one game at a time, when Ditto or
+`export` change: CI has no game.
 
 Ditto's own tests ask the same of the library, over whatever game
 `DITTO_CORPUS` names: see its README.

@@ -20,6 +20,15 @@ over `data/`, and then `git diff` shows exactly what the port changed, to
 be kept or let go hunk by hunk. A change of the game's own, the day there
 is one, comes out mixed with the port's edits in that same diff.
 
+**An edit can be made in RPG Maker too**: `advocate export data <the game
+unzipped>` writes `data/` as RPG Maker's files, edits included, the editor
+edits them, and `advocate import --game-dir <that directory>` writes them
+back over `data/`; what the editor changed is the diff. `data/` exported
+and imported without editing comes back identical. Since 2026-12-12,
+taro's: the task
+[`advocate-export-cannot-write-back-a-port-s-data`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/advocate-export-cannot-write-back-a-port-s-data.md);
+how, in [The tools](../tools.md#a-ports-game-in-rpg-maker-and-back).
+
 **The why of each edit lives in the port's `data/README.md`**: the JSON
 has no room for a comment. What each edit is, which map or record, and
 why it was made, with its task.
@@ -94,6 +103,9 @@ Frozen World's menu; until 2026-12-12 the pictures were files in
 
 ## How it applies
 
+- `advocate export` writes `data/` back as RPG Maker's files: `export.rs`
+  in `rm2k-snes/advocate`, with Ditto's `pack`, which takes either view,
+  and `images::export` in `rm2k-project` for the image folders.
 - `advocate import` copies the image folders: `images.rs` in
   `rm2k-project`, in the-advocate. `Environment::unpack` hands every tool
   the game with the dump's images in place of its own, a directory of the

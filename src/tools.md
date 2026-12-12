@@ -23,7 +23,8 @@ does; the pages it links to say why things are the way they are.
   `build/advocate.json` with all of it and the project as the tools read
   it;
 - `advocate import`, to bring a game in, with Ditto, and `advocate
-  export`, to write a dump back as RPG Maker's files;
+  export`, to write a dump —a port's `data/`, edits included— back as
+  RPG Maker's files, where the editor opens them;
 - `goombario`, the linter, over every built cartridge;
 - `fxpak`, to talk to a cartridge on the console over USB;
 
@@ -393,15 +394,18 @@ else reads what it wrote.
   what is written back and nothing of what is read —a flag field's width,
   which sections are always there, three of an actor's defaults—.
 - **Writes**: the same document as JSON, in **two views from one run**: the
-  *exact dump*, with the binary's own shape, which is the one it can write
-  back; and the *resolved view*, every field written, which needs no
-  schema to read. Both write an enum by liblcf's name. And the schema
-  itself, as data.
+  *exact dump*, with the binary's own shape; and the *resolved view*, every
+  field written, which needs no schema to read. Both write an enum by
+  liblcf's name. And the schema itself, as data. **And the binaries back
+  from either view**, the same bytes from both: a chunk is left out when
+  its field holds the default, whatever the JSON says, so writing every
+  field in the resolved view loses nothing. Until 2026-12-12 it refused to
+  pack the resolved view, on the belief that it would write every chunk;
+  measured that day, each game's resolved view packs to what its exact
+  dump packs.
 - **Decides**: nothing: it copies somebody else's shape, which is why it
   is called that. Unpacking a game and packing it again gives the same
   bytes.
-- **Refuses**: to pack the resolved view, by name, instead of writing a
-  file with every chunk in it that nobody ever wrote.
 
 It is a library, and the one place in Rust that reads a dump, with the
 schema's own types: every stage below reads the game through it, and
@@ -925,6 +929,50 @@ and a pitch (`wav`, `find-song`, `pitch`) and the engine's constants
 tests went to the crate, over songs it makes, and the rest are read from
 the build or are rules of the console and of RM2k's files, written in
 the harness.
+
+### A port's game in RPG Maker, and back
+
+A port's game lives in its `data/`, with the port's edits —see [A port
+edits its game in `data/`](decisions/a-port-edits-its-game-in-data.md)—,
+and RPG Maker 2000 and EasyRPG open RPG Maker's own files. `advocate
+export` writes the first as the second, and `advocate import` brings it
+back. Standing in the port's directory, the one with its `advocate.toml`:
+
+```sh
+# 1. the original game, unzipped somewhere of your own
+unzip <the game>.zip -d ~/edit/game
+# 2. data/ over it: the .ldb, the .lmt, every .lmu and the images
+advocate export data ~/edit/game
+# 3. open ~/edit/game in the editor, edit, save
+# 4. the edited game back into data/ (and build/exact/)
+advocate import --game-dir ~/edit/game
+# 5. what changed is the edit, and only it
+git diff data/
+```
+
+**`data/` exported and imported again without editing comes back
+identical**, on every port, and a game with no edits exported from its
+`data/` gives back its own `.ldb`, `.lmt` and `.lmu` byte for byte:
+Ditto writes the binary from the values, so the resolved view packs to the
+same bytes as the exact dump. No `build/exact/` is needed, so a fresh
+checkout does it.
+
+What `export` does to the game's directory, so that importing it gives
+`data/` back: it writes each file over the game's own, under the name the
+game already has —some games ship `RPG_RT.LDB` in capitals—; it removes a
+`.lmu` the dump does not have; and, when the dump has images, it leaves
+the game's image folders holding exactly the dump's, removing what the
+dump does not have —an `.xyz` the port converted to a `.png` would come
+back on the next import otherwise—. Music, sounds, `RPG_RT.ini` and the
+rest are not touched, which is why it goes over the unzipped game and not
+an empty directory: RPG Maker opens only a whole game, and `export` says so
+when there is no `RPG_RT.ini`. It also takes an exact dump, such as
+`build/exact/` or the test game's `src/`, whose lists it writes
+contiguous: RPG_RT does not open a database whose lists skip ids.
+
+What the editor writes that the port did not mean to change shows in the
+diff of step 5, to be let go with `git checkout -p`; and `import` checks,
+as always, that what it read packs back to the edited game byte for byte.
 
 ### How the pictures on this page were made
 
