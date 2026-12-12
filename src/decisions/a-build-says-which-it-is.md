@@ -68,18 +68,27 @@ it: an emission, a `ca65` and an `ld65` each.
   tools, the runtime and the crates without the games' test harness; for a
   game, its directory without its tests, its scripts and its prose.
 * **The id is ASCII**, letters, digits and `+ - . _`, up to nine a half: the
-  debug screen writes it with the console's glyphs, and its letters go in
-  the state's page's block, so the page still reads with one seek.
+  debug screen writes it with the console's glyphs. **Its letters that the
+  state's page's block lacks go in a block of their own, last in the
+  `.msu`**, in the tail of the region the packing writes there, which the
+  region's signature leaves out; the screen's cache keeps room for the most
+  letters any id shows, not this one's. So nothing else in the ROM or the
+  `.msu` moves with the id, at the price of one seek more when the state's
+  page opens —some three frames in Mednafen—. Since 2026-12-12, taro's, in
+  [a-debug-screen-cartridge-moves-with-the-build-s-id](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-debug-screen-cartridge-moves-with-the-build-s-id.md):
+  until then they went after the state's block's own, which grew by as
+  many as the id had, and moved everything after it.
 * **Two commits' ROMs are no longer equal byte for byte**: they differ in
   the id and in the header's checksum, which adds it up. A mechanical
   change is shown harmless with `advocate compare BEFORE.sfc AFTER.sfc`
   instead, which compares everything else byte for byte, the `.msu`
-  too, and takes where the id is from each side's `.dbg` —taro's way, in
-  [two-commits-roms-differ-in-the-build-s-id](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/two-commits-roms-differ-in-the-build-s-id.md)—. Except with the debug
-  screen: the id's letters going in its block move what follows it in the
-  `.msu`, so such a cartridge compares built with the same `[rom]
-  fixed_build_id` on both sides
-  ([a-debug-screen-cartridge-moves-with-the-build-s-id](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-debug-screen-cartridge-moves-with-the-build-s-id.md)).
+  too up to its tail, and takes where the id and the tail are from each
+  side's `.dbg` —taro's way, in
+  [two-commits-roms-differ-in-the-build-s-id](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/two-commits-roms-differ-in-the-build-s-id.md)—.
+  A cartridge with the debug screen compares as any other since
+  2026-12-12; one built before, whose `.dbg` does not say where the tail
+  is, compares only built with the same `[rom] fixed_build_id` on both
+  sides.
 * **The save's header grew by the id**, so the saves of before 2026-12-11
   do not load: saves are not a problem to break.
 * **Where it is**: `runtime/build_id.s` and `SRAM_BUILD` in

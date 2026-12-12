@@ -873,12 +873,13 @@ person runs by hand:
   program, which is how a mechanical change is shown harmless. Byte for
   byte, but for the build's id each ROM carries and the header's checksum,
   which change with every commit; where the id is, each side's `.dbg`
-  says, the one `ld65` leaves beside the ROM; and the `.msu` beside each,
-  whole. What differs past them is told with its address, segment and
-  nearest label. A cartridge with the debug screen differs past them too
-  when the two ids are written with different letters, which its block
-  in the `.msu` carries: it compares built with the same `[rom]
-  fixed_build_id` on both sides.
+  says, the one `ld65` leaves beside the ROM; and the `.msu` beside each
+  up to its tail, where the debug screen keeps the id's letters, which
+  the `.dbg` gives too. What differs past them is told with its address,
+  segment and nearest label. A cartridge with the debug screen built
+  before 2026-12-12, whose `.dbg` does not say where the tail is, differs
+  past them when the two ids are written with different letters: it
+  compares built with the same `[rom] fixed_build_id` on both sides.
 
 The steps of the road the converter alone takes —a whole map, the
 battle's tables, the compilation of every page, the screens, the full
