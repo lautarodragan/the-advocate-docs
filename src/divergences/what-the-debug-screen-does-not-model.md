@@ -41,6 +41,11 @@ options](../internals/the-pause-menu.md#the-debug-screen)— is RPG_RT
   The ranges beside the list are not composed again. RPG_RT redraws it
   at once. And a page flip waits for the text on screen to be whole before
   it starts, because it reads the new page's names from the `.msu`.
+* **L and R jump between sections** in the ranges —the switches' first
+  page, the variables', the state's—: a game may have many pages of
+  each, and left and right flip one at a time. easyrpg-player's
+  `Scene_Debug` reads only left and right there —taro's, 2026-12-13, [the
+  task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-debug-screen-s-l-and-r-step-ten-ranges-not-a-section.md)—.
 * **Its sounds** —RPG_RT's cursor, decision and cancel— are not played.
 * **It has one page RPG_RT does not**, the last: switches that force off
   the tint, the timer and the weather the game keeps across maps —see
