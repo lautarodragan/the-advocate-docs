@@ -13,10 +13,11 @@ game, and each one is a whole project**:
 - **`<game>.zip`**: the original game, as it came, never edited —see [A
   port edits its game in `data/`](../decisions/a-port-edits-its-game-in-data.md)—.
   The RTP the games use, Don Miguel's, is `rtp.zip` at the root of the
-  repository. Neither is ours to redistribute, and they are in it because
-  the repository is private: a clone builds every game with nothing from
-  outside but the SoundFont. Zounds is the exception, read from a clone of
-  its own repository: its README says why.
+  repository, and beside it the SoundFont every game's music is rendered
+  from, Microsoft's GS Wavetable Synth. None is ours to redistribute, and
+  they are in it because the repository is private: a clone builds every
+  game with nothing from outside. Zounds is the exception, read from a
+  clone of its own repository: its README says why.
 - **`justfile`**: where the original game is, `GAME_DIR` —its `.zip`
   beside it unless the variable says otherwise—, and the recipes
   that are the game's own; the ones every game shares —dump the game,

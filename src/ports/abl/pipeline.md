@@ -13,7 +13,7 @@ data/ + MIDI and WAV              --the converter, rm2k-snes-convert--> build/<r
                                                                   patches/ (decisions)
 the runtime + those .inc          --the assembling---------------> abl.sfc + abl.sfc.sym
                                     (bank packing, ca65 + ld65)
-abl.sfc + MIDI or replacements    --the MSU-1 tracks-------------> abl-N.pcm
+abl.sfc + MIDI                    --the MSU-1 tracks-------------> abl-N.pcm
                                     (fluidsynth, ffmpeg)
 every cartridge                   --at the end-------------------> build/advocate.json
 
