@@ -34,7 +34,11 @@ not do everything they do in RM2k:
   the top, and the 512 object tiles. A map whose pictures do not fit loses
   all of them, not the last one: Zounds' menu on map 136, two faces of 180x59
   and a bar as wide as the screen, needs 512 tiles. Until 2026-10-16 it was
-  two at a time, one palette each.
+  two at a time, one palette each. Since 2026-12-13, when the characters
+  leave too few, a picture's palette can go in the free entries of one of
+  theirs —see [CGRAM](../internals/cgram.md#the-small-pictures-take-sprite-palettes-from-the-top)—,
+  but not a number the map tones or draws half transparent, nor beside a
+  character that can be flashed: those still lose their pictures.
 * **Pictures that share a palette lose their least used colours** to the
   nearest one the palette has, two steps of 31 away at most —the blends a
   digit's scaling leaves at its edges—. A number the map tones does not
@@ -97,8 +101,10 @@ On the `release` cartridge, on 2026-10-01: the sign on 4, the one on 81, the
 Fortitude's label on 95 and the shadow on 311 are drawn. The shadow lands in
 the same place on the map as in RPG_RT under Wine: its box gives
 (39,59)-(140,179) there and (40,60)-(138,178) here, in map pixels. The
-`ABLrec` on 45 is not drawn because the map uses seven character palettes
-and the battle animation's box the eighth.
+`ABLrec` on 45 was not drawn because the map uses seven character palettes
+and the battle animation's box the eighth; since 2026-12-13 it goes in the
+free entries of one of the characters', untinted over the map's dark tint:
+see [the task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-picture-cannot-share-a-palette-with-the-map-s-characters.md).
 
 On Zounds' `release`, on 2026-10-20, with the-advocate's branch
 `carpintero-ce-pictures`: the record player's bar —common event 36— slides

@@ -171,6 +171,28 @@ waiting. See `share_palettes` in `rm2k-snes/convert/src/pictures.rs` and
 `pic_palette` in `runtime/picture.s`, in the-advocate. Until that day each
 of the two slots the console had took a palette of its own, 7 and 6.
 
+Since 2026-12-13 **a picture's palette can go into a character's** when the
+characters and the battle animation's box leave the pictures too few whole
+ones: its colours as they are, in **the entries that palette leaves free**
+—never in one a character uses, even of the same colour—, so its cells'
+indices move to those entries and the picture's entry says that palette,
+counted from the top too, with `PIC_LENT`. It goes only where nothing else
+would touch it: not a number the map tones or draws half transparent —the
+colour math blends only 4 to 7, and a character's may be lower—, nor a
+palette a tile of it shares with another, nor the leaders' palettes, nor
+one a `FlashSprite` or a battle animation can flash. Its colours are in the
+map's palette in the cartridge, so the map's load uploads them; showing it
+writes no palette; and since the screen's tint runs over the characters'
+palettes and RM2k 2000 does not tone a picture with the screen,
+`pic_lent_raw` writes those entries back untinted into `cgram_shadow` at
+the end of every tint, from a per-map mask, as `upload_timer_pal` does the
+timer's digits. A `FlashScreen` builds on the shadow, so it flashes them,
+as RM2k flashes a picture. One character's palette per map; see
+`lend_pictures` in Wally's `sprites/extras.rs`, `lend_of` in
+`rm2k-snes/convert/src/pictures.rs` and `pic_lent_raw` in
+`runtime/picture_far.s`, in the-advocate. A Blurred Line's "REC" on map
+45, over a dark tint, was the first.
+
 **A common event's small pictures** —see [The common events' small
 pictures go up when
 shown](vram.md#the-common-events-small-pictures-go-up-when-shown)— take
