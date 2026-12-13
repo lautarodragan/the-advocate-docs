@@ -48,7 +48,11 @@ it is what RPG_RT 2000 shows, measured under Wine:
   value right-aligned;
 * in the ranges, up and down go round the page's ten, left and right flip
   pages of ten ranges, round, and after the switches' pages come the
-  variables' —`V[0001-0010]`—; A goes into the list and B leaves;
+  variables' —`V[0001-0010]`—; L and R, which are ours,
+  jump to a section's first page —the switches', the variables', the
+  state's—, on its first range: R to the next section, L back to the
+  current one's first page or, from there, to the previous one's, round; A
+  goes into the list and B leaves;
 * in the list, up and down go round its rows, A turns a switch on or off,
   left and right change a variable by one and L and R by ten, and B goes
   back to the ranges.
