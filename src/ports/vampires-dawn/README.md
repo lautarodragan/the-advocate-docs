@@ -7,6 +7,11 @@ current: whoever fixes one removes its line in the same change. The work
 behind each one is a draft or a task in the tasks repository, named here
 as text.
 
+* **On Valnar's balcony (map 88), after "I'm cursed for all eterny !", the
+  four red words that fade in one by one are not drawn**: the screen stays
+  still for some 46 seconds. The words need one palette more than the map
+  leaves, and a picture that does not fit is left out whole. Draft:
+  [`a-picture-with-a-few-colours-too-many-is-not-drawn-at-all`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-picture-with-a-few-colours-too-many-is-not-drawn-at-all.md).
 * **Where nine or more characters stand on one line, the ones further
   back are cut** —a column missing, or gone—: the console draws 34
   slivers of 8 pixels a line and each character takes four. On 58 maps, the worst 347, 429, 341, 350 and 228.
