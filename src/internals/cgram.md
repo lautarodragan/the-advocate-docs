@@ -158,6 +158,20 @@ the hero's lower tile rows go again in it. See [What a bush does not
 model](../divergences/what-a-bush-does-not-model.md) and `bush_blend` in
 `runtime/terrain_steps.s`, in the-advocate.
 
+Since 2026-12-13 **a map whose translucent events move takes 4 to 7 for
+them**: the converter leaves those unbaked, Wally gives them palettes no
+opaque character shares, joins the opaque ones' down to four —the pair
+that loses least, each join in the log— and deals them so: the opaque
+ones from 0, empty ones up to 3, and the translucent ones from 4. The
+timer, the rain and the sand go in 0 to 3 there, lent one if none has
+room, and the battle animation's box after the translucent ones. The
+map's byte of `mixed_table` turns on the same colour math a
+half-transparent picture uses while no picture is up and no battle
+animation is drawn —`mixed_blend` in `runtime/terrain_steps.s`—. See
+[Translucent events end up
+opaque](../divergences/translucent-events-end-up-opaque.md#the-ones-that-move-are-mixed-by-the-console)
+and `fit_mixed` in `rm2k-snes/wally/src/sprites/split.rs`, in the-advocate.
+
 Since 2026-10-16 **the pictures of a map share palettes**: the converter
 puts a picture in the first palette that takes its colours —the ones it
 has, the ones that fit in what is left of fifteen, and the rest within two

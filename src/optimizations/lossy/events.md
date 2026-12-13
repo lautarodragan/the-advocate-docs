@@ -4,20 +4,22 @@
 
 The blend of a page's "Trans" —RM2k draws the event at 160 out of 255— is
 computed in the converter against the layer below its cell and stays in
-the graphic: no colour math, no dithering, no separate palettes. It can be
-done exactly because the translucent pages A Blurred Line has are all
-static —`move_type` 0 and no route of their own—: if neither the object
-nor what is behind it moves, the blend always gives the same result.
+the graphic: no colour math, no dithering, no separate palettes. It is
+exact while neither the object nor what is behind it moves: then the blend
+always gives the same result. **The ones that move are not baked**: since
+2026-12-13 the console mixes them with its colour math, in sprite palettes
+4 to 7 —see [the divergence](../../divergences/translucent-events-end-up-opaque.md#the-ones-that-move-are-mixed-by-the-console)—.
 
-The other two ways are not enough there. Colour math applies to every
-sprite in palettes 4 to 7 at once, and was tried and left out —see [Tried
-and left out](../tried-and-left-out.md#colour-math-for-translucent-events)—.
+The other two ways are not enough for the still ones. Colour math applies
+to every sprite in palettes 4 to 7 at once, so every map with one would
+spend those four on them, and for A Blurred Line's still ones it was tried
+and left out —see [Tried and left
+out](../tried-and-left-out.md#colour-math-for-translucent-events)—.
 Dithering, which is what games of the era did, does not simulate
 transparency over a dark background: the fires on ABL's map 9 sit on
 almost pure black, and dithering punches holes in the flame.
 
-- **Loses**: nothing is seen through them; over an animated tile the
-  blend is right for one frame; two over different backgrounds are two
+- **Loses**: nothing is seen through them; two over different backgrounds are two
   graphics; and, on a map where those take the palettes a character
   needs, the ones that only stand there as a drawing share palettes and
   lose colours first. The CharSets in the project's `[graphics] opaque`
@@ -26,7 +28,8 @@ almost pure black, and dithering punches holes in the flame.
   which names the graphic; `rm2k-snes/wally/src/sheets.rs`, which draws it
   with `translucent` from `rm2k-render`; `drawable_npcs` in
   `rm2k-snes/wally/src/sprites/split.rs`, which makes them yield their
-  palettes.
+  palettes; and `rm2k-snes/convert/src/colour_math.rs`, which picks the
+  ones that move, which are not baked.
 - **More**: [Translucent events end up opaque](../../divergences/translucent-events-end-up-opaque.md),
   the divergence, with what was measured and when it stops being enough.
 

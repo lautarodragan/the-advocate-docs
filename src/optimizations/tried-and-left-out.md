@@ -60,9 +60,13 @@ defects of the implementation:
 
 Translucent events are [baked](lossy/events.md#translucent-events-are-baked)
 instead. **It is a decision about that one thing, not a ban on colour
-math**: translucent pictures in sprites use it, since 2026-10-02 —there
-blending is on only in object palettes 4 to 7, so the hero and the events
-in 0 to 3 stay opaque—; what that costs is in [What pictures as sprites do
+math**: since 2026-12-13 the translucent events that move, which a bake
+cannot follow, are mixed by it as objects in palettes 4 to 7 —see [the
+divergence](../divergences/translucent-events-end-up-opaque.md#the-ones-that-move-are-mixed-by-the-console)—,
+which keeps them animating and leaves the hero in front of them; and
+translucent pictures in sprites use it, since 2026-10-02 —there blending
+is on only in object palettes 4 to 7, so the hero and the events in 0 to
+3 stay opaque—; what that costs is in [What pictures as sprites do
 not model](../divergences/what-pictures-as-sprites-do-not-model.md).
 
 For whoever picks it up again: `ppu_init` set `TS` and `CGWSEL` once and
