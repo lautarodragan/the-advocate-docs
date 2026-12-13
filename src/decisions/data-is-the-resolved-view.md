@@ -32,9 +32,12 @@ read by name as well: see [A port edits its game in
 
 Not versioning the exact dump is what makes **the game the only source of
 the binary**, which is what `ditto pack` already needed to have alongside
-to compare against. (Since 2026-11-27 both views come out of `advocate
-import`, which checks that round trip itself, and the exact one goes to
-each game's `build/exact/`.)
+to compare against. (From 2026-11-27 both views came out of `advocate
+import`, which checked that round trip itself, and the exact one went to
+each game's `build/exact/`. Since 2026-12-12 Ditto packs the resolved view
+to the same bytes, so nothing read the exact dump but that check, and both
+went: `advocate import` writes `data/` alone, and the round trip is a test
+—see [Testing](../testing.md#the-dumps-round-trip)—.)
 
 And the reason for reading the dump and not the binary, the decision this
 one hangs from: the format **doesn't store a field when it holds its

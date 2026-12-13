@@ -149,7 +149,7 @@ follows Talan's row](decisions/the-chasing-guard-follows-talans-row.md).
 ## The data in a versionable format
 
 ```sh
-just dump         # the game -> data/ and build/exact/, with advocate import
+just dump         # the game -> data/, with advocate import
 ```
 
 `data/` has the same data as the `.lmu` files but in a format git can
@@ -157,10 +157,9 @@ really version: you can see what changed, review it and edit it by hand.
 And **it is where the port reads the game from**: the converter, its
 stages and the tests look at these files and not at the binaries. The one
 that writes it is `advocate import`, with **Ditto**, the tools' reader,
-which also knows how to go back: the exact dump, which the same run
-leaves in `build/exact/` and which isn't versioned, is written back to
-the game's files byte for byte, and `just dump` checks it every time it
-runs. The reason for the
+which also knows how to go back: `advocate export` writes `data/` back
+as the game's files, byte for byte where the port did not edit them. The
+reason for the
 decision is in [data is the resolved
 view](../../decisions/data-is-the-resolved-view.md), and what is inside,
 in `data/README.md`.

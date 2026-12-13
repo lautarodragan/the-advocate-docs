@@ -137,7 +137,7 @@ pipeline](internals/pipeline.md) under Internals.
 
 | Step | Reads | Writes |
 |---|---|---|
-| `advocate import` | the game's `.ldb`, `.lmt` and `.lmu` | `data/`: the same document as JSON, in two views, and whether it writes back byte for byte |
+| `advocate import` | the game's `.ldb`, `.lmt` and `.lmu`, and its images | `data/`: the same document as JSON, the resolved view, and the images |
 | the events' scan, `stage::scan` in `rm2k-snes-events` | `data/`, the project's cases | each variable's and switch's slot, which pages of each map compile and what they send walking |
 | the message window's colours, `stage::window` in `rm2k-snes-screens` | the System picture | how many colour-memory entries the message window takes, and what it merged to fit |
 | Wally's map stage, `stage::map` in `wally`, once per map | one map and its ChipSet, its events' CharSets | the two background layers as tiles, the 16x16 blocks, the sprite bank, the eight object palettes, and what it merged |
@@ -393,9 +393,11 @@ else reads what it wrote.
   of 2003: the version is told by one field of the database, and it changes
   what is written back and nothing of what is read —a flag field's width,
   which sections are always there, three of an actor's defaults—.
-- **Writes**: the same document as JSON, in **two views from one run**: the
-  *exact dump*, with the binary's own shape; and the *resolved view*, every
-  field written, which needs no schema to read. Both write an enum by
+- **Writes**: the same document as JSON, in **two views**: the *exact
+  dump*, with the binary's own shape; and the *resolved view*, every field
+  written, which needs no schema to read —`unpack` writes this one, what
+  a project keeps, and `unpack_views` both from one read, for Ditto's
+  tests; an exact dump is written by hand, and read—. Both write an enum by
   liblcf's name. And the schema itself, as data. **And the binaries back
   from either view**, the same bytes from both: a chunk is left out when
   its field holds the default, whatever the JSON says, so writing every
@@ -944,7 +946,7 @@ unzip <the game>.zip -d ~/edit/game
 # 2. data/ over it: the .ldb, the .lmt, every .lmu and the images
 advocate export data ~/edit/game
 # 3. open ~/edit/game in the editor, edit, save
-# 4. the edited game back into data/ (and build/exact/)
+# 4. the edited game back into data/
 advocate import --game-dir ~/edit/game
 # 5. what changed is the edit, and only it
 git diff data/
@@ -954,8 +956,7 @@ git diff data/
 identical**, on every port, and a game with no edits exported from its
 `data/` gives back its own `.ldb`, `.lmt` and `.lmu` byte for byte:
 Ditto writes the binary from the values, so the resolved view packs to the
-same bytes as the exact dump. No `build/exact/` is needed, so a fresh
-checkout does it.
+same bytes as the exact dump, and a fresh checkout does it.
 
 What `export` does to the game's directory, so that importing it gives
 `data/` back: it writes each file over the game's own, under the name the
@@ -966,13 +967,17 @@ dump does not have —an `.xyz` the port converted to a `.png` would come
 back on the next import otherwise—. Music, sounds, `RPG_RT.ini` and the
 rest are not touched, which is why it goes over the unzipped game and not
 an empty directory: RPG Maker opens only a whole game, and `export` says so
-when there is no `RPG_RT.ini`. It also takes an exact dump, such as
-`build/exact/` or the test game's `src/`, whose lists it writes
+when there is no `RPG_RT.ini`. It also takes an exact dump written by
+hand, such as the test game's `src/`, whose lists it writes
 contiguous: RPG_RT does not open a database whose lists skip ids.
 
 What the editor writes that the port did not mean to change shows in the
-diff of step 5, to be let go with `git checkout -p`; and `import` checks,
-as always, that what it read packs back to the edited game byte for byte.
+diff of step 5, to be let go with `git checkout -p`.
+
+**`import` needs no project** when it is told where everything goes:
+with `--game-dir`, `--data` and, for a `.zip` game, `--cache`, it reads
+nothing of an `advocate.toml`, so a game can be imported anywhere to look
+at it.
 
 ### How the pictures on this page were made
 

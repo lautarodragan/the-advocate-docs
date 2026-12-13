@@ -44,14 +44,17 @@ notice, because they agreed.
 
 So the formats are read **once**, by Ditto, with the defaults taken from
 the schema of [liblcf](https://github.com/EasyRPG/liblcf) instead of from
-anyone's memory, and everything after reads the dump. Ditto writes it in
-two views from the same run:
+anyone's memory, and everything after reads the dump. Ditto has two
+views of it:
 
-- **the resolved view**, which a game keeps in version control: every
-  field written out, defaults applied, so whoever reads it needs to know
-  nothing about the format; its enums go by liblcf's names, as in the
-  exact dump —a page's `"parallel"`, a command's `"ShowPicture"`—;
-- **the exact dump**, with the binary's own shape.
+- **the resolved view**, which `advocate import` writes and a game keeps
+  in version control: every field written out, defaults applied, so
+  whoever reads it needs to know nothing about the format; its enums go by
+  liblcf's names, as in the exact dump —a page's `"parallel"`, a
+  command's `"ShowPicture"`—;
+- **the exact dump**, with the binary's own shape, which nothing writes
+  out of a game any more: it is written by hand, as the test game's
+  source is, and read.
 
 Ditto writes the binaries back from either, the same bytes from both:
 unpacking a game and packing it again gives the same files, byte for

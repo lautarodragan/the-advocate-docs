@@ -54,23 +54,31 @@ after a large change to the tools.
 ## The dump's round trip
 
 What makes a game's `data/` the game, and not an approximate reading of
-it, is that Ditto writes back from it the very bytes it read: the exact
-dump packed again gives every `.lmu`, `.ldb` and `.lmt` equal to the one
-it came from. No test asks it: `advocate import` checks its own, every
-time, and the recipes that import run it from the two sides —taro's,
-since 2026-11-25: no test runs a binary of ours—.
+it, is that Ditto writes back from it the very bytes it read: `data/`
+exported gives every `.lmu`, `.ldb` and `.lmt` equal to the one it came
+from. It is asked from two sides:
 
-- **The test game's** `just game`, which `just test-game` runs first: its
-  RM2k files are written by `advocate export` from a dump written by
-  hand, and imported back, so it proves Ditto reads what Ditto writes. It runs in CI, where no one
-  else's game can go.
-- **Each port's** `just dump`: over the game's original, it proves Ditto
-  reads what RPG Maker wrote —2003 too—, every time `data/` is written.
+- **Ditto reads what Ditto writes**: `advocate`'s
+  `the_test_game_comes_back_through_the_editor`, a test of the crate that
+  calls the library —no test runs a binary of ours, taro's since
+  2026-11-25—. The test game's `src/`, a dump written by hand, exported,
+  imported and exported again gives the same RPG Maker files byte for
+  byte, and importing those again the same `data/`. It runs in CI, with
+  `just test`, where no one else's game can go.
+- **Ditto reads what RPG Maker wrote** —2003 too—: Ditto's corpus tests,
+  over the game `DITTO_CORPUS` names, unzipped, which unpack it and pack
+  it back from both views. They run by hand, one game at a time, when
+  Ditto changes: CI has no game. **A port's `just dump` does not check it**:
+  until 2026-12-12 every `advocate import` packed the exact dump it left
+  in `build/exact/` and compared it with the game, so each port's dump
+  proved it on its game every time `data/` was written; that day the
+  exact dump went, since nothing else read it, and with it that check
+  (taro's: [`advocate-import-writes-an-exact-dump-nobody-reads`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/advocate-import-writes-an-exact-dump-nobody-reads.md)).
 
 Until 2026-11-25 both were a `test_round_trip.py`, one in `just test-game`
 and one in the ports' `just boot`, once per game; until 2026-11-27 the
 recipes ran `ditto unpack` and `ditto pack` and compared the files
-themselves.
+themselves; until 2026-12-12, `advocate import` itself.
 
 **The way through the editor** —a port's `data/` exported as RPG Maker's
 files and imported again, see [The
