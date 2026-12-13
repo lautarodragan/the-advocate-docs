@@ -37,8 +37,9 @@ why it was made, with its task.
 `.tiles` in `data/maps/`, its node in `maps.json` like any other. Today
 the only such map is a port's debug map, which the tools take as the
 debug map by that number —see [The pause menu](../internals/the-pause-menu.md)—.
-Its JSON may carry a `start`, a field of ours that Ditto reads the map
-without: where "New Game" lands while the map is in the cartridge.
+Where "New Game" lands while the map is in the cartridge is not in its
+JSON but in the project file, `[debug] start`: `data/` carries nothing
+RPG Maker's files have no place for, so it goes through the editor whole.
 
 **`patches/auto/` stays**, where a port has it: it is what the converter
 decided about the game as `data/` has it, edits included, and not a
