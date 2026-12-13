@@ -36,7 +36,9 @@ into a sprite palette of 4 to 7, every other character of the map into 0
 to 3, and the map turns on the console's colour math, the same a
 half-transparent picture uses, so it is mixed with what is under it
 wherever it walks. A still one over a still floor stays baked, which is
-exact and costs no palette of 4 to 7; a still one over an animated tile
+exact and costs no palette of 4 to 7 —unless it draws only what a mixed one
+of its map draws: then it is mixed too, in that one's palette, rather than
+take another of 0 to 3 for the same drawing—; a still one over an animated tile
 that is only a drawing is painted into the background, blended into every
 drawing of the tile's animation. Vampires Dawn's Klennar, map 6, whose
 ghost walks toward the hero, was the case —taro's report, and
