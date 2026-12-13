@@ -127,12 +127,14 @@ real map is 1.
 **"Begin the Story" starts in a room of the port's own**, map 1000 of
 `abl/data/maps/`, with a door to each key point of the game
 —each one leaves what someone who played up to there has— and an NPC per
-companion; the comments of each door's page say what it sets. Its JSON
-brings a `start`, the party's map and cell in the shape of the map tree's
-start position, and while `[debug] debug_map` is on the tools write it
-over the game's: `release` boots on the room, as RM2k's editor does when
-the party's start is moved. An autostart page of the room puts Talan in
-the party, once, so that the hero shows. The first door is the game's own
+companion; the comments of each door's page say what it sets.
+`[debug] start` in `abl/advocate.toml` is the party's map and cell in the
+room, and while `[debug] debug_map` is on the tools write it over the
+game's start position in the cartridge: `release` boots on the room, as
+RM2k's editor does when the party's start is moved. `data/` keeps the
+game's own start; until 2026-12-13 the room's cell was a `start` in its
+JSON, which did not survive a trip through RPG Maker. An autostart page
+of the room puts Talan in the party, once, so that the hero shows. The first door is the game's own
 start, map 4.
 
 With `debug_map = false`, for a clean delivery, the room leaves the
