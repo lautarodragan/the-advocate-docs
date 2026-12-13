@@ -253,21 +253,28 @@ each, only when that row shows.
 
 The project file's `[debug]` table holds what a port turns on while it is
 being debugged and off for a clean delivery. Every key is required, like
-the rest of the file:
+the rest of the file, but `start`:
 
 * **`debug_map`**: a map of the port's own, with a door to each key point of
   the game, where "Begin the Story" starts —see A Blurred Line's project
   file—. It is the map of the project's `data/` numbered from 1000 on, and
   has to be the only one. It is
-  entered in one of two ways, never both: by a **`start`** in its JSON, the
-  party's map and cell in the shape of the map tree's start position
-  —`{"party_map_id": 1000, "party_x": 13, "party_y": 9}`—, which the tools
-  write over the game's while the map is in, so that a cartridge starting
-  where the game does boots on it, as RM2k's editor does when the party's
-  start is moved; or by `[cases] debug_map_entry`, a test page that
-  teleports there, which needs the project to carry cases. A Blurred Line
-  uses the first since 2026-12-02 and carries no cases; Zounds, the
-  second.
+  entered in one of two ways, never both: by **`start`**, below; or by
+  `[cases] debug_map_entry`, a test page that teleports there, which needs
+  the project to carry cases. A Blurred Line uses the first since
+  2026-12-02 and carries no cases; Zounds, the second.
+* **`start`**, optional: the party's map and cell on the debug map,
+  `start = { map = 1000, x = 13, y = 9 }`, where "New Game" lands while the
+  map is in. The tools write it over the game's start position —the map
+  tree's— in the dump of a cartridge that boots on that map, so that one
+  starting where the game does boots on it, as RM2k's editor does when the
+  party's start is moved; `data/` keeps the game's own, and a clean
+  delivery starts where the game does with nothing to undo. The map has to
+  be the debug map. Until 2026-12-13 it was a `start` in the debug map's
+  JSON, which RPG Maker's files have no place for: see
+  [`the-debug-map-s-start-does-not-go-through-rpg-maker`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-debug-map-s-start-does-not-go-through-rpg-maker.md).
+  Read by `start.rs` in rm2k-project, checked by rm2k-snes-cartridge and
+  applied by `start.rs` in rm2k-snes-convert.
 * **`enemy_hp`**: the battle writes the enemies' HP, which RM2k never shows;
   the converter's `--enemy-hp`.
 * **`debug_screen`**: START opens the debug screen from the map, above,

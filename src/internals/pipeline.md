@@ -275,9 +275,9 @@ the game is read from, so a game's tests see the dump's images too. See
 
 A port's maps, common events and ChipSets are the dump's own, edited:
 every stage reads them where it reads the game's, and nothing is put over
-the dump. The one thing the converter still writes over it is the debug
-map's `start`, when the cartridge boots on that map: it asks Ditto for a
-dump that is the game's with the tree's start position replaced
+the dump. The one thing the converter still writes over it is the
+project's `[debug] start`, when the cartridge boots on its map: it asks
+Ditto for a dump that is the game's with the tree's start position replaced
 (`Dump::with_changes`, every other file a link to the game's), in
 `build/start/dump-<hash>/` of the project, written aside and renamed; and
 from there on `--data` is that dump for every stage it calls. See
