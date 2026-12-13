@@ -203,10 +203,17 @@ Each map as it is entered is counted without the ROM by the ports'
 
 ### The map the hero is on
 
-**The page's last row says which map the hero is on**, since 2026-12-09:
-`Map 0054: Outfitter`, its RM2k id —the number the events see, not the
-cartridge's index— and its name in the map tree. It is not a row the cursor
-reaches. taro asked for it —see [the
+**The page's next-to-last row says which map the hero is on**, since
+2026-12-09: `Map 0054: Outfitter`, its RM2k id —the number the events see,
+not the cartridge's index— and its name in the map tree. **The last row
+says which cell he is on**, since 2026-12-13: `Hero at (10, 8)`, the cell
+`ControlVars` reads, numbered from 0 as the editor numbers it, so a bug
+report names it as it names an event's —see [the
+task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-debug-screen-shows-the-hero-s-position.md)—.
+It has a row of its own because a long map name fills its row to the
+frame. Its label is in the state's block; the digits go through the cache's
+ring as a variable's value does, a seek for each one missing. Neither row
+is one the cursor reaches. taro asked for it —see [the
 task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-debug-screen-shows-the-map-s-name-and-id.md)—.
 
 **The names travel in the `.msu`** with the rest of the screen: a record
@@ -247,7 +254,8 @@ is](../decisions/a-build-says-which-it-is.md).
 is the one that knows it, writes the letters of its row that the state's
 block lacks in a block of their own, the `.msu`'s last piece —`row_block`
 in `rm2k-snes/screens/src/debug_screen.rs`—, and the cache keeps room for
-the most any id can have, so the page reads with four seeks and nothing
+the most any id can have, so the page reads with four seeks —plus one
+for each of the hero's digits the ring lacks— and nothing
 else in the `.msu` or the ROM moves with the id: since 2026-12-12, see [A
 build says which it is](../decisions/a-build-says-which-it-is.md). A
 save's id can be any, and its letters go through the cache's ring, a seek

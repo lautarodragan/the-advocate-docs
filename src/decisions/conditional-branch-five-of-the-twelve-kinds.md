@@ -3,11 +3,15 @@
 ## What
 
 **`ConditionalBranch`: five of the twelve kinds.** Switch, variable, gold,
-item and actor, and of the actor kind four of its seven questions —is in
-the party, has at least this many HP, knows the skill, has the item
-equipped—. The HP one came on 2026-10-15, for The Book of Three's parallel
-common event `Reraise KO'd chars`; of the three left, the level is asked 321
-times by Vampires Dawn and the state 9, and the name by no game.
+item and actor, and of the actor kind five of its seven questions —is in
+the party, has at least this level, has at least this many HP, knows the
+skill, has the item equipped—. The HP one came on 2026-10-15, for The Book
+of Three's parallel common event `Reraise KO'd chars`; the level one on
+2026-12-13, for Vampires Dawn, which asks it 321 times: without it the
+morning scene in Valnar's room never compiled, and with it 84 more of its
+map pages do —see [the
+task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-the-morning-scene-in-valnar-s-room-does-not-start.md)—.
+Of the two left, the state is asked 9 times and the name by no game.
 
 ## Why
 

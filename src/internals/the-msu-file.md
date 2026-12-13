@@ -434,7 +434,8 @@ after each page's names, each range's block** —the letters, at the phases
 the text layer will put them, that showing the range composes, the most
 composed first— and the page's names carry a table of where each block
 is: a range step is one seek, a page flip two. The state's page has no
-names to load and four seeks: the map's place in `dbg_maps`, its record
+names to load and four seeks, plus one for each digit of the hero's cell
+the cache's ring lacks: the map's place in `dbg_maps`, its record
 —its name, then its letters—, the page's block, and the id's —three until
 2026-12-12, when the id's letters went after the page's block's own and
 moved, with the id, everything after it in the `.msu`: see [A build says
