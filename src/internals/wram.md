@@ -72,7 +72,11 @@ rest, in each subsystem's file, at its own size.
   battle's state, the text layer of the screens, the audio's allocation,
   and everything else that lives longer than a load. Many of its regions
   have uppercase sixteen-bit names (`FAR_BATTLE` is `.loword(far_battle)`)
-  because their code runs with the data bank at `$7E`.
+  because their code runs with the data bank at `$7E`. **One region has
+  two tenants**: the text layer's tilemap is also the `ShowWindow`
+  windows' screen, which are never alive at once —the windows are
+  composed only on the map, the text only on a screen; see
+  [`ShowWindow`](../decisions/show-window.md)—.
 * **What travels in the save** is listed by `save_table`, whatever
   segment it is in: see `bank1.s`.
 

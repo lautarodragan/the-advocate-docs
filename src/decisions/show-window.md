@@ -138,6 +138,16 @@ game written for PLUS asks for a window with no picture behind it.
   windows' text then has fifteen tiles fewer —the build says so when they
   do not fit—. Zounds' notebook was the first: a System cut from its own
   background, a list of its notes over it.
+- **The windows' screen shares its far RAM with the text layer of the
+  screens** (taro's choice, 2026-12-14): the screen composed, 28 rows of 32
+  entries, is the text layer's tilemap, the same shape. The windows are
+  composed only on the map and the text layer is written only on a
+  screen —the pause menu and its screens, the debug screen, the shop, the
+  battle—, so they are never alive at once; a screen that opens tells the
+  windows their screen is lost, and they compose it again from their
+  records when the map comes back. On its own it was most of the windows'
+  far RAM, and Zounds, which had never had a window, did not have it:
+  [the task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/zounds-has-no-far-ram-for-show-window.md).
 - **Two colours exactly, more approximately**: colour 0 and the first
   other colour the windows use take the boxes' ink; a third goes with the
   System's nearest, as in a box.
