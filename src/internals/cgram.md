@@ -59,6 +59,17 @@ line is what commercial games wrote to CGRAM in the horizontal blank; what
 the console can take was measured in section 2 of [The windows, made
 cheaper](../research/2026-10-11-the-windows-made-cheaper.md).
 
+## The menu's faces take a BG2 palette each
+
+The pause menu, the actor choice and the slot screen draw on BG2 at 4bpp
+with eight palettes of their own: 0 is the text's and 1 the menu's
+disabled commands'. Each face shown takes one more, uploaded with its
+tiles when the screen opens —see [the faces' slots](vram.md#the-menus-and-the-slot-screens-faces-go-up-when-shown)—:
+the menu's four rows 2 to 5, and the slot screen's faces 2 to 7 and then
+1, which it does not otherwise use. So no face borrows another's palette
+any more; until 2026-12-14 the bank carried a palette per face, and a
+seventh face was drawn with the nearest of the others'.
+
 ## A band takes a background palette while it shows
 
 Since 2026-12-08, a small picture shown as [a band of

@@ -7,18 +7,15 @@ current: whoever fixes one removes its line in the same change. The work
 behind each one is a draft or a task in the tasks repository, named here
 as text.
 
+* **The save and load screen draws at most seven different faces**: when
+  the four saves it shows hold more than seven different characters
+  between them, the faces past the seventh are blank. Draft:
+  [`the-slot-screen-shows-at-most-seven-faces`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-slot-screen-shows-at-most-seven-faces.md).
 * **On Valnar's balcony (map 88), after "I'm cursed for all eterny !", the
   four red words that fade in one by one are not drawn**: the screen stays
   still for some 46 seconds. The words need one palette more than the map
   leaves, and a picture that does not fit is left out whole. Draft:
   [`a-picture-with-a-few-colours-too-many-is-not-drawn-at-all`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-picture-with-a-few-colours-too-many-is-not-drawn-at-all.md).
-* **Valnar and Alaine have no face in the pause menu and in the save
-  slots**, nor does the boy: ten characters can join the party, their
-  faces and the two screens' text ask for more tiles than the screens'
-  bank has, and the converter leaves faces out the last actors' first
-  —here the story's Valnar (11), the boy (12) and Alaine (13), while the
-  summons keep theirs—. Task:
-  [`vampires-dawn-two-faces-are-missing-from-the-menu`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-two-faces-are-missing-from-the-menu.md).
 * **Where nine or more characters stand on one line, the ones further
   back are cut** —a column missing, or gone—: the console draws 34
   slivers of 8 pixels a line and each character takes four. On 58 maps, the worst 347, 429, 341, 350 and 228.
