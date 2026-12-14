@@ -132,6 +132,13 @@ taro asked for them after the opening's tint in A Blurred Line —saturation
 lost in the Lazer Teeth HQ, and the timer on screen three more —see [the
 task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/debug-switches-for-the-global-state.md)—.
 
+**Its rows carry no number**, since 2026-12-13: on the game's pages the
+number is the switch's or the variable's id, as in RPG_RT, and here it
+would name only the row's place. So the names go where the numbers go on
+the other pages, the values where they always were, and its entry on the
+left reads `State` instead of a range —taro's, see [the
+task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-debug-screen-s-state-page-drops-its-row-numbers.md)—.
+
 * **`Tint`** forced off leaves the screen neutral, so the palettes and the
   flashes take their untinted paths. A fade it catches halfway, or one the
   game asks for meanwhile, is kept as where the fade was going.
@@ -159,8 +166,7 @@ it.
 
 ### The PPU's counts
 
-**Under the three switches go two counts**, since 2026-11-17, and with them
-the page is `D[0001-0005]`: `Range over` and `Time over`, the frames on
+**Under the three switches go two counts**, since 2026-11-17: `Range over` and `Time over`, the frames on
 which the console dropped objects on some line —more than 32 objects on it,
 or more than 34 slivers of 8 pixels—, since the map was entered or since A
 on the row zeroed it. Every character is a 32x32 object, four slivers, so
@@ -203,8 +209,7 @@ Each map as it is entered is counted without the ROM by the ports'
 
 ### Saving from the screen
 
-**Under the counts goes `Save now`**, since 2026-12-13, and with it the
-page is `D[0001-0006]`: A on it leaves the screen and opens the slot screen
+**Under the counts goes `Save now`**, since 2026-12-13: A on it leaves the screen and opens the slot screen
 in save mode, the one `OpenSaveMenu` opens, and picking a slot saves there
 and brings the map back. It is for bug reports, which go with a `.srm`
 from right before the bug, in games that save only at save points or
