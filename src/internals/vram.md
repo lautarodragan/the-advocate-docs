@@ -753,7 +753,12 @@ the names composed from below stop at the lowest slot a screen has:
 
 Each face is in ROM once, its palette and its tiles in one block that
 does not cross a bank (`face_art_*`, with `actor_face` naming each
-actor's). Until then the bank held one face for every actor who could
+actor's). The faces a `ChangeActorFace` can give are among them, since
+2026-12-14: the face a screen shows is the one the actor carries
+—`actor_face_now` for the menu and the actor choice, `actor_face_saved`
+for the slot screen, which reads it from the save, in
+`runtime/actor_faces.s`—, and `actor_face_art` names each such face's
+block. Until then the bank held one face for every actor who could
 ever join, and when the faces and the text did not fit the converter left
 the last actors' out: Vampires Dawn lost its story's Valnar, the boy and
 Alaine, and Dooms 2 its two Junes (the task
