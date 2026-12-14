@@ -688,6 +688,42 @@ Each face the game names is in ROM once, drawn by `faces.rs` in
 it does not model is in [What faces do not
 model](../divergences/what-faces-do-not-model.md).
 
+## The menu's and the slot screen's faces go up when shown
+
+The pause menu, the actor choice and the slot screen share one bank of
+tiles, 448 4bpp tiles from the slot screen's base up to its tilemap
+(`SLOT_TILES_MAX` in `rm2k-snes-screens`'s `layout.rs`): their text, the
+glyphs the numbers are written with, and the names each screen composes
+when it opens. **The faces are not in it**, since 2026-12-14: each screen
+uploads the ones it shows when it opens, with the screen off, each to a
+**face slot** —36 tiles and a BG2 palette— and points the face's cells at
+it (`face_show` in `runtime/slots.s`). The slots sit at the bank's top,
+slot 0 the highest, so a slot is in the same place on every screen and
+the names composed from below stop at the lowest slot a screen has:
+
+* the pause menu and the actor choice have **four**, one per party row,
+  in palettes 2 to 5, and their names stop under them
+  (`MENU_FACES_FLOOR`);
+* the slot screen has **as many as its text and its leaders' names leave
+  room for**, one per different face and up to seven —palettes 2 to 7,
+  and 1, which only the menu's disabled commands use—: the converter
+  measures it, says it in its report (`face slots: 4 on the menu and N on
+  the slot screen`) and picks the bank's order that gives it most. The
+  four saves show up to twelve faces, and a face shown twice takes one
+  slot: a slot holds a face, not an actor, so two actors with the same
+  picture share it. When the saves show more different faces than the
+  slot screen has slots, the ones past them show without a face
+  (`slot-faces-short` in `degradations.json`, said whenever the game has
+  more different faces than slots).
+
+Each face is in ROM once, its palette and its tiles in one block that
+does not cross a bank (`face_art_*`, with `actor_face` naming each
+actor's). Until then the bank held one face for every actor who could
+ever join, and when the faces and the text did not fit the converter left
+the last actors' out: Vampires Dawn lost its story's Valnar, the boy and
+Alaine, and Dooms 2 its two Junes (the task
+[`vampires-dawn-two-faces-are-missing-from-the-menu`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-two-faces-are-missing-from-the-menu.md)).
+
 ## A ShowWindow uses the message window's bank
 
 Since 2026-11-20, RPG Maker 2000 PLUS's `ShowWindow` —see
