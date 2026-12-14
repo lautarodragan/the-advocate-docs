@@ -50,10 +50,13 @@ options](../internals/the-pause-menu.md#the-debug-screen)— is RPG_RT
 * **It has one page RPG_RT does not**, the last: switches that force off
   the tint, the timer and the weather the game keeps across maps —see
   [The state's switches](../internals/the-pause-menu.md#the-states-switches)—,
-  the PPU's counts, and `Save now`, which saves wherever the game stands,
-  even where it forbids saving —see [Saving from the
-  screen](../internals/the-pause-menu.md#saving-from-the-screen)—.
-  easyrpg-player's debug scene has a `Save` too.
+  the PPU's counts, and two actions: `Save now`, which saves wherever the
+  game stands, even where it forbids saving —see [Saving from the
+  screen](../internals/the-pause-menu.md#saving-from-the-screen)—, and
+  `Open menu`, which opens the pause menu even where the game closes it
+  —see [The pause menu from the
+  screen](../internals/the-pause-menu.md#the-pause-menu-from-the-screen)—.
+  easyrpg-player's debug scene has a `Save` and an `Open Menu` too.
 
 ## Why
 
