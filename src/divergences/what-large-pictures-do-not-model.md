@@ -42,19 +42,33 @@ and they do not do everything they do in RM2k:
   With a tone that lightens and transparency at the same time it is an
   approximation, which no picture in the game asks for.
 * **The map is not visible while it is there**: not its layers, not the
-  characters, not the timer, not the small pictures. The instructions on
-  285, which in RM2k go over the map with the map around them, here go over
-  black. And the menu does not open. **Except over a map's panorama**,
-  since 2026-10-20: on a map of one screen whose panorama does not scroll,
-  a big picture with holes shown still is drawn over that panorama when
-  the cartridge is built, and the small pictures stay up over it —see [the VRAM
-  split](../internals/vram.md#one-over-a-maps-panorama-keeps-the-small-pictures)—.
-  There, the map's tiles are not under it, only its panorama; a
-  `ChangePBG` or a move of the picture leaves the rule out; and every small
-  picture goes in front of it, also the ones RM2k draws under its number:
-  where they overlap its own pixels, RM2k hides them and the console does
-  not. Zounds' skill screen is one: its frame hides the skill list only
-  when the list scrolls, which takes seven skills.
+  characters, not the timer. The instructions on 285, which in RM2k go
+  over the map with the map around them, here go over black. And the menu
+  does not open. **Over a map's panorama** the panorama is, since
+  2026-10-20: on a map of one screen whose panorama does not scroll, a big
+  picture with holes shown still is drawn over that panorama when the
+  cartridge is built. There, the map's tiles are not under it, only its
+  panorama, and a `ChangePBG` or a move of the picture leaves the rule out.
+  Zounds' skill screen is one.
+* **The small pictures over it are seen only if it takes 768 tiles or
+  fewer**, since 2026-12-14 —see [the VRAM
+  split](../internals/vram.md#one-that-leaves-the-sprite-bank-alone-keeps-the-small-pictures)—:
+  the ones of a higher number, which RM2k draws over it; the lower ones
+  stay hidden under it, as in RM2k. Until then only one drawn over a
+  panorama kept them, and it showed the lower ones over it too. Its tiles
+  have to leave the sprites' alone, so **a full-screen photo hides them**:
+  Vampires Dawn's level-up screen, The Way's menus and Desert Nightmare's
+  burning face behind its menu take 781 to 928 tiles. One with a zoom
+  texture hides them too, and **the common events' pictures** do while
+  their set is going up again after one of those, which it does only out of
+  the layer. From 513 to 768
+  tiles the layer keeps only the first 256 object tiles, and the map's
+  pictures are moved down there when it loads: **a small picture past the
+  256 from the map's first is not drawn** over it, a piece of one either
+  —an object at a time—. Desert Nightmare's town maps, some 700
+  tiles each, show their cursor over them this way, and A Blurred Line's
+  tutorial its cursor; see the task
+  [`desert-nightmare-the-town-map-has-no-cursor`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/desert-nightmare-the-town-map-has-no-cursor.md).
 * **A picture that goes over the map hides it.** Sunset Over Imdahl draws
   its roofs, ceilings, lights, shadows and mists as screen-sized pictures
   over the map —about 140 of them, most with the transparent colour
@@ -122,7 +136,7 @@ and they do not do everything they do in RM2k:
   they appear—. So what the sides cut where it is drawn is not in the
   cartridge: a picture cut where every move of its number leaves it, or
   that hangs past the screen's top or bottom, that has a texture for the
-  zoom, or that keeps the map's small pictures up over it, does not slide —it fades and moves up or down where it was drawn—,
+  zoom, or that was drawn over its map's panorama, does not slide —it fades and moves up or down where it was drawn—,
   and one that slides further than a screen is off it. Until 2026-12-07 a
   move to another x was left out whole, its fade with it, and the portraits
   never appeared: see the task
