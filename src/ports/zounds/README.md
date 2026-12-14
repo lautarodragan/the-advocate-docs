@@ -239,6 +239,10 @@ Select](../../divergences/phasing-is-a-toggle-on-select.md). Task:
 What playing the port shows today that the original does not. It is kept
 current: whoever fixes one removes its line in the same change.
 
+* **The message box's frame has its inner grey line almost black**, and
+  the choice cursor's with it, since the notebook's System joined the
+  cartridge. Draft:
+  [`zounds-notas-darkens-the-message-frame`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/zounds-notas-darkens-the-message-frame.md).
 * **Where nine or more characters stand on one line, the ones further
   back are cut** —a column missing, or gone—: the console draws 34
   slivers of 8 pixels a line and each character takes four. On maps 183, 75 and 65.
