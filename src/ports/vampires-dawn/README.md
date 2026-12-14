@@ -7,6 +7,10 @@ current: whoever fixes one removes its line in the same change. The work
 behind each one is a draft or a task in the tasks repository, named here
 as text.
 
+* **The save and load screen draws at most seven different faces**: when
+  the four saves it shows hold more than seven different characters
+  between them, the faces past the seventh are blank. Draft:
+  [`the-slot-screen-shows-at-most-seven-faces`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-slot-screen-shows-at-most-seven-faces.md).
 * **On Valnar's balcony (map 88), after "I'm cursed for all eterny !", the
   four red words that fade in one by one are not drawn**: the screen stays
   still for some 46 seconds. The words need one palette more than the map
