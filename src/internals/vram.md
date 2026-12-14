@@ -328,20 +328,55 @@ things follow from that, both since 2026-10-19:
 Since 2026-10-20, a big picture with holes —a quarter of it transparent or
 more— shown still —by a constant, with the screen, at its size, opaque,
 untoned, never moved— on a map of one RM2k screen whose panorama does not
-scroll is drawn **over that panorama** when
-the cartridge is built: the layer is what RM2k shows there, its holes
-filled. And if it takes 512 tiles or fewer it **keeps the small pictures
-over it**: its tiles go from word `$2000` to its tilemap at `$4000`,
-past the 512 object tiles OAM names, BG1's base says so, and the sprites
-stay on the main screen. The map's sprite bank is then whole, and its
-pictures were uploaded with it; the OAM carries only them —`pic_oam`
-leaves `build_oam` with nothing of the map's to walk—, since the
-characters are the map's and stay hidden like it. The entry says it with
-bit 7 of its `BG1SC` byte, `BIG_KEEPS`. See `still_over` and
-`keep_objects` in `pictures.rs` of rm2k-snes-convert, and `big_load` in
-`runtime/big_picture.s`. Zounds' skill screen, map 190, is one: a frame
-that clips the skill list, cut out of the panorama, and the list, the
-selector and the face over it.
+scroll is drawn **over that panorama** when the cartridge is built: the
+layer is what RM2k shows there, its holes filled. Such a layer does not
+slide —the panorama is part of it— and lets the small pictures under its
+number be seen over it, which RM2k shows through its holes: bit 5 of its
+`BG1SC` byte, `BIG_LOWER_SEEN`. See `still_over` in `pictures.rs` of
+rm2k-snes-convert. Zounds' skill screen, map 190, is one: a frame that
+clips the skill list, cut out of the panorama, and the list, the selector
+and the face over it.
+
+### One that leaves the sprite bank alone keeps the small pictures
+
+A big picture of **768 tiles or fewer** without a zoom texture **keeps the
+small pictures over it** —since 2026-10-20 one over a panorama of 512 or
+fewer did; since 2026-12-14, any—: the sprites stay on the main screen and
+the OAM carries only the pictures —`pic_oam` leaves `build_oam` with
+nothing of the map's to walk—, since the characters are the map's and stay
+hidden like it; and of the pictures, only those of a higher number than
+the layer's, which RM2k draws over it —`pic_covered`, from the number each
+small picture's entry carries—. The entry says it with bit 7 of its
+`BG1SC` byte, `BIG_KEEPS`, and where its tiles go:
+
+* **Up to 512 tiles**, from word `$2000` to its tilemap at `$4000`, past
+  the 512 object tiles OAM names. The map's sprite bank is whole, and its
+  pictures were uploaded with it.
+* **From 513 to 768**, with bit 6, `BIG_LOW`, from word `$1000`, past the
+  first 256 object tiles. Before its tiles go up, with the screen off, the
+  map's pictures are **moved down** to object tile 0, over the
+  characters' —which are not drawn while it is up—: the 256 tiles from the
+  map's first picture's, rounded down to a row of sixteen so a 32x32
+  object stays whole, go from VRAM to the load buffer and back, and the
+  pictures are drawn from there, `BIG_SHIFT` tiles lower. An object past
+  those 256 is not drawn. On a map with none of its own, it is the common
+  events' sets' that are moved. Desert Nightmare's town maps, some 700
+  tiles each, draw their cursor this way.
+
+What the layer leaves of the sprite bank is `big_keep`'s, when it loads:
+the map's as it was, if no layer was up; the pictures moved, after one of
+513 to 768 tiles, which any layer that keeps them draws from there until
+the map comes back; nothing, after one that took it —one that does not keep them, or one
+with a texture—, and then the one that keeps them **uploads the map's
+sprite bank again** from the cartridge, as `load_sprite` does: Desert
+Nightmare's menu puts its town maps up over its burning face, a layer that
+takes them. The common events' set goes up again only out of the layer
+—`vram_drain` does not run under it—, and its pictures are not drawn until
+then. See `keep_objects` in `pictures.rs` of rm2k-snes-convert, and
+`big_load`, `big_keep`, `big_reload_sprites` and `big_move_pictures` in
+`runtime/big_picture.s`. A full-screen photo, of 769 tiles or more, still
+takes them all: Vampires Dawn's level-up screen, The Way's menus, Desert
+Nightmare's burning face.
 
 ## A big picture with zoom uses the other half
 
