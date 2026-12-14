@@ -11,9 +11,13 @@ as text.
   text where the original draws, a name where it has an icon —cut to its
   square: "Room No. 4" for the room key— and the full name in the box
   below. See [ShowWindow](../../decisions/show-window.md).
-* **A map from the menu shows no mark of where Sandra is** on some maps:
-  the mark is a small picture, and the map she stands on has no room for
-  it. Draft: [`desert-nightmare-the-map-cursor-is-shared-on-ten-maps`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/desert-nightmare-the-map-cursor-is-shared-on-ten-maps.md).
+* **A map from the menu shows no mark of where Sandra is**, on any map:
+  the mark is a small picture, and while the town map —a picture that
+  covers the screen— is up the console shows no small ones. See [What
+  large pictures do not model](../../divergences/what-large-pictures-do-not-model.md),
+  and the task [`desert-nightmare-the-town-map-has-no-cursor`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/desert-nightmare-the-town-map-has-no-cursor.md).
+  On some maps it would not fit beside the map's own pictures either:
+  draft [`desert-nightmare-the-map-cursor-is-shared-on-ten-maps`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/desert-nightmare-the-map-cursor-is-shared-on-ten-maps.md).
 * **The menu's windows go away while a box is up** —"You have no items.",
   "Really quit?"— and come back when it closes; the original keeps its
   pictures under the box. See [ShowWindow](../../decisions/show-window.md).
