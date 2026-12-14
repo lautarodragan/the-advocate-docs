@@ -215,6 +215,19 @@ message's `\N[n]` gets baked into its text, letter by letter.
   `OP_CHANGE_NAME` in the event compiler.
 - **More**: [What names in messages do not model](../../divergences/what-names-in-messages-do-not-model.md).
 
+## A changed face is one byte
+
+Every face a `ChangeActorFace` can give is a literal of the game, so the
+converter puts them all in ROM with the database's, each different face
+once, and what changes at run time is one byte per actor some
+`ChangeActorFace` changes: which of its faces it carries.
+
+- **Saves**: RAM and SRAM —no FaceSet name and index per actor—. A game that changes
+  no face carries no byte, no table and no opcode handler in bank 0.
+- **Where**: `actor_face_now`, `actor_face_saved` and `change_face` in
+  `runtime/actor_faces.s`; `actor_faces` and `OP_ACTOR_FACE` in the event
+  compiler.
+
 ## End Game's cursor is a palette
 
 End Game's two windows come drawn whole, and its two pictures —the bar on

@@ -96,11 +96,6 @@ What does not come out as in RM2k:
   choice's bar does follow the face since 2026-11-02: until then it ran
   under it (see
   [the task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-choices-cursor-runs-behind-the-face.md)).
-* **`ChangeActorFace` changes nothing**: it is accepted as a debt, so its
-  page runs —Frozen World's 7 pages, Vampires Dawn's 5, Dooms 2's 1—, and
-  the slot screen and the menu keep showing the database's face, which the
-  cartridge carries per actor and uploads when they show it. It is `actor-face-not-changed` in the
-  cartridge's degradations.
 * **A FaceSet that is neither the game's nor the RTP's** gives a face of the
   window's background alone, blank, with the text still moved over for it,
   and a `face-missing` degradation.
