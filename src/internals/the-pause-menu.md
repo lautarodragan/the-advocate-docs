@@ -207,9 +207,22 @@ The counts are for what a played game meets, a scene that brings people in.
 Each map as it is entered is counted without the ROM by the ports'
 `tests/objects_per_line.py`, which enters every map of every game.
 
+### The actions
+
+**Under `State`, in the ranges' window, go the page's actions**: `Save
+now` and `Open menu`. A on one leaves the screen as B does and does it once
+the screen has closed; while the cursor is on one, the list shows the
+state's rows as on `State`. `Save now` was the list's row under the counts
+from 2026-12-13 until 2026-12-14, when `Open menu` came and the page's ten
+rows —the five state rows, `Save now`, the build's, the loaded save's
+build, the map's and the hero's cell— had none left —taro's choice, see
+[the
+task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-debug-screen-opens-the-pause-menu.md)—.
+The code is "The actions" in `runtime/debug_switches.s` in the-advocate.
+
 ### Saving from the screen
 
-**Under the counts goes `Save now`**, since 2026-12-13: A on it leaves the screen and opens the slot screen
+**`Save now`**, since 2026-12-13: A on it leaves the screen and opens the slot screen
 in save mode, the one `OpenSaveMenu` opens, and picking a slot saves there
 and brings the map back. It is for bug reports, which go with a `.srm`
 from right before the bug, in games that save only at save points or
@@ -237,6 +250,31 @@ It is easyrpg-player's debug scene's `Save`; RPG_RT 2000's F9 has none.
 The code is "Saving from here" in `runtime/debug_switches.s` in
 the-advocate: `dbg_keys` opens the slot screen once the debug screen has
 closed, before the map comes back.
+
+### The pause menu from the screen
+
+**`Open menu`**, since 2026-12-14: A on it leaves the screen, the map
+comes back, and the pause menu opens over it as B opens it. It is for the
+games that bring their own menu and keep RM2k's closed —The Frozen World,
+The Way—, where the party, the items, the equipment and the conditions as
+the engine holds them could not be looked at otherwise —taro's, see [the
+task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-debug-screen-opens-the-pause-menu.md)—.
+
+* **It does not look at `ChangeMainMenuAccess`**, nor at whether a page is
+  running, which RM2k's B waits for: the menu opens where the game closes
+  it, and the ban stays the game's.
+* **Every cartridge carries the pause menu**, whatever the game does with
+  it: `runtime/menu.s` is the runtime's, and the converter writes the
+  menu's labels for every game. So this costs only the request and its
+  call, with the rest of the screen, and nothing in a cartridge without
+  it.
+* **No guard against a moment the game would never allow**: an item used
+  or a member's equipment changed while a page runs is the user's risk
+  (taro's).
+
+It is easyrpg-player's debug scene's `Open Menu` —`DoOpenMenu`, which
+puts `Scene_Menu` in the debug scene's place—, where the menu opens with no
+map in between; RPG_RT 2000's F9 has none.
 
 ### The map the hero is on
 
