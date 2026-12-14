@@ -29,7 +29,9 @@ and the party on the right:
 
 The bar is RPG_RT's: from four pixels left of the text, past the face,
 which it does not cover —`Window_ActorTarget::UpdateCursorRect`, `48 + 4`—,
-for one row, for the whole party, or fixed on the user's.
+and from the face's top line, the row's 48 lines tall, for one row, for the
+whole party, or fixed on the user's. The pause menu's starts on the face's
+top line too.
 
 ## Why
 

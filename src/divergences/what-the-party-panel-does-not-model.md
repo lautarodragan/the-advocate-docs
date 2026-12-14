@@ -29,6 +29,12 @@ the text beside it. What does not fit is laid out differently:
   other lines are on the cell grid, two cells each, and only an object can
   sit eleven lines under another. The menu's SP are tiles: in sprites, with
   the experience, three rows would need 144 objects, and there are 128.
+* **The menu's lines are not evenly spaced.** RPG_RT's three go every 16
+  lines; here the four in cells go every 16 too, but five at 16 are 80
+  lines of the row's 72, so the experience sits 11 under the SP, as low as
+  the bar under it lets it. Evenly they would go every 14.75 lines, off the
+  cell grid: see
+  [`the-menu-s-rows-cannot-be-evenly-spaced-on-the-cell-grid`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-menu-s-rows-cannot-be-evenly-spaced-on-the-cell-grid.md).
 * **The menu does not show the actor's title.** The skills screen shows
   the SP of the one it is opened for.
 * **A condition is written in one shade**, where the row says "Normal"

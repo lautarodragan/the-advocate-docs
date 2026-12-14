@@ -85,6 +85,16 @@ game written for PLUS asks for a window with no picture behind it.
   2026-11-20 an id had room for the widest text of each of its lines, and
   Desert Nightmare's keys and notes, its inventory's windows with other
   text, did not fit beside it.
+- **"The whole game" is the cartridge's maps and the common events**: the
+  windows on a map a cartridge does not carry are not its, as they are
+  not counted for its slots, and a cartridge with none assembles nothing
+  of them —a test cartridge, or the test game's `release`, which carries
+  bands of BG2, and a cartridge does not get both—. Until 2026-12-14 the
+  event compiler numbered the windows over every map, and a window on a
+  map `release` left out put a window-covering opcode its runtime lacked
+  after each of its big pictures, which ended the page there:
+  [the task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-test-game-s-big-pictures-break-with-three-more-variables.md).
+  For a port, whose `release` carries every map, it is the same.
 - **A change shows on one frame** (taro's report, 2026-11-21): a window's
   new text is composed into a run of text tiles the screen does not show
   and no other window up takes, a line a vblank, while the old text stays
