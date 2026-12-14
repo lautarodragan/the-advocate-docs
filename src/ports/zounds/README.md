@@ -243,12 +243,11 @@ current: whoever fixes one removes its line in the same change.
   back are cut** —a column missing, or gone—: the console draws 34
   slivers of 8 pixels a line and each character takes four. On maps 183, 75 and 65.
   Draft: [`zounds-characters-cut-on-crowded-lines`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/zounds-characters-cut-on-crowded-lines.md).
-* **Most picture-made screens do not show**: the pick-axe screen and the
-  notebook (common events 21, 27, 29, 30 and 41), common events compiled
-  apart from the maps whose small pictures no map leaves room for beside
-  its characters —the notebook (29) shows its background alone, over a
-  hidden map—; the notes (40) and the permit (6) show only on the maps that
-  leave room for theirs; and the menu on map 136, whose two faces and bar
+* **Most picture-made screens do not show**: the pick-axe screen (common
+  events 21 and 27), common events compiled apart from the maps whose
+  small pictures no map leaves room for beside its characters; the notes'
+  descriptions (40) and the permit (6) show only on the maps that leave
+  room for theirs; and the menu on map 136, whose two faces and bar
   do not fit the sprite tiles. The race's score board on map 75 shows all
   its numbers since 2026-10-16, and the skill screen on map 190 its panels,
   list, selector and face since 2026-10-20 —without the selector's
@@ -256,6 +255,10 @@ current: whoever fixes one removes its line in the same change.
   `data/README.md`—. Drafts:
   [`zounds-pick-axe-and-notebook-fit-beside-no-map`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/zounds-pick-axe-and-notebook-fit-beside-no-map.md),
   [`zounds-menu-pictures-on-map-136-need-512-tiles`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/zounds-menu-pictures-on-map-136-need-512-tiles.md).
+  The notebook (common events 29, 30 and 41) is drawn since 2026-12-14
+  as windows of the port's own, with a System cut from its background
+  —see its `data/README.md`—:
+  [`zounds-the-notebook-is-a-window-of-our-own`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/zounds-the-notebook-is-a-window-of-our-own.md).
   The intro itself goes by: the credits on map 106 for five seconds,
   then the action key takes it to the continent (107) and the cutscenes on
   maps 1, 4, 5 and 6, until the player walks on map 7, since 2026-10-16;
