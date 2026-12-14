@@ -774,7 +774,11 @@ open its windows own the window's 32x32 tilemap and its 240 text tiles:
   `windows.rs` numbers them, the most one window of that id takes—, which
   is what guarantees the windows up together fit, and where a window goes
   when no other run is free. The last text tile,
-  239, holds the System's background for the cells no text covers. The
+  239, holds the System's background for the cells no text covers; in a
+  cartridge where a System tiles a pattern under its windows, the last
+  sixteen, 224 to 239, hold the pattern's cells, chosen by the screen
+  cell's row and column, each mod 4, and a line's text is composed over
+  the same cells where it falls. The
   frame's cells are the message window's own, from its framed plane.
 - **The tilemap**: the screen from the first cell row a window covers to
   the last is composed whole in WRAM —the layer above's tilemap entries,

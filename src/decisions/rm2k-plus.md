@@ -29,7 +29,8 @@ game can benefit from".
   RM2k's.
 - **Its commands that RM2k's editor does not have are comments** a
   game's page carries and RPG_RT skips, so the game still runs there: the
-  first is `ShowWindow`, a window of the System in a picture's place —see
+  first is `ShowWindow`, a window of the System in a picture's place, or a
+  list whose cursor follows a variable —see
   [ShowWindow: a window in a picture's place](show-window.md)—.
 - See [the-tools-split-from-abl](the-tools-split-from-abl.md)
   and [the-game-is-playable-without-msu-1](the-game-is-playable-without-msu-1.md).
