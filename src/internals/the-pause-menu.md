@@ -201,6 +201,38 @@ The counts are for what a played game meets, a scene that brings people in.
 Each map as it is entered is counted without the ROM by the ports'
 `tests/objects_per_line.py`, which enters every map of every game.
 
+### Saving from the screen
+
+**Under the counts goes `Save now`**, since 2026-12-13, and with it the
+page is `D[0001-0006]`: A on it leaves the screen and opens the slot screen
+in save mode, the one `OpenSaveMenu` opens, and picking a slot saves there
+and brings the map back. It is for bug reports, which go with a `.srm`
+from right before the bug, in games that save only at save points or
+forbid saving in scenes —taro's, see [the
+task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-debug-screen-lets-the-game-save-anywhere.md)—.
+
+* **It does not look at `ChangeSaveAccess`**: it saves where the game
+  forbids saving, and the ban stays the game's, on the map and in the save.
+  Nothing clears the ban so that the game's own Save works: that would
+  change the game's state, and this row saves already.
+* **It does not go through the pause menu**, so it works the same in a
+  game that brings its own menu or closes the pause menu.
+* **A page halfway through running is saved with the game**, as
+  `OpenSaveMenu` saves its own —see [The save does not keep the
+  events](../divergences/the-save-does-not-keep-the-events.md)—, and
+  loading goes on with the command after where it stood. The screen never
+  opens over a box, so the page is between two commands or in a `Wait`,
+  whose frames left are not saved. With no page running the save carries
+  none, as the pause menu's.
+* **No guard against a moment the game would never allow**: a save taken
+  there may load into a state the game did not expect, and that is the
+  user's risk (taro's). It costs no code outside the screen's.
+
+It is easyrpg-player's debug scene's `Save`; RPG_RT 2000's F9 has none.
+The code is "Saving from here" in `runtime/debug_switches.s` in
+the-advocate: `dbg_keys` opens the slot screen once the debug screen has
+closed, before the map comes back.
+
 ### The map the hero is on
 
 **The page's next-to-last row says which map the hero is on**, since
