@@ -49,10 +49,13 @@ Of the causes ranked below:
   See [CallEvent: a shared body, or pasted in place](../optimizations/lossless/events/common-event-calls.md)
   and the task
   [`callevent-as-a-real-call`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/callevent-as-a-real-call.md).
+* **`ChangeActorFace` is done** since 2026-12-14 (Hurón): Lutine's face,
+  which the game uses to show its progress as a percentage, changes on the
+  pause menu and on the slot screen, and travels in the save. Task
+  [`changeactorface-changes-the-face-the-menu-and-slots-show`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/changeactorface-changes-the-face-the-menu-and-slots-show.md).
 * **Still open**: Frozen World's combat on map 1 as played —nobody has
-  fought yet—, the switches past 1,023, `ChangeMapTileset`,
-  `ChangeActorFace`, and the HP percentages past 327 HP (16-bit
-  variables).
+  fought yet—, the switches past 1,023, `ChangeMapTileset`, and the HP
+  percentages past 327 HP (16-bit variables).
 
 taro's question, after the same one for A Blurred Line: what is left out of
 these two games, by which variant of each command, and what fixing it would
