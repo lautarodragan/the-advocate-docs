@@ -216,6 +216,7 @@
     - [Each package at its own quality, in the `.msu`](research/2026-12-06-each-package-at-its-own-quality-in-the-msu.md)
     - [Room for a menu of pictures](research/2026-12-11-room-for-a-menu-of-pictures.md)
     - [LISA: The First, what porting it would take](research/2026-12-15-lisa-the-first.md)
+    - [The Longing Ribbon, what porting it would take](research/2026-12-15-the-longing-ribbon.md)
 
 - [Ports](ports/README.md)
     - [A Blurred Line](ports/abl/README.md)
