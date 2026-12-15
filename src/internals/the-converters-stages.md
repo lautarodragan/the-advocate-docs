@@ -171,7 +171,11 @@ the first that fits—:
    the masks since the day after. A map with a slot cache then lends its
    titles the cache's last slots while one shows, in the converter after
    Wally (`pictures::lend`; see [the VRAM
-   split](vram.md#a-title-the-bank-has-no-room-for-borrows-the-caches-slots));
+   split](vram.md#a-title-the-bank-has-no-room-for-borrows-the-caches-slots)).
+   When the map fits as it is or with those slots, and its bands end past
+   BG2's reach, it is converted again in the same way with the pictures
+   first in the sprite bank, and kept only if they reach (`first_if_unreached`;
+   see [the band](vram.md#a-picture-too-wide-for-the-objects-is-a-band-of-bg2));
 3. the still events taking turns on a slot ([lossless](../optimizations/lossless/characters-and-sprites.md#distant-still-characters-take-turns-on-one-slot));
 4. a slot cache ([lossless](../optimizations/lossless/characters-and-sprites.md#the-sprite-slots-as-a-cache)),
    where events may wait for a slot (`events-wait-for-a-slot`);
