@@ -30,5 +30,6 @@ as offset.
 Nothing. If someone sees the camera off-center after the gate and wants to
 "fix" it, they are about to break fidelity. The symptom of a defect of
 **ours** would be different: the drawn map not matching the collision
-—walking on walls—, which is what `tests/rpgmaker/test_camera.py` in the
-ABL port (the-advocate-ports/abl) guards.
+—walking on walls—, which is what the test game's `tests/test_camera.py`,
+in the-advocate, guards: it was A Blurred Line's `tests/rpgmaker/test_camera.py`
+until 2026-11-22.
