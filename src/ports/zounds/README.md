@@ -243,6 +243,10 @@ current: whoever fixes one removes its line in the same change.
   the choice cursor's with it, since the notebook's System joined the
   cartridge. Draft:
   [`zounds-notas-darkens-the-message-frame`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/zounds-notas-darkens-the-message-frame.md).
+* **A note's description can hide its own text**: by the crack, on map
+  47, the box behind the message covers its letters once it has faded
+  in. Not in the debug room. Draft:
+  [`zounds-a-notes-description-box-hides-its-text-on-some-maps`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/zounds-a-notes-description-box-hides-its-text-on-some-maps.md).
 * **Where nine or more characters stand on one line, the ones further
   back are cut** —a column missing, or gone—: the console draws 34
   slivers of 8 pixels a line and each character takes four. On maps 183, 75 and 65.
