@@ -243,19 +243,15 @@ current: whoever fixes one removes its line in the same change.
   the choice cursor's with it, since the notebook's System joined the
   cartridge. Draft:
   [`zounds-notas-darkens-the-message-frame`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/zounds-notas-darkens-the-message-frame.md).
-* **A note's description can hide its own text**: by the crack, on map
-  47, the box behind the message covers its letters once it has faded
-  in. Not in the debug room. Draft:
-  [`zounds-a-notes-description-box-hides-its-text-on-some-maps`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/zounds-a-notes-description-box-hides-its-text-on-some-maps.md).
 * **Where nine or more characters stand on one line, the ones further
   back are cut** —a column missing, or gone—: the console draws 34
   slivers of 8 pixels a line and each character takes four. On maps 183, 75 and 65.
   Draft: [`zounds-characters-cut-on-crowded-lines`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/zounds-characters-cut-on-crowded-lines.md).
 * **Most picture-made screens do not show**: the pick-axe screen (common
   events 21 and 27), common events compiled apart from the maps whose
-  small pictures no map leaves room for beside its characters; the notes'
-  descriptions (40) and the permit (6) show only on the maps that leave
-  room for theirs; and the menu on map 136, whose two faces and bar
+  small pictures no map leaves room for beside its characters; the permit
+  (6) shows only on the maps that leave room for its; and the menu on map
+  136, whose two faces and bar
   do not fit the sprite tiles. The race's score board on map 75 shows all
   its numbers since 2026-10-16, and the skill screen on map 190 its panels,
   list, selector and face since 2026-10-20 —without the selector's
@@ -266,7 +262,10 @@ current: whoever fixes one removes its line in the same change.
   The notebook (common events 29, 30 and 41) is drawn since 2026-12-14
   as windows of the port's own, with a System cut from its background
   —see its `data/README.md`—:
-  [`zounds-the-notebook-is-a-window-of-our-own`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/zounds-the-notebook-is-a-window-of-our-own.md).
+  [`zounds-the-notebook-is-a-window-of-our-own`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/zounds-the-notebook-is-a-window-of-our-own.md);
+  and since 2026-12-15 a note's description (40) is an opaque message
+  window with a System cut from its box picture, on every map:
+  [`zounds-the-notebook-window-flickers-clashes-with-messages-and-leaves-its-cursor`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/zounds-the-notebook-window-flickers-clashes-with-messages-and-leaves-its-cursor.md).
   The intro itself goes by: the credits on map 106 for five seconds,
   then the action key takes it to the continent (107) and the cutscenes on
   maps 1, 4, 5 and 6, until the player walks on map 7, since 2026-10-16;

@@ -65,7 +65,13 @@ not do everything they do in RM2k:
   from before. In RM2k the window covers the pictures. But for one under a
   lower number than a picture drawn into its map, which goes at the
   characters' priority: see [Pictures drawn into the
-  map](pictures-drawn-into-the-map.md).
+  map](pictures-drawn-into-the-map.md). A window with its background masks
+  them on its lines, so it covers them as in RM2k; under a message without
+  it, since 2026-12-15, the objects on its lines go under its letters
+  —priority 1 in mode 3, 2 in mode 1—, so a game's own box drawn as a
+  picture has its text on it, as Zounds' notebook writes a note's
+  description. An object on the window's edge goes under the map's layer
+  above on its rows off it: `pic_under` in `runtime/picture_far.s`.
 * **The ones tied to the screen are scaled to 256x224, the map's are not**:
   on the console the map is not shrunk, so a picture attached to it keeps
   its pixels and only its zoom is applied. Nor are a port's own pictures
