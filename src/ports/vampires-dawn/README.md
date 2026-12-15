@@ -120,11 +120,9 @@ as text.
   [`the-characters-show-in-front-of-a-band`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-characters-show-in-front-of-a-band.md);
   the fade is a question in
   [`a-picture-too-wide-for-the-objects-shows-as-a-band-of-bg2`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-picture-too-wide-for-the-objects-shows-as-a-band-of-bg2.md).
-* **The titles of Tranak, Shannar and the ice forest are not shown**:
-  Tranak's tiles land where the layer above cannot reach them, and
-  Shannar and the ice forest have no background palette left for their
-  colours. Draft:
-  [`tranak-shannar-and-the-ice-forest-titles-are-still-not-shown`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/tranak-shannar-and-the-ice-forest-titles-are-still-not-shown.md).
+* **The titles of Shannar and the ice forest are not shown**: the maps
+  have no background palette left for their colours. Draft:
+  [`vampires-dawn-shannar-s-and-the-ice-forest-s-titles-have-no-palette`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-shannar-s-and-the-ice-forest-s-titles-have-no-palette.md).
 * **Under Klennar's title a strip of roof goes black**: where the title's
   letters cross the layer above, the roof around them is not drawn while
   the title shows. Draft:

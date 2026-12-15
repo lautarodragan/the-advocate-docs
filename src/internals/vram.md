@@ -195,8 +195,9 @@ the-advocate-work.
 
 The `ShowPicture` pictures that go in sprites are part of the map's sprite
 bank: Wally puts their tiles after the characters', the timer's and the
-raindrops', from a row of blocks on, and they are uploaded with the map, so
-showing one uploads only its palette. The converter cuts each picture into
+raindrops', from a row of blocks on —or first, on a map whose bands of
+BG2 would end past its reach; see below—, and they are uploaded with the
+map, so showing one uploads only its palette. The converter cuts each picture into
 **32x32 objects**, four to a row of blocks of the name grid, and since
 2026-10-16 a block with four of its sixteen 8x8 cells drawn or fewer goes as
 **8x8 objects** instead, whose tiles fill what the last row of blocks leaves
@@ -817,10 +818,16 @@ and it takes **no VRAM the objects did not**:
   base, which wraps at 32K words: with BG2 at `$6000`, as in the window
   layouts, every sprite tile, from BG2's tile 512; at `$5000`, the first
   256. Wally does not take a fit whose band ends past that
-  —`bands_reached` in its `map.rs`—: Vampires Dawn's Tranak, map 126,
-  fits its title alone only at tile 192 of a "+above" layout, and stays
-  without it. A layout that still leaves a band's tile out of reach stops
-  the conversion.
+  —`bands_reached` in its `map.rs`—, and **puts the pictures first** in
+  the bank before giving up: at tile 64, the row of blocks after the
+  hero's block 0, with the characters past the first row moved after them
+  —`first_if_unreached` and `slot_block` there; taro's, in the task
+  [`tranak-shannar-and-the-ice-forest-titles-are-still-not-shown`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/tranak-shannar-and-the-ice-forest-titles-are-still-not-shown.md)—.
+  Only on a map whose bands end past the reach at the end: the rest keep
+  their bank as it was. Vampires Dawn's Tranak, map 126, fit its title
+  alone only at tile 192 of a "+above" layout; first, it goes at 64. A
+  layout that still leaves a band's tile out of reach stops the
+  conversion.
 - **The palette** is a background one past every palette the map's cells
   use —not past its colours counted, since its palettes repeat colours of
   one another—, if the layer above's leave one; or else palette 0, the
