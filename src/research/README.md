@@ -61,3 +61,5 @@ By date:
   — 2026-12-11
 - [Ib: what porting it would take](2026-12-15-ib.md)
   — 2026-12-15
+- [LISA: The First, what porting it would take](2026-12-15-lisa-the-first.md)
+  — 2026-12-15
