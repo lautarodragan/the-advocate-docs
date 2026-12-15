@@ -42,7 +42,10 @@ The grey and whether it opens the actor choice are `item_usable` and
 `rm2k-snes/battle/src/rules.rs`, and the use is `item_cast_use` in
 `runtime/item_skills.s`, which casts with the skills screen's `sk_cast`, in
 the-advocate. The tests are `test-game/tests/test_medicines.py` in
-the-advocate, over the test game camp's Cloudy Draught, and the caster told
-by the mean of five heals in `tests/rpgmaker/test_menu_special_items.py` of
-A Blurred Line, over its Cloudy Potion. The task is
+the-advocate, over the test game camp's Cloudy Draught, and the caster is
+told apart there by `test_the_caster_is_the_highest_level_who_may_use_it`,
+over its Still Draught, whose heal has no variance, so a single heal names
+who cast it. Until 2026-11-30 the caster was told by the mean of five heals
+in A Blurred Line's `tests/rpgmaker/test_menu_special_items.py`, over its
+Cloudy Potion. The task is
 [`items-that-cast-a-skill-outside-battle`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/items-that-cast-a-skill-outside-battle.md).

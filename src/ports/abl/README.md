@@ -221,8 +221,9 @@ one.
 
 It isn't written here, because here it went stale without anyone noticing:
 
-- what is decided and not started is in `tasks/todo/` in the-advocate-work,
-  and what we would like and nobody is doing in `tasks/wishlist/`;
+- what is decided and not started, and what we would like and nobody is
+  doing, are the [tasks](https://github.com/lautarodragan/the-advocate-work/tree/main/tasks)
+  of the-advocate-work with `status: todo` and `status: wishlist`;
 - where the ROM doesn't do what RM2k does, in the
   [divergences](../../divergences/README.md);
 - and what no test looks at, in `tests/UNTESTED.md`.

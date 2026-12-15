@@ -82,8 +82,8 @@ rows go up, up to 2 KB per vblank, one enemy at a time.
 - **Where**: `scene_tick` and `SCN_SUB_BUDGET` in
   `runtime/battle_scene.s`; `SCN_CLEAN` and `SCN_SCENE` there too.
 - **More**: the comment on `scene_tick`. That the enemy goes all at once
-  instead of fading as in RM2k is not this entry's: it is a divergence
-  the book does not tell yet.
+  instead of fading as in RM2k is not this entry's: it is the divergence
+  [A dead enemy goes at once](../../divergences/a-dead-enemy-goes-at-once.md).
 
 ## The scene is composed on the console, from each backdrop and battler once
 

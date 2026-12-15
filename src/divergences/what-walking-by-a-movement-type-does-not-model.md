@@ -58,8 +58,11 @@ In A Blurred Line `release` carries pacers only: Marcy in the mayor's house
 (70), the cook in the deli (73), the one in Yun Town (67) and two in Sector
 34 (38). Against the original with Wine, Marcy goes from one end of her row
 to the other and back in about two and a half seconds; the port takes 166
-frames, the same. `tests/abl/test_walkers.py` in the ABL port walks the
-pacers and the stop while a page runs; the ports' `tests/test_walkers.py`
+frames, the same. Until 2026-11-30 A Blurred Line's
+`tests/abl/test_walkers.py` walked the pacers and the stop while a page
+runs; it left with the maps no playthrough reaches, and no test looks at
+either today. The test game's `test_flight.py`, in the-advocate, looks at
+the walkers in sight taking a slot, and the ports' `tests/test_walkers.py`
 walks The Book of Three's random animals and Vampires Dawn's figures that
 flee.
 

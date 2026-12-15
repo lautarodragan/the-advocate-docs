@@ -167,6 +167,7 @@
         - [A battle holds eight enemies](divergences/a-battle-holds-eight-enemies.md)
         - [What battle conditions do not model](divergences/what-battle-conditions-do-not-model.md)
         - [What attributes do not model](divergences/what-attributes-do-not-model.md)
+        - [A dead enemy goes at once, without fading out](divergences/a-dead-enemy-goes-at-once.md)
     - [Other screens]()
         - [What the Game Over screen does not model](divergences/what-the-game-over-screen-does-not-model.md)
         - [What the End Game screen does not model](divergences/what-the-end-game-screen-does-not-model.md)
