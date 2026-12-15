@@ -17,9 +17,9 @@ the using lines staying above —`Scene_Battle_Rpg2k`'s
     Droid Attack 5                   a parameter, `GetParameterChangeMessage`
     Droid was not affected.          the failure, by the skill's `failure_message`
 
-The model says the same lines —`results` in `rm2k-snes-battle`'s answer—
-and the test game's `test_battle_skill_results.py`, in the-advocate,
-holds the console to them. See `ba_res_add` in `runtime/battle_skills.s` and
+The test game's `test_battle_skill_results.py`, in the-advocate, holds
+the console to them; until 2026-11-29 the battle's model in Rust said the
+same lines too. See `ba_res_add` in `runtime/battle_skills.s` and
 `result` in `ba_message`, `runtime/battle_message.s`, in the-advocate. A medicine's
 recovery line writes the points with `health_points` and `spirit_points`
 since the same day, as RM2k does, and not with the party window's short

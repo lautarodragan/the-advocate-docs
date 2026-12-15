@@ -632,11 +632,12 @@ actor, and each map's random encounters with the odds per step turned
 into integers the console shifts and compares. `model` answers what the
 battle is made of —which skills, to whom, what each enemy can do, which
 items, what a troop gives— and lays out its text screen on the grid of
-cells. `simulate.rs` plays a battle turn by turn with the console's rules
-and randomness, which only the crate's own tests play now: a game's tests
-compared the console against it until 2026-11-27, and expect RM2k's rules
-now —each hit in its formula's range, the books kept, exact where RM2k
-is—. More: [Lossless:
+cells. The battle itself is played only by the console: until
+2026-12-15 `simulate.rs` played it in Rust too, with the console's rules
+and randomness, which a game's tests compared the console against until
+2026-11-27 and only the crate's own tests played after
+([`the-battle-model-is-played-only-by-its-tests`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-battle-model-is-played-only-by-its-tests.md)). The tests expect RM2k's rules now —each hit in its formula's
+range, the books kept, exact where RM2k is—. More: [Lossless:
 battle](optimizations/lossless/battle.md).
 
 **`rm2k-snes-screens`**, with `rm2k-snes-text` under it, draws once what
