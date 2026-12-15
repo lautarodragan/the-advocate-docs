@@ -63,3 +63,5 @@ By date:
   — 2026-12-15
 - [LISA: The First, what porting it would take](2026-12-15-lisa-the-first.md)
   — 2026-12-15
+- [The Longing Ribbon, what porting it would take](2026-12-15-the-longing-ribbon.md)
+  — 2026-12-15
