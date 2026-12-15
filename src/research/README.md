@@ -65,3 +65,5 @@ By date:
   — 2026-12-15
 - [The Longing Ribbon, what porting it would take](2026-12-15-the-longing-ribbon.md)
   — 2026-12-15
+- [Alter Aila, what porting it would take](2026-12-15-alter-aila.md)
+  — 2026-12-15

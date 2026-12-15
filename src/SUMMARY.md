@@ -217,6 +217,7 @@
     - [Room for a menu of pictures](research/2026-12-11-room-for-a-menu-of-pictures.md)
     - [Ib: what porting it would take](research/2026-12-15-ib.md)
     - [LISA: The First, what porting it would take](research/2026-12-15-lisa-the-first.md)
+    - [Alter Aila, what porting it would take](research/2026-12-15-alter-aila.md)
     - [The Longing Ribbon, what porting it would take](research/2026-12-15-the-longing-ribbon.md)
 
 - [Ports](ports/README.md)
