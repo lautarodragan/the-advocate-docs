@@ -35,15 +35,19 @@ and an `init` and a machine's configuration are
 The domain tools a person runs for something else —Goombario, `fxpak`—
 stay commands of their own.
 
-**The build is the state since 2026-11-25; the tests and the cache are
-still a direction.** Decided on 2026-11-24 by taro, after a review of
-which of our tools started others as processes, and written here before
-it was done so that it did not live only in the tasks that carry it out.
-`advocate build` is one process that runs no tool of ours, and the
-games' tests read `build/advocate.json` instead of asking a binary; what
-the tests still run of ours —the stages' subcommands, the converter's
-queries, Goombario, Ditto— and the cache key per stage are the tasks
-still open below:
+**The build and the tests are the state; the cache is still a
+direction.** Decided on 2026-11-24 by taro, after a review of which of our
+tools started others as processes, and written here before it was done so
+that it did not live only in the tasks that carried it out. Since
+2026-11-25 `advocate build` is one process that runs no tool of ours, and
+the games' tests read `build/advocate.json` instead of asking a binary.
+Since 2026-11-28 our binaries are three, `advocate`, `goombario` and
+`fxpak`, Ditto's having become `advocate import` and `export` the day
+before; no test of the test game or of the ports runs any of them, and
+Goombario runs over the test game's cartridges from the-advocate's `just
+lint-runtime`, not from a test. What is left is the cache key per stage:
+every stage's answer is still keyed by the one `advocate` binary. The
+tasks, all done but that one:
 
 * [`cartridges-runs-itself-to-assemble`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/cartridges-runs-itself-to-assemble.md)
 * [`the-stages-speak-json-nobody-types`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-stages-speak-json-nobody-types.md):
