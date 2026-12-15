@@ -236,6 +236,16 @@ from the top. One set at a time: showing another's takes down the pictures
 of the one that was. The pause menu's full screens, a battle and a big
 picture reload the map's bank, and the set goes up again after them.
 
+A set's slots are counted from the top for that set alone, so one RM2k
+number may be a different slot in each set that shows it. **An
+`ErasePicture` in a common event reaches the number in every set**: its
+own set's with `OP_PICTURE_ERASE`, and each other's with
+`OP_PICTURE_ERASE_SET`, slot and set. That opcode takes the slot down only
+if what is up in it is that set's. A body that shows nothing is in no set,
+and that is what lets it erase what the others showed: Zounds' common
+event 39 closes the notebook this way. A `MovePicture` still moves only
+its own set's pictures.
+
 **Whether a set fits is each map's**, judged for the set alone —the
 emission measures its tiles against what the map's layout leaves past all
 that, and its palettes against what the characters and the pictures
