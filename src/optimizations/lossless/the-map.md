@@ -359,3 +359,38 @@ done on the last black tick, so the ramp up shows the whole map as before.
 - **Where**: `tail_pump` and `LOAD_DEFER` in `runtime/enter_map.s`;
   `window_start` and `fill_columns` in `runtime/map_window.s`.
 - **More**: the comment on `tail_pump`.
+
+## A load inside a fade counts its frames as the fade's black ticks
+
+The load runs in one tick of the fade, and that tick used to last as many
+frames as the load took: black on top of RM2k's, which the fade's own
+black ticks then repeated. Now, while the load decompresses —the ROM's
+streams and the `.msu`'s— and uploads the song the map turns on, each
+vblank that goes by is counted as one of those black ticks, as a frozen
+tick would count it, so the fade has that many fewer left after the load.
+Nothing it skips is seen: the screen is black and the world stopped. It
+leaves the last black tick to the loop, and counts at most one tick a
+frame. Not with the cut, nor with a screen an event erased: those end the
+fade on the load's tick and have no black to give.
+
+- **Saves**: the load's frames, up to the fade's black ticks, on every
+  teleport inside a fade.
+- **Where**: `LOAD_POLL`, `load_poll` and `load_poll_end` in
+  `runtime/enter_map.s`; the bodies with `polls` in `runtime/decompress.s`.
+- **More**: [the task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-map-load-still-decompresses-inside-its-tick.md)
+  and the comment on `LOAD_POLL`.
+
+## A jump carries only the straight tail of its page
+
+A page that goes on after a `Teleport` used to take its map's whole
+bytecode along, decompressed again at the end of the load, to run what
+follows the jump —often a `ShowScreen`, or a few switches—. The compiler
+now gives each `Teleport` the length of what follows it to the page's end
+when it is a short straight run, and the runtime copies just those bytes
+across the load.
+
+- **Saves**: the carried map's bytecode decompression, on every such jump.
+- **Where**: `teleport_tails` in `rm2k-snes-events`; `teleport_tail`,
+  `tail_take` and `tail_put` in `runtime/decompress.s`.
+- **More**: [the task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-door-that-shows-the-screen-after-its-jump-still-carries-the-maps-bytecode.md)
+  and the comment above `TAIL_BUF`.
