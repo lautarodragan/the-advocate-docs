@@ -24,6 +24,17 @@ are relative to where it starts, so moving it is moving a pointer. A
 in the same frame until it waits or ends, and it ends with the old map
 (`op_teleport`, since 2026-10-16).
 
+**A page that goes on for a short straight run carries only that**, since
+2026-12-15: `OP_TELEPORT`'s last operand, written by the compiler over the
+finished page (`teleport_tails`), is how many bytes follow it up to the
+page's `OP_DONE` when they are only opcodes that read nothing of the page
+but their own operands, or 0. `code_carry_before` copies those bytes aside
+and `code_carry_after` puts them where the whole stream would have landed,
+instead of decompressing it; whatever decompresses the carried map again
+—`back_to_map`, a loaded save— writes the same bytes in the same places.
+Only at the bottom of the call stack: a page inside a call returns to a
+caller that may be anywhere in the bytecode.
+
 **Except a map whose bytecode does not fit in WRAM**, since 2026-10-15:
 over its LZ2 reserve —19,968 bytes, which is also what `CODE_CARRY`
 holds— or over what the grid leaves of `$7F`. That map keeps it in the
