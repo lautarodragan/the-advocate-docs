@@ -29,6 +29,11 @@ a twin, because it would be done on the first one and in RM2k it is its
 own: a page that is autostart or parallel —it runs once per event—, that
 erases its own event, or that names "this event".
 
+A twin is not looked at by `StoreEventID`, which asks for the id of the
+event at a cell and walks the rows only (`op_event_at` in
+`runtime/interpreter_map.s`): on a twin's cell it answers 0, or a row's id
+if a row stands there too, where RM2k would answer the twin's.
+
 A twin on the hero's layer stops him like the event it stands for: his
 step into its cell is refused if the first one's active page is on his
 layer (`hero_blocked_rest` in `runtime/twins_block.s`). An event that walks

@@ -134,6 +134,7 @@
         - [A skipped call](divergences/a-skipped-call.md)
         - [A teleport to a map not carried](divergences/a-teleport-to-a-map-not-carried.md)
         - [Variables saturate at sixteen bits](divergences/variables-saturate-at-16-bits.md)
+        - [A variable no page names is not kept](divergences/a-variable-no-page-names-is-not-kept.md)
         - [The pure parallel common events run only when what they read changes](divergences/pure-parallel-common-events-run-only-when-what-they-read-changes.md)
         - [A loop that never waits nor ends does not compile](divergences/a-loop-that-never-waits-does-not-compile.md)
         - [What ChangeExp and ChangeLevel do not model](divergences/what-changeexp-and-changelevel-do-not-model.md)
