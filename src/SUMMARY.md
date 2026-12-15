@@ -215,7 +215,10 @@
     - [What a map does when its planes do not fit](research/2026-12-04-what-a-map-does-when-its-planes-do-not-fit.md)
     - [Each package at its own quality, in the `.msu`](research/2026-12-06-each-package-at-its-own-quality-in-the-msu.md)
     - [Room for a menu of pictures](research/2026-12-11-room-for-a-menu-of-pictures.md)
+    - [Ib: what porting it would take](research/2026-12-15-ib.md)
     - [LISA: The First, what porting it would take](research/2026-12-15-lisa-the-first.md)
+    - [Alter Aila, what porting it would take](research/2026-12-15-alter-aila.md)
+    - [The Longing Ribbon, what porting it would take](research/2026-12-15-the-longing-ribbon.md)
     - [Seraphic Blue, what porting it would take](research/2026-12-15-seraphic-blue.md)
 
 - [Ports](ports/README.md)
