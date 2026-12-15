@@ -27,7 +27,10 @@ as text.
   no exclusions. As committed it is the same.
 - **Each map**, next to the start map: 13 of 13 (9 of 13 on 2026-10-05).
 - **The pages that compile**: 966 of 972 on the maps, 10 of 10 common
-  events, 0 of 80 troop pages (all with a condition the ROM doesn't check).
+  events, 0 of 80 troop pages: each troop's default page, with no condition
+  and no command, which RM2k never runs —the game has no troop script—. The
+  report counted them as a condition the ROM doesn't check; since 2026-12-15
+  `just culprits` counts them as "never run".
   What is left on the maps is six pages, one command each.
 - **What degrades**: the route graphics table of 8 is full in all 13 maps,
   and 13 maps don't draw some of their pictures.

@@ -92,8 +92,9 @@ its rows for these two games are at the end.
 * **The "trigger the ROM cannot look at" is not a trigger.** All 95 (Book of
   Three) and all 80 (Frozen World) troop pages that the report counts under
   that name are pages **with no condition at all and no command**: in RM2k a
-  page without a condition never runs, so nothing is lost. It is the
-  report that is misleading (a draft).
+  page without a condition never runs, so nothing is lost. It was the
+  report that was misleading; since 2026-12-15 it counts them apart, as
+  "never run" ([task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/culprits-counts-empty-troop-pages-as-a-bad-trigger.md)).
 * **A bug, not a hole: `ControlSwitches` past switch 1,023 is not
   refused.** The ROM keeps 1,024 switches; the branch on one is refused, but
   the command that sets one compiles, and `set_switch` writes the bit
@@ -130,7 +131,7 @@ the page compiles or not (how, at the end).
 | 10 | Book of Three | A choice with more than four options | 1 common event, 5th option (6 calls skipped) | degrades: choosing among five Dreams | medium | Sunset 21, Vampires Dawn 21 |
 | 11 | Frozen World | `ChangeMapTileset` | 10 uses, 8 pages on 5 maps | degrades: those pages never run | large | Vampires Dawn 10 |
 | 12 | Frozen World | `ChangeActorFace` | 13 uses, 7 pages | none: faces are not drawn | tiny | Vampires Dawn 5, Dooms 2 1 |
-| 13 | Both | The report counts empty troop pages as a bad trigger | 95 and 80 | nothing lost; a misleading count | tiny | the same in every game |
+| 13 | Both | The report counts empty troop pages as a bad trigger | 95 and 80 | nothing lost; a misleading count | tiny | the same in every game; **fixed** on 2026-12-15: they count as "never run" ([task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/culprits-counts-empty-troop-pages-as-a-bad-trigger.md)) |
 | — | Book of Three | The hero's diagonal steps and "face away" in a route | 2 map pages | one of them is Hen Wen's second talk | existing | [`route-the-missing-moves`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/route-the-missing-moves.md) |
 | — | Book of Three | An actor's HP branch; `ControlVars` from an item count | commons 18 and 21 | Reraise and Eilonwy's upgrades never run | existing | [`book-of-three-reraise-and-eilonwy-dont-compile`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/book-of-three-reraise-and-eilonwy-dont-compile.md) |
 
