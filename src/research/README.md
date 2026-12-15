@@ -59,3 +59,5 @@ By date:
   — 2026-12-04
 - [Room for a menu of pictures](2026-12-11-room-for-a-menu-of-pictures.md)
   — 2026-12-11
+- [Ib: what porting it would take](2026-12-15-ib.md)
+  — 2026-12-15
