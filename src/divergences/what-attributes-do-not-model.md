@@ -24,8 +24,10 @@ actor it heals, with no shift. And an actor's skill with a physical
 attribute, unless it has `affect_attr_defence`, is greyed in the battle
 list and the menu unless a weapon it holds carries that attribute
 (`Game_Actor::IsSkillUsable`; `ba_weapons_allow` in `runtime/battle_weapons.s`).
-See `rm2k-snes/battle/src/attributes.rs` in
-the-advocate, the model, and `runtime/battle_attributes.s`, the console.
+See `runtime/battle_attributes.s` in the-advocate, the console, and
+`rm2k-snes/battle/src/attributes.rs`, what the converter reads of the
+database for it; until 2026-12-15 that file was also the model's, the
+battle played in Rust, which went.
 What is not the same:
 
 * **An actor a troop page takes out and brings back comes in with the

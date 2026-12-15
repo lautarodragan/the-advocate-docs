@@ -14,9 +14,9 @@ agility it says, and lowers its holder's hit chance with
 holder's turn comes, and `message_recovery` when it goes. *A Blurred Line*
 asks for two, both from Talan's systems: `Control` (22), from
 `ControlMachines`, and `BarkWall` (23), from `Inscribe`. See
-`runtime/battle_states.s` in the-advocate, and `Held` in
-`rm2k-snes/battle/src/simulate.rs`, the model that rolls the same dice in
-the same order.
+`runtime/battle_states.s` in the-advocate. Until 2026-12-15 a model in
+Rust, `Held` in `rm2k-snes/battle/src/simulate.rs`, rolled the same dice
+in the same order; it went, with nothing but its own tests playing it.
 
 Since 2026-11-01 the actors bring theirs into the battle and take them
 out —see "Outside battle"—, and **a skill gives and takes them** on either

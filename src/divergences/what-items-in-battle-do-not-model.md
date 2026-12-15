@@ -6,8 +6,8 @@ The battle's Use Item is RM2k's `Game_BattleAlgorithm::Item` for medicines
 and, since 2026-10-19, `Scene_Battle::AssignSkill` with the item for special
 items: the item casts its skill —the target by the skill's scope, the damage
 or the heal as if the actor cast it— and spends the item instead of the SP.
-What goes in the list is `item_in_battle` in `rm2k-snes-battle`, the model
-the battle tests predict the exact HP with; the console's side is
+What goes in the list is `item_in_battle` in `rm2k-snes-battle`, which
+the converter writes the list's table with; the console's side is
 `runtime/battle_items.s` in the-advocate. What is not the same yet:
 
 * **The list only shows what can be used.** RM2k's `Window_Item` lists the
