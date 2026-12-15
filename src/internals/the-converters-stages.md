@@ -155,14 +155,22 @@ in this order —each step loses more than the one before, and it stops at
 the first that fits—:
 
 1. as it is;
-2. if it shows pictures: fewer still events animating
+2. if it shows pictures, with them first, in this order: the still events
+   taking turns, or a slot cache where by where they start nobody waits,
+   kept only if its sprite bank is no longer than the map's without the
+   pictures (`slots_with_pictures` and `no_bigger`), since what goes past
+   the bank is seen too; then without the masks (`masks-for-pictures`), if
+   the pictures go in so; then fewer still events animating
    (`still-animation-dropped`); then, if the map without them fuses its
    background anyway, the pictures beside the same fusion; then its place
    titles alone, the pictures that go as bands of BG2, if it has others
    too (`picture_title`; the others are a `pictures-not-drawn`); and if
-   that is not enough, without the pictures (`pictures-not-drawn`). A map
-   with a slot cache then lends its titles the cache's last slots while
-   one shows, in the converter after Wally (`pictures::lend`; see [the VRAM
+   that is not enough, without the pictures (`pictures-not-drawn`), the map
+   then going down the rest of the ladder as one that shows none. The
+   slots that lose nothing go before the pictures since 2026-12-04, and
+   the masks since the day after. A map with a slot cache then lends its
+   titles the cache's last slots while one shows, in the converter after
+   Wally (`pictures::lend`; see [the VRAM
    split](vram.md#a-title-the-bank-has-no-room-for-borrows-the-caches-slots));
 3. the still events taking turns on a slot ([lossless](../optimizations/lossless/characters-and-sprites.md#distant-still-characters-take-turns-on-one-slot));
 4. a slot cache ([lossless](../optimizations/lossless/characters-and-sprites.md#the-sprite-slots-as-a-cache)),
@@ -172,7 +180,12 @@ the first that fits—:
 7. the background's most alike cells fused, Adeleine's `group_tiles`
    (`background-tiles-fused`).
 
-Around that ladder, two more comparisons of the whole map: **the common
+Around that ladder, three more comparisons of the whole map: **a map whose
+own pictures still did not go in** is converted once more with two of its
+characters' palettes made one for them, and that is kept only if the
+pictures go in, the pair changes at most `JOIN_FOR_PICTURES_PERCENT` of
+its shown pixels, nothing else is lost that was not and the sprite bank is
+no longer (`convert_fitting`, `palette-shared`); **the common
 events' copied pictures** go in only if the map loses nothing more with
 them (`pictures-not-drawn` names theirs), and **the dressed rows** only if
 they cost nothing else (`dressed-not-drawn`) —a tile lent a palette is
