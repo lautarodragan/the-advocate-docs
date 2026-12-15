@@ -56,7 +56,9 @@ reaches only with the price paid for, the grey off—; `gold` in
 rm2k-snes-screens draws the empty window with the gold term and the
 grey's entries; `arrow_obj` in rm2k-snes-mapdata says which maps have room;
 and `runtime/gold_window.s`, in the-advocate, composes the number, puts the
-objects up and refuses the greyed option. A Blurred Line's
-`tests/rpgmaker/test_inn.py` and `test_inn_golden.py` cover it, the goldens
-compared with the 2015 RPG_RT under Wine, and the test game's
-`tests/test_inn.py`, in the-advocate, the window after a battle.
+objects up and refuses the greyed option. The test game's
+`tests/test_inn.py`, in the-advocate, covers it: the greeting with the gold
+window, the window whole after a battle, and staying with the price, with
+the exact price and without it. Until 2026-11-30 A Blurred Line's
+`tests/rpgmaker/test_inn.py` and `test_inn_golden.py` covered it too, the
+goldens compared with the 2015 RPG_RT under Wine.

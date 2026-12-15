@@ -2,8 +2,9 @@
 
 One page per divergence: **what the ROM does, what RM2k does, what was
 measured, and how to reproduce it**. It is description and not wish —what
-we would like to do and nobody is doing is the wishlist, in `tasks/wishlist/`
-in the-advocate-work—, and it is not an open red: none of these fails today.
+we would like to do and nobody is doing is the wishlist, the
+[tasks](https://github.com/lautarodragan/the-advocate-work/tree/main/tasks)
+of the-advocate-work with `status: wishlist`—, and it is not an open red: none of these fails today.
 Several come from the time when the Python reference existed, and since
 2026-09-16 the golden is a capture of the ROM itself, so **it bakes in the
 behavior the reference disputed**. That is, these are places where we know
