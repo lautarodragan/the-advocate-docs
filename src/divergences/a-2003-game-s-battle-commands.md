@@ -39,22 +39,32 @@ battles open with cancel.
 
 ## What is not there
 
-* **The actor's order and its presence**: the console's window is always
-  the five, in the 2000 order —see
-  [Escape is the fifth command](escape-is-the-fifth-command.md)—. Zounds' Unamë and Kazar carry their item
-  command before Defender, and Bandurion carries no escape at all.
-* **The row command**, `0` in the list —which easyrpg does not show
-  either— and **subskill** commands: none shows. Zounds' "Robar" and "Juglarismo" are subskills, but no actor or
-  class carries them.
-* **Special commands**: the console's escape stands in for the one a game
-  escapes with —Zounds' "Escapar", 9, whose troop pages count the turns
-  spent trying—, with the 2000 escape's chance. See
-  [`the-2003-battle-commands-callcommonevent-and-forceflee`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-2003-battle-commands-callcommonevent-and-forceflee.md).
-* **A list changed while playing**: the names are the database's, read when
-  the cartridge is built. `ChangeClass` and `ChangeBattleCommands` do not
-  change them.
+Since 2026-12-16 the window is the actor's own list, in its order and with
+only what it carries —`actor_commands` in `rm2k-snes/battle/src/rules.rs`,
+and `ba_command_kind` in `runtime/`, in the-advocate—, and an escape in a
+battle that cannot be escaped from is grey, as RM2k3's. Zounds' Unamë and
+Kazar use items before defending, and Bandurion has no escape. What is
+still not RM2k3's:
 
-All four are in the draft
+* **The row command**, `0` in the list, does not show —easyrpg does not
+  show it either—.
+* **Subskill** commands open the whole skill list, not only their set's.
+  No ported game carries one: Zounds' "Robar" and "Juglarismo" are
+  subskills, but no actor or class has them.
+* **Special commands** escape: the console's escape stands in for the one
+  a game escapes with —Zounds' "Escapar", 9, whose troop pages count the
+  turns spent trying—, with the 2000 escape's chance. RM2k3's does nothing
+  by itself and runs the troop pages that look for it, which the console
+  does not run yet: see
+  [`troop-pages-on-an-actor-s-command-never-run`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/troop-pages-on-an-actor-s-command-never-run.md)
+  and
+  [`the-2003-battle-commands-callcommonevent-and-forceflee`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-2003-battle-commands-callcommonevent-and-forceflee.md).
+* **A list changed while playing**: the lists are the database's, read
+  when the cartridge is built. `ChangeClass` and `ChangeBattleCommands` do
+  not change them.
+
+The window was the 2000 one, the five in the 2000 order for everyone,
+until the task
 [`a-2003-actor-s-command-window-is-the-2000-one`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-2003-actor-s-command-window-is-the-2000-one.md).
 The lines the 2000 battle writes for each hit are another divergence:
 [A 2003 game's battle writes the 2000 lines](a-2003-game-s-battle-writes-the-2000-lines.md).
