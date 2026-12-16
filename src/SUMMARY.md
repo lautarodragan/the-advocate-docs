@@ -257,6 +257,8 @@
     - [Dooms 2](ports/dooms2/README.md)
     - [El Dorado](ports/el-dorado/README.md)
     - [The Frozen World](ports/frozen-world/README.md)
+    - [Ib](ports/ib/README.md)
+    - [LISA: The First](ports/lisa-the-first/README.md)
     - [Sunset Over Imdahl](ports/sunset-over-imdahl/README.md)
         - [Research]()
             - [The pictures over the map (2026-10-11)](ports/sunset-over-imdahl/research/2026-10-11-the-pictures-over-the-map.md)

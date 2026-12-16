@@ -1,6 +1,6 @@
 # Ports
 
-RPG Maker 2000 games —and one of 2003— taken to the Super Nintendo with the
+RPG Maker 2000 games —and two of 2003— taken to the Super Nintendo with the
 tools. They live in the the-advocate-ports repository, **one directory per
 game, and each one is a whole project**:
 
@@ -46,6 +46,8 @@ The ports:
 | [`dooms2/`](dooms2/README.md) | Dooms 2 | from the survey |
 | [`el-dorado/`](el-dorado/README.md) | El Dorado | from the survey |
 | [`frozen-world/`](frozen-world/README.md) | The Frozen World | from the survey |
+| [`ib/`](ib/README.md) | Ib | made in RPG Maker 2000 VALUE!, its music MP3s; brought in on 2026-12-16, at taro's request, after a survey of its own |
+| [`lisa-the-first/`](lisa-the-first/README.md) | LISA: The First | the second 2003 game; brought in on 2026-12-16, at taro's request, after a survey of its own |
 | [`sunset-over-imdahl/`](sunset-over-imdahl/README.md) | Sunset Over Imdahl | from the survey |
 | [`the-way/`](the-way/README.md) | The Way, Episode 1 | brought in on 2026-12-10, at taro's request |
 | [`vampires-dawn/`](vampires-dawn/README.md) | Vampires Dawn | from the survey |
