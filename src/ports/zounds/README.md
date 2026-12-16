@@ -18,11 +18,12 @@ the port's project is `zounds/` in the-advocate-ports, built on 2026-10-15,
   and
   [`ditto-drops-the-2003-flag-bits`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ditto-drops-the-2003-flag-bits.md).
 * **Its battles are fought with the 2000 battle**: turns ordered by
-  agility instead of the ATB, the front view instead of its RTP side-view
-  battlers, and the same five commands in the same order for everyone,
-  named since 2026-10-20 by each actor's own battle commands —Atacar,
-  Técnica, Defender, Objeto or Kazar's Tirar-Usar, Escapar—; until then
-  they were the 2000 terms, two of them the editor's Japanese. See
+  agility instead of the ATB and the front view instead of its RTP side-view
+  battlers. Each actor's command window is its own list since 2026-12-16
+  —Unamë and Kazar use items before defending, Bandurion has no escape—,
+  named since 2026-10-20 by those commands —Atacar, Técnica, Defender,
+  Objeto or Kazar's Tirar-Usar, Escapar—; until then they were the 2000
+  terms, two of them the editor's Japanese. See
   [A 2003 game's battle commands](../../divergences/a-2003-game-s-battle-commands.md).
   Task:
   [`a-2003-game-s-battle-commands-are-its-own`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-2003-game-s-battle-commands-are-its-own.md).

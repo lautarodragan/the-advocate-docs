@@ -11,9 +11,6 @@ as text.
   the four saves it shows hold more than seven different characters
   between them, the faces past the seventh are blank. Draft:
   [`the-slot-screen-shows-at-most-seven-faces`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-slot-screen-shows-at-most-seven-faces.md).
-* **Losing after the game changes the Game Over song plays the default
-  one**: one `ChangeSystemBGM` gives it "Everlasting battle with Jack". Task:
-  [`change-system-bgm-of-the-game-over-is-ignored`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/change-system-bgm-of-the-game-over-is-ignored.md).
 * **Winning a battle with its own theme may stop the picture a moment**,
   while the victory song, which is another, is uploaded. Not measured.
   Draft:
