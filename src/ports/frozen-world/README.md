@@ -103,7 +103,10 @@ its screens is fused any more.
   project still leaves out 69 and 84 too, which build now.
 - **Each map**, next to the start map: 153 of 155.
 - **The pages that compile**: 3,819 of 3,891 on the maps (3,554 on
-  2026-10-05), 88 of 100 common events, 0 of 80 troop pages. What is left:
+  2026-10-05), 88 of 100 common events, 0 of 80 troop pages —each troop's
+  default page, with no condition and no command, which RM2k never runs: the
+  game has no troop script, and since 2026-12-15 `just culprits` counts them
+  as "never run" instead of refused—. What is left:
   messages, `ChangeMapTileset`, `ShowChoice`, and switches past 1,024.
 
 ## As of 2026-10-06
