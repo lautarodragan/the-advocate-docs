@@ -219,6 +219,7 @@
     - [LISA: The First, what porting it would take](research/2026-12-15-lisa-the-first.md)
     - [Alter Aila, what porting it would take](research/2026-12-15-alter-aila.md)
     - [The Longing Ribbon, what porting it would take](research/2026-12-15-the-longing-ribbon.md)
+    - [Unterwegs in Düsterburg, what porting it would take](research/2026-12-15-unterwegs-in-dusterburg.md)
 
 - [Ports](ports/README.md)
     - [A Blurred Line](ports/abl/README.md)
