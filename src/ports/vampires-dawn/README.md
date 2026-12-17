@@ -7,6 +7,12 @@ current: whoever fixes one removes its line in the same change. The work
 behind each one is a draft or a task in the tasks repository, named here
 as text.
 
+* **The song of the escape from map 176 does not speed up with the
+  `.msu`**: it starts slow and stays so, where the original goes faster
+  every sixteen seconds. Why, in [its divergence
+  page](../../divergences/a-song-that-plays-keeps-its-track-with-msu-1.md).
+  Draft:
+  [`vampires-dawn-the-escape-s-song-speeds-up-with-the-msu-1`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-the-escape-s-song-speeds-up-with-the-msu-1.md).
 * **The save and load screen draws at most seven different faces**: when
   the four saves it shows hold more than seven different characters
   between them, the faces past the seventh are blank. Draft:
