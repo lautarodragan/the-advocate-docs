@@ -44,10 +44,11 @@ to black —or to what the sandstorm's overlay adds, which covers the whole
 screen—.
 
 It is not the backdrop, entry 0, which no tint reaches either, for two
-reasons. What blends with the map —a translucent character— needs it opaque: where the subscreen draws nothing, the console adds
-without halving. And a `FlashScreen` does reach the clear colour in RM2k,
-a rectangle over the finished screen; the flash here goes over the map's
-entries.
+reasons. What blends with the map —a translucent character, a veil, whose
+map is drawn over it— needs it opaque: where the subscreen draws nothing,
+the console adds without halving. And a `FlashScreen` does reach the clear
+colour in RM2k, a rectangle over the finished screen; the flash here goes
+over the map's entries.
 
 It costs an entry only on a map that draws a black of its own too. If such
 a map has every entry taken, the two blacks share one and a brightening
