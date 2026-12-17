@@ -42,5 +42,10 @@ exception is written down.
   read on every frame: in Mednafen each seek costs one or two frames. That
   is why the poses, the biggest thing there is, stay in the ROM.
 - **The packing sends the fewest it can**, and the ROM keeps the rest.
+- **One game requires it and its ROM does reach**: LISA: The First, since
+  2026-12-17, because every song it plays is a recording and without the
+  MSU-1 it was silent. It is that game's decision, with its own reason:
+  [The MSU-1 is required, for the
+  music](../ports/lisa-the-first/decisions/the-msu-1-is-required-for-the-music.md).
 - **A Blurred Line does not require it**, and its tests run this path on a
   cartridge built to: `test-msu`, with the converter's `--msu-everything`.

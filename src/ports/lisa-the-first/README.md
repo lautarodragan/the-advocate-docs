@@ -15,10 +15,6 @@ What playing the port shows today that the original does not. It is kept
 current: whoever fixes one removes its line in the same change. The work
 behind each one is a draft or a task in the tasks repository.
 
-* **Silent without the `.msu`**: every song the game plays is a
-  recording, an MP3 or a WAV, which only the MSU-1 plays; the cartridge
-  alone has the sounds and no music. Draft:
-  [`lisa-the-first-its-music-is-recordings-only`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/lisa-the-first-its-music-is-recordings-only.md).
 * **The Game Over's torrent is loud, slow and starts at once**: the
   original plays it at volume 70 and tempo 150, with three seconds of
   fade-in. Draft:
@@ -35,7 +31,9 @@ behind each one is a draft or a task in the tasks repository.
 page compiles. 21 songs are played, all recordings: 13 MP3s only, five
 an MP3 and a WAV of the same length, and three short WAV loops used as
 ambience; the 141 MIDIs it carries are RPG Maker 2003's RTP, copied in
-and never played. The game carries everything it uses
+and never played. Only the MSU-1 plays a recording, so [the game requires
+it](decisions/the-msu-1-is-required-for-the-music.md): without the `.msu`
+it shows a screen that asks for it and does not start. The game carries everything it uses
 (`FullPackageFlag=1`), so no RTP is read. Its RPG Maker 2003 battle data
 is the editor's template and no event starts a battle: what 2003 reaches
 outside battle is the menu's commands and the experience curve.
