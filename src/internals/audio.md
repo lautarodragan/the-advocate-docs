@@ -193,7 +193,7 @@ writes            --dsp_music-->        the SPC700 driver
   `music.json`, beside the ROM, lists each theme's tracks, and `advocate
   build` prints what the tempos add and warns of a theme with many.
 - **How a track loops**: the ROM plays it with the MSU-1's repeat bit
-  (`msu_start`, in `runtime/msu1.s`), so the hardware goes back to the
+  (`msu_track_on`, in `runtime/bgm_level.s`), so the hardware goes back to the
   loop point in the `.pcm`'s header. A track from a MIDI loops like
   RPG_RT, as easyrpg-player reads it: it ends at the MIDI's last event
   —the end-of-track, not the last note, nor the two seconds fluidsynth
