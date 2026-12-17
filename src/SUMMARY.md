@@ -141,6 +141,8 @@
         - [The save does not keep the events](divergences/the-save-does-not-keep-the-events.md)
         - [The camera lock does not travel in the save](divergences/the-camera-lock-does-not-travel-in-the-save.md)
         - [What a map's permissions do not model](divergences/what-a-maps-permissions-do-not-model.md)
+    - [Music]()
+        - [A song that plays keeps its track with MSU-1](divergences/a-song-that-plays-keeps-its-track-with-msu-1.md)
     - [Messages and windows]()
         - [The message window takes 10 KB of VRAM](divergences/the-message-window-takes-10-kb-of-vram.md)
         - [The window takes thirteen colors from every background](divergences/the-window-takes-thirteen-colors-from-every-background.md)
