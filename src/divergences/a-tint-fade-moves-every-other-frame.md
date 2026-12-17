@@ -11,9 +11,10 @@ layer's, the sprites', the panorama's—, which is
 [a table per channel](../optimizations/lossless/cpu-time-in-the-frame.md#the-tint-is-a-table-per-channel)
 and still does not fit in one frame next to everything else on many maps.
 So **the tint moves every other frame**: on the fade's odd frames it jumps
-to the next even step of the same line, and the tables, the background and
-the upper layer are tinted; on the even frames the sprites are, and the
-palettes go up in that frame's vblank, as the screen flash does its own. What is seen is
+to the next even step of the same line, and the tables and the background
+are tinted; on the even frames the sprites are, and the palettes go up in
+that frame's vblank, as the screen flash does its own. The upper layer goes
+with whichever of the two has fewer colours. What is seen is
 RM2k's line at steps 2, 4, 6…, each on the frame RM2k shows it, and the
 target on the frame RM2k reaches it: a fade's frames are six per tenth,
 always an even count. The screen is never shown half-built, with the
