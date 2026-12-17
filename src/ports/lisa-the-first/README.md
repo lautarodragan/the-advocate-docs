@@ -19,6 +19,10 @@ behind each one is a draft or a task in the tasks repository.
   recording, an MP3 or a WAV, which only the MSU-1 plays; the cartridge
   alone has the sounds and no music. Draft:
   [`lisa-the-first-its-music-is-recordings-only`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/lisa-the-first-its-music-is-recordings-only.md).
+* **The Game Over's torrent is loud, slow and starts at once**: the
+  original plays it at volume 70 and tempo 150, with three seconds of
+  fade-in. Draft:
+  [`the-game-over-song-ignores-its-volume-tempo-and-fade-in`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-game-over-song-ignores-its-volume-tempo-and-fade-in.md).
 * **The black around the rooms is navy** in the house, and white or red
   on the maps tinted so, where the original leaves it black. Task:
   [`a-brightening-tint-lifts-the-black-where-the-map-draws-nothing`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-brightening-tint-lifts-the-black-where-the-map-draws-nothing.md).

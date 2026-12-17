@@ -148,8 +148,8 @@ writes            --dsp_music-->        the SPC700 driver
   battle or the victory (`OP_SYSTEM_BGM`) and from each map's properties
   (`map_song_level`, which the music's stage emits). A theme that is
   already playing only changes level, as RM2k's `BgmPlay` does with the
-  same name. With MSU-1 the gain is the track's volume and the tempo is
-  ignored. How to start a song at a level, and what plays, is at the top of
+  same name. With MSU-1 the gain is the track's volume and the tempo picks
+  the track the theme starts with; after that it is ignored. How to start a song at a level, and what plays, is at the top of
   `runtime/bgm_level.s`; the level that plays travels in the save.
 - **The battle's and the victory's themes are state**: the database's,
   until a `ChangeSystemBGM` gives them another, and they travel in the save
@@ -159,9 +159,10 @@ writes            --dsp_music-->        the SPC700 driver
   plays instead of. A song a battle asks for that is not in ARAM rebuilds
   the battle's package, not the map's (`song_ensure`).
 - **The MSU-1**: every theme plays from a PCM next to the ROM, and the ROM
-  silences the SPC700 meanwhile. The number of each track is the theme's
-  place in the game's `Music/` —`track_numbers` in `game.rs`—, so it
-  doesn't depend on the cartridge; `advocate build` renders them with
+  silences the SPC700 meanwhile. The number of a theme's track is the
+  theme's place in the game's `Music/` —`track_numbers` in `game.rs`—, and
+  its tracks at other tempos, if it has them, take the numbers after the
+  last theme's; `advocate build` renders them with
   `rm2k-snes-audio`'s `tracks.rs`, from the MIDI, a replacement, or the game's own `.wav`.
   A theme can be both a `.wav` and a `.mid` under the same name: the
   SPC700 plays the MIDI and the track comes from the `.wav` —`song_path`
@@ -169,6 +170,21 @@ writes            --dsp_music-->        the SPC700 driver
   music without MSU-1. With MSU-1, a package doesn't upload the samples of the
   themes that have a track, unless the track was missing from the card:
   `song_per_msu`, in `runtime/audio_package.s`.
+- **A track per tempo, three at most**: a track has one speed, so a theme
+  gets one at each tempo the game asks for it at: its `PlayBGM`s, the
+  `ChangeSystemBGM`s and the System's themes the ROM plays, and the maps'
+  own. With more than three, the three that leave those who ask closest to
+  theirs, each tempo weighted by how many ask for it; the rest get the
+  nearest (`tempos.rs`). One at 100 is made only if something asks for 100.
+  A MIDI is rendered with its tempo changes scaled, so it keeps its pitch
+  (`at_tempo` in `midi.rs`), and a recording is resampled, so it doesn't
+  (`decode` in `tracks.rs`), both as easyrpg-player does. The ROM picks by
+  the theme and the tempo of the level it starts with, `msu_track_pick` in
+  `runtime/bgm_level.s`, so whatever starts a theme —a command, the title,
+  a map, the way back from a battle or an inn, a memorized theme, a save—
+  gets it. What stays different from RM2k is [its own
+  page](../divergences/a-song-that-plays-keeps-its-track-with-msu-1.md).
+  `music.json`, beside the ROM, lists each theme's tracks.
 - **How a track loops**: the ROM plays it with the MSU-1's repeat bit
   (`msu_start`, in `runtime/msu1.s`), so the hardware goes back to the
   loop point in the `.pcm`'s header. A track from a MIDI loops like
@@ -217,7 +233,8 @@ Which test covers what: the test game's bandstand, in the-advocate
 —`test-game/tests/test_bandstand.py`, `test_music_package.py` and
 `test_song_fade.py`—, runs the ROM: a map's song and its level, a
 `PlayBGM`'s volume, tempo and fade-in, the package beside what plays, the
-sound effects through a fade. A Blurred Line's suite keeps what runs over
+sound effects through a fade. The rehearsal, `test_msu_tempos.py`, hears
+which of a theme's tracks starts, at each way a theme has of starting. A Blurred Line's suite keeps what runs over
 its own songs —the writes, the drum kit— and its title's song. The tests
 of `rm2k-snes-audio` (`just crate-test rm2k-snes-audio`, in the-advocate)
 look at the stream without a ROM.
