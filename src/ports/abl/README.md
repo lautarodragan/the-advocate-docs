@@ -80,7 +80,7 @@ What sets it apart from the other ports:
   only ROM tests of the engine**, and a change in the tools is verified by
   running this suite with the tools of the change.
 - **MSU-1.** The release cartridge carries MSU-1 tracks for every theme,
-  and an `abl.msu` with the quality battle backdrops and sound effects
+  at the tempos the game asks for it at, and an `abl.msu` with the quality battle backdrops and sound effects
   ([the `.msu` file](../../internals/the-msu-file.md)). Without MSU-1 the game
   works the same: what comes from the `.msu` only replaces something the
   ROM already has.
