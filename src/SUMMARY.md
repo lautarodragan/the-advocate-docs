@@ -261,6 +261,8 @@
     - [The Frozen World](ports/frozen-world/README.md)
     - [Ib](ports/ib/README.md)
     - [LISA: The First](ports/lisa-the-first/README.md)
+        - [Decisions](ports/lisa-the-first/decisions/README.md)
+            - [The MSU-1 is required, for the music](ports/lisa-the-first/decisions/the-msu-1-is-required-for-the-music.md)
     - [Sunset Over Imdahl](ports/sunset-over-imdahl/README.md)
         - [Research]()
             - [The pictures over the map (2026-10-11)](ports/sunset-over-imdahl/research/2026-10-11-the-pictures-over-the-map.md)
