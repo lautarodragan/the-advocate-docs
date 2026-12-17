@@ -170,21 +170,20 @@ writes            --dsp_music-->        the SPC700 driver
   music without MSU-1. With MSU-1, a package doesn't upload the samples of the
   themes that have a track, unless the track was missing from the card:
   `song_per_msu`, in `runtime/audio_package.s`.
-- **A track per tempo, three at most**: a track has one speed, so a theme
-  gets one at each tempo the game asks for it at: its `PlayBGM`s, the
-  `ChangeSystemBGM`s and the System's themes the ROM plays, and the maps'
-  own. With more than three, the three that leave those who ask closest to
-  theirs, each tempo weighted by how many ask for it; the rest get the
-  nearest (`tempos.rs`). One at 100 is made only if something asks for 100.
-  A MIDI is rendered with its tempo changes scaled, so it keeps its pitch
-  (`at_tempo` in `midi.rs`), and a recording is resampled, so it doesn't
-  (`decode` in `tracks.rs`), both as easyrpg-player does. The ROM picks by
-  the theme and the tempo of the level it starts with, `msu_track_pick` in
+- **A track per tempo**: a track has one speed, so a theme gets one at each
+  tempo the game asks for it at: its `PlayBGM`s, the `ChangeSystemBGM`s and
+  the System's themes the ROM plays, and the maps' own (`tempos.rs`). One
+  at 100 is made only if something asks for 100. A MIDI is rendered with
+  its tempo changes scaled, so it keeps its pitch (`at_tempo` in
+  `midi.rs`), and a recording is resampled, so it doesn't (`decode` in
+  `tracks.rs`), both as easyrpg-player does. The ROM picks by the theme and
+  the tempo of the level it starts with, `msu_track_pick` in
   `runtime/bgm_level.s`, so whatever starts a theme —a command, the title,
   a map, the way back from a battle or an inn, a memorized theme, a save—
-  gets it. What stays different from RM2k is [its own
-  page](../divergences/a-song-that-plays-keeps-its-track-with-msu-1.md).
-  `music.json`, beside the ROM, lists each theme's tracks.
+  gets it. A theme already playing keeps its track: [its
+  divergence](../divergences/a-song-that-plays-keeps-its-track-with-msu-1.md).
+  `music.json`, beside the ROM, lists each theme's tracks, and `advocate
+  build` prints what the tempos add and warns of a theme with many.
 - **How a track loops**: the ROM plays it with the MSU-1's repeat bit
   (`msu_start`, in `runtime/msu1.s`), so the hardware goes back to the
   loop point in the `.pcm`'s header. A track from a MIDI loops like
