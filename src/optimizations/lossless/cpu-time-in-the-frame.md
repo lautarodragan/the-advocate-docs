@@ -142,12 +142,31 @@ first.
 The screen tint scales each channel the same way for every colour, so it
 is computed for the 32 values a channel can take, one table per channel,
 and each colour is looked up; the saturation, which needs the whole
-colour, runs only when the tint asks for it.
+colour, goes [in tables of its own](#the-tints-saturation-is-two-lookups-and-a-distance),
+and only when the tint asks for it.
 
 - **Saves**: CPU —32 computations per channel instead of one per colour—.
-- **Where**: `channel_table`, `build_palette`, `saturate_color` and
-  `apply_tint` in `runtime/tint.s`.
+- **Where**: `channel_table`, `tint_palette` and `apply_tint` in
+  `runtime/tint.s`.
 - **More**: the comments of those routines.
+
+## The tint's saturation is two lookups and a distance
+
+A tint's saturation moves a colour's three channels toward its gray or
+away from it, which worked out colour by colour is nine products and three
+divisions. The gray is the sum of two lookups instead, one per byte of the
+colour, in tables solved for so that it is exact on all 32,768 colours. And
+what a channel becomes depends only on how far it is from the gray, so one
+table of 63 distances, rebuilt when the tint changes, serves the three
+channels of every colour. A colour equal to the one before it takes its
+result.
+
+- **Saves**: about four fifths of a saturated tint's time: LISA: The
+  First's fade into its map 3 went from 1.56 frames a tick to one.
+- **Where**: `sat_tables` and `tint_colors_saturated` in
+  `runtime/tint_saturated.s`; `light.rs` in `rm2k-snes/mapdata/`.
+- **More**: the header of both files, and the task,
+  [the fade into map 3](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/lisa-the-first-the-fade-into-map-3-runs-at-two-thirds-of-the-speed.md).
 
 ## The tint's tables are walked, and go straight to the shadow
 
