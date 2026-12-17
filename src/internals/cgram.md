@@ -31,6 +31,33 @@ in the-advocate, is the only place where it is written. Before, each caller conv
 whether the three copies of the order matched was a matter of luck —exactly
 the kind of error that had already loosened the comparison once.
 
+## The black where the map draws nothing has an entry of its own
+
+Where no tile draws, RM2k shows the screen it draws on: its clear colour,
+black. Its tint goes over what is drawn and never reaches it, so a
+`TintScreen` that raises a channel past 100 lifts a black the ChipSet
+draws and leaves that one black. Since 2026-12-17 the 8-bit background
+keeps the two apart: the clear colour goes in **the background's first
+entry**, marked with bit 15 of its word, which CGRAM does not use, and
+after every tint `nothing_untinted` puts that entry of `cgram_shadow` back
+to black —or to what the sandstorm's overlay adds, which covers the whole
+screen—.
+
+It is not the backdrop, entry 0, which no tint reaches either, for two
+reasons. What blends with the map —a translucent character, a veil, whose
+map is drawn over it— needs it opaque: where the subscreen draws nothing,
+the console adds without halving. And a `FlashScreen` does reach the clear
+colour in RM2k, a rectangle over the finished screen; the flash here goes
+over the map's entries.
+
+It costs an entry only on a map that draws a black of its own too. If such
+a map has every entry taken, the two blacks share one and a brightening
+tint lifts both, rather than take a colour from the map under every tint.
+And a background in 4 bits —a map in mode 1— has no such entry: its black
+is in each palette that draws it, and takes the tint. See `Clear` in
+Wally's `background/layers.rs` and `runtime/tint_nothing.s`, in
+the-advocate.
+
 ## A message's face borrows palette 1 on the window's lines
 
 Since 2026-10-15, a box's face —`ChangeFaceGraphic`'s— takes **no entry

@@ -86,13 +86,13 @@ What is lost:
   while it is up**: the colour math is the veil's.
 * **A wave is not done.** Zounds' fog and most of Vampires Dawn's cloud
   veils wave in RM2k; the veil goes still.
-* **The black where the map draws nothing takes the screen's tint**: the
-  map is drawn over black so that BG1 is opaque, and that black is the
-  map's, which a tint that brightens brightens. Zounds' dream brightens to
-  110, and its fog over the dark comes out some 16 levels of 255 lighter
-  than RM2k's. The veil itself is not tinted, as RM2k does not tint a
-  picture. Draft:
-  [`a-veil-s-black-takes-a-brightening-tint`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-veil-s-black-takes-a-brightening-tint.md).
+* **Over mode 1, the black where the map draws nothing takes the screen's
+  tint**: there the map is in 4 bits, and that black is a colour of its
+  palettes, which a tint that brightens lifts. Under any other veil it has
+  [an entry of its
+  own](../internals/cgram.md#the-black-where-the-map-draws-nothing-has-an-entry-of-its-own),
+  out of the tint. The veil itself is never tinted, as RM2k does not tint
+  a picture.
 * **A window without its background lifts the veil off its lines of
   text**: there BG2 is the window and the screens go back to the map's, so
   the map shows under the letters without the veil, in bands. Read from
