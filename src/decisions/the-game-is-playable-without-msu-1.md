@@ -31,5 +31,8 @@ without msu". It replaces that recommendation.
 - **The exception is a game whose ROM does not reach**, decided by its
   project and not by the converter: since 2026-10-11, [the MSU-1 is
   required only when the ROM does not
-  reach](the-msu-1-is-required-only-when-the-rom-does-not-reach.md). A Blurred Line is
+  reach](the-msu-1-is-required-only-when-the-rom-does-not-reach.md). And LISA:
+  The First requires it [for its
+  music](../ports/lisa-the-first/decisions/the-msu-1-is-required-for-the-music.md),
+  which is all recordings. A Blurred Line is
   not one.
