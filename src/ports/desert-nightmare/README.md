@@ -72,9 +72,6 @@ as text.
   and looking at the lock shows its instruction and nothing more, where
   the original opens a plate with four wheels that turn. Draft:
   [`desert-nightmare-the-locks-pictures-are-drawn-into-their-rooms`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/desert-nightmare-the-locks-pictures-are-drawn-into-their-rooms.md).
-* **Two apartments keep their first background** where the original
-  changes it: the dream one on map 34 and the one on map 82. Task:
-  [`a-panorama-with-pictures-drawn-into-it-is-not-swapped`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-panorama-with-pictures-drawn-into-it-is-not-swapped.md).
 * **The warehouse's silhouette comes down beside the skylight**: on its
   last room (28), before the monster appears, the dark silhouette comes
   down some twenty pixels left of the skylight the original shows it on.

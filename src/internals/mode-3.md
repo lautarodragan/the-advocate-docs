@@ -31,7 +31,9 @@ panorama *is* the map —a painting, as in Sunset Over Imdahl— can go in mode
 see [the VRAM split](vram.md#a-painted-map-keeps-only-what-the-screen-shows).
 On a layer of its own, the other pictures the map's `ChangePBG`s name go
 with it, in the same tiles: see [the VRAM
-split](vram.md#a-changepbg-to-another-picture-swaps-it-in-the-same-tiles).
+split](vram.md#a-changepbg-to-another-picture-swaps-it-in-the-same-tiles);
+and on a painted map, [cell by
+cell](vram.md#a-changepbg-on-a-painted-map-sends-the-cells-that-change).
 
 Of the screens, only the debug screen leaves mode 3: it runs
 in mode 5, 512 wide, so that the switches' names fit —see [the pause

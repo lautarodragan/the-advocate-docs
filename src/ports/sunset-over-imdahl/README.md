@@ -42,9 +42,6 @@ as text.
   opening scene (map 11) switches to `SaveMeny`, and only the message
   window follows: the dialogue comes out in its white text, the menu in
   `System`'s white windows. See [What `ChangeSystemGraphics` does not model](../../divergences/what-changesystemgraphics-does-not-model.md).
-* **Three painted maps keep their first painting**: the door on 26 and
-  36 stays as it starts, and the grass field on 34 does not change. Task:
-  [`a-painted-map-keeps-its-first-painting`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-painted-map-keeps-its-first-painting.md).
 
 ## The painted maps, in mode 1 (2026-10-11)
 

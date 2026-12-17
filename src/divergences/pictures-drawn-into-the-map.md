@@ -57,6 +57,11 @@ What the ROM does not do that RM2k does:
   all from pages that run on their own—: since 2026-11-20 what most of
   them have is drawn in, and each `ShowPicture` shows only what its
   drawing has of its own, as a small picture that goes with the map.
+  **And except in a panorama a `ChangePBG` swaps in**, since 2026-12-17: it
+  is drawn without the pictures its page erased on the way to it, as Sunset
+  Over Imdahl's tutorial does —see [the VRAM
+  split](../internals/vram.md#a-changepbg-to-another-picture-swaps-it-in-the-same-tiles)—.
+  On a painted map, what those put in front of the hero stays there.
   Desert Nightmare's start menu is three drawings of its three options,
   each with its own lit, and the arrows swap them: drawn in as one, the
   arrows changed nothing on the screen. A screen the player opens is not

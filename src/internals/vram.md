@@ -577,11 +577,23 @@ picture that does not convert is left out. The `ChangePBG`s to those keep
 the picture there is, as `panorama-not-changed` in the degradations, and
 the converter log says why, map by map. A map whose panorama is never seen
 —the layer behind the hero covers it everywhere— loses nothing by that, and
-its `ChangePBG`s are not listed. Three more keep the picture there is: a
-painted map, which keeps its first —see below—; a map whose pictures are
-drawn into its own panorama, which a swap would take away; and a
+its `ChangePBG`s are not listed. One more keeps the picture there is: a
 `ChangePBG` after a `Teleport` to another map in its page, which is that
-map's panorama and is not counted among this one's.
+map's panorama and is not counted among this one's. A painted map swaps its
+painting in another way, see [below](#a-changepbg-on-a-painted-map-sends-the-cells-that-change).
+
+**A map whose pictures are drawn into its panorama** —see [Pictures drawn
+into the map](../divergences/pictures-drawn-into-the-map.md)— has them drawn
+into each of the others too since 2026-12-17, with the same cells in front
+of the hero: until then it kept its own. Less the ones the page took down on
+its way to the `ChangePBG`, erased and not shown again: Sunset Over
+Imdahl's tutorial, map 60, takes the roofs, the lights and the shadows off
+before it shows the sketch the map was drawn from, and puts the roofs back
+over the flat green. So a picture goes once for each set of them it is asked
+for without —`Extra::without` in Wally—, and the compiler picks the record
+by the pictures erased on the way —`Erased` in rm2k-rules, `Carried` in
+rm2k-snes-events—. The map's own panorama always has them all: what the
+page shows again after it, the conversion already did.
 
 ## A painted map keeps only what the screen shows
 
@@ -646,10 +658,44 @@ tilemap pointing at them—: it would only save uploads where the screen
 repeats, and a painting that does not —Desert Nightmare's map 171 has 990
 distinct cells in its worst window of 990— needs all the slots anyway.
 
+### A `ChangePBG` on a painted map sends the cells that change
+
+Since 2026-12-17 a painted map carries the other paintings its pages name
+too; until then it kept its first, and Sunset Over Imdahl's doors never
+opened. **They are converted together, in the same seven palettes and each
+cell in the same one in all of them** —`painted` in Wally's
+`background/painted.rs`—, so what a swap changes is the tiles of the cells
+that are not the same: no colour memory, no tilemap, no priority. It costs
+each painting a few colours; measured on Sunset's three maps and Desert
+Nightmare's two, they keep between 3 fewer and 3 more than alone.
+
+In the cartridge, the paintings of a map number their cells in the same
+pieces, so one more costs its new cells and a word a cell —a door, 4 KB; a
+whole field, 37—, and there is a `paint_table` record for each, one after
+the other as `pano_table`'s, with the list of the stretches of a column that
+change, each with which paintings have the same cells there, so that a swap
+between two skips what only a third changes. `PANO_IMG` says which one is shown, and is in the saved game. Only a
+cartridge with such a map assembles any of it: `paint_swaps`.
+
+**It goes up with the screen on and the game running.** All the slots are
+31 KB, five vblanks of nothing else. `paint_swap` only changes the record,
+which the columns and rows that come in read from then on, and
+`paint_refresh`, at the end of each tick's `paint_tick`, queues the
+stretches in view, from where the last swap's were, in what the columns and
+the row leave of four poses' worth of vblank —none while a line of a box
+goes up—. A door goes up in two frames; a screen where every cell changes,
+in some fifteen, from left to right, half one painting and half the other on
+the way, where RM2k changes it from one frame to the next. Map 34's grass
+moves in the wind by three paintings that take turns every 18 frames for as
+long as one is there, and they fit. With the screen black it all goes up at
+once, in forced blank.
+
 What goes in front of the hero is the painting itself: the cells the
 pictures cover whole go to BG1's priority 1; the ones they cover in part go
 in BG2 at priority 1, the painting's own cell with only the covered pixels,
-in the layer above's 128 tiles; the edges that do not fit, by whole cells.
+in the layer above's 128 tiles; the edges that do not fit, by whole cells,
+and so do the ones that are not the same in every painting of a map that
+swaps them, since BG2 stays as it is on a swap.
 BG1 is hidden under the message window, as in a flattened map. A window
 **without its background** cannot hide it —what is under it has to be
 seen— and in mode 1 BG2 never goes in front of BG1 priority 1, so on the
