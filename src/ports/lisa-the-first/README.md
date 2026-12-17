@@ -23,9 +23,6 @@ behind each one is a draft or a task in the tasks repository.
   original plays it at volume 70 and tempo 150, with three seconds of
   fade-in. Draft:
   [`the-game-over-song-ignores-its-volume-tempo-and-fade-in`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-game-over-song-ignores-its-volume-tempo-and-fade-in.md).
-* **The black around the rooms is navy** in the house, and white or red
-  on the maps tinted so, where the original leaves it black. Task:
-  [`a-brightening-tint-lifts-the-black-where-the-map-draws-nothing`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-brightening-tint-lifts-the-black-where-the-map-draws-nothing.md).
 * **Bile, map 32, has a black sky** where the original's is red. Task:
   [`a-one-colour-panorama-goes-black-when-the-map-leaves-it-no-tiles`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-one-colour-panorama-goes-black-when-the-map-leaves-it-no-tiles.md).
 * **Nothing asks "Return to the lobby?"**: the original asks it on
