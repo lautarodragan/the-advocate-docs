@@ -170,6 +170,14 @@ writes            --dsp_music-->        the SPC700 driver
   music without MSU-1. With MSU-1, a package doesn't upload the samples of the
   themes that have a track, unless the track was missing from the card:
   `song_per_msu`, in `runtime/audio_package.s`.
+- **How loud a track is**: a MIDI's render is normalized, its peak brought
+  to `PEAK` in `tracks.rs`, because fluidsynth renders it low on purpose. A
+  recording keeps the level it was recorded at, as RM2k plays it, so an
+  ambience loop stays as quiet as its author left it; a mono one goes whole
+  to both sides. Over that, the ROM plays every track at `MSU_VOLUME_MAX`
+  (`runtime/msu1.s`), which leaves headroom for the sound effects, times the
+  volume the song is asked for at. Until 2026-12-17 the recordings were
+  normalized too.
 - **A track per tempo**: a track has one speed, so a theme gets one at each
   tempo the game asks for it at: its `PlayBGM`s, the `ChangeSystemBGM`s and
   the System's themes the ROM plays, and the maps' own (`tempos.rs`). One

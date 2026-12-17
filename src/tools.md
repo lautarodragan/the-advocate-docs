@@ -150,7 +150,7 @@ pipeline](internals/pipeline.md) under Internals.
 | what was decided to lose, `stage::patches` in `rm2k-snes-patches` | what the converter decided | `patches/`: the merged colours, the shrunk animations, the battlers' palettes, as TOML |
 | the music, `stage::cartridge` in `rm2k-snes-audio` | the MIDIs, the SoundFont, the sound effects | `musicdata.inc`: the sample bank, a stream per song, a package per map; and the `.msu` |
 | the assembling | the runtime and both `.inc` | each `.inc`'s data as bytes, in a `.bin` beside it; the ROM, its symbols and its debug file; how much it has left, `space.json` |
-| the MSU-1 tracks | each song's MIDI, or a replacement recording | one `.pcm` track per song, for an MSU-1 |
+| the MSU-1 tracks | each song's MIDI, or a recording: the game's own or a replacement | one `.pcm` track per song, for an MSU-1 |
 | `advocate build`, at the end | every cartridge, the versioned patches | `build/advocate.json` |
 
 ## Three layers
@@ -698,7 +698,7 @@ frame; and a **package** per map, the samples it has to have in sound RAM
 when it is entered. It writes `musicdata.inc` and the `.msu`, and what a
 package lost to fit, which the converter adds to `degradations.json`.
 Its MSU-1 tracks, which `advocate build` renders from the same MIDIs
-with fluidsynth or takes from a recording that replaces one, are not a
+with fluidsynth or takes from a recording, at its own level, are not a
 stage; until 2026-11-25 they were its subcommand `msu`. **Each song's
 volume ceiling** —the highest headroom that keeps it from clipping— is
 measured while the song compiles, by playing what it writes to the S-DSP
