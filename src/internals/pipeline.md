@@ -166,6 +166,28 @@ stage: see `timings.rs` in rm2k-snes-convert. It was added on
 its time had taken spans patched in by hand: see [where a cold
 build spends its time](../research/2026-12-04-where-a-cold-build-spends-its-time.md).
 
+## What a build holds in memory
+
+**The maps' phase is where a cold build's memory peaks**: Wally converts a
+map per core, and a map's pictures are four bytes a pixel of the whole map,
+one per layer and per drawing of its animated tiles. Two things keep it
+down:
+
+* **No drawn picture outlives its conversion.** A map's conversion asks for
+  the same background many times over, so it remembers the answers it can be
+  asked again —`layered` in Wally's `map.rs`—; what it remembers is
+  `Settled`, in `layers.rs`: the map without the pictures it was drawn
+  from. Anything new that a later step wants to ask of them is worked out
+  there, before they go. What Adeleine decided, a byte a pixel, stays, and
+  is shared and not copied.
+* **What is freed goes back to the system.** `advocate` fixes glibc's
+  threshold for mapping an allocation on its own —`memory.rs`—: left to
+  move, as it does by default, each thread's heap keeps what its biggest
+  map took until the build ends.
+
+The stages' answers are held until the end of the conversion; next to the
+pictures they are little.
+
 ## `ca65` reads the data's bytes as bytes
 
 The converter and the music write every data block as text, sixteen
