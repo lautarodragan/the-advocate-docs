@@ -158,6 +158,10 @@ writes            --dsp_music-->        the SPC700 driver
   with the battle's effects and without the database's themes, which it
   plays instead of. A song a battle asks for that is not in ARAM rebuilds
   the battle's package, not the map's (`song_ensure`).
+- **A battle's silence is the MSU-1's too**: with `(OFF)`, or over a map
+  where nothing played, `battle_bgm` stops the track and releases the
+  SPC700's voices. The load of a battle's package silences the SPC700 alone,
+  so a battle whose theme is the map's lets its track go on.
 - **The MSU-1**: every theme plays from a PCM next to the ROM, and the ROM
   silences the SPC700 meanwhile. The number of a theme's track is the
   theme's place in the game's `Music/` —`track_numbers` in `game.rs`—, and
