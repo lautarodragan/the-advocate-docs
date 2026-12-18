@@ -49,6 +49,7 @@ The ports:
 | [`ib/`](ib/README.md) | Ib | made in RPG Maker 2000 VALUE!, its music MP3s; brought in on 2026-12-16, at taro's request, after a survey of its own |
 | [`lisa-the-first/`](lisa-the-first/README.md) | LISA: The First | the second 2003 game; brought in on 2026-12-16, at taro's request, after a survey of its own |
 | [`sunset-over-imdahl/`](sunset-over-imdahl/README.md) | Sunset Over Imdahl | from the survey |
+| [`the-longing-ribbon/`](the-longing-ribbon/README.md) | The Longing Ribbon | brought in on 2026-12-18, at taro's request, after a survey of its own |
 | [`the-way/`](the-way/README.md) | The Way, Episode 1 | brought in on 2026-12-10, at taro's request |
 | [`vampires-dawn/`](vampires-dawn/README.md) | Vampires Dawn | from the survey |
 | [`zounds/`](zounds/README.md) | Zounds | taro's own game, made in RPG Maker 2003: the first 2003 game, since 2026-10-15 |
