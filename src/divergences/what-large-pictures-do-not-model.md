@@ -169,6 +169,14 @@ and they do not do everything they do in RM2k:
   does. A third one under is lost, and the windows a picture covers are
   the ones its own number covers, not the ones of the picture that comes
   back (since 2026-11-29; until then the top one taken down left the map).
+  **But a common event that draws a still backdrop with other pictures over
+  it shows them all**, since 2026-12-18: they go up as [pieces in the
+  backdrop's layer](../internals/vram.md#one-with-pieces-over-it). What that
+  costs is colours —the backdrop keeps the palettes the pieces leave, and a
+  piece has fifteen colours with the part of the backdrop in its cells—;
+  a piece whose cells would meet another's is moved up to four pixels; and
+  if another big picture covers them and goes, the backdrop comes back
+  without its pieces.
   The ones tied to the map only if they cover
   the whole screen, which are drawn as if they belonged to the screen. The
   hovertram on 32, attached to the map and with the scene around it, is
