@@ -3,15 +3,16 @@
 ## What
 
 **`ConditionalBranch`: five of the twelve kinds.** Switch, variable, gold,
-item and actor, and of the actor kind five of its seven questions —is in
-the party, has at least this level, has at least this many HP, knows the
-skill, has the item equipped—. The HP one came on 2026-10-15, for The Book
+item and actor, and of the actor kind its seven questions —is in the
+party, is called this, has at least this level, has at least this many HP,
+knows the skill, has the item equipped, holds the condition—. The HP one came on 2026-10-15, for The Book
 of Three's parallel common event `Reraise KO'd chars`; the level one on
 2026-12-13, for Vampires Dawn, which asks it 321 times: without it the
 morning scene in Valnar's room never compiled, and with it 84 more of its
 map pages do —see [the
 task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-the-morning-scene-in-valnar-s-room-does-not-start.md)—.
-Of the two left, the state is asked 9 times and the name by no game.
+The name came last, on 2026-12-18, for Ib, whose word panels ask what the
+player typed.
 
 ## Why
 
@@ -33,6 +34,17 @@ whole page, by emitting it blank and patching it when the branch closes.
 Nesting comes from a stack and not from looking at the indentation the way
 `SkipToNextConditional` does: it walks a flat list, while here the blocks
 already come nested.
+
+**An actor's name is compared by the converter.** The cartridge keeps no
+name, only which of those known when building each renamed actor carries
+—see [What names in messages do not
+model](../divergences/what-names-in-messages-do-not-model.md)—, so the ROM
+compares that number with the ones that are the branch's string: two at
+most, the database's and a `ChangeHeroName`'s. For an actor nobody renames
+the answer is known when building. An actor `EnterHeroName` names stops the
+page until [that screen](../research/2026-12-18-the-name-screen.md) is done.
+`name_branch` in the event compiler, and the test game's
+`test_branch_on_a_name.py`.
 
 **Kind 8, "started by the decision key", costs the ROM nothing**, since
 2026-11-01: how a page was started is fixed by its trigger for most of

@@ -41,7 +41,10 @@ What does not come out as in RM2k:
   give a name, the same as the database's.
 * `EnterHeroName`, the screen where the player types a name, is still not
   done, and its page is left out. A name typed there would not be one of the
-  literals the cartridge knows, so it needs the name to live in RAM.
+  literals the cartridge knows, so it needs the name to live in RAM: see
+  [The name screen](../research/2026-12-18-the-name-screen.md). A branch on
+  the name of an actor that screen names leaves its page out too, wherever
+  it is: it would always say no.
 
 ## Why
 
