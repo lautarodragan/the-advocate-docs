@@ -69,3 +69,5 @@ By date:
   — 2026-12-15
 - [Seraphic Blue, what porting it would take](2026-12-15-seraphic-blue.md)
   — 2026-12-15
+- [The name screen](2026-12-18-the-name-screen.md)
+  — 2026-12-18
