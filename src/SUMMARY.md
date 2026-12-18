@@ -224,6 +224,7 @@
     - [The Longing Ribbon, what porting it would take](research/2026-12-15-the-longing-ribbon.md)
     - [Unterwegs in Düsterburg, what porting it would take](research/2026-12-15-unterwegs-in-dusterburg.md)
     - [Seraphic Blue, what porting it would take](research/2026-12-15-seraphic-blue.md)
+    - [Ib's menu of pictures](research/2026-12-18-ib-s-menu-of-pictures.md)
 
 - [Ports](ports/README.md)
     - [A Blurred Line](ports/abl/README.md)
@@ -256,6 +257,7 @@
             - [Can the towns be baked? (2026-11-19)](ports/desert-nightmare/research/2026-11-19-can-the-towns-be-baked.md)
             - [Nights with a tint of their own (2026-11-19)](ports/desert-nightmare/research/2026-11-19-nights-with-a-tint-of-their-own.md)
             - [Where the room goes (2026-11-20)](ports/desert-nightmare/research/2026-11-20-where-the-room-goes.md)
+            - [The dream's two lights (2026-12-18)](ports/desert-nightmare/research/2026-12-18-the-dream-s-two-lights.md)
     - [Dooms 2](ports/dooms2/README.md)
     - [El Dorado](ports/el-dorado/README.md)
     - [The Frozen World](ports/frozen-world/README.md)

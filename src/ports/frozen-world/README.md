@@ -27,12 +27,6 @@ as text.
   says twelve more plates are drawn there with another graphic's colours,
   on the cursor and on the battle's own events. Draft:
   [`frozen-world-plates-in-the-battle-are-drawn-with-other-colours`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/frozen-world-plates-in-the-battle-are-drawn-with-other-colours.md).
-* **A fight's backdrop is the one the battle screen picks, not the
-  place's**: the encounters name the backdrop after jumping to the battle
-  screen (map 1), and the console keeps the one there is on those; the
-  battle screen's own switches pick among its 17, and the caves'
-  `CavePanTest` is not among them (read in the build, not played). Task:
-  [`a-changepbg-after-a-teleport-keeps-the-picture`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-changepbg-after-a-teleport-keeps-the-picture.md).
 
 ## Its own files
 
