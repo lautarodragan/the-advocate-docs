@@ -80,6 +80,14 @@ Lashe City at thirty frames per second, **and that is why parallel pages
 paste**. Besides, they share the foreground's globals: a stack for them
 would be another one per interpreter.
 
+**A body that is pasted still calls.** A common event that needs the page's
+map has no shared body, but the ones it calls may: each of those calls is an
+`OP_CALL` from inside the pasted copy. Until 2026-12-18 they were kept only
+if something else that has a body called them too (`plan` in `commons.rs`).
+The Longing Ribbon's battle, common event 6, calls the game's tables, common
+event 4, seventeen times: pasted with it, it filled the 64 KB a page's jumps
+reach, and the rest of the calls were skipped.
+
 **Why in the cartridge and not with the map.** An autorun common event runs
 on any map, and a shared one can keep running after a `Teleport`: read from
 ROM, it doesn't move. What does move is the page that called, which is in
