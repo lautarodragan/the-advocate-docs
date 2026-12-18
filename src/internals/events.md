@@ -135,9 +135,10 @@ nobody either. These still leave the page out: a **vehicle**, which RM2k has
 and the console does not; an event the console's **RAM left out** of its map
 (see [Events that do not fit in the
 RAM](../divergences/events-that-do-not-fit-in-the-ram.md)); and an event
-named after a jump to **a map only a variable knows**, where the id may be
-somebody's. "This event" is nobody after a jump to another map, since
-RM2k's frame forgets its event there.
+named where **the compiler is not sure of the map**, whose id may be
+somebody's: after a jump to a map only a variable knows, and past a branch
+that jumped, where the page may still be on its own. "This event" is nobody
+after a jump to another map, since RM2k's frame forgets its event there.
 
 The command codes the converter decides all this with come from liblcf and
 from nowhere else: the compiler's `codes.rs` is held against the names in
