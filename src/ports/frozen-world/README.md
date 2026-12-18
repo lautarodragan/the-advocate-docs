@@ -21,10 +21,6 @@ as text.
   black ~1 s and ~0.5 s while the sound chip gets each map's sounds again
   (measured in an emulator, 2026-10-17). Task:
   [`frozen-world-every-turn-re-uploads-the-battle-screens-audio`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/frozen-world-every-turn-re-uploads-the-battle-screens-audio.md).
-* **The Vengeful Gargoyle and three other monsters take their turn without
-  attacking**: they are read as if they were on another map, and none of
-  their blows lands. Read in the game's data, not played that far. Draft:
-  [`past-the-end-of-a-branch-that-jumped-the-page-is-taken-for-away`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/past-the-end-of-a-branch-that-jumped-the-page-is-taken-for-away.md).
 * **In a fight, some plates come out in other colours**: picked in the
   command grid, the Fire plate shows on the battle screen with its flame
   grey instead of orange (seen in an emulator, 2026-10-19), and the build
