@@ -23,8 +23,9 @@ behind each one is a draft or a task in the tasks repository.
   if it had been won. The first is the dream thing's, in chapter III. Nobody
   can die in one, and the story goes on. Draft:
   [`the-longing-ribbon-its-battles-are-skipped`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-longing-ribbon-its-battles-are-skipped.md).
-* **The intro has no title and no credits**: the road goes by empty where
-  the original writes the game's name and five cards over it. Later, the
+* **The intro has no title and no credits**: the house comes up dark and
+  without the game's name, and the road goes by empty where the original
+  puts four cards over it. Later, the
   stairs down, the cliffs of the first wilderness, the last boss' picture
   and "The End" are missing too. Draft:
   [`the-longing-ribbon-its-credits-and-chapter-pictures-are-not-drawn`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-longing-ribbon-its-credits-and-chapter-pictures-are-not-drawn.md).
