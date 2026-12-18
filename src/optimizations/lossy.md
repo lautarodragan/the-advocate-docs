@@ -78,6 +78,7 @@ One page per part of the port:
 * [Battle animations on the map, shrunk to a box](lossy/pictures-and-animations.md#battle-animations-on-the-map-shrunk-to-a-box)
 * [Pictures in sprites: scaled, fifteen colours](lossy/pictures-and-animations.md#pictures-in-sprites-scaled-fifteen-colours)
 * [Big pictures in mode 1, 105 colours](lossy/pictures-and-animations.md#big-pictures-in-mode-1-105-colours)
+* [Pieces over a big picture, a palette a number](lossy/pictures-and-animations.md#pieces-over-a-big-picture-a-palette-a-number)
 * [The zoom in mode 7, with a 255-tile texture](lossy/pictures-and-animations.md#the-zoom-in-mode-7-with-a-255-tile-texture)
 * [The title at 16 colours a tile when it does not fit](lossy/pictures-and-animations.md#the-title-at-16-colours-a-tile-when-it-does-not-fit)
 * [Light battle backdrops in the ROM](lossy/pictures-and-animations.md#light-battle-backdrops-in-the-rom)

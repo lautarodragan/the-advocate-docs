@@ -322,7 +322,9 @@ things follow from that, both since 2026-10-19:
   are all under one number**: the layer holds one, and each it shows
   takes the screen off to load, so a body that stacks several —Desert
   Nightmare's picture menus, redrawn at every key— stays without them, as
-  the converter's log says. And they take what the maps leave of the
+  the converter's log says; but one whose backdrop stays still under the
+  rest is drawn as [one picture with pieces over
+  it](#one-with-pieces-over-it). And they take what the maps leave of the
   table, which a byte names: 255, `$FF` being none.
 * **A small picture can go here when it is shown over black.** A map
   whose pictures do not fit any layout loses them; but if its page tints
@@ -388,6 +390,50 @@ then. See `keep_objects` in `pictures.rs` of rm2k-snes-convert, and
 `runtime/big_picture.s`. A full-screen photo, of 769 tiles or more, still
 takes them all: Vampires Dawn's level-up screen, The Way's menus, Desert
 Nightmare's burning face.
+
+### One with pieces over it
+
+A menu drawn with pictures is a backdrop and, over it, a picture for each
+thing it lists: several big and small ones up together, where the layer
+holds one. Since 2026-12-18 **they go up in the backdrop's own layer**, if
+they stay still: the converter takes the common event's pictures apart when
+the cartridge is built.
+
+* **What is always over the backdrop is drawn into it**: the ones shown
+  right after it, with nothing in between, and alone under their numbers.
+* **The rest are pieces**, by number. A piece is the cells its number
+  covers, whole, with what the backdrop has there under it, so every piece
+  of a number takes the place of the one before and leaves nothing of it.
+* **A number has a palette and a run of tiles**, as many as its largest
+  piece, past the backdrop's; and the backdrop is converted in the
+  palettes left of the layer's seven. With so few, what does not fit is
+  lost by Lab's distance and not by luma's, as in the other big pictures:
+  Ib's leave two, and by luma a portrait's skin came out light blue.
+* **Two numbers cannot share a cell**, and scaled to the console's screen
+  two that RM2k has side by side can come to: those are moved to the
+  8-pixel grid, along the side it takes and no more, less than a cell.
+
+The console puts the backdrop up as any big picture and then each piece,
+with `OP_BIG_PIECE`: its tiles past the backdrop's, its colours into the
+layer's palettes, which the vblank uploads whole, and its cells into the
+tilemap. It goes in the same black, since a page shows them all in one
+tick. Nothing is kept of them: the backdrop erased takes the layer down, and
+the map comes back as after any big picture.
+
+**Which common events**: an automatic or a parallel one whose big pictures
+would not be shown otherwise —not one copied into the maps, whose copies
+show them—, with one backdrop, opaque over the whole
+screen and under the lowest number, and the others at a constant place of
+the screen each, at their size, opaque, untoned and never moved; and only if
+nothing in the game erases one of them while the backdrop stays, since the
+cells under a piece are not put back. They have to fit too: at most six
+numbers, the backdrop's tiles and the largest piece of each within the
+layer's 1,024. The converter's log says, of each one it does not take, which
+of these it was. Ib's menus are the ones that asked for it: see [what it
+took to fit them](../research/2026-12-18-ib-s-menu-of-pictures.md). The
+rule is `pieces.rs` in rm2k-snes-convert, how they share the layer out
+`pieces.rs` in rm2k-snes-images, and the console's part `big_piece` in
+`runtime/big_picture.s`.
 
 ## A big picture with zoom uses the other half
 
