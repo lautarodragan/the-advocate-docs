@@ -17,7 +17,7 @@ was not:
   can go into.
 * **SuperFamiconv**, pinned at `v0.12.0-beta4`, is only a referee: it is
   not part of the toolchain. Adeleine's `tests/superfamiconv.rs` hands it
-  the same tiles as `try_pack`, and skips without it, as in CI.
+  the same tiles as `try_pack`, and fails without it; CI builds it.
 
 ## Why
 
