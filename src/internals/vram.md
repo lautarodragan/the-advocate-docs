@@ -539,7 +539,8 @@ which overwrites `$4000` upwards, takes them, and `load_above` and
 ### A `ChangePBG` to another picture swaps it in the same tiles
 
 Since 2026-10-19, the pictures a map's own pages name with `ChangePBG`
-travel with it, if its panorama goes on a layer of its own —mode 3,
+—and, since 2026-12-18, the ones the pages that jump to it name there, see
+below— travel with it, if its panorama goes on a layer of its own —mode 3,
 flattened or mode 1—: each one converted for the same layout and **in the
 same VRAM tiles**, so the layout is the first that holds the biggest of
 them. In mode 3 they also share **the same colour-memory entries**: each
@@ -577,10 +578,27 @@ picture that does not convert is left out. The `ChangePBG`s to those keep
 the picture there is, as `panorama-not-changed` in the degradations, and
 the converter log says why, map by map. A map whose panorama is never seen
 —the layer behind the hero covers it everywhere— loses nothing by that, and
-its `ChangePBG`s are not listed. One more keeps the picture there is: a
-`ChangePBG` after a `Teleport` to another map in its page, which is that
-map's panorama and is not counted among this one's. A painted map swaps its
+its `ChangePBG`s are not listed. A painted map swaps its
 painting in another way, see [below](#a-changepbg-on-a-painted-map-sends-the-cells-that-change).
+
+**A `ChangePBG` after a `Teleport` to another map is that map's**, where
+the page goes on: Ib's doors jump and then say which of its pictures the
+room has by now, and The Frozen World's encounters name the fight's
+backdrop. Wally reads one map, so the converter gathers over the
+cartridge's maps what each is asked for by the pages that jump to it
+—`landed.rs` in rm2k-snes-convert— and hands it over with the map's
+request; those pictures go after the ones its own pages name, and the
+compiler numbers them in the destination's list, which its atlas of maps
+has. Only where every way to the command went through the jump —`Landed` in
+rm2k-snes-events—: past the end of a branch that jumped, or past a label,
+the page may be on its own map, where the same number is another picture.
+Nor in a parallel page, which does not go on on the other side, nor in a
+common event's shared body. Those keep the picture there is; until
+2026-12-18 all of them did. **With the screen on**, such a picture waits for
+the next tick's pages, and one they ask for goes in its place —`pano_ask`,
+only in a cartridge with one—: the destination's own parallel page may ask
+for another every frame, as The Frozen World's battle does a tick after the
+encounter names its own, and each one going up holds the game.
 
 **A map whose pictures are drawn into its panorama** —see [Pictures drawn
 into the map](../divergences/pictures-drawn-into-the-map.md)— has them drawn
@@ -589,10 +607,16 @@ of the hero: until then it kept its own. Less the ones the page took down on
 its way to the `ChangePBG`, erased and not shown again: Sunset Over
 Imdahl's tutorial, map 60, takes the roofs, the lights and the shadows off
 before it shows the sketch the map was drawn from, and puts the roofs back
-over the flat green. So a picture goes once for each set of them it is asked
-for without —`Extra::without` in Wally—, and the compiler picks the record
-by the pictures erased on the way —`Erased` in rm2k-rules, `Carried` in
-rm2k-snes-events—. The map's own panorama always has them all: what the
+over the flat green. And with the ones the page put up under the number of
+another, since 2026-12-18, instead of that one: Desert Nightmare's dream,
+map 34, opens under a dark mask, and asks twice for one same room, with a
+light under its door and with the door open. So a picture goes once for each
+set of them it is asked for with —`Extra::without` and `Extra::instead` in
+Wally—, and the compiler picks the record by what the page did with the
+pictures on the way —`Up` in rm2k-rules, `Carried` in rm2k-snes-events—.
+Nothing a branch decides is taken for granted: a picture a branch changed
+is the map's own after it, and so is every one at the start of a loop and
+at a label, which are reached from further on too. The map's own panorama always has them all: what the
 page shows again after it, the conversion already did.
 
 ## A painted map keeps only what the screen shows
