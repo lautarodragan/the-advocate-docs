@@ -41,6 +41,33 @@ for.
 - **More**: [Events](../../internals/events.md); measured in
   [Frozen World's battle system](../../research/2026-10-15-frozen-worlds-battle-system.md).
 
+## A common event's copy that many maps carry the same is stored once
+
+An automatic common event that shows small pictures is copied into each map
+that can turn it on, compiled with that map's pictures. Where the maps
+number them the same, the copies are the same bytes: the cartridge carries
+them once, as one more shared body, and each map's page is the `OP_CALL`
+to it.
+
+- **Saves**: ROM —a copy in each map's LZ2 stream against one
+  uncompressed, so it is done only where the maps are enough for it to
+  weigh less— and the WRAM the copy took behind the map's grid. Desert
+  Nightmare, whose menu shows its maps with such a common event, went from
+  27 free data banks to 32.
+- **Stays in its map**: a copy that jumps to another map, which with a
+  caller waiting would have the console carry the whole bytecode of the
+  map left; one that calls the map's pages; one that asks for the decision
+  key, which a called frame does not have.
+- **Only the copies**: another page that is the same in many maps stays in
+  each. Measured on 2026-12-18 over the thirteen ports, sharing those too
+  would free at most 20 KB in Vampires Dawn, 14 in The Longing Ribbon, 7 in
+  A Blurred Line and 3 or less in each of the others, parallel pages
+  included, which have no call stack.
+- **Where**: `shared_copies.rs` in `rm2k-snes/convert/`.
+- **More**: [The converter's stages](../../internals/the-converters-stages.md);
+  the task
+  [`identical-copies-of-a-common-event-are-stored-in-every-map`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/identical-copies-of-a-common-event-are-stored-in-every-map.md).
+
 ## Copies of an event share a row
 
 Events of a map whose pages are the same, field by field, that draw nothing

@@ -225,7 +225,9 @@ with the copy would stay in the cartridge raw and without it would not
 copy's pages go —its event stays, with none— and the shared body starts
 there, as on a map without a copy. It is decided after the compile, and
 not with the copies (2), because the bytecode with the copy is only known
-there. The second round
+there. What counts is what the map carries: **a copy that came out the
+same in enough maps is one more shared body of the cartridge**, and each of
+those maps carries only the call to it (`shared_copies.rs`). The second round
 checks what needs every map: the route slots (`route-slots-short`), the
 loops (`map-does-not-wrap`), a flash on a shared palette
 (`flash-shared-palette`).
