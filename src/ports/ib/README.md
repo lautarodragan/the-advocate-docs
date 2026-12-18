@@ -31,9 +31,6 @@ behind each one is a draft or a task in the tasks repository.
   [`ib-the-word-panels-ask-for-a-name`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-the-word-panels-ask-for-a-name.md);
   what it takes: [The name
   screen](../../research/2026-12-18-the-name-screen.md).
-* **Two doors with a panel say nothing and stay shut**, the one of the fish
-  and the one of the starry night. Draft:
-  [`ib-two-doors-shut-by-code-that-never-runs`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-two-doors-shut-by-code-that-never-runs.md).
 * **Nothing returns to the title**: the original's Shift does, and the
   pad has no Shift. Draft:
   [`ib-shift-returns-to-the-title`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-shift-returns-to-the-title.md).
