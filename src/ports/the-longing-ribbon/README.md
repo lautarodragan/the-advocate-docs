@@ -19,10 +19,17 @@ What playing the port shows today that the original does not. It is kept
 current: whoever fixes one removes its line in the same change. The work
 behind each one is a draft or a task in the tasks repository.
 
-* **There are no battles**: each one starts, and the next scene follows as
-  if it had been won. The first is the dream thing's, in chapter III. Nobody
-  can die in one, and the story goes on. Draft:
-  [`the-longing-ribbon-its-battles-are-skipped`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-longing-ribbon-its-battles-are-skipped.md).
+* **The names of what she can do show their colour codes** in a battle's
+  menu and in the techniques of the game's: `\C[6]Not Learned`, where the
+  original writes it greyed. Draft:
+  [`a-colour-code-inside-an-actor-s-name-shows-as-it-is-written`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-colour-code-inside-an-actor-s-name-shows-as-it-is-written.md).
+* **On some maps a blow has no claw nor blade drawn**, only its flash and its
+  sound: the map's characters leave no room for a battle animation. The
+  street of the first battle is one.
+* **The door to the balcony, on map 42, does nothing**: its scene goes away
+  and comes back to wherever it was, and the compiler does not know which
+  map's events it names then. Draft:
+  [`past-a-branch-that-jumped-the-events-are-the-other-map-s`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/past-a-branch-that-jumped-the-events-are-the-other-map-s.md).
 * **The intro has no title and no credits**: the house comes up dark and
   without the game's name, and the road goes by empty where the original
   puts four cards over it. Later, the
