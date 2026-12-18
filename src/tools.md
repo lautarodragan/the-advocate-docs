@@ -199,6 +199,9 @@ images call it.
   holds, and measures how far apart two colours of the console look, in
   CIE Lab, for whoever has to draw a colour with one it is not: Wally, with
   a character drawn with someone else's palette.
+  `try_pack` is best-fit, and where best-fit finds no room it searches
+  every way of placing the tiles before saying they do not fit, up to a
+  fixed number of steps: a picture with a packing keeps all its colours.
 - **Refuses**: nothing it can answer; it answers no when no amount of
   merging fits.
 
