@@ -212,7 +212,8 @@ rm2k-snes-mapdata and
 
 The big pictures are numbered for the whole cartridge (`pictures.rs`): the
 maps' first, then the common events', which lose theirs past the table's
-byte. Then `rm2k-snes-battle` answers the encounters and the experience,
+byte, and last the backdrops of the ones drawn as [one picture with pieces
+over it](vram.md#one-with-pieces-over-it) (`pieces.rs`). Then `rm2k-snes-battle` answers the encounters and the experience,
 and the event compiler compiles every page, with its own losses per
 command (`culprits.json`, beside the ROM); what Wally painted, drew into the
 map or shows elsewhere is forgotten from that list. When each map's

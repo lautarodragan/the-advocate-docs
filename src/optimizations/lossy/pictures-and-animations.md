@@ -36,6 +36,19 @@ of fifteen that Adeleine distributes per 8x8 cell.
 - **More**: [What large pictures do not model](../../divergences/what-large-pictures-do-not-model.md),
   [Large pictures in mode 1](../../decisions/large-pictures-in-mode-1.md).
 
+## Pieces over a big picture, a palette a number
+
+A common event that draws a backdrop with other pictures over it goes up
+whole in that one layer: each number over it takes one of the seven
+palettes, and the backdrop keeps the rest.
+
+- **Loses**: colours —a piece has fifteen with the part of the backdrop in
+  its cells, and Ib's menus leave their backdrop and portrait thirty—; and
+  up to four pixels of place, for pieces that would share a cell.
+- **Where**: `rm2k-snes/images/src/pieces.rs`, `rm2k-snes/convert/src/pieces.rs`;
+  `runtime/big_picture.s`.
+- **More**: [One with pieces over it](../../internals/vram.md#one-with-pieces-over-it).
+
 ## The zoom in mode 7, with a 255-tile texture
 
 A big picture that a `MovePicture` scales does the zoom in mode 7, whose
