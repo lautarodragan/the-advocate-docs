@@ -46,8 +46,9 @@ events over the map, after Chrono Trigger's, and B opens a menu of its own,
 whose "End Game", answered "No" three times on the same cell, lets the player
 skip the battles in the original.
 
-Every song is a WAV, 32 of them, loops of 0.6 to 79 seconds, and 14 are
-ambience: only the MSU-1 plays them, so [the game requires
+Its 32 songs are WAVs, loops of 0.6 to 79 seconds, and 14 are ambience
+—the one MIDI it names is the RTP's `GameOver3`—: only the MSU-1 plays them,
+so [the game requires
 it](decisions/the-msu-1-is-required-for-the-music-and-the-room.md).
 
 The start map is the System's, 43, which shows nothing and plays the intro
