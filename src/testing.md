@@ -24,6 +24,11 @@ own, in the-advocate, built from text with free assets and run with `just
 test-game`; where that stands is [its progress
 page](progress/the-test-game.md).
 
+It runs in several processes at once, as the ports' suites do: half the
+machine's threads unless `PROCESSES` says how many, and `PROCESSES=0` in
+series, which is what a debugger needs. So no case leans on another having
+run before it.
+
 ## The other games
 
 A Blurred Line's suite runs only A Blurred Line, so a change to the tools
