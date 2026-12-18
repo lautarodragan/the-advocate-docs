@@ -216,7 +216,7 @@ links to the build's `.pcm`, so they cost nothing while a build keeps
 them—, and the games unpacked from their `.zip` and with the port's own
 files on top, below. Each value is a file `<category>/<key>`, and its key
 carries the contents of what it was made from and with —the inputs, the
-binary that made it—, never a checkout's paths, so a machine can point
+code that made it—, never a checkout's paths, so a machine can point
 every checkout's `--cache` at the same directory and a new worktree finds
 what another one already built. A value is written aside and renamed into
 place, whole or not at all, because two processes may make the same one
@@ -225,8 +225,8 @@ without, the ROMs must come out byte for byte equal. See `cache.rs` in
 `rm2k-project`.
 
 **What nobody used in four days is deleted** (taro's, 2026-11-28):
-since a key carries the binaries that made the value, each new converter
-leaves the whole previous set of answers behind, and on that day the
+since a key carries the code that made the value, each change leaves a set
+of answers behind, and on that day the
 machine's cache had reached 92 GB in five days. Each use of an entry
 —reading it, fetching it as a hard link, a build finding its own copy of
 a track still the cache's— stamps it by its **access time**, written by
@@ -246,6 +246,22 @@ does not sweep and does not wait, and the next build will. Locking each
 entry would let the sweep run beside other builds, but nobody would
 reliably unlock what a crashed process held; a lock that goes with the
 process is released however it dies.
+
+**A stage's answer is keyed by its stage's code, not by `advocate`**,
+since 2026-12-18. The converter's build script, `build.rs` in
+`rm2k-snes-convert`, hashes for each of the five stages the cache keeps
+—Wally, the pictures, the screens, the battle, the event compiler— the
+sources of its crate and of every crate of the workspace it is compiled
+with, as the manifests say, with `Cargo.lock`, every manifest, the compiler
+and its flags, and the converter's own files that call the stages. So a
+change to the runtime's emission or to the packing leaves Wally's maps
+where they were, a change to Wally leaves the pictures', and a merge finds
+what its branch's worktree already built. What the script could not see
+—a file included from outside its crate, a variable read when compiling, a
+build script of a stage's, a stage called from another file— does not
+compile. And `just install` deletes the `advocate` of a compilation during
+which a stage's source changed, since its hash and its code could be of two
+different moments.
 
 ## A game or an RTP as a `.zip`
 
