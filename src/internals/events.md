@@ -140,12 +140,29 @@ somebody's: after a jump to a map only a variable knows, and past a branch
 that jumped, where the page may still be on its own. "This event" is nobody
 after a jump to another map, since RM2k's frame forgets its event there.
 
-**The map is the game's, not the frame's**: a `CallEvent` whose body jumps
-leaves the page that called on the other side too, and the events it names
-next are that map's. Since 2026-12-18 the compiler follows it (`leads_to` in
-`landings.rs`), where the body certainly jumps: at its top, with no way
-round it. A body that may jump —a door that asks for its key— leaves the
-page where it was, and a call inside a branch counts only to its end.
+**The map is the game's, not the frame's**: a page that `Teleport`s goes on
+on the other side, and the events it names next are that map's. Which
+commands those are is not their place in the list: the `else` of a branch
+that jumped comes after the jump and is reached without it. So the compiler
+follows every way through a page —the arms of each block, the loops, the
+labels, what ends it— and knows on which maps each command is reached
+(`rm2k_rules::whereabouts`, and `Followed` in `landings.rs`, which says where
+each jump goes). With one, the command is compiled for it: its events, its
+blocks, its panoramas, "this event" if the page never left. The route
+graphics' table and the panoramas a map carries ask the same one. Until
+2026-12-18 the page was walked straight down, and past the first jump it
+named the other map's.
+
+Where a command is reached on more than one map —past the end of a branch
+that jumped— only the console knows, when it runs. There the last map jumped
+to is taken, the log says so where somebody is skipped for it, and a command
+that names an event that map does not have leaves the page out.
+
+A jump goes where its `Teleport` says, or a `RecallToLocation` whose variable
+the page itself set: with a constant, or with a `MemorizeLocation`. And a
+`CallEvent` goes where its body ends, if every way through it ends on one
+map. A body that may jump —a door that asks for its key— leaves the page
+where it was, and a call inside a branch counts only to its end.
 
 The command codes the converter decides all this with come from liblcf and
 from nowhere else: the compiler's `codes.rs` is held against the names in

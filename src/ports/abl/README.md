@@ -48,6 +48,10 @@ in the [divergences](../../divergences/README.md), not here.
   battle's sounds, and thirteen samples it shares went down to about
   9.5 kHz. With MSU-1 it is not heard. Draft:
   [`a-battle-song-with-many-instruments-squeezes-shared-samples`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-battle-song-with-many-instruments-squeezes-shared-samples.md).
+* **In Pierson's room, map 118, nobody turns as they talk** of getting
+  Drago back: the scene is taken for another map's. Read in the game's
+  data, not played. Draft:
+  [`past-the-end-of-a-branch-that-jumped-the-page-is-taken-for-away`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/past-the-end-of-a-branch-that-jumped-the-page-is-taken-for-away.md).
 * **In the forest of Core Retrospective (map 5) the hero's feet are drawn
   whole**: in the original the lowest third of the hero is half
   transparent. Draft:

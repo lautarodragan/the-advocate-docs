@@ -26,10 +26,6 @@ behind each one is a draft or a task in the tasks repository.
 * **On some maps a blow has no claw nor blade drawn**, only its flash and its
   sound: the map's characters leave no room for a battle animation. The
   street of the first battle is one.
-* **The door to the balcony, on map 42, does nothing**: its scene goes away
-  and comes back to wherever it was, and the compiler does not know which
-  map's events it names then. Draft:
-  [`past-a-branch-that-jumped-the-events-are-the-other-map-s`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/past-a-branch-that-jumped-the-events-are-the-other-map-s.md).
 * **The intro has no title and no credits**: the house comes up dark and
   without the game's name, and the road goes by empty where the original
   puts four cards over it. Later, the
