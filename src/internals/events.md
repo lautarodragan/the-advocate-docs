@@ -145,7 +145,7 @@ leaves the page that called on the other side too, and the events it names
 next are that map's. Since 2026-12-18 the compiler follows it (`leads_to` in
 `landings.rs`), where the body certainly jumps: at its top, with no way
 round it. A body that may jump —a door that asks for its key— leaves the
-page where it was.
+page where it was, and a call inside a branch counts only to its end.
 
 The command codes the converter decides all this with come from liblcf and
 from nowhere else: the compiler's `codes.rs` is held against the names in
