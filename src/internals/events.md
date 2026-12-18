@@ -128,7 +128,8 @@ left the page out, and with it The Longing Ribbon's battle, which ends
 placing two events that only one of its 32 maps has—. All but the animation
 are in `degradations.json`, as what does nothing here: `move-skipped`,
 `flash-skipped`, `placement-skipped`, `trade-skipped`, `facing-of-nobody`
-and `position-of-nobody`.
+and `position-of-nobody`; and a `CallEvent` to a page of nobody's, skipped
+the same, `call-skipped`.
 
 It is `nobody` in the compiler, and it answers only when RM2k would find
 nobody either. These still leave the page out: a **vehicle**, which RM2k has
@@ -136,16 +137,37 @@ and the console does not; an event the console's **RAM left out** of its map
 (see [Events that do not fit in the
 RAM](../divergences/events-that-do-not-fit-in-the-ram.md)); and an event
 named where **the compiler is not sure of the map**, whose id may be
-somebody's: after a jump to a map only a variable knows, and past a branch
-that jumped, where the page may still be on its own. "This event" is nobody
+somebody's: after a jump to a map only a variable knows, and where a page
+that left its own may be on more than one. "This event" is nobody
 after a jump to another map, since RM2k's frame forgets its event there.
 
-**The map is the game's, not the frame's**: a `CallEvent` whose body jumps
-leaves the page that called on the other side too, and the events it names
-next are that map's. Since 2026-12-18 the compiler follows it (`leads_to` in
-`landings.rs`), where the body certainly jumps: at its top, with no way
-round it. A body that may jump —a door that asks for its key— leaves the
-page where it was, and a call inside a branch counts only to its end.
+**The map is the game's, not the frame's**: a page that `Teleport`s goes on
+on the other side, and the events it names next are that map's. Which
+commands those are is not their place in the list: the `else` of a branch
+that jumped comes after the jump and is reached without it. So the compiler
+follows every way through a page —the arms of each block, the loops, the
+labels, what ends it— and knows on which maps each command is reached
+(`rm2k_rules::whereabouts`, and `Followed` in `landings.rs`, which says where
+each jump goes). With one, the command is compiled for it: its events, its
+blocks, its panoramas, "this event" if the page never left. The route
+graphics' table and the panoramas a map carries ask the same one. Until
+2026-12-18 the page was walked straight down, and past the first jump it
+named the other map's.
+
+Where a command is reached on more than one map —past the end of a branch
+that jumped— only the console knows, when it runs. There the page is taken
+for **its own map**, if it may not have left it: the pages that have this go
+through one branch after another, each for its case, and whoever gets to a
+later one did not jump. The refreshes are asked for as after a jump, and the
+log says that the page may be elsewhere of whoever is skipped for it. If it
+left for certain and may be on several, the last one jumped to is taken, and
+a command that names an event that map does not have leaves the page out.
+
+A jump goes where its `Teleport` says, or a `RecallToLocation` whose variable
+the page itself set: with a constant, or with a `MemorizeLocation`. And a
+`CallEvent` goes where its body ends, if every way through it ends on one
+map. A body that may jump —a door that asks for its key— leaves the page
+where it was, and a call inside a branch counts only to its end.
 
 The command codes the converter decides all this with come from liblcf and
 from nowhere else: the compiler's `codes.rs` is held against the names in
