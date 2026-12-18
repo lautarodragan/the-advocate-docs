@@ -140,6 +140,13 @@ somebody's: after a jump to a map only a variable knows, and past a branch
 that jumped, where the page may still be on its own. "This event" is nobody
 after a jump to another map, since RM2k's frame forgets its event there.
 
+**The map is the game's, not the frame's**: a `CallEvent` whose body jumps
+leaves the page that called on the other side too, and the events it names
+next are that map's. Since 2026-12-18 the compiler follows it (`leads_to` in
+`landings.rs`), where the body certainly jumps: at its top, with no way
+round it. A body that may jump —a door that asks for its key— leaves the
+page where it was.
+
 The command codes the converter decides all this with come from liblcf and
 from nowhere else: the compiler's `codes.rs` is held against the names in
 Ditto's schema, which is generated from liblcf. When they were written from
