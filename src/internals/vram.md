@@ -593,8 +593,12 @@ has. Only where every way to the command went through the jump —`Landed` in
 rm2k-snes-events—: past the end of a branch that jumped, or past a label,
 the page may be on its own map, where the same number is another picture.
 Nor in a parallel page, which does not go on on the other side, nor in a
-common event's shared body. Those keep the picture there is, until
-2026-12-18 all of them did.
+common event's shared body. Those keep the picture there is; until
+2026-12-18 all of them did. **With the screen on**, such a picture waits for
+the next tick's pages, and one they ask for goes in its place —`pano_ask`,
+only in a cartridge with one—: the destination's own parallel page may ask
+for another every frame, as The Frozen World's battle does a tick after the
+encounter names its own, and each one going up holds the game.
 
 **A map whose pictures are drawn into its panorama** —see [Pictures drawn
 into the map](../divergences/pictures-drawn-into-the-map.md)— has them drawn
