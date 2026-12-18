@@ -47,5 +47,9 @@ exception is written down.
   MSU-1 it was silent. It is that game's decision, with its own reason:
   [The MSU-1 is required, for the
   music](../ports/lisa-the-first/decisions/the-msu-1-is-required-for-the-music.md).
+- **And one for both reasons**: The Longing Ribbon, since 2026-12-18, whose
+  songs are all recordings and whose pictures and maps fill the ROM: [The
+  MSU-1 is required, for the music and the
+  room](../ports/the-longing-ribbon/decisions/the-msu-1-is-required-for-the-music-and-the-room.md).
 - **A Blurred Line does not require it**, and its tests run this path on a
   cartridge built to: `test-msu`, with the converter's `--msu-everything`.
