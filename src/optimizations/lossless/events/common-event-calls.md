@@ -16,7 +16,15 @@ called with `OP_CALL_PAGE`** since 2026-10-15, from any page of the same
 map that runs in the foreground: the operand is the page's index in the
 map's page table, the console reads the page's code pointer there
 —wherever the code is, behind the grid in WRAM or in the cartridge for a
-map too big for it— and runs the same bytes the page runs as itself. **It
+map too big for it— and runs the same bytes the page runs as itself. Since
+2026-12-18 the same goes for **a page named by two variables**, the event's
+id in one and the page's number in the other: `OP_CALL_BY` carries the two
+slots and the map's ids as runs of consecutive ones —the console knows its
+events by index—, and `page_by_number` walks the page table to the event's
+first page. An event the map does not have, or a page the event does not,
+is skipped, as in RM2k. From a parallel page, which has no stack to come
+back from, such a call is skipped whole: there is nothing to paste when it
+is not known which page it is. **A common event or a page by its number
 is still [pasted in place](#pasted-in-place)** when the caller is a parallel
 page, a troop page or an equipment common event; when the common event's
 body compiled with the map isn't the same as without it; and when the

@@ -70,7 +70,10 @@ the hero's layer that can stop being one; the ones that are seen and block
 that way; the ones with pages that run; the exits,
 whose pages carry a `Teleport`; and last the ones something names
 (`MoveEvent`, `SetEventLocation`, `FlashSprite`, a variable that reads
-their cell, a `CallEvent` of theirs…), whose loss takes those pages along. Within each class, the highest id first —the
+their cell, a `CallEvent` of theirs…), whose loss takes those pages along
+—RM2k has the event, so it is not skipped like one that never was there:
+see [What names an event that is not
+there](../internals/events.md#what-names-an-event-that-is-not-there)—. Within each class, the highest id first —the
 events placed last in the editor—: a rule anyone can redo by reading the
 map. A first one of twins that goes takes its twins with it.
 
