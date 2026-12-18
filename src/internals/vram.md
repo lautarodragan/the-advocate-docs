@@ -1006,7 +1006,8 @@ A battle overwrites the whole VRAM and `back_from_battle` restores it:
 
 ```text
 word 0 .. $1FFF       the text, in BG2: 255 pairs of 4bpp tiles
-$2000 .. $37FF        the windows, 8bpp tiles of BG1 (192 fit)
+$2000 .. $37FF        the windows, 8bpp tiles of BG1 (192 fit), and after
+                      them the two faces a page's message can have
 $3800 .. $3BFF        BG1's tilemap: the scene and the windows
 $3C00 ..              the text tilemap, `SLOT_MAP`
 $4000 .. $7FFF        the scene, 512 tiles of 8bpp
@@ -1020,6 +1021,20 @@ around to `$2000` (768 onwards). Their colors are the last battler palette,
 entry 240 onwards, and that is why a troop shows seven distinct battlers at
 most. See `battle.rs` in `rm2k-snes-screens` and `ba_win_tick` in
 `runtime/battle_scene.s`.
+
+**A message's face is thirty-six objects of 8x8**, since 2026-12-18, the
+only ones the battle has, with 4bpp tiles: a face is 1,152 bytes, the room of
+eighteen of the windows' tiles. There are **two places**, right after the
+windows', so the next box's face goes up —384 bytes a vblank, three of them,
+only in a vblank with room left— while the screen shows the one before, and
+the two change in the vblank the text does: the face is OAM, 144 bytes, and
+which colours the HDMA reads. How many tiles the windows take is the
+System's —`BA_WIN_TILES` in the cartridge's data—; one that left less than
+the two places' 36 would have the faces at the end of the text's pairs
+instead, which would be 219 —`BA_FACE_PAIRS` in `runtime/battle_face.s`—.
+Measured with eight enemies of seven drawings, in snes9x and bsnes: the
+vblank that changes the face and the ones that bring the next end by line
+251 of the 261.
 
 **Mode 1 in the bottom strip was ruled out, without writing it.** It asks
 for a BG1 palette between 0 and 7, and in battle they are all taken: 0 and

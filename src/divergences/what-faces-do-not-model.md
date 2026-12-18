@@ -30,6 +30,18 @@ event that set it ends. Since
   one window becomes two, one key press each, as any box the console's
   narrower window splits.
 
+**And the battle draws it too**, since 2026-12-18, on the boxes of a
+troop's pages, which RM2k shows in the same window: at the same place, the
+text as far in, and the face the same state —a battle starts with none, a
+page's stays for the next page's boxes, and past the battle for the map's
+page that started it—. The lines of the fight itself, an attack's and the
+rest, are another window's in RM2k and have none there either. The face is
+drawn with objects, of which the battle has no other, and its colours are
+borrowed from the first battler's palette on the lines under the scene: it
+costs the scene no colour. See [the battle's VRAM](../internals/vram.md#battle-doesnt-use-the-layout)
+and [the battle's face in colour
+memory](../internals/cgram.md#and-in-battle-from-the-first-battlers).
+
 What does not come out as in RM2k:
 
 * **A box with a face draws the window's background even if
@@ -51,6 +63,18 @@ What does not come out as in RM2k:
   transparent pixel takes the colour the window's background has where
   RM2k draws the face, and is then one of the fifteen. Since a face always
   has the window's background behind it, it looks the same.
+* **In battle, a face's transparent pixels have the map's window behind
+  them**, which is sixteen lines shorter than the battle's: where a System's
+  background is stretched over the window, they are the colour it has a
+  little higher or lower. Measured on 2026-12-18 over the faces the troops'
+  pages name: nine of Vampires Dawn's eighteen have such pixels, at most 41
+  of 2,304; two of Dooms 2's, at most 303; none of The Way's nine nor of The
+  Longing Ribbon's one.
+* **A battle that opens with a face's box shows the face when its mosaic is
+  over**, a frame after the text, which is in the mosaic: the console's
+  mosaic does not reach the objects. In RM2k the box comes after the
+  transition, whole. And one a `TerminateBattle` ends leaves without the
+  face, with the text of the last box still there.
 * **A face has fifteen colours**, and a FaceSet face can have a hundred:
   Adeleine merges them, the least visible first, as for the slot screen.
   The RTP's faces have 125 to 150 colours each, and lose their finest
@@ -132,3 +156,6 @@ by `rm2k-snes-mapdata`. In the runtime everything is in `message_face.s`,
 with hooks in `messages.s`, `vblank.s`, `interpreter_message.s` and the
 reset, and `face_forget`'s where a foreground page starts and ends and
 where a battle starts. The test game's `test_faces.py` shows the five boxes.
+The battle's is `battle_face.s`, hooked in `ba_compose`, `ba_page_message`
+and the battle's loop; the compiler's, `starting_face` and `reflow_from` in
+`troops.rs` of `rm2k-snes-events`; and its tests, `test_troop_faces.py`.

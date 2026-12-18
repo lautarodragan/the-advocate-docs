@@ -98,6 +98,12 @@ experience, no gold, no end screen, and the map's page goes on past the
 `EnemyEncounter`'s handlers, whichever there are. The battle leaves with its
 usual mosaic, from the screen it was showing.
 
+**`ChangeFaceGraphic` draws the face** on the pages' boxes since
+2026-12-18; until then it kept its page out, and with it what the page did
+besides talking: Vampires Dawn's twenty-six troop pages, nine of The Way's
+and three of Dooms 2's had it for their only obstacle. What it does not do
+as RM2k is in [What faces do not model](what-faces-do-not-model.md).
+
 **`ShowBattleAnimationB` is not drawn**, since 2026-10-14: the battle
 scene plays no animation on the monsters, so its frames, its sounds and its
 flashes are lost. What is kept is its length: if the page waits for it, it
@@ -121,9 +127,10 @@ because losing belongs to the battle.
 
 ## How to reproduce it
 
-The test game's `tests/test_troop_events.py`, `tests/test_troop_systems.py`
-and `tests/test_battle_flash.py`, in the-advocate, at its arena and its
-annex: the Skiff, the Statues, the Trial's summon and radio, the Carver
-and the Captain. Until 2026-11-30 they were the ABL port's
+The test game's `tests/test_troop_events.py`, `tests/test_troop_systems.py`,
+`tests/test_troop_faces.py` and `tests/test_battle_flash.py`, in
+the-advocate, at its arena and its annex: the Skiff, the Statues, the
+Trial's summon and radio, the Carver and the Captain; and, in the tester's
+`troop-faces`, the Council. Until 2026-11-30 they were the ABL port's
 `test_troop_events.py`, `test_troop_systems.py` and
 `test_battle_flash_golden.py`.
