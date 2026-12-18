@@ -7,7 +7,10 @@ without the Maniac patch RM2k keeps no state for a loop —easyrpg's
 `CommandLoop`, `CommandEndLoop` and `CommandBreakLoop`—, so `EndLoop` goes
 back to after the first `Loop` at its own indentation, and `BreakLoop` to
 after the first `EndLoop` that follows it, whatever its indentation, which
-is RPG_RT's bug and easyrpg copies it.
+is RPG_RT's bug and easyrpg copies it. One that breaks out before another
+loop of the same body lands after that one, still inside its own: since
+2026-12-18 that compiles too. What does not is landing in the middle of a
+block the `BreakLoop` is not in.
 
 **A `Loop` whose body has nothing that lets a frame go by and no way out
 does not compile**, and the page it is in is left out like any page with a

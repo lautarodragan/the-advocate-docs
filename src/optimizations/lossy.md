@@ -31,6 +31,11 @@ its `advocate.toml`:
   background](lossy/events.md#decorative-events-become-background). It is off by default,
   because it changes how those maps are drawn.
 
+- **The variables to keep that no page names**, `[events] kept_variables`,
+  for a game that reaches them through another variable: see [a variable no
+  page names is not
+  kept](../divergences/a-variable-no-page-names-is-not-kept.md#how-a-game-keeps-them).
+
 What is left out of an event page that uses a command the console can't
 run yet is not an optimization but a gap: it is in [The engine against
 RPG Maker 2000](../progress/engine-vs-rm2k.md), and the converter's report

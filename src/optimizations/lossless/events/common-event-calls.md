@@ -16,7 +16,15 @@ called with `OP_CALL_PAGE`** since 2026-10-15, from any page of the same
 map that runs in the foreground: the operand is the page's index in the
 map's page table, the console reads the page's code pointer there
 —wherever the code is, behind the grid in WRAM or in the cartridge for a
-map too big for it— and runs the same bytes the page runs as itself. **It
+map too big for it— and runs the same bytes the page runs as itself. Since
+2026-12-18 the same goes for **a page named by two variables**, the event's
+id in one and the page's number in the other: `OP_CALL_BY` carries the two
+slots and the map's ids as runs of consecutive ones —the console knows its
+events by index—, and `page_by_number` walks the page table to the event's
+first page. An event the map does not have, or a page the event does not,
+is skipped, as in RM2k. From a parallel page, which has no stack to come
+back from, such a call is skipped whole: there is nothing to paste when it
+is not known which page it is. **A common event or a page by its number
 is still [pasted in place](#pasted-in-place)** when the caller is a parallel
 page, a troop page or an equipment common event; when the common event's
 body compiled with the map isn't the same as without it; and when the
@@ -71,6 +79,14 @@ go—; in a parallel one, which runs every frame, it is what left half of
 Lashe City at thirty frames per second, **and that is why parallel pages
 paste**. Besides, they share the foreground's globals: a stack for them
 would be another one per interpreter.
+
+**A body that is pasted still calls.** A common event that needs the page's
+map has no shared body, but the ones it calls may: each of those calls is an
+`OP_CALL` from inside the pasted copy. Until 2026-12-18 they were kept only
+if something else that has a body called them too (`plan` in `commons.rs`).
+The Longing Ribbon's battle, common event 6, calls the game's tables, common
+event 4, seventeen times: pasted with it, it filled the 64 KB a page's jumps
+reach, and the rest of the calls were skipped.
 
 **Why in the cartridge and not with the map.** An autorun common event runs
 on any map, and a shared one can keep running after a `Teleport`: read from

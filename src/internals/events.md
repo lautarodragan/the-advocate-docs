@@ -114,6 +114,39 @@ after showing the screen if an event erased it, and the page goes on —see
 The converter warns, one line per map, about the missing maps it jumps to: it is
 fixed from the outside, by adding the map to the ROM.
 
+### What names an event that is not there
+
+A command can name an event its map does not have: one deleted in the
+editor, one of the map the page was copied from, or, in a common event, one
+that only some of the maps that call it have. RM2k's `GetCharacter` finds
+nobody and the command does nothing, so **the page goes on, as there**:
+`MoveEvent`, `FlashSprite`, `ShowBattleAnimation`, `ChangeEventLocation` and
+`TradeEventLocations` are nothing, their waits too; a branch on where the
+event faces takes the `else`, and a `ControlVars` of its cell reads 0. The
+first two since 2026-12-15 and the rest since 2026-12-18 —until then they
+left the page out, and with it The Longing Ribbon's battle, which ends
+placing two events that only one of its 32 maps has—. All but the animation
+are in `degradations.json`, as what does nothing here: `move-skipped`,
+`flash-skipped`, `placement-skipped`, `trade-skipped`, `facing-of-nobody`
+and `position-of-nobody`.
+
+It is `nobody` in the compiler, and it answers only when RM2k would find
+nobody either. These still leave the page out: a **vehicle**, which RM2k has
+and the console does not; an event the console's **RAM left out** of its map
+(see [Events that do not fit in the
+RAM](../divergences/events-that-do-not-fit-in-the-ram.md)); and an event
+named where **the compiler is not sure of the map**, whose id may be
+somebody's: after a jump to a map only a variable knows, and past a branch
+that jumped, where the page may still be on its own. "This event" is nobody
+after a jump to another map, since RM2k's frame forgets its event there.
+
+**The map is the game's, not the frame's**: a `CallEvent` whose body jumps
+leaves the page that called on the other side too, and the events it names
+next are that map's. Since 2026-12-18 the compiler follows it (`leads_to` in
+`landings.rs`), where the body certainly jumps: at its top, with no way
+round it. A body that may jump —a door that asks for its key— leaves the
+page where it was, and a call inside a branch counts only to its end.
+
 The command codes the converter decides all this with come from liblcf and
 from nowhere else: the compiler's `codes.rs` is held against the names in
 Ditto's schema, which is generated from liblcf. When they were written from
