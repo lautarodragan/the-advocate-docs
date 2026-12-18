@@ -51,7 +51,8 @@ What the ROM does not do that RM2k does:
   scene plays without it. Desert Nightmare's warehouse (map 21) opens on a
   piece of wall shown over its door and erased when the scene ends; drawn
   in, it stayed in front of the hero for good, until 2026-11-20. One
-  replaced by another under its number is not taken as erased.
+  replaced by another under its number is not taken as erased: it is the
+  other that is not drawn, unless a `ChangePBG` comes after it.
   **And except several drawings of one place** —the same size, opaque,
   every show of the number on the map one of them, none a scene's, and
   all from pages that run on their own—: since 2026-11-20 what most of
@@ -59,7 +60,9 @@ What the ROM does not do that RM2k does:
   drawing has of its own, as a small picture that goes with the map.
   **And except in a panorama a `ChangePBG` swaps in**, since 2026-12-17: it
   is drawn without the pictures its page erased on the way to it, as Sunset
-  Over Imdahl's tutorial does —see [the VRAM
+  Over Imdahl's tutorial does, and, since 2026-12-18, with the ones its page
+  put in another's place under its number, as Desert Nightmare's dream does
+  with a light under a door and then the open door's —see [the VRAM
   split](../internals/vram.md#a-changepbg-to-another-picture-swaps-it-in-the-same-tiles)—.
   On a painted map, what those put in front of the hero stays there.
   Desert Nightmare's start menu is three drawings of its three options,
