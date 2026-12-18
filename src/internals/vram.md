@@ -589,10 +589,16 @@ of the hero: until then it kept its own. Less the ones the page took down on
 its way to the `ChangePBG`, erased and not shown again: Sunset Over
 Imdahl's tutorial, map 60, takes the roofs, the lights and the shadows off
 before it shows the sketch the map was drawn from, and puts the roofs back
-over the flat green. So a picture goes once for each set of them it is asked
-for without —`Extra::without` in Wally—, and the compiler picks the record
-by the pictures erased on the way —`Erased` in rm2k-rules, `Carried` in
-rm2k-snes-events—. The map's own panorama always has them all: what the
+over the flat green. And with the ones the page put up under the number of
+another, since 2026-12-18, instead of that one: Desert Nightmare's dream,
+map 34, opens under a dark mask, and asks twice for one same room, with a
+light under its door and with the door open. So a picture goes once for each
+set of them it is asked for with —`Extra::without` and `Extra::instead` in
+Wally—, and the compiler picks the record by what the page did with the
+pictures on the way —`Up` in rm2k-rules, `Carried` in rm2k-snes-events—.
+Nothing a branch decides is taken for granted: a picture a branch changed
+is the map's own after it, and so is every one at the start of a loop and
+at a label, which are reached from further on too. The map's own panorama always has them all: what the
 page shows again after it, the conversion already did.
 
 ## A painted map keeps only what the screen shows

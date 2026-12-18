@@ -72,10 +72,6 @@ as text.
   and looking at the lock shows its instruction and nothing more, where
   the original opens a plate with four wheels that turn. Draft:
   [`desert-nightmare-the-locks-pictures-are-drawn-into-their-rooms`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/desert-nightmare-the-locks-pictures-are-drawn-into-their-rooms.md).
-* **The dream's light does not come in**: on map 34 a light shows under the
-  door and then the open door lights the room; the console opens the door
-  and leaves the room dark. Draft:
-  [`desert-nightmare-the-dream-keeps-its-first-light`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/desert-nightmare-the-dream-keeps-its-first-light.md).
 * **The warehouse's silhouette comes down beside the skylight**: on its
   last room (28), before the monster appears, the dark silhouette comes
   down some twenty pixels left of the skylight the original shows it on.
