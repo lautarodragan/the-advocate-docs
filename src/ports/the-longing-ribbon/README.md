@@ -28,8 +28,9 @@ behind each one is a draft or a task in the tasks repository.
   stairs down, the cliffs of the first wilderness, the last boss' picture
   and "The End" are missing too. Draft:
   [`the-longing-ribbon-its-credits-and-chapter-pictures-are-not-drawn`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-longing-ribbon-its-credits-and-chapter-pictures-are-not-drawn.md).
-* **The paintings have no caption**: the painting grows on the screen as in
-  the original, without its title and its painter below. Draft:
+* **The paintings have no caption, and stand on black**: the original shows
+  each one over the map, with its title and its painter below. In the port
+  the map goes while it is up, and the text is not seen. Draft:
   [`a-message-over-a-zoomed-picture-is-not-seen`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-message-over-a-zoomed-picture-is-not-seen.md).
 * **Ground, trees and roofs repeat** where a map has more distinct tiles
   than the console's video memory holds: the house's fronts, the
