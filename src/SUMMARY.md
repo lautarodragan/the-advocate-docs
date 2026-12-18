@@ -224,6 +224,7 @@
     - [The Longing Ribbon, what porting it would take](research/2026-12-15-the-longing-ribbon.md)
     - [Unterwegs in Düsterburg, what porting it would take](research/2026-12-15-unterwegs-in-dusterburg.md)
     - [Seraphic Blue, what porting it would take](research/2026-12-15-seraphic-blue.md)
+    - [Ib's menu of pictures](research/2026-12-18-ib-s-menu-of-pictures.md)
 
 - [Ports](ports/README.md)
     - [A Blurred Line](ports/abl/README.md)
