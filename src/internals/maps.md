@@ -13,7 +13,11 @@ map 52, 1000x80 cells    expanded tilemap   160,000 B
 
 A block carries its four background cells, its four cells of the layer
 above, and its passability, all together. In the whole game the maximum is
-512 distinct blocks.
+512 distinct blocks. The console finds a block's record by shifting its
+number four bits in a 16-bit register, so a map can have up to 4096; before
+that, the table has to fit in WRAM behind the grid, and the converter stops
+on a map that does not (see below). The Longing Ribbon's wildernesses pass
+1024, which was the limit until 2026-12-18.
 
 Having passability travel in the block **erased the whole collision
 table** —one byte per cell, up to 20 KB—. And it is not a shortcut: two

@@ -34,5 +34,6 @@ without msu". It replaces that recommendation.
   reach](the-msu-1-is-required-only-when-the-rom-does-not-reach.md). And LISA:
   The First requires it [for its
   music](../ports/lisa-the-first/decisions/the-msu-1-is-required-for-the-music.md),
-  which is all recordings. A Blurred Line is
-  not one.
+  which is all recordings, and The Longing Ribbon [for both
+  reasons](../ports/the-longing-ribbon/decisions/the-msu-1-is-required-for-the-music-and-the-room.md).
+  A Blurred Line is not one.

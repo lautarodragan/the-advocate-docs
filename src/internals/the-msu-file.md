@@ -36,7 +36,8 @@ project's decision, not the converter's: see [the MSU-1 is required only
 when the ROM does not reach](../decisions/the-msu-1-is-required-only-when-the-rom-does-not-reach.md)
 and "What does not fit in the ROM" below. LISA: The First is one by its
 [music](../ports/lisa-the-first/decisions/the-msu-1-is-required-for-the-music.md),
-all recordings, though its ROM reaches. **And the other is the debug
+all recordings, though its ROM reaches; and The Longing Ribbon, [by
+both](../ports/the-longing-ribbon/decisions/the-msu-1-is-required-for-the-music-and-the-room.md). **And the other is the debug
 screen**, which is not the game: without the MSU-1 START does not open
 it, and the rest is the same game. See "The debug screen" below.
 
