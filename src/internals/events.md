@@ -169,6 +169,37 @@ the page itself set: with a constant, or with a `MemorizeLocation`. And a
 map. A body that may jump —a door that asks for its key— leaves the page
 where it was, and a call inside a branch counts only to its end.
 
+### A jump to a label inside a block
+
+`JumpToLabel` goes to the first `Label` with its number, wherever it is, and
+the block around that label is the hard part. RM2k keeps no stack of open
+blocks, only **one number per indent** for each event running: which body a
+block chose. The body that has it clears it and runs, and any other is
+skipped. A jump writes nothing, so at the end of the body it lands in, whether
+the next one —the `else`, the next option, a battle's other handler— runs or
+is skipped depends on what that number was left at. Here those are jumps past
+the block, always. So the page compiles if RM2k would skip them too:
+
+* if the label is in the **last** body of its block, there is nothing to skip;
+* if the number is **clear on every way through the page** that gets there:
+  `rm2k_rules::leftovers`, which follows the same ways as above. It is what
+  a jump from inside a body finds, of that block or of any other at that
+  indent, since going in cleared it. The Longing Ribbon's keys jump so into
+  the branch they share, and The Way's lessons into the victory of a battle
+  they skip;
+* if it jumps **between two bodies of one block** at an indent where the page
+  wrote no number yet. EasyRPG has that one clear; RPG_RT reads what its
+  memory had, so no answer is certain, and it is taken to be clear. Ib's
+  flower is that, and on RPG_RT it does the same.
+
+What leaves the page out is a jump that may find a body's number there: past
+a branch that was false and had no `else`, for one, RM2k runs the `else` of
+the block jumped into after its true body. No page of the thirteen games has
+one. Until 2026-12-18 only the first of the three compiled, and 33 pages of
+four games were left out. The rules are the ones of RPG_RT, which was asked
+them under Wine that day; the test game's `jump-into-a-body` leaves the same
+numbers in both.
+
 The command codes the converter decides all this with come from liblcf and
 from nowhere else: the compiler's `codes.rs` is held against the names in
 Ditto's schema, which is generated from liblcf. When they were written from

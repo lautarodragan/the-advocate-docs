@@ -34,8 +34,6 @@ behind each one is a draft or a task in the tasks repository.
 * **Two doors with a panel say nothing and stay shut**, the one of the fish
   and the one of the starry night. Draft:
   [`ib-two-doors-shut-by-code-that-never-runs`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-two-doors-shut-by-code-that-never-runs.md).
-* **The flower that asks for the red rose says nothing.** Draft:
-  [`a-jump-into-a-body-that-is-not-its-blocks-last`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-jump-into-a-body-that-is-not-its-blocks-last.md).
 * **Nothing returns to the title**: the original's Shift does, and the
   pad has no Shift. Draft:
   [`ib-shift-returns-to-the-title`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-shift-returns-to-the-title.md).
