@@ -31,9 +31,17 @@ behind each one is a draft or a task in the tasks repository.
 * **The crayon storybook in the Small Room shuts the player in**: reading
   it plays no movie, and neither answer opens the room's door. Draft:
   [`ib-the-storybook-s-movie`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-the-storybook-s-movie.md).
-* **The two word panels never ask for the word**, "Abyss" and
-  "Marvelous", so their doors stay shut. Draft:
-  [`ib-the-word-panels-ask-for-a-name`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-the-word-panels-ask-for-a-name.md).
+* **The word panel beside the painting of the crows never asks for the
+  word**, "Fish": pressing it does nothing, so the piece of the painting
+  behind it is never found. Task:
+  [`ib-the-word-panels-ask-for-a-name`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-the-word-panels-ask-for-a-name.md);
+  what it takes: [The name
+  screen](../../research/2026-12-18-the-name-screen.md).
+* **Two doors with a panel say nothing and stay shut**, the one of the fish
+  and the one of the starry night. Draft:
+  [`ib-two-doors-shut-by-code-that-never-runs`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-two-doors-shut-by-code-that-never-runs.md).
+* **The flower that asks for the red rose says nothing.** Draft:
+  [`a-jump-into-a-body-that-is-not-its-blocks-last`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-jump-into-a-body-that-is-not-its-blocks-last.md).
 * **Nothing returns to the title**: the original's Shift does, and the
   pad has no Shift. Draft:
   [`ib-shift-returns-to-the-title`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-shift-returns-to-the-title.md).

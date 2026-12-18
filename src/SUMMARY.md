@@ -226,6 +226,7 @@
     - [Seraphic Blue, what porting it would take](research/2026-12-15-seraphic-blue.md)
     - [Real pixels per tile, and a packer that does not give up](research/2026-12-18-real-pixels-per-tile-and-an-exact-packer.md)
     - [Ib's menu of pictures](research/2026-12-18-ib-s-menu-of-pictures.md)
+    - [The name screen](research/2026-12-18-the-name-screen.md)
 
 - [Ports](ports/README.md)
     - [A Blurred Line](ports/abl/README.md)
