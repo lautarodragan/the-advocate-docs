@@ -14,7 +14,7 @@ palettes and each cell has one palette in all of them.
 
 ## What it costs
 
-In ROM, 8,960 bytes of the cartridge's gaps: the two lights bring 6,528 and
+In ROM, 8,960 bytes more, out of the cartridge's gaps: the two lights bring 6,528 and
 5,408, and the one painting they replace was 2,976. No bank, and no code:
 `$C0` has the 64 bytes it had. The lights come in with no tick lost.
 
@@ -43,7 +43,7 @@ together, up to 47. What each way of sharing leaves, in colours of the dark's
 
 | | the dark's colours | its pixels | the first light's | the second's |
 |---|---|---|---|---|
-| as before, the dark in both paintings | 41 | 159 | — | — |
+| the dark alone | 41 | 159 | — | — |
 | the three, each cell in one palette | 36 | 863 | 874 | 1,348 |
 | the same, the dark counted 4 times | 38 | 435 | 1,117 | 1,764 |
 | the same, 16 times | 39 | 377 | 1,776 | 2,644 |
