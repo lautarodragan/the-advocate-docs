@@ -24,7 +24,7 @@ fixing it look like?
   exact search finds all of them, in eleven milliseconds at worst, and
   proves there is none in the other 2,115 where best-fit gives up.
   Overload-and-remove finds nine. Five maps on screen would stop losing
-  493 pixels between them.
+  199 pixels between them.
 * **No try is taken that loses something else of the same kind**, in the
   four comparisons looked at. A fifth one lets one through, on one map of
   Ib, where being stricter would cost a character.
@@ -110,7 +110,12 @@ cells get better by more than 2 dE and 9,826 worse, and 83 pictures that
 do not lose as a whole have a cell that loses more than 5.
 
 **The best**: The Frozen World's map 140, whose panorama at 2 bits gets its
-sky back, 10.63 to 8.96.
+sky back, 10.63 to 8.96. The other gains are hard to see without the
+original beside them.
+
+**What can be seen of the losses** is single cells more than pictures:
+Sunset Over Imdahl's map 56 gets yellow patches in its paving and its map 3
+a few green cells at the edge of a roof.
 
 ### What it moves besides colours
 
@@ -137,7 +142,7 @@ The memory is the same: Adeleine already keeps a count per colour and tile.
 
 | map | layer | pixels moved today | overload-and-remove |
 |---|---|---|---|
-| A Blurred Line 6 | the map, 5 palettes | 441 | misses it |
+| A Blurred Line 6 | the map, 5 palettes | 147, in each drawing of its animation | misses it |
 | The Frozen World 32, 46, 58 | above, 2 palettes | 6, 12, 18 | finds it |
 | Vampires Dawn 84 | above, 3 palettes | 16 | finds it |
 | LISA the First 32 | the map, in a try thrown away | 996 | finds it |
