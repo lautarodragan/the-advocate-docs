@@ -20,6 +20,8 @@ go one level down, close to the code.
   happens when nothing fits.
 - [The WRAM map](wram.md): who places each part of the 128 KB, what lives
   behind the grid, and what a battle borrows.
+- [The name screen](the-name-screen.md): RM2k's keyboard, and where a name
+  nobody wrote lives.
 - [Events](events.md): the bytecode, who declares, emits and runs it, and
   the mechanics around it.
 - [Audio](audio.md): which piece does what, and where its reason is.

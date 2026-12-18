@@ -41,8 +41,9 @@ name, only which of those known when building each renamed actor carries
 model](../divergences/what-names-in-messages-do-not-model.md)—, so the ROM
 compares that number with the ones that are the branch's string: two at
 most, the database's and a `ChangeHeroName`'s. For an actor nobody renames
-the answer is known when building. An actor `EnterHeroName` names stops the
-page until [that screen](../research/2026-12-18-the-name-screen.md) is done.
+the answer is known when building. A name the player typed is one of those
+numbers when some branch asks for it: see [The name
+screen](../internals/the-name-screen.md).
 `name_branch` in the event compiler, and the test game's
 `test_branch_on_a_name.py`.
 

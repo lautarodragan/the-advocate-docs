@@ -5,11 +5,11 @@
 A message's `\N[n]` writes actor `n`'s name, and `\N[0]` the party leader's.
 The console does it in two ways:
 
-* **Baked**: an actor no `ChangeHeroName` of the game renames always has
-  the database's name, so the converter writes it into the text, letter by
+* **Baked**: an actor no `ChangeHeroName` nor `EnterHeroName` of the game
+  names always has the database's name, so the converter writes it into the text, letter by
   letter, and the ROM never knows there was an escape.
 * **Written when the box opens**: `\N[0]`, and the `\N[n]` of an actor some
-  `ChangeHeroName` renames. The text carries a mark and the actor, and the
+  `ChangeHeroName` or `EnterHeroName` names. The text carries a mark and the actor, and the
   composer hands the name's letters out of the cartridge's text table, as it
   does a variable's digits for `\V[n]`. With an empty party `\N[0]` writes
   nothing, as easyrpg's `PendingMessage::DefaultCommandInserter` does.
@@ -21,6 +21,9 @@ renamed actor —which of them it carries, zero for the database's—, which
 travels in the saved game. The menu, the battle, the equipment and skills
 screens and the level up show the new name; the slot screen shows the
 leader's name **as it was saved**, as RM2k's save screen does.
+
+A name the player types, with `EnterHeroName`, is written the same way: see
+[The name screen](../internals/the-name-screen.md).
 
 What does not come out as in RM2k:
 
@@ -39,12 +42,6 @@ What does not come out as in RM2k:
   See [Letters the font does not have](letters-the-font-does-not-have.md).
 * **The menu and the slot screen cut a renamed name** to the cells they
   give a name, the same as the database's.
-* `EnterHeroName`, the screen where the player types a name, is still not
-  done, and its page is left out. A name typed there would not be one of the
-  literals the cartridge knows, so it needs the name to live in RAM: see
-  [The name screen](../research/2026-12-18-the-name-screen.md). A branch on
-  the name of an actor that screen names leaves its page out too, wherever
-  it is: it would always say no.
 
 ## Why
 

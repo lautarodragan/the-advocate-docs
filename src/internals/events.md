@@ -95,6 +95,9 @@ same declaration —the `EVENT_HANDLERS` macro in `event_opcodes.inc`—, with
 a rule for the name: the handler of `OP_X` is called `op_x`, and if it
 doesn't exist the ROM doesn't assemble. That requires the numbers to stay
 contiguous from 0, and the declaration doesn't compile if there are gaps.
+The last numbers can be of opcodes only some games use: `ONLY_WITH`, beside
+the declaration, names the symbol each one needs, and the table of a
+cartridge without it ends before them, so nobody else pays for their entry.
 Until 2026-09-25 the dispatch was a chain of `cmp`/`bne`/`jmp`, one link
 per opcode, and it was the point where two branches that each added one
 collided.

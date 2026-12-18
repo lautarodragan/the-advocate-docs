@@ -25,12 +25,6 @@ behind each one is a draft or a task in the tasks repository.
 * **The crayon storybook in the Small Room shuts the player in**: reading
   it plays no movie, and neither answer opens the room's door. Draft:
   [`ib-the-storybook-s-movie`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-the-storybook-s-movie.md).
-* **The word panel beside the painting of the crows never asks for the
-  word**, "Fish": pressing it does nothing, so the piece of the painting
-  behind it is never found. Task:
-  [`ib-the-word-panels-ask-for-a-name`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-the-word-panels-ask-for-a-name.md);
-  what it takes: [The name
-  screen](../../research/2026-12-18-the-name-screen.md).
 * **Nothing returns to the title**: the original's Shift does, and the
   pad has no Shift. Draft:
   [`ib-shift-returns-to-the-title`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-shift-returns-to-the-title.md).
