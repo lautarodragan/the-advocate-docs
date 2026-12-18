@@ -7,10 +7,6 @@ current: whoever fixes one removes its line in the same change. The work
 behind each one is a draft or a task in the tasks repository, named here
 as text.
 
-* **The game starts without its opening**: the warning, Will's
-  introduction and the question about the player's name do not show.
-  Draft:
-  [`dooms-2-starts-without-its-opening`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/dooms-2-starts-without-its-opening.md).
 * **The save and load screen draws at most seven different faces**: when
   the four saves it shows hold more than seven different characters
   between them, the faces past the seventh are blank. Draft:
