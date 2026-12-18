@@ -54,7 +54,10 @@ as text.
   [`desert-nightmare-light-masks-placed-by-an-anchor`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/desert-nightmare-light-masks-placed-by-an-anchor.md).
 * **The characters are not shaded by the lights.** Sandra stays at her
   full colours in the WC's darkness and in every lit interior: the masks
-  are drawn into the map, not over her. See [Pictures drawn into the map](../../divergences/pictures-drawn-into-the-map.md).
+  are drawn into the map, not over her. Nor are the doors and the other
+  events that stay characters: in the dream (34) the door is lighter and
+  bluer than the dark room around it, and the figure in the open doorway is
+  flat black on white, without the light's colour. See [Pictures drawn into the map](../../divergences/pictures-drawn-into-the-map.md).
 * **When a black screen fades out over a room, the room comes back with
   its furniture and people missing** —the hotel room at night (33), and
   the motel's corridor before it (32)—, and they come in over some eight
