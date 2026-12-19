@@ -10,15 +10,18 @@ What goes in the list is `item_in_battle` in `rm2k-snes-battle`, which
 the converter writes the list's table with; the console's side is
 `runtime/battle_items.s` in the-advocate. What is not the same yet:
 
-* **The list only shows what can be used.** RM2k's `Window_Item` lists the
-  whole inventory and greys out what cannot be used; here the rest does not
-  show. A special item does not show either for an actor its `actor_set`
-  leaves out, which RM2k greys out per actor.
-* **A medicine that does nothing does not go in**: one with no HP, no SP
+* **A medicine is given to whoever it is good for**: the cursor skips the
+  fallen for a potion and the standing for an elixir, and one good for nobody
+  is not chosen. RM2k lets it stop on anyone, and spends the item for
+  nothing. A medicine for the whole party —`entire_party`— asks for nobody,
+  as in RM2k, and is spent even if it does nothing: since 2026-12-19 it goes
+  on each member in turn, the fallen too, each one's results under the item's
+  line; until then it went on one.
+* **A medicine that does nothing is grey**: one with no HP, no SP
   and no condition to remove, or a `ko_only` one that does not revive. RM2k
-  lists it and spends it for nothing. Nor does one that only revives, with
-  no HP, which RM2k raises to 1. One that removes conditions goes in
-  since 2026-11-01, and removes them after its HP and SP lines, each with
+  lets it be chosen and spends it for nothing. Nor does one that only revives, with
+  no HP, which RM2k raises to 1. One that removes conditions can be
+  used since 2026-11-01, and removes them after its HP and SP lines, each with
   its `message_recovery`, as `ProcessBattleActionStateEffects` does.
 * **A special item casts only what a skill does in this battle**: a
   `normal` skill —its HP, SP, parameters and attribute ranks— or a `switch`
@@ -60,7 +63,9 @@ medicine removes, on 2026-11-01 against `Item::vExecute` and the order of
 `test_medicine_conditions.py` has Kersh cure his Poison with an Antidote
 and Talan his Blind with an OmniAntidote, each line under the item's;
 since 2026-11-30 it is the test game's, with Kael and Mira, an Antidote and
-a Remedy.
+a Remedy. The medicines for the whole party, on 2026-12-19 against
+`Scene_Battle::ItemSelected`, `Item::vExecute` and `ApplySpEffect`: the test
+game's `test_battle_party_medicine.py`.
 
 ## When it stops being enough
 
