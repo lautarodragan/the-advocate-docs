@@ -313,13 +313,18 @@ the game is read from, so a game's tests see the dump's images too. See
 
 A port's maps, common events and ChipSets are the dump's own, edited:
 every stage reads them where it reads the game's, and nothing is put over
-the dump. The one thing the converter still writes over it is the
+the dump. Two things the converter still writes over it. One is the
 project's `[debug] start`, when the cartridge boots on its map: it asks
 Ditto for a dump that is the game's with the tree's start position replaced
 (`Dump::with_changes`, every other file a link to the game's), in
 `build/start/dump-<hash>/` of the project, written aside and renamed; and
 from there on `--data` is that dump for every stage it calls. See
-`start.rs` in rm2k-snes-convert.
+`start.rs` in rm2k-snes-convert. The other, before it and in the same way,
+in `build/start/frames-<hash>/`, is the frames a game draws around its
+messages with pictures, whose commands become the message window's: the
+common events and the maps that name them are written, and the rest linked.
+See `message_frames.rs`, and [A message's frame is the message
+window](../decisions/a-message-s-frame-is-the-message-window.md).
 
 Until 2026-12-12 a port's edits were **manual patches**: whole files in
 `patches/manual/` that went over the dump —a map, a common event, in a

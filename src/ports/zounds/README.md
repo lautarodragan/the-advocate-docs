@@ -249,7 +249,7 @@ current: whoever fixes one removes its line in the same change.
   slivers of 8 pixels a line and each character takes four. On maps 183, 75 and 65.
   Draft: [`zounds-characters-cut-on-crowded-lines`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/zounds-characters-cut-on-crowded-lines.md).
 * **Most picture-made screens do not show**: the pick-axe screen (common
-  events 21 and 27), common events compiled apart from the maps whose
+  events 21 and 27) but for its box, which is drawn since 2026-12-19, common events compiled apart from the maps whose
   small pictures no map leaves room for beside its characters; the permit
   (6) shows only on the maps that leave room for its; and the menu on map
   136, whose two faces and bar
@@ -344,21 +344,10 @@ current: whoever fixes one removes its line in the same change.
   [`an-input-number-after-a-label-has-no-message`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/an-input-number-after-a-label-has-no-message.md).
 * **No boat**: the fishing game's vehicle. Draft:
   [`vehicles-enterexitvehicle-and-the-boat`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vehicles-enterexitvehicle-and-the-boat.md).
-* **A sign's text blacks out the cave's edges beside it**: on map 96,
-  while the sign's message is up, the dark tiles on the map's upper layer
-  —the edges and walls past the floor— go black on the scanlines of its
-  lines of text, across the whole screen, and come back when it closes;
-  on map 86 only the column of the cave's edge next to the floor does.
-  And the wooden board RM2k draws under the text is not there. A message
-  without a background shares its layer with the map's layer above: see
-  the divergence [The window without a background does not cover the
-  characters](../../divergences/the-window-without-a-background-does-not-cover-the-characters.md).
-  Map 96 keeps its ceiling there because its statue can be pushed through
-  walls. Tasks:
-  [`a-transparent-message-blacks-out-tiles-on-its-lines`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-transparent-message-blacks-out-tiles-on-its-lines.md),
-  [`above-tiles-no-character-can-reach-go-below`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/above-tiles-no-character-can-reach-go-below.md);
-  draft:
-  [`zounds-map-96-keeps-its-ceiling-above-for-its-statue`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/zounds-map-96-keeps-its-ceiling-above-for-its-statue.md).
+* **A sign's parchment is one flat colour**, and opaque, where RPG Maker's
+  is a texture that lets the map through: the board is the message window,
+  with its few colours, since 2026-12-19. See [What a message's frame does
+  not model](../../divergences/what-a-message-s-frame-does-not-model.md).
 * **On Scape Way (150) the hero takes one step** instead of walking up
   forever while the party talks: the map wraps around, which the console
   does since 2026-10-19, but his walk is a route that repeats, run once.

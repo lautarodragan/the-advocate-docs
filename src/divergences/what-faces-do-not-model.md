@@ -57,7 +57,11 @@ What does not come out as in RM2k:
   the bare bit off the window when the box opens with a face. Walking each
   page in order, the boxes that ask for a face in a bare window are 123 in
   Vampires Dawn, 34 in Zounds and 15 in Desert Nightmare; the other games,
-  none. A bare box without a face is still bare.
+  none. A bare box without a face is still bare. And so is one, or the one in
+  [a game's own frame](what-a-message-s-frame-does-not-model.md), whose face
+  is blank —a FaceSet with nothing drawn, which moves the text aside for a
+  portrait shown as a picture—, in a game that frames its messages with
+  pictures: there is no face to have a background.
 * **The face's transparent pixels do not show the window behind them.** A
   4bpp cell is one palette, and the face's cells are palette 1: a
   transparent pixel takes the colour the window's background has where

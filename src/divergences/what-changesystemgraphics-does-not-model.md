@@ -25,6 +25,10 @@ not:
   frame and palette in the next vblank, and keeps the old System's
   background under the text it already composed until the next message.
 
+The frames a game draws around its messages with pictures are windows of the
+same list, and have [their own
+divergence](what-a-message-s-frame-does-not-model.md).
+
 ## Why
 
 See [`ChangeSystemGraphics` changes the message

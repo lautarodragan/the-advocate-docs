@@ -44,7 +44,9 @@ same layer as the one above the map, and mode 3 does not have a third.
   layer has nothing under the layer above —the dark edge of a cave, a wall
   drawn only on top— what is left is the backdrop, so those cells turn
   **black** on the window's lines: Zounds' signs on maps 86 and 96,
-  measured on 2026-11-02.
+  measured on 2026-11-02 —they are in [their own
+  board](what-a-message-s-frame-does-not-model.md) since 2026-12-19, which
+  covers those cells—.
 
   **Only what a character can pass under is in that layer**, since
   2026-11-02: a tile above the hero over nothing —the black those cells

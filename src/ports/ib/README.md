@@ -17,11 +17,11 @@ What playing the port shows today that the original does not. It is kept
 current: whoever fixes one removes its line in the same change. The work
 behind each one is a draft or a task in the tasks repository.
 
-* **Every line of dialogue blacks out the map**: while a line is up the
-  map goes black, the text sits in the System's window, indented for a
-  face that is not there, and the frame and the speaker's portrait the
-  original draws around it are missing. Draft:
-  [`ib-the-dialogue-box-and-its-portraits-are-not-drawn`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-the-dialogue-box-and-its-portraits-are-not-drawn.md).
+* **The speaker's portrait is missing from most dialogue**: the box is the
+  game's own, since 2026-12-19, and the portrait beside it shows only on
+  the maps with room for it. On map 1 the portraits are faces in the
+  System's window, an edit of the port's. Task:
+  [`a-message-s-pictures-drawn-over-the-map`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-message-s-pictures-drawn-over-the-map.md).
 * **The crayon storybook in the Small Room shuts the player in**: reading
   it plays no movie, and neither answer opens the room's door. Draft:
   [`ib-the-storybook-s-movie`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-the-storybook-s-movie.md).
