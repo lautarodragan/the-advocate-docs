@@ -28,7 +28,8 @@ not do everything they do in RM2k:
   listed at 50 % too. A big one fades for real and is not listed. See
   `transparencies.rs` in `rm2k-snes/events/`.
 * **`MovePicture` does not zoom**: it changes tone, transparency and
-  place —since 2026-10-16; until then not the place—, each picture with its
+  place —since 2026-10-16; until then not the place, and until 2026-12-19
+  not one back to the place of its `ShowPicture`—, each picture with its
   own ramp. One that asks for another zoom does not compile and is accepted
   without being done; but a picture that grows is shown, since 2026-12-11,
   at the size it is seen best at, and its moves keep it: see [Pictures that
