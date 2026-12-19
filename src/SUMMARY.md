@@ -194,6 +194,7 @@
         - [The debug screen opens on START](divergences/the-debug-screen-opens-on-start.md)
         - [One counter for all four arrows](divergences/one-counter-for-all-four-arrows.md)
         - [A held arrow waits for the text](divergences/a-held-arrow-waits-for-the-text.md)
+        - [A wait for a key the pad does not have](divergences/a-wait-for-a-key-the-pad-does-not-have.md)
 - [Research](research/README.md)
     - [Graphics and sound, from RM2k to the SNES](research/graphics-and-sound-from-rm2k-to-the-snes.md)
     - [The map of the Python tools](research/the-map-of-the-python-tools.md)

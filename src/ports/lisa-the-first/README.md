@@ -20,8 +20,8 @@ behind each one is a draft or a task in the tasks repository.
   fade-in. Draft:
   [`the-game-over-song-ignores-its-volume-tempo-and-fade-in`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-game-over-song-ignores-its-volume-tempo-and-fade-in.md).
 * **Nothing asks "Return to the lobby?"**: the original asks it on
-  Shift, and the pad has no Shift. Ib's draft decides both:
-  [`ib-shift-returns-to-the-title`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-shift-returns-to-the-title.md).
+  Shift, and the pad has no Shift. It stays so, and one walks back: [A
+  wait for a key the pad does not have](../../divergences/a-wait-for-a-key-the-pad-does-not-have.md).
 * **The TV of the first house stays on the left in its own room** (map 1):
   in the hall it sounds on the left, as in the original, which moves it to
   the middle as one walks in. Draft:

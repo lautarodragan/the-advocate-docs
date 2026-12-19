@@ -26,8 +26,8 @@ behind each one is a draft or a task in the tasks repository.
   it plays no movie, and neither answer opens the room's door. Draft:
   [`ib-the-storybook-s-movie`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-the-storybook-s-movie.md).
 * **Nothing returns to the title**: the original's Shift does, and the
-  pad has no Shift. Draft:
-  [`ib-shift-returns-to-the-title`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-shift-returns-to-the-title.md).
+  pad has no Shift. It stays so: [A wait for a key the pad does not
+  have](../../divergences/a-wait-for-a-key-the-pad-does-not-have.md).
 
 ## The game
 
