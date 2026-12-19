@@ -43,17 +43,30 @@ What the ROM does not do that RM2k does:
 * **Nothing changes over time.** Each picture is drawn with the tone and
   transparency its `MovePicture`s leave it at: a light that comes on in
   four seconds is on from the start, a roof that appears from black is
-  there before, an `ErasePicture` on the map does not erase it, and of
-  several pictures under one number on one map —the flags that wave, a
-  room with or without a second ceiling— the one shown most is drawn.
-  Except a scene's: one its own page erases further on —from the show's
-  branch or one further out— is not drawn into the map at all, and the
-  scene plays without it. Desert Nightmare's warehouse (map 21) opens on a
-  piece of wall shown over its door and erased when the scene ends; drawn
-  in, it stayed in front of the hero for good, until 2026-11-20. One
-  replaced by another under its number is not taken as erased: it is the
-  other that is not drawn, unless a `ChangePBG` comes after it.
-  **And except several drawings of one place** —the same size, opaque,
+  there before, and an `ErasePicture` on the map does not erase it.
+* **The map has one drawing under each number.** A number shown in several
+  ways on a map —another file, place, transparency or tone— cannot be drawn
+  in whole, and a scene's picture, one its own page erases further on, is
+  not the map's at all: drawn in, Desert Nightmare's piece of wall stayed
+  in front of the hero for good. Since 2026-12-18 the **small ones by what
+  they draw go as objects**, [with what that
+  loses](what-pictures-as-sprites-do-not-model.md), if the map has room for
+  them besides its own pictures and loses nothing for them: the figure that
+  stops at the window of Desert Nightmare's warehouse (map 21). On a map of
+  one screen they go with the map, unscaled —Sunset Over Imdahl's flags wave
+  on two of their four maps—, unless it also shows a card, a big picture they
+  would go over. If there is no room, or they are big, **the one shown most is
+  drawn and the rest are lost**, as all were until that day: a room with or
+  without a second ceiling, a light that changes with a door. Nor does one go
+  as an object that an object would show wrong: translucent with more than
+  fifteen colours, or letting less than a quarter through, which it would hide.
+  As objects, they have not the room's light: the flag on Sunset's map 65 is
+  brighter than when it was drawn under the mist.
+  `degradations.json` has each, `still-picture-not-drawn`, or
+  `still-picture-one-way` when it is the same file at another place,
+  transparency or tone. Showing one the map has still takes down what was up
+  under its number.
+* **Except several drawings of one place** —the same size, opaque,
   every show of the number on the map one of them, none a scene's, and
   all from pages that run on their own—: since 2026-11-20 what most of
   them have is drawn in, and each `ShowPicture` shows only what its
@@ -87,6 +100,16 @@ What the ROM does not do that RM2k does:
   goes behind the ChipSet's layer above the hero, which RM2k draws under
   every picture, and the events "above the hero" go over it. See
   `behind_map` in `pictures.rs` of rm2k-snes-convert.
+* **A piece of the map shown over the map is a mask.** An opaque small
+  picture that stays still and whose every pixel is the map's own —within a
+  step of the fifteen bits— goes behind the map, at object priority 0: it
+  draws nothing, and hides the pictures of a lower number and whoever walks
+  there, to the pixel, with the room's light where it stands. Until
+  2026-12-18 it was lost, or as objects it would have been a lighter patch
+  on a shaded wall. Not where the map is in two layers under it, a panorama
+  seen behind its ChipSet: there it is drawn as any other. See `alike` in
+  Wally's `map_pictures.rs` and `PIC_MASK` in `runtime/picture_far.s`; the
+  test game's `test_mask.py`.
 * **The events "above the hero" go in front of the roofs**: they are
   objects at priority 2, in front of BG2.
 * **A map with such pictures is not baked**: its panorama goes in BG2 at 4
@@ -112,8 +135,8 @@ Line has the knob off.
 
 ## When it stops being enough
 
-When a game moves those pictures —clouds that drift, grass that scrolls,
-flags that wave— or shades its characters with them. Mode 1 gave the exact
+When a game moves those pictures —clouds that drift, grass that scrolls— or
+shades its characters with them. Mode 1 gave the exact
 edges; colour math for the shadows does not reach the characters drawn with
 object palettes 0 to 3, and on a painted map there is no VRAM left for its
 mask: see [Mode 1 for the painted maps](../ports/sunset-over-imdahl/research/2026-10-11-mode-1-for-the-painted-maps.md).
