@@ -246,6 +246,17 @@ and that is what lets it erase what the others showed: Zounds' common
 event 39 closes the notebook this way. A `MovePicture` still moves only
 its own set's pictures.
 
+**A set is only for a common event that can run.** One whose switch
+nothing turns on —no command, no route, no item something gives, no switch
+skill, no enemy's action, and not another common event that cannot run
+either— has none, and the converter's log names it: A Blurred Line's common
+event 11, a menu whose switch only an item nobody gives turns on, carried
+192 tiles until 2026-12-18. `rm2k_rules::switches` answers it, and errs
+toward turning on: every branch is taken, every troop is met, and a switch
+or an item a variable picks is any. The debug screen, which writes any
+switch, does not count. And **two sets with the same pictures are one**: an
+automatic common event and a parallel one that pastes what it calls.
+
 **Whether a set fits is each map's**, judged for the set alone —the
 emission measures its tiles against what the map's layout leaves past all
 that, and its palettes against what the characters and the pictures

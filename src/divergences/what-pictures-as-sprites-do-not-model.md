@@ -114,8 +114,10 @@ see [the task](https://github.com/lautarodragan/the-advocate-work/blob/main/task
 
 On Zounds' `release`, on 2026-10-20, with the-advocate's branch
 `carpintero-ce-pictures`: the record player's bar —common event 36— slides
-down over the debug room and comes back after the debug screen, in
-`test_zounds_common_pictures.py` of the ports. The permit fits on 53 of the
+down over the debug room and comes back after the debug screen. Nothing in
+the game gives its item, so its pictures left the cartridge on 2026-12-18,
+and the test game's `test_gallery.py` looks at a set that slides down and
+comes back after the items screen. The permit fits on 53 of the
 189 maps, the notes on 96, the record player on 128 and the music bar on
 145; the pick-axe screen —400 tiles and seven palettes, most of the tiles
 the 320x80 box under its messages— and the notebook —704 tiles— on none.
