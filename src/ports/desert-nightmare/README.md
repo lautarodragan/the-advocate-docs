@@ -25,6 +25,14 @@ as text.
   the console's message window with the game's frame; the menu's windows
   have that frame as well. See [The message box is the message
   window](decisions/the-message-box-is-the-message-window.md).
+* **"Desert Nightmare", the intro's last title, leaves with letters cut**,
+  and turns half transparent at once when its copies come up, where the
+  original keeps it whole over them. A question for taro: the draft
+  [`copies-of-a-picture-past-a-line-s-slivers-lose-the-one-in-front`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/copies-of-a-picture-past-a-line-s-slivers-lose-the-one-in-front.md).
+* **The epilogue's second page (map 188) shows its three texts over black**,
+  without its photograph, which the other two pages keep beside theirs: the
+  map has no sprite tiles for the three, 371 for 320. Task:
+  [`a-map-s-small-pictures-go-in-all-or-none`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-map-s-small-pictures-go-in-all-or-none.md).
 * **Where nine or more characters stand on one line, the ones further
   back are cut** —a column missing, or gone—: the console draws 34
   slivers of 8 pixels a line and each character takes four. On 7 maps:
@@ -66,10 +74,6 @@ as text.
 * **The menu and the other screens keep the intro's System** for the whole
   game: the original switches to `Systemset_Spiel` in its common event
   `Init`, and only the message window follows. See [What `ChangeSystemGraphics` does not model](../../divergences/what-changesystemgraphics-does-not-model.md).
-* **The warehouse's first room (21) is darker** than the original's once
-  its opening scene has played: the light drawn into it is the one the
-  scene leaves, not the one the room shows each time it is entered. Draft:
-  [`desert-nightmare-the-warehouse-is-darker`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/desert-nightmare-the-warehouse-is-darker.md).
 * **The safe's and the shrine's locks do not open their screen** (maps
   115 and 161): their symbols stand frozen in the room from the start,
   and looking at the lock shows its instruction and nothing more, where

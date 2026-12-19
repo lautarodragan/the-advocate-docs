@@ -98,7 +98,12 @@ background starts with fewer. **Lossy** when a System does not fit:
 `map_pictures::decide`, in the converter: which `ShowPicture`s stay put
 and are drawn into the map instead of shown ([lossless](../optimizations/lossless/the-map.md#the-pictures-that-stay-put-are-drawn-into-the-map)).
 A translucent big one the rule leaves as a picture is shown over black:
-`translucent-picture-hides-the-map`.
+`translucent-picture-hides-the-map`. The map has one drawing under each
+number: of the others, the small ones are tried as objects, and the rest are
+`still-picture-not-drawn` or, the same file another way,
+`still-picture-one-way`. And `map_pictures::still`, in every game: the small
+opaque pictures that stay still over the map, which Wally holds against it to
+say which are its own pixels, a mask (`map_pictures::alike`).
 
 ### 5. Each map: Wally
 
