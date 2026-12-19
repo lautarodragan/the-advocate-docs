@@ -19,6 +19,8 @@ What the event loses with its slot is what RM2k keeps for it after a route:
 through walls, the fixed animation, the locked facing— go back to those of
 its page. **Where it faces it does keep**: it is written into its row (+10),
 which is where the new slot reads it from if it walks again.
+And **whether it steps in place**, since 2026-12-19: its row goes on with
+it, from the game clock (`release_slot`).
 
 ## Measured
 
