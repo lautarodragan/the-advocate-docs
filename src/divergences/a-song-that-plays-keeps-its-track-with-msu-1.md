@@ -26,6 +26,11 @@ seconds, up to 150. The song goes on at the tempo it started at for as long
 as nothing interrupts it. Map 172, the way out, has a song of its own;
 after it `MW-Battle` starts again with 140 asked for, and at 140.
 
+LISA: The First's first house: the TV, heard from the hall, starts on the
+left, and the game puts it in the middle as one walks into its room. It stays
+on the left. What to do there is asked in [its
+task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/lisa-s-tv-stays-on-the-left-in-its-own-room.md).
+
 ## Why
 
 The MSU-1 cannot change tracks and go on: its registers take a track number
