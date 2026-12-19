@@ -135,6 +135,7 @@
         - [What erasing an event does not model](divergences/what-erasing-an-event-does-not-model.md)
         - [A skipped call](divergences/a-skipped-call.md)
         - [A teleport to a map not carried](divergences/a-teleport-to-a-map-not-carried.md)
+        - [Tiles changed past the thirty-second](divergences/tiles-changed-past-the-thirty-second.md)
         - [Variables saturate at sixteen bits](divergences/variables-saturate-at-16-bits.md)
         - [A variable no page names is not kept](divergences/a-variable-no-page-names-is-not-kept.md)
         - [The pure parallel common events run only when what they read changes](divergences/pure-parallel-common-events-run-only-when-what-they-read-changes.md)

@@ -213,11 +213,20 @@ whose block table does not fit in WRAM even then is left out
 rm2k-snes-mapdata and
 [Maps](maps.md#a-grid-too-big-for-wram-stays-in-the-cartridge).
 
+**So is every other map the console has no room for**: one whose background
+passes the 1024 tiles a tilemap entry names, or that no VRAM layout holds.
+Wally and the layouts say so with an error of its own kind —`does_not_fit`
+in `fail.rs` of each—, which only leaves that map out, and Wally's is an
+answer the cache keeps. `advocate build` ends with a line for each. What
+still stops the build is the map the ROM boots on, one a project's case runs
+on, and whatever is not a lack of room: a missing file, or an event that
+changes its graphic and cannot be drawn.
+
 ### 7. The big pictures, and the pages
 
 The big pictures are numbered for the whole cartridge (`pictures.rs`): the
-maps' first, then the common events', which lose theirs past the table's
-byte, and last the backdrops of the ones drawn as [one picture with pieces
+maps' first, then the common events', which lose theirs past what the
+table holds (`BIG_IMAGES`), and last the backdrops of the ones drawn as [one picture with pieces
 over it](vram.md#one-with-pieces-over-it) (`pieces.rs`). Then `rm2k-snes-battle` answers the encounters and the experience,
 and the event compiler compiles every page, with its own losses per
 command (`culprits.json`, beside the ROM); what Wally painted, drew into the

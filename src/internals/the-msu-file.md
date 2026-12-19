@@ -226,12 +226,14 @@ after its fade, in pieces in the idle end of the ticks or whole when one is
 asked for, seeking again whenever another reader moved the stream: see
 [a teleport's sound effects go up when they are
 needed](../optimizations/lossless/audio.md#a-teleports-sound-effects-go-up-when-they-are-needed). `cartridge::msu` in `rm2k-snes-audio` writes it, and also emits
-what the ROM needs: `se_msu_pkg` and `se_msu_rows` —where each effect of
-each package is and how long it is, six bytes a row; each table takes at
-most a 64 KB bank— and `se_msu_pitch_pkg` and
-`se_msu_pitch` —the pitch of each sound with each package's version, only
-for the sounds whose effect comes from there, and two packages with the
-same list share it—, and next to it a readable `effects.json`.
+what the ROM needs: `se_msu_pkg` and the rows it points into —where each
+effect of each package is and how long it is, a word in each of `se_msu_at`,
+`se_msu_high` and `se_msu_sizes`—, and `se_msu_pitch_pkg` and its pairs, a
+word in each of `se_msu_sounds` and `se_msu_pitches` —the pitch of each sound
+with each package's version, only for the sounds whose effect comes from
+there, and two packages with the same list share it—. One index reads the
+tables of each, and each takes at most a 64 KB bank: 32,768 rows and as many
+pairs. And next to it a readable `effects.json`.
 
 The signature is the same as the backdrops' and is checked once per
 power-on, at the first package load (`se_msu_prepare`, in
