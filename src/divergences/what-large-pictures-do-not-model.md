@@ -98,6 +98,15 @@ and they do not do everything they do in RM2k:
   seen. Desert Nightmare's warehouse drops its monster in four 320x240 files
   that each draw a 14x19 silhouette, and the screen went black for six
   seconds. See `sparse` in `pictures.rs` of rm2k-snes-convert.
+  **And since 2026-12-18 one with a title in it, if its map loses nothing
+  for it**: cut on the grid where it falls best, in 32 objects or fewer
+  —96 for all the numbers that show it—, it goes over the map when the map
+  has the sprite tiles and the palettes to spare, and stays a large one,
+  over black, when it does not. Desert Nightmare's intro shows its five
+  titles over the road that way; until then two of them covered it. Not one
+  shown over a black tint or a black picture, whose fade is exact here and
+  would be two jumps in sprites; nor one a common event shows; nor on a map
+  that swaps its ChipSet. See `over_map`, beside `sparse`.
 * **One faded to nothing is taken down**, since 2026-11-20: a
   `MovePicture` that takes a big picture to transparency 100 and waits,
   with no other big one seen by its page and no later move of the page

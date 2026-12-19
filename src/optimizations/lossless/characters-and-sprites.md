@@ -219,8 +219,14 @@ pixels take their tiles once, whether in one picture or in two. Since
 two whole rows side by side— goes as cells too: it saves its tiles, and the
 slivers a 32x32 costs on the lines where it draws nothing.
 
+On a map where a title would hide it —see [What large pictures do not
+model](../../divergences/what-large-pictures-do-not-model.md)—, every
+picture is cut besides on the grid where it falls best, the fewest tiles
+for all of them together, instead of from its corner: Desert Nightmare's
+five titles on map 9 take 308 tiles and not 384, of the 320 there are.
+
 - **Saves**: sprite VRAM.
-- **Where**: `Bank::cut` and `as_cells` in
+- **Where**: `Bank::cut`, `as_cells` and `fit_grids` in
   `rm2k-snes/convert/src/pictures.rs`; `picture_tables` in
   `rm2k-snes/mapdata/src/emit.rs`; `pic_draw` in `runtime/picture_far.s`.
 - **More**: [The VRAM split](../../internals/vram.md#the-small-pictures-go-at-the-end-of-the-sprite-bank).
