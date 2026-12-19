@@ -246,16 +246,17 @@ and that is what lets it erase what the others showed: Zounds' common
 event 39 closes the notebook this way. A `MovePicture` still moves only
 its own set's pictures.
 
-**A set is only for a common event that can run.** One whose switch
-nothing turns on —no command, no route, no item something gives, no switch
-skill, no enemy's action, and not another common event that cannot run
-either— has none, and the converter's log names it: A Blurred Line's common
-event 11, a menu whose switch only an item nobody gives turns on, carried
-192 tiles until 2026-12-18. `rm2k_rules::switches` answers it, and errs
-toward turning on: every branch is taken, every troop is met, and a switch
-or an item a variable picks is any. The debug screen, which writes any
-switch, does not count. And **two sets with the same pictures are one**: an
-automatic common event and a parallel one that pastes what it calls.
+**A set is only for a common event that can run.** One that nothing that
+runs calls, and whose switch nothing turns on —no command, no route, no item
+something gives, no switch skill, no enemy's action, and not another common
+event that cannot run either— has none, and the converter's log names it: A
+Blurred Line's common event 11, a menu whose switch only an item nobody
+gives turns on, carried 192 tiles until 2026-12-18. `rm2k_rules::switches`
+answers it, and errs toward turning on: every branch is taken, every troop
+is met, and a switch or an item a variable picks is any. The debug screen,
+which writes any switch, does not count. And **two sets with the same
+pictures are one**: an automatic common event and a parallel one that pastes
+what it calls.
 
 **Whether a set fits is each map's**, judged for the set alone —the
 emission measures its tiles against what the map's layout leaves past all
@@ -335,7 +336,11 @@ things follow from that, both since 2026-10-19:
   Nightmare's picture menus, redrawn at every key— stays without them, as
   the converter's log says; but one whose backdrop stays still under the
   rest is drawn as [one picture with pieces over
-  it](#one-with-pieces-over-it). And they take what the maps leave of the
+  it](#one-with-pieces-over-it). **And only one that can run**, as with the
+  small ones' sets: A Blurred Line carried six big pictures, a whole data
+  bank, until 2026-12-18, for a menu only common events nobody calls open.
+  One the debug screen starts all the same runs and shows nothing. And they
+  take what the maps leave of the
   table, which a byte names: 255, `$FF` being none.
 * **A small picture can go here when it is shown over black.** A map
   whose pictures do not fit any layout loses them; but if its page tints
