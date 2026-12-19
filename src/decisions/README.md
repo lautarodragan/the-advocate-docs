@@ -76,6 +76,7 @@ redirect table of `book.toml` (see [Contributing](../contributing/README.md)).
 - [Every event is drawn](every-event-is-drawn.md)
 - [A graphic that doesn't fit isn't drawn](a-graphic-that-doesnt-fit-isnt-drawn.md)
 - [The possible leaders are an approximation](the-possible-leaders-are-an-approximation.md)
+- [A message's frame is the message window](a-message-s-frame-is-the-message-window.md)
 - [Large pictures in mode 1](large-pictures-in-mode-1.md)
 
 ## Audio
