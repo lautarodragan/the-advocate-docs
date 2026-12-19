@@ -148,7 +148,7 @@ the vblank short.
 
 For each map the tools choose how to show its panorama: not at all if it
 is never seen, baked into the background if it does not move against the
-map, in the second layer if the map draws little above the hero, or with
+map or is of a single colour, in the second layer if the map draws little above the hero, or with
 the map in mode 1 and the panorama on a third layer.
 
 - **Saves**: VRAM and a background layer, in the maps that do not need
