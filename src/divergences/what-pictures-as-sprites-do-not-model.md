@@ -16,6 +16,17 @@ not do everything they do in RM2k:
   is the battle animation's box if it lands there: the hardware blends
   palettes 4 to 7 entirely. It is the `pic_blend` experiment, in
   `runtime/picture.s`, and it comes out with its commit.
+  **The build lists them**, since 2026-12-19, in each cartridge's
+  `degradations.json`: `picture-transparency-rounded`, each `ShowPicture`
+  or end of a `MovePicture` at a transparency the console rounds, with what
+  it draws instead; and `picture-fade-in-steps`, each `MovePicture` that
+  changes the transparency over time, also between 0, 50 and 100, with the
+  steps it goes through. The transparency a fade starts from is the last the
+  same page gave that number; when the page does not say, or it depends on
+  the way taken to the move, the entry says so, and it may be a move that
+  changes nothing. A picture drawn as a band of BG2 has no half, and is
+  listed at 50 % too. A big one fades for real and is not listed. See
+  `transparencies.rs` in `rm2k-snes/events/`.
 * **`MovePicture` does not zoom**: it changes tone, transparency and
   place —since 2026-10-16; until then not the place—, each picture with its
   own ramp. One that asks for another zoom does not compile and is accepted

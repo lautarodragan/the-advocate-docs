@@ -4,7 +4,8 @@
 
 A common event called from the foreground has one body in the cartridge,
 called with `OP_CALL` instead of pasted in place, when the body compiled
-with the map is byte for byte the one without it.
+with the map is byte for byte the one without it, and no body it calls
+shows a picture of the map.
 
 - **Saves**: ROM and WRAM —a deep chain of calls pasted in place does not
   fit at all—.
