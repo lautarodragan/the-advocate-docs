@@ -30,10 +30,6 @@ as text.
   the scaffold above him are not drawn** until others run off the screen:
   the map has more characters on screen at once than its sprite slots.
   Draft: [`vampires-dawn-shannar-hinrichtung-s-villagers-wait-for-a-sprite-slot`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-shannar-hinrichtung-s-villagers-wait-for-a-sprite-slot.md).
-* **The Healing Powder and the Vampire Stone heal one member from the
-  menu**: the original heals the whole party with them, and puts the bar
-  over everyone. Draft:
-  [`a-medicine-on-the-whole-party-heals-one`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-medicine-on-the-whole-party-heals-one.md).
 * **A door keeps the screen black for one to three and a half seconds**:
   the original changes map at once. It is the map's sound effects, which
   come from the `.msu` and go up to the SPC700 inside the black. Draft:
