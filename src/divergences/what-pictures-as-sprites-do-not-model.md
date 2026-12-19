@@ -54,7 +54,11 @@ not do everything they do in RM2k:
   rows side by side; a 32x32 costs four slivers on each of its 32 lines,
   drawn or not. Pictures over many characters, or several wide ones on the
   same lines, can still lose some of their pieces: what a line holds is
-  272 pixels of objects. Zounds' skill screen goes in only without its
+  272 pixels of objects. Past the slivers what goes is what is **in front**:
+  Desert Nightmare's last title leaves with six faint copies of itself, 17
+  slivers each, and where more than two share a line it is the title that
+  goes, or loses letters, and the copies behind it that stay (measured on
+  2026-12-18). Zounds' skill screen goes in only without its
   selector's fill, which its port leaves out —see its `data/README.md` in
   the-advocate-ports—.
 * **No rotation or waving, no saturation**, and nothing wider
