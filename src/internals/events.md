@@ -157,6 +157,16 @@ graphics' table and the panoramas a map carries ask the same one. Until
 2026-12-18 the page was walked straight down, and past the first jump it
 named the other map's.
 
+A route given after a jump counts for the map it is given on: the compiler's
+scan tells the converter which events of each map other maps' pages send, what
+it can make them show, and the graphics it gives them (`routes_landed`), and
+`wally` hears of it as of one more page of the map. So whoever only another
+map's page moves has its poses in the cartridge and a slot to walk with, and is
+not painted into the background. Until 2026-12-19 it had the one pose its page
+shows: The Longing Ribbon's Matthew ran up the stairs in pieces. What is left
+out for lack of RAM, on a map with too many events, is chosen before that and
+does not know of it.
+
 Where a command is reached on more than one map —past the end of a branch
 that jumped— only the console knows, when it runs. There the page is taken
 for **its own map**, if it may not have left it: the pages that have this go
@@ -254,6 +264,7 @@ of its routine.
 | The route frequency, and facing the hero | `step_route`, `toward_hero`, `after_step`, `after_turn` | `wait_after_step`, `wait_after_turn`, in `rm2k-snes-mapdata` |
 | Frequency goes up and down in the middle of a route (orders 30 and 31) | `step_route` | `route::min_frequency`, in the compiler |
 | Diagonals, and which way they leave the character facing: an event's and, since 2026-10-14, the hero's | `cell_allowed_diag`, `face_diagonal`, `try_diagonal` | — |
+| Locking the facing in the middle of a route and releasing it (orders 26 and 27): a page whose animation type fixes the direction stays locked after a 27, as RM2k's `SetFacingLocked` leaves it, and only the face orders turn it | `fix_or_speed` in `step_route`; `unlock_facing`, which asks the event's page | bit 3 of the page's +13 |
 | The relative turns (16 to 20) and moving forward (11), from where the character faces | `turn_relative`, `facing_now`, `forward` and `relative` in `step_route` | — |
 | On the hero, what looks at the hero looks at himself: toward is down and away is up | — | `route::on_hero`, in the compiler |
 | Changing the graphic in the middle of a route (order 34); an event no page draws gets a hidden row if a route dresses it —unless that costs the map something of its own—, a new page undoes the change, and coming back from a battle does not | `load_route_graphics`, `change_graphic`, `page_graphic` | `Graphics` and the scan's `route_graphics`, in the compiler; `dressed_by_routes` and `loses_more`, in `wally` |
