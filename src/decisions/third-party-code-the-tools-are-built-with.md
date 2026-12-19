@@ -82,3 +82,12 @@ their build scripts, and the build ran with full privileges.
 A new piece of third-party code in the build or the tests goes through
 the same: a decision of taro's, and an audit written here with what was
 not checked as plainly as what was.
+
+**The crates of `Cargo.lock`** are more than anyone here reads, and what is
+watched is what others find in them: every Monday, and whenever the file
+changes, CI runs RustSec's `cargo-audit` over it, and goes red for a security
+advisory or for a version withdrawn from crates.io (taro's, 2026-12-19;
+`.github/workflows/advisories.yml` in the-advocate). Red asks for somebody to
+look, and does not say that the tools are affected. Updating one is read before
+it is taken: why, and what changes in its code. The first time, in
+[`serde-1-0-229-was-withdrawn-from-crates-io`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/serde-1-0-229-was-withdrawn-from-crates-io.md).
