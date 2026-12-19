@@ -22,6 +22,10 @@ behind each one is a draft or a task in the tasks repository.
 * **Nothing asks "Return to the lobby?"**: the original asks it on
   Shift, and the pad has no Shift. Ib's draft decides both:
   [`ib-shift-returns-to-the-title`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-shift-returns-to-the-title.md).
+* **The TV of the first house stays on the left in its own room** (map 1):
+  in the hall it sounds on the left, as in the original, which moves it to
+  the middle as one walks in. Draft:
+  [`lisa-s-tv-stays-on-the-left-in-its-own-room`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/lisa-s-tv-stays-on-the-left-in-its-own-room.md).
 
 ## The game
 

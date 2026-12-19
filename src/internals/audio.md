@@ -143,16 +143,18 @@ writes            --dsp_music-->        the SPC700 driver
   music voice, or that of the MSU-1 track, and never the DSP's master
   volume, which is also the effects'. `bgm_fade_tick`, in
   `runtime/music.s`.
-- **A theme starts at a level**: its volume and balance as a gain per side,
-  its tempo as music frames per video frame, and a fade-in, which is the
+- **A theme starts at a level**: its volume as a gain, its balance as RM2k
+  says it, its tempo as music frames per video frame, and a fade-in, which is the
   same ramp as `FadeOutBGM`'s going up. The tools write the level in those
   units —`Level`, in rm2k-snes-bytecode's `level.rs`—, and the same six
   bytes come from a `PlayBGM` (`OP_BGM`), from a `ChangeSystemBGM` of the
   battle or the victory (`OP_SYSTEM_BGM`) and from each map's properties
   (`map_song_level`, which the music's stage emits). A theme that is
   already playing only changes level, as RM2k's `BgmPlay` does with the
-  same name. With MSU-1 the gain is the track's volume and the tempo picks
-  the track the theme starts with; after that it is ignored. How to start a song at a level, and what plays, is at the top of
+  same name. The SPC700 plays the balance with a gain per side, which
+  `bgm_level_set` works out (`SONG_GAIN`). With MSU-1 the gain is the
+  track's volume, and the tempo and the balance pick
+  the track the theme starts with; after that they are ignored. How to start a song at a level, and what plays, is at the top of
   `runtime/bgm_level.s`; the level that plays travels in the save.
 - **The battle's and the victory's themes are state**: the database's,
   until a `ChangeSystemBGM` gives them another, and they travel in the save
@@ -161,6 +163,15 @@ writes            --dsp_music-->        the SPC700 driver
   with the battle's effects and without the database's themes, which it
   plays instead of. A song a battle asks for that is not in ARAM rebuilds
   the battle's package, not the map's (`song_ensure`).
+- **Which theme is on is a name, not whether it sounds**, as RM2k's
+  `current_music`: `song_current`, whose high byte at `$FF` is `(OFF)`. A
+  `FadeOutBGM` that ends silences the theme and leaves its name; only what
+  RM2k does with `BgmStop` writes `(OFF)`. A battle, an inn, a
+  `MemorizeBGM` and a save note that name (`song_named`, in
+  `runtime/bgm_level.s`), so a theme that had faded out comes back after
+  them, from its start, and a silence comes back as silence. RPG_RT was seen
+  doing each of them, on 2026-12-19. The memorized theme travels in the
+  save with its level.
 - **A battle's silence is the MSU-1's too**: with `(OFF)`, or over a map
   where nothing played, `battle_bgm` stops the track and releases the
   SPC700's voices. The load of a battle's package silences the SPC700 alone,
@@ -168,7 +179,7 @@ writes            --dsp_music-->        the SPC700 driver
 - **The MSU-1**: every theme plays from a PCM next to the ROM, and the ROM
   silences the SPC700 meanwhile. The number of a theme's track is the
   theme's place in the game's `Music/` —`track_numbers` in `game.rs`—, and
-  its tracks at other tempos, if it has them, take the numbers after the
+  its tracks at other tempos and balances, if it has them, take the numbers after the
   last theme's; `advocate build` renders them with
   `rm2k-snes-audio`'s `tracks.rs`, from the MIDI, a replacement, or the game's own `.wav`.
   A theme can be both a `.wav` and a `.mid` under the same name: the
@@ -185,20 +196,24 @@ writes            --dsp_music-->        the SPC700 driver
   (`runtime/msu1.s`), which leaves headroom for the sound effects, times the
   volume the song is asked for at. Until 2026-12-17 the recordings were
   normalized too.
-- **A track per tempo**: a track has one speed, so a theme gets one at each
-  tempo the game asks for it at: its `PlayBGM`s, the `ChangeSystemBGM`s and
+- **A track per tempo and balance**: a track has one speed, and one volume
+  for its two sides, so a theme gets one at each pair the game asks for it
+  at: its `PlayBGM`s, the `ChangeSystemBGM`s and
   the System's themes the ROM plays, and the maps' own (`tempos.rs`). One
   at 100 is made only if something asks for 100. A MIDI is rendered with
   its tempo changes scaled, so it keeps its pitch (`at_tempo` in
   `midi.rs`), and a recording is resampled, so it doesn't (`decode` in
-  `tracks.rs`), both as easyrpg-player does. The ROM picks by the theme and
-  the tempo of the level it starts with, `msu_track_pick` in
+  `tracks.rs`), both as easyrpg-player does. At a balance, a MIDI is rendered
+  with every channel's pan moved by twice what it is from 50, as RPG_RT sends
+  it to the synthesizer (`at_balance`), and a recording has its far side 6 dB
+  lower every 10. The ROM picks by the theme, the tempo and the balance of
+  the level it starts with, `msu_track_pick` in
   `runtime/bgm_level.s`, so whatever starts a theme —a command, the title,
   a map, the way back from a battle or an inn, a memorized theme, a save—
   gets it. A theme already playing keeps its track: [its
   divergence](../divergences/a-song-that-plays-keeps-its-track-with-msu-1.md).
   `music.json`, beside the ROM, lists each theme's tracks, and `advocate
-  build` prints what the tempos add and warns of a theme with many.
+  build` prints what they add and warns of a theme with many.
 - **How a track loops**: the ROM plays it with the MSU-1's repeat bit
   (`msu_track_on`, in `runtime/bgm_level.s`), so the hardware goes back to the
   loop point in the `.pcm`'s header. A track from a MIDI loops like
