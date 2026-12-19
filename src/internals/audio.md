@@ -152,7 +152,12 @@ writes            --dsp_music-->        the SPC700 driver
   (`map_song_level`, which the music's stage emits). A theme that is
   already playing only changes level, as RM2k's `BgmPlay` does with the
   same name. The SPC700 plays the balance with a gain per side, which
-  `bgm_level_set` works out (`SONG_GAIN`). With MSU-1 the gain is the
+  `bgm_level_set` works out (`SONG_GAIN`): RPG_RT moves every channel's pan,
+  and the far side drops by what that does, under the same pan law, to a
+  channel in the middle (`side_drops`), 4.4 dB at 40 and off from 18 down or
+  82 up. The near side, which that law raises up to 3 dB, stays as written,
+  since the mix has no room for it; and a channel with a pan of its own is
+  scaled, not moved. With MSU-1 the gain is the
   track's volume, and the tempo and the balance pick
   the track the theme starts with; after that they are ignored. How to start a song at a level, and what plays, is at the top of
   `runtime/bgm_level.s`; the level that plays travels in the save.
@@ -174,8 +179,15 @@ writes            --dsp_music-->        the SPC700 driver
   save with its level.
 - **A battle's silence is the MSU-1's too**: with `(OFF)`, or over a map
   where nothing played, `battle_bgm` stops the track and releases the
-  SPC700's voices. The load of a battle's package silences the SPC700 alone,
-  so a battle whose theme is the map's lets its track go on.
+  SPC700's voices.
+- **A theme the map and the battle share goes on**, into the battle and back,
+  as RM2k's `BgmPlay` does with the name that plays. The MSU-1's track needs
+  nothing; on the SPC700 `battle_audio_load` loads the battle's package, and
+  the map's on the way back, around the samples of the theme that plays. If
+  that leaves something out it silences the theme and loads again, and then
+  it starts over: the gaps around its samples never cost a sound effect. A
+  theme that is fading out starts over, as in RM2k. The Game Over's comes
+  the same way.
 - **The MSU-1**: every theme plays from a PCM next to the ROM, and the ROM
   silences the SPC700 meanwhile. The number of a theme's track is the
   theme's place in the game's `Music/` —`track_numbers` in `game.rs`—, and
