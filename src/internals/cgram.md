@@ -87,6 +87,15 @@ line is what commercial games wrote to CGRAM in the horizontal blank; what
 the console can take was measured in section 2 of [The windows, made
 cheaper](../research/2026-10-11-the-windows-made-cheaper.md).
 
+**The channel goes on only with a whole line of the vblank left**
+—`hdma_on`, in `runtime/vblank.s`—. The console sets the channels up at the
+top of the frame; one turned on an instant later runs that frame from where
+its table ended in the one before, and what it finds there goes to CGRAM as
+colours, for good if they are the map's. Asking whether the vblank still
+lasts and then writing is not enough: it can end in between, and it did, on
+[the first map of a game being
+measured](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/unterwegs-in-dusterburg-purple-specks-on-the-first-map.md).
+
 ### And in battle, from the first battler's
 
 A battle's box has its face in **object palette 0**, entries 129 to 143,
