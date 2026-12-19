@@ -27,8 +27,8 @@ back from, such a call is skipped whole: there is nothing to paste when it
 is not known which page it is. **A common event or a page by its number
 is still [pasted in place](#pasted-in-place)** when the caller is a parallel
 page, a troop page or an equipment common event; when the common event's
-body compiled with the map isn't the same as without it; and when the
-page is called after a `Teleport` to another map.
+body compiled with the map isn't the same as without it, or one it calls
+shows a picture of the map; and when the page is called after a `Teleport` to another map.
 
 **The return is `OP_DONE`.** A called page is the page's own bytes,
 `OP_DONE` at the end included, so `OP_DONE` ends the *frame*: with
@@ -87,6 +87,23 @@ if something else that has a body called them too (`plan` in `commons.rs`).
 The Longing Ribbon's battle, common event 6, calls the game's tables, common
 event 4, seventeen times: pasted with it, it filled the 64 KB a page's jumps
 reach, and the rest of the calls were skipped.
+
+**And the bodies it calls are asked for their pictures.** A body that only
+calls another one compiles the same with the map and without it, so until
+2026-12-19 a page called it, and the one it called, the cartridge's, had
+none of the map's pictures: it waited and showed nothing. Now a page pastes
+a common event when a body it reaches by calls, however deep, shows or
+moves a picture the map carries and that body does not show on its own,
+from the cartridge's (`shares` and
+`shows_the_maps_pictures` in `compile.rs`); what it calls on other ways
+stays a call. Past the pasting's depth, `CALL_MAX`, a call goes on as an
+`OP_CALL` if there is a shared body, where it was skipped: a common event
+that calls itself is pasted four times and then called. **Only the
+pictures are asked for**: a route of a map's event or an effect's other
+sample two calls deep is still lost, and asking for them too was measured
+on the thirteen games: it would cost The Way some 34 KB, on four maps, and
+change what its sound effects and songs share. The draft is
+[`what-a-common-event-two-calls-deep-does-with-its-map-is-lost`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/what-a-common-event-two-calls-deep-does-with-its-map-is-lost.md).
 
 **A body may have been compiled with a map.** The copies of an automatic
 common event that many maps carry the same —see [Lossless:
@@ -163,6 +180,8 @@ gives the same result because the callee runs in full before the caller
 continues. Nesting is capped at `CALL_MAX`, in
 `rm2k-snes/events/src/compile.rs`: a common event can call itself, and
 Vampires Dawn's 25 and 26 call each other, which pasted would never end.
+Past it a common event's shared body is called, if it has one and the page
+runs in the foreground, and any other call is skipped.
 What it costs is the callee's size at every call: on Frozen World's
 battle screen, whose pages call the same pages dozens of times four levels
 deep, that was four megabytes, which is why the pages became calls.
