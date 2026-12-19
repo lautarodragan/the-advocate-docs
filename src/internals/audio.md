@@ -43,7 +43,10 @@ writes            --dsp_music-->        the SPC700 driver
   jump, one level only. They are the same bytes, so they write the same.
   See "repeats" in `stream.rs`.
 - **A note names its sound in one byte**, out of the theme's table of
-  sounds (pitch, sample, envelope and release). A theme with more than 256
+  sounds (pitch, sample, envelope and release): six bytes, a word in each of
+  three tables —`music_pitches`, `music_samples` and `music_releases`—, so
+  that one sixteen-bit index reaches 32,768 sounds of the whole game's and
+  each table stays in one bank. A theme with more than 256
   says `OP_SOUND_PAGE` before the notes that name the next 256, and the
   65816 moves `MUS_BASE` there; one with 256 or fewer never says it. The
   page is the decoder's state, like its register cache, so a repeat reads

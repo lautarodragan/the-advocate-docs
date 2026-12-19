@@ -17,9 +17,13 @@ is. The converter also warns, one line per map, with how many such teleports
 there are and to which maps.
 
 A map is not carried when the game's project excludes it, or since
-2026-10-17 when its grid does not fit in WRAM even one byte a cell: the
-converter leaves it out on its own, with a warning and a `map-left-out` in
-`degradations.json` (see [Maps](../internals/maps.md)).
+2026-10-17 when its grid does not fit in WRAM even one byte a cell, and
+since 2026-12-19 when the console has no room for it for any other reason
+—more than 1024 distinct background tiles, or no VRAM layout that holds its
+tiles—: the converter leaves it out on its own, with a warning, a
+`map-left-out` in `degradations.json` and a line at the end of `advocate
+build` (see [The converter's stages](../internals/the-converters-stages.md)).
+Until that day a map without room in VRAM stopped the whole build.
 
 ## How it looks today
 
