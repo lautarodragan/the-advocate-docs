@@ -272,7 +272,7 @@ of its routine.
 | Collision with events | `cell_blocked`, `event_crossable` | — |
 | The graphic follows the page, and the tile rules over the terrain | `page_graphic`, `pass_with_event`, `fit_npc` | `drawable_npcs`, in `wally` |
 | Whether a character that stands steps in place, bit 4 of its page's +13: by its row, or by its route's slot once it has one | `row_steps`, `still_row`, `page_pose_into_slot`, `release_slot` | `steps_in_place` and `moves`, in `wally` |
-| The poses a battle or a big picture takes from the sprites: the bank brings each slot back with the pose its page has as the map loads, and each row that walks, and whoever is turned to the hero, uploads the one it showed. The pages are not set up again | `npc_poses_forget`, `row_owed` | — |
+| The poses a battle or a big picture takes from the sprites: the bank brings each slot back with the pose its page has as the map loads, and each row that walks, and whoever is turned to the hero, uploads the one it showed, all of them [before the screen comes back](vram.md#the-map-comes-back-whole). The pages are not set up again | `npc_poses_forget`, `poses_back`, `row_owed` | — |
 | Events drawn with a chipset tile | `load_npcs` | `drawable_npcs`, in `wally`; the sheet is drawn by `rm2k-render`, as a library of `wally` |
 | The ones that are also opaque and fixed: baked into the map, with no row to draw | `build_oam` skips the hidden row | `baking::bakeable`, in `wally` |
 | The teleport fade, with the map loading inside the black | `start_fade`, `fade_tick` | `fade_ramp`, and the `FADE_*` constants, in `rm2k-snes-mapdata` |
