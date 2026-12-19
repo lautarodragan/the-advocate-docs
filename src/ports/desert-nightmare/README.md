@@ -25,10 +25,6 @@ as text.
   the console's message window with the game's frame; the menu's windows
   have that frame as well. See [The message box is the message
   window](decisions/the-message-box-is-the-message-window.md).
-* **"Desert Nightmare", the intro's last title, leaves with letters cut**,
-  and turns half transparent at once when its copies come up, where the
-  original keeps it whole over them. A question for taro: the draft
-  [`copies-of-a-picture-past-a-line-s-slivers-lose-the-one-in-front`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/copies-of-a-picture-past-a-line-s-slivers-lose-the-one-in-front.md).
 * **The epilogue's second page (map 188) shows its three texts over black**,
   without its photograph, which the other two pages keep beside theirs: the
   map has no sprite tiles for the three, 371 for 320. Task:
