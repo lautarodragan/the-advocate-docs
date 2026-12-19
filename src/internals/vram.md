@@ -162,6 +162,33 @@ of those only after a handover, when the hero changes cell or every eighth
 tick: a crowd full on every frame does not pay for it on every frame. The
 rule and why: [A full sprite cache makes the furthest wait](../divergences/a-full-sprite-cache-makes-the-furthest-wait.md).
 
+## The map comes back whole
+
+A battle, a big picture, a custom menu and the pause menu's screens take the
+sprites' VRAM, and the bank that comes back from the cartridge has every
+character as its page draws it when the map loads. RM2k draws everyone in
+every frame, so everything the characters showed goes up **before the screen
+comes back on**: at the end of the tick that brought the map back, with the
+forced blank that `load_sprite` and the tiles needed still on, since only
+`flush_video` writes the brightness. The main loop's `build_oam_of_tick` sees
+it in `rows_owed`, which `npc_poses_forget` marks, and a battle's return goes
+through `build_oam_settled` by itself; both end in `poses_back`, in
+`runtime/oam.s`, which uploads:
+
+- **what each slot of a cache held**. `cache_load` keeps who has each slot
+  when it is the same map that comes back, and `cache_back` uploads their
+  poses again. Filled from nothing, a crowd with more rows than slots would be
+  settled a slot a pass of `build_oam`, in the dark, and could come back with
+  others drawn than before. A row that moved meanwhile gets its slot as on a
+  map's first frame: the first pass measures;
+- **the pose of each row that walks**, and of who is turned to the hero
+  —`row_owed`—, and the column of each still one that steps in place;
+- **what was left of a common event's set of small pictures**, which is not
+  drawn until it is all up.
+
+It costs the uploads, a pass of `build_oam` in a map with a cache, and no
+waiting: the tick is the same one.
+
 ## The timer and the raindrops
 
 The timer's glyphs and the raindrops are a strip two tiles tall at the end
