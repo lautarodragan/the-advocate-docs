@@ -88,6 +88,13 @@ The Longing Ribbon's battle, common event 6, calls the game's tables, common
 event 4, seventeen times: pasted with it, it filled the 64 KB a page's jumps
 reach, and the rest of the calls were skipped.
 
+**A body may have been compiled with a map.** The copies of an automatic
+common event that many maps carry the same —see [Lossless:
+events](../events.md#a-common-events-copy-that-many-maps-carry-the-same-is-stored-once)—
+are bodies too, after the others, since 2026-12-18: their pictures are
+entries of the loaded map's table, and only the maps where those entries
+are the same call them.
+
 **Why in the cartridge and not with the map.** An autorun common event runs
 on any map, and a shared one can keep running after a `Teleport`: read from
 ROM, it doesn't move. What does move is the page that called, which is in
