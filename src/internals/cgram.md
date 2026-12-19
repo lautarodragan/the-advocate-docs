@@ -81,10 +81,27 @@ point at, in far RAM —`runtime/message_face.s`; a table with
 the colours inline would have been 166, and A Blurred Line's release
 cartridge had 12 to spare before the pool grew—; the
 channel is one the map leaves free —the battle's shake uses it, with no
-window up, and 7 is `vram_drain`'s general DMA every vblank—. One colour a
+window up, and 7 is `vram_drain`'s general DMA every vblank, which the
+battle does not run: its faces take it—. One colour a
 line is what commercial games wrote to CGRAM in the horizontal blank; what
 the console can take was measured in section 2 of [The windows, made
 cheaper](../research/2026-10-11-the-windows-made-cheaper.md).
+
+### And in battle, from the first battler's
+
+A battle's box has its face in **object palette 0**, entries 129 to 143,
+which are the first battler's: no entry is free in battle —the text has 0 to
+31, the backdrop 32 to 127, the battlers 128 to 239 and the windows the
+rest—, but on the lines under the scene nothing uses the backdrop's nor the
+battlers'. So the same swap, on channel 7: one colour a line on the first
+fifteen lines of the band, from under the scene's last to before the face's
+first, and the battler's back on the fifteen after the face. What it puts
+back is a copy `ba_tone_upload` renews in the vblank that uploads the
+scene's palette, so a flash or a tint under a message reaches it. It is put
+back by the HDMA and not in the vblank because the battle's loop takes more
+than a frame while it flashes seven battlers, and a vblank it missed would
+have left a frame of the battler in the face's colours. See
+`runtime/battle_face.s`.
 
 ## The menu's faces take a BG2 palette each
 
