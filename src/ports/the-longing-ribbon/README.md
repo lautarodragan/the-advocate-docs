@@ -36,10 +36,6 @@ behind each one is a draft or a task in the tasks repository.
   each one over the map, with its title and its painter below. In the port
   the map goes while it is up, and the text is not seen. Draft:
   [`a-message-over-a-zoomed-picture-is-not-seen`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-message-over-a-zoomed-picture-is-not-seen.md).
-* **Matthew runs up the stairs in pieces**, gone for a moment and then as two
-  small bars, when he comes after her; and a few doors stay open behind her,
-  the one she leaves the upstairs room by among them. Draft:
-  [`an-event-another-map-s-page-moves-has-one-pose`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/an-event-another-map-s-page-moves-has-one-pose.md).
 * **Ground, trees and roofs repeat** where a map has more distinct tiles
   than the console's video memory holds: the house's fronts, the
   wildernesses, the first floor. It is the reduction every port has; see
