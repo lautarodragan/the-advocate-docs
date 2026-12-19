@@ -54,6 +54,9 @@ What differs from RM2k:
   is found where it was left, not where its walk would have taken it. More
   than eight in sight at once still leaves the rest standing. See
   `walk_rotate` in `runtime/walk_by_type.s`, in the-advocate.
+* **A walker that takes a slot goes at its page's speed.** The speed a forced
+  route left is the slot's, and goes with it. RM2k keeps it until the next
+  page, as the console does for who keeps its slot.
 
 ## Measured
 
