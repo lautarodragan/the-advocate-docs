@@ -48,7 +48,9 @@ them: only the colours are chosen by these.
 **Only where nobody pays.** Other colours share the eight palettes otherwise,
 so each character is tried on its own, and keeps the new colours only if it
 comes nearer to its CharSet by three units of CIE Lab, over the pixels seen,
-and nobody else on the map lands farther from theirs by more than one. A
+and nobody else on the map lands farther from theirs by more than one. It is
+asked of the first split: palettes joined after it, for a map's pictures or its
+translucent characters, can still cost someone a shade. A
 character with other colours on one map is another bank of poses in the
 cartridge, which a difference nobody sees does not pay.
 
