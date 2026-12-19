@@ -13,8 +13,13 @@ the game clock and its speed —see
 so all the ones with the same graphic, pose and speed show the same pose on
 every frame: **one uploads it and the rest are drawn with its slot**. The
 six torches of The Book of Three's opening hall cost four slots, one per
-speed. One that turns toward the hero, changes graphic with its page or is
-sent walking by a test page keeps a slot of its own.
+speed. One that turns toward the hero, changes graphic with its page, is
+started or stopped by a page or is sent walking by a test page keeps a slot
+of its own.
+
+One that stands still and only **starts** to step with a later page has its
+slot and its poses from the beginning, since the map's slots are handed out
+once.
 
 **In a map with a cache of slots too**, since 2026-10-17: there nobody owns
 a slot, so the twins ask the cache for their leader's —the first by event
@@ -27,7 +32,8 @@ row walks like a walker's and the page only shows or hides it. Until that
 day each one that animated wanted a slot of its own while in view.
 
 A map whose slots don't fit **gives up whole looks** —a (CharSet, index,
-pose), all its speeds at once— from the one with the fewest events, until
+pose), all its speeds at once— from the ones only a later page starts and
+then the one with the fewest events, until
 the map fits without losing anything else: before dropping its pictures,
 its battle animations, fusing its ground, or making events wait for a slot
 of the cache —where each speed of a look that animates wants a slot while

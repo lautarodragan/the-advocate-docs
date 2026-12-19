@@ -257,6 +257,7 @@ of its routine.
 | Turning a switch on or off in the middle of a route (orders 32 and 33), forced or the page's own, with its number in two bytes after the order; inside a jump it is not run. The refresh is a `ControlSwitches`'s: see [A route's switch refreshes the pages a frame later](../divergences/a-route-s-switch-refreshes-the-pages-a-frame-later.md) | `route_switch`, from `switch_ev` and `switch_hero`; `set_switch` | `compile_route` and `route::own`, with `Page::route_switches`, in the compiler |
 | Collision with events | `cell_blocked`, `event_crossable` | — |
 | The graphic follows the page, and the tile rules over the terrain | `page_graphic`, `pass_with_event`, `fit_npc` | `drawable_npcs`, in `wally` |
+| Whether a character that stands steps in place, bit 4 of its page's +13: by its row, or by its route's slot once it has one | `row_steps`, `still_row`, `page_pose_into_slot`, `release_slot` | `steps_in_place` and `moves`, in `wally` |
 | Events drawn with a chipset tile | `load_npcs` | `drawable_npcs`, in `wally`; the sheet is drawn by `rm2k-render`, as a library of `wally` |
 | The ones that are also opaque and fixed: baked into the map, with no row to draw | `build_oam` skips the hidden row | `baking::bakeable`, in `wally` |
 | The teleport fade, with the map loading inside the black | `start_fade`, `fade_tick` | `fade_ramp`, and the `FADE_*` constants, in `rm2k-snes-mapdata` |
