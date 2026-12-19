@@ -25,6 +25,42 @@ those entries merges colours.
   `cgram_reserved` in `rm2k-snes/wally/src/background/layers.rs`.
 - **More**: [The window takes thirteen colors from every background](../../divergences/the-window-takes-thirteen-colors-from-every-background.md).
 
+## A character's fifteen colours come from the poses it is seen in
+
+A character is one object palette, fifteen colours for its whole block of the
+CharSet, and games put different things in the rows of a block: El Dorado
+has a raft, a dish of food, a plant and some planks in one. Who stands still counts the pose its pages
+show; who turns toward the hero or leads the party, the twelve. Who is moved
+by a route counts what its pages and its routes can show:
+
+- a page that fixes the direction shows its own row, and the ones that
+  commands 12 to 22 turn it to, which reach it all the same; with the graphic
+  fixed too, one column;
+- any other page shows every direction some page of the event faces and some
+  route walks or turns it to, its own route's and those other maps' pages
+  give it after jumping there;
+- what is not known counts the twelve: a page that spins, a graphic given by
+  command 34, a route that looks at the hero or at chance.
+
+Until 2026-12-19 it always counted the twelve. The cartridge still carries
+them: only the colours are chosen by these.
+
+**Only where nobody pays.** Other colours share the eight palettes otherwise,
+so each character is tried on its own, and keeps the new colours only if it
+comes nearer to its CharSet by three units of CIE Lab, over the pixels seen,
+and nobody else on the map lands farther from theirs by more than one. It is
+asked of the first split: palettes joined after it, for a map's pictures or its
+translucent characters, can still cost someone a shade. A
+character with other colours on one map is another bank of poses in the
+cartridge, which a difference nobody sees does not pay.
+
+- **Loses**: what it lost before, over fewer colours. A route can be meant
+  for another page than the one counted, and then a pose that is never seen
+  still takes its share.
+- **Where**: `route::poses` in `rm2k-snes-events`; `seen_poses` in
+  `rm2k-snes/wally/src/moves.rs` and `poses_that_help` in its
+  `sprites/split.rs`.
+
 ## An event without a palette borrows one
 
 Every event is drawn: one that does not get its own palette takes the one
