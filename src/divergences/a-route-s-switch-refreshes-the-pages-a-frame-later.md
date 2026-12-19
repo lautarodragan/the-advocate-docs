@@ -23,8 +23,9 @@ the-advocate—, and the refresh is the one that routine asks for:
 So what a route's switch changes on screen shows **one frame late**, and a
 route whose switch changes its own event's page runs the rest of that
 frame's commands —the turns and the instant ones after it— before its new
-page's route replaces it. The step the hero takes on that frame, and what
-he touches, still see the pages from before the switch.
+page's route replaces it. A forced one goes on to its end in both. The step
+the hero takes on that frame, and what he touches, still see the pages from
+before the switch.
 
 ## Why
 
