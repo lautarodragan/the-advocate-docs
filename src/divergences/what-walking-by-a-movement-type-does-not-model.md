@@ -45,7 +45,10 @@ What differs from RM2k:
   2026-12-07, while all eight are taken, the ROM looks at a few events a
   frame, in turns, and a walker in sight —on screen or within two cells of
   it— with no slot takes one: a slot whose route ended first, and if none,
-  that of a walker out of sight that stands between two steps. The one out
+  that of a walker out of sight that stands between two steps; since
+  2026-12-19, if they are all in the middle of one, the first of them
+  stands for a frame when its step ends, which at frequency 8 it never did.
+  The one out
   of sight stays where it was, facing where it faced, until it comes into
   sight and takes a slot back. RM2k walks them all, so a walker met again
   is found where it was left, not where its walk would have taken it. More
