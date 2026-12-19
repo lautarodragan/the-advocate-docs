@@ -74,7 +74,7 @@ its frame for its own window.
 
 - `message_frames.rs` in rm2k-snes-convert has the rule and what it writes:
   a dump of the cartridge's own, with the `ShowPicture` as a
-  `ChangeSystemGraphics` named `@frame:`, the `ErasePicture` as the bare
+  `ChangeSystemGraphics` named `@frame-`, the `ErasePicture` as the bare
   prefix and a fade as the wait it made. Every stage reads that dump, so a
   map whose frame this takes plans its pictures without it.
 - `frame.rs` in rm2k-snes-screens draws it, and `message_window.rs` fits it

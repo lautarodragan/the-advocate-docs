@@ -18,7 +18,7 @@ does with those pictures and the console does not:
 * **It has the window's colours**, the ones the starting System's takes,
   shared with the text: Ib's has fifteen and keeps them, Zounds' sign has a
   hundred and four and its parchment is one colour. What it lost is in the
-  game's patches, under `@frame:` and its name, like a System's.
+  game's patches, under `@frame-` and its name, like a System's.
 * **Its border is drawn with sixteen tiles**, the window's arrow among them:
   one whose edge is a texture, as the sign's wood, repeats a piece of it.
 * **The layer above the map is not seen beside it.** On the lines of the
