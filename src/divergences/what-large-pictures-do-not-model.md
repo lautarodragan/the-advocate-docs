@@ -106,7 +106,12 @@ and they do not do everything they do in RM2k:
   titles over the road that way; until then two of them covered it. Not one
   shown over a black tint or a black picture, whose fade is exact here and
   would be two jumps in sprites; nor one a common event shows; nor on a map
-  that swaps its ChipSet. See `over_map`, beside `sparse`.
+  that swaps its ChipSet. On a map that also has small still pictures of its
+  scenes to show —[several under one
+  number](pictures-drawn-into-the-map.md)—, the two are tried together
+  first; if that costs the map something, the small ones are settled alone,
+  and the titles go over it only where the small ones did not go in: neither
+  takes out the other. See `over_map`, beside `sparse`.
 * **One faded to nothing is taken down**, since 2026-11-20: a
   `MovePicture` that takes a big picture to transparency 100 and waits,
   with no other big one seen by its page and no later move of the page

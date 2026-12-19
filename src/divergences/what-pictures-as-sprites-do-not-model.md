@@ -22,13 +22,16 @@ not do everything they do in RM2k:
   without being done; but a picture that grows is shown, since 2026-12-11,
   at the size it is seen best at, and its moves keep it: see [Pictures that
   grow are shown at one size](pictures-that-grow-are-shown-at-one-size.md).
-  One that goes with the map stays where it is, as in
-  RM2k 2000; RM2k 2003 would move it. But for one that goes with the
-  screen and that the console puts with the map, because on a map RM2k
-  never scrolls it is placed by the same variables as one with the map
-  under its number —Desert Nightmare's hit dog, on map 11—: scaled to the
-  console's screen it would land apart from that one, so it goes with the
-  map unscaled, and moves as a screen picture does.
+  One that goes with the screen but that the console puts with the map,
+  because on a map RM2k never scrolls it is placed by the same variables as
+  one with the map under its number —Desert Nightmare's hit dog, on map
+  11—, goes with the map unscaled, since scaled to the console's screen it
+  would land apart from that one, and moves as a screen picture does.
+* **One that goes with the map moves by RPG Maker 2000's own rule**, since
+  2026-12-18; until then it stayed where it was shown. See
+  [below](#a-move-of-a-picture-that-goes-with-the-map): a game of a later
+  engine, whose rule is another, would see its second moves, and those after
+  the camera panned, land elsewhere. No port has one.
 * **Sixteen numbers at a time on a map**, and what goes in is what the map's
   characters leave: the pictures share the sprite palettes they get from
   the top, and the 512 object tiles. A map whose pictures do not fit loses
@@ -99,6 +102,36 @@ not do everything they do in RM2k:
   table of the map it was compiled in: the destination's may be another.
   Measured over the game's maps: only one page does it, the one on 288, and
   its two pictures are large ones.
+
+## A move of a picture that goes with the map
+
+RPG Maker 2000's runtime does not take it to the move's place. It adds **the
+move's place less the place of its `ShowPicture`** to where the picture was
+going, and the picture keeps going with the map all along. Measured on
+2026-12-18 under Wine, with an event that shows a square at x 100 and moves
+it, and the square's x read off the captures:
+
+| | the runtimes the games ship | the one of 2015 |
+|---|--:|--:|
+| shown at 100, moved to 200 | 200 | 200 |
+| then to 150 | 250 | 150 |
+| then to 150 again | 300 | 150 |
+| shown at 100, the camera 48 further, moved to 200 | 152 | 200 |
+| then to 200 again | 252 | 200 |
+| moved to 200 and, halfway, to 200 again | 300 | not measured |
+| moved to 200 and, halfway, to 100 | 200 | not measured |
+
+The first column is the `RPG_RT.exe` of Desert Nightmare —The Longing
+Ribbon's is the same file—, of The Way and of Sunset Over Imdahl; El
+Dorado's agrees in what was asked of it. The one of 2015 goes to the place on
+the screen as the screen is when the move runs. EasyRPG does that too for a
+game it takes for a later one, and for one of these it does not move the
+picture (`ignore_position`), which none of them does.
+
+The console does the first column: `pic_move_with_map` in
+`runtime/picture_far.s`, and the test game's `test_moves_with_the_map.py`. The
+evidence is in the task
+[`a-movepicture-does-not-move-a-picture-fixed-to-the-map`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-movepicture-does-not-move-a-picture-fixed-to-the-map.md).
 
 ## Measured
 
