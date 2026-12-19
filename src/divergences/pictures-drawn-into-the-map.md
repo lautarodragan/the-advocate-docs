@@ -65,7 +65,9 @@ What the ROM does not do that RM2k does:
   `degradations.json` has each, `still-picture-not-drawn`, or
   `still-picture-one-way` when it is the same file at another place,
   transparency or tone. Showing one the map has still takes down what was up
-  under its number.
+  under its number. And the only still drawing of a number whose others are
+  cards, with the screen, is one more card: Desert Nightmare's credits end on
+  one, which until then was on the screen from the first.
 * **Except several drawings of one place** —the same size, opaque,
   every show of the number on the map one of them, none a scene's, and
   all from pages that run on their own—: since 2026-11-20 what most of
