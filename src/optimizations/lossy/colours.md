@@ -181,16 +181,25 @@ emulator without a filter the grain is seen.
   6 to 17, the paintings from 31 up.
 - **Only near colours**: two that are more than 30 of CIE Lab apart are
   not mixed, since their specks are seen one by one.
-- **Loses**: the bands, for a grain, and nothing at run time. The cells
-  it makes distinct are grouped back into the tiles the map has.
+- **The colours first, the tiles after**: the palettes are chosen over
+  the whole picture and every cell is drawn, and only then the tiles that
+  are missed least are taken out, until what is left is what the map has
+  room for. A cell whose tile goes is drawn with another of its palette
+  that looks like it from a step back —each square of two by two pixels by
+  its mean light, in CIE Lab—, turned if that is nearer. Until 2026-12-20
+  the cells were grouped before their colours were chosen, as any other
+  panorama's still are, and the texture that flattened was lost.
+- **Loses**: the bands, for a grain, and nothing at run time.
 - **Does not mend**: the border between two cells of different palettes,
   which is what shows most now. The grain only mixes what the cell's own
   palette has.
-- **Where**: `is_a_painting` and `dithered_palettes` in
-  `rm2k-snes/wally/src/background/panorama.rs`; `FARTHEST_PAIR` in
-  `snes/adeleine/src/dither.rs`.
+- **Where**: `is_a_painting` and `painting` in
+  `rm2k-snes/wally/src/background/panorama.rs`; `thin_tiles` in
+  `snes/adeleine/src/thin.rs` and `FARTHEST_PAIR` in its `dither.rs`.
 - **More**: the task
-  [`big-pictures-and-panoramas-could-be-dithered`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/big-pictures-and-panoramas-could-be-dithered.md).
+  [`big-pictures-and-panoramas-could-be-dithered`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/big-pictures-and-panoramas-could-be-dithered.md),
+  and what was tried against that border,
+  [`a-palette-could-reach-the-next-cell-s-colour`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-palette-could-reach-the-next-cell-s-colour.md).
 
 ## A veil at 2 bits can be dithered
 

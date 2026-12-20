@@ -45,6 +45,9 @@ A panorama brings far more distinct tiles than its layer has room for, so
 similar ones are drawn with a single one; at 4 or 2 bits its colours are
 merged too.
 
+A painting at 2 bits goes the other way round, its colours first: see [A
+painted panorama at 2 bits](colours.md#a-painted-panorama-at-2-bits-is-dithered-in-checkers).
+
 - **Loses**: the grain, slightly; at 2 bits, gradients flatten: see [A
   panorama at 2 bits](colours.md#a-panorama-at-2-bits-shares-its-colours-out-knowing-of-the-backdrop).
 - **Where**: `group_tiles` in `snes/adeleine/src/tiles.rs`, used by
