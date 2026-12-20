@@ -140,6 +140,32 @@ over the captain missing or the pump's red light—.
   `rm2k-snes/wally/src/sprites/extras.rs`.
 - **More**: the task [`rain-drops-cost-a-cache-its-slots`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/rain-drops-cost-a-cache-its-slots.md).
 
+## A panorama at 2 bits shares its colours out knowing of the backdrop
+
+A panorama in BG3 has four palettes of three colours, and the colour it
+draws most on the screen's backdrop, which shows wherever a cell draws
+nothing: **a fourth colour in every cell**. Since 2026-12-20 the palettes
+are chosen knowing it: a colour nearer to the backdrop than to its
+palette's three becomes it, and no entry is spent near it. Until then only
+the backdrop's exact pixels got it, and a lilac one step away went to a
+green or a white, whole cells at a time. Its colours are compared in CIE
+Lab and not by luma, which barely sees blue: by luma a golden bridge came
+out white.
+
+Over the seventeen such panoramas of the thirteen games, seen from afar
+and judged in CIEDE2000, a measure neither chooses by, the mean error went
+from 2.42 to 2.22 with the backdrop, and to 2.00 in Lab; Oklab gave 2.16.
+
+- **Loses**: what twelve colours and the backdrop cannot hold. A small
+  thing of one shade can go whole: the test game's moon lost its shadow,
+  the task
+  [`a-small-thing-of-one-shade-can-be-lost-whole`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-small-thing-of-one-shade-can-be-lost-whole.md).
+- **Where**: `reduce_colors_over` in `snes/adeleine/src/pack.rs`, asked by
+  `two_bit_palettes` in `rm2k-snes/wally/src/background/panorama.rs`.
+- **More**: the task
+  [`a-panorama-s-cells-do-not-know-the-backdrop-is-theirs-too`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-panorama-s-cells-do-not-know-the-backdrop-is-theirs-too.md),
+  with the pictures of both.
+
 ## A veil at 2 bits can be dithered
 
 A veil in BG3 —a fog over mode 1, or over a panorama of the map's own—

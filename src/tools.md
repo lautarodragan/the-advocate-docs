@@ -198,7 +198,9 @@ images call it.
   into fewer, for a picture with more distinct tiles than video memory
   holds, and measures how far apart two colours of the console look, in
   CIE Lab, for whoever has to draw a colour with one it is not: Wally, with
-  a character drawn with someone else's palette.
+  a character drawn with someone else's palette. `reduce_colors_over` is
+  `reduce_colors` for tiles with one colour beneath them all, which each
+  has besides its palette's: a panorama's, over the screen's backdrop.
   `try_pack` is best-fit, and where best-fit finds no room it searches
   every way of placing the tiles before saying they do not fit, up to a
   fixed number of steps: a picture with a packing keeps all its colours.
