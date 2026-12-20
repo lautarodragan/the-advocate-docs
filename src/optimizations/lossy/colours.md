@@ -166,6 +166,32 @@ from 2.42 to 2.22 with the backdrop, and to 2.00 in Lab; Oklab gave 2.16.
   [`a-panorama-s-cells-do-not-know-the-backdrop-is-theirs-too`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-panorama-s-cells-do-not-know-the-backdrop-is-theirs-too.md),
   with the pictures of both.
 
+## A painted panorama at 2 bits is dithered in checkers
+
+With its palettes chosen, a painting in BG3 is drawn mixing two of its
+cell's four colours by position, Bayer's 8x8 matrix, so that a sky that
+falls between two of them is a fine grain and not a flat block. Since
+2026-12-20, and **on unless the project says otherwise**: `[graphics]
+panorama_dither = false` turns it off. It was chosen on two televisions,
+in composite, where the signal and the tube blend the grain; on an
+emulator without a filter the grain is seen.
+
+- **Only a painting**: a panorama of up to 24 colours at 15 bits is drawn
+  by hand and left flat. The pixel art among the thirteen games' has from
+  6 to 17, the paintings from 31 up.
+- **Only near colours**: two that are more than 30 of CIE Lab apart are
+  not mixed, since their specks are seen one by one.
+- **Loses**: the bands, for a grain, and nothing at run time. The cells
+  it makes distinct are grouped back into the tiles the map has.
+- **Does not mend**: the border between two cells of different palettes,
+  which is what shows most now. The grain only mixes what the cell's own
+  palette has.
+- **Where**: `is_a_painting` and `dithered_palettes` in
+  `rm2k-snes/wally/src/background/panorama.rs`; `FARTHEST_PAIR` in
+  `snes/adeleine/src/dither.rs`.
+- **More**: the task
+  [`big-pictures-and-panoramas-could-be-dithered`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/big-pictures-and-panoramas-could-be-dithered.md).
+
 ## A veil at 2 bits can be dithered
 
 A veil in BG3 —a fog over mode 1, or over a panorama of the map's own—
