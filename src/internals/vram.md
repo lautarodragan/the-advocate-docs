@@ -218,6 +218,41 @@ nothing: in the celebration they are 26. The measurement of the whole game,
 and which aids were tried, in the task [`sprite-slot-cache`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/sprite-slot-cache.md) in
 the-advocate-work.
 
+## An event drawn with a tile goes as 8x8 objects
+
+An event whose graphic is one of the ChipSet's tiles is a 16x16 picture on
+its cell. Drawn as a character it was a 32x32 object, three quarters of it
+transparent: four slivers on each of its lines where two do, a row's pieces
+reaching up into the row above, and a slot of the bank —of the cache, in a
+crowded map— like a person. The Longing Ribbon's gates, map 7, are
+twenty-four of them, twelve tiles twice each: a line of the open gate asked
+for 56 slivers of the 34 the PPU draws, and whole pieces waited for a slot.
+
+Since 2026-12-20 such an event is drawn as **up to four 8x8 objects**, one
+per quarter of its tile that draws something, and **takes no slot**: each
+tile some of them show —a *look*— has its four 8x8 tiles **once** in the
+bank, a 2x2 square, shared by every event that shows it. The looks go
+**last of the extras**, after the timer, the drops, the pictures and the
+battle animation's box: in the columns the last row of blocks leaves free,
+both pairs of its rows, if the bank ends with blocks, and otherwise in rows
+of blocks of their own (`squares` in Wally's `sprites/extras.rs`). A map
+without them keeps its bank as it was. Which events: those whose every page
+draws an opaque tile with a palette, that no route gives another graphic,
+that do not turn toward the hero nor animate in another one's slot, and that
+are not a mask or baked into the map (Wally's `tiled.rs`). They keep their
+palette, and their row is a still one's: it walks, jumps, flashes and
+changes look with its page. Its tile byte is the look, and bit 7 of its
+attributes —the vertical flip, which no character uses— says it is one;
+`tiled_rows.s` draws it from the map's `tiled_data` (`tiled.rs` in
+rm2k-snes-mapdata). OBSEL is not touched: the small size is already 8x8 for
+the timer, the arrow, the bush and the rain.
+
+What it costs is **objects**: a tile is up to four of the 128 where it was
+one. Map 7 with both gates on screen, four characters and the rain fills
+the 128, and the drops, drawn last, are the ones left out —about half of
+them on that screen; see the task
+[`an-event-drawn-with-a-tile-takes-an-object-four-times-its-size`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/an-event-drawn-with-a-tile-takes-an-object-four-times-its-size.md)—.
+
 ## The small pictures go at the end of the sprite bank
 
 The `ShowPicture` pictures that go in sprites are part of the map's sprite
