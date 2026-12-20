@@ -252,6 +252,10 @@ one. Map 7 with both gates on screen, four characters and the rain fills
 the 128, and the drops, drawn last, are the ones left out —about half of
 them on that screen; see the task
 [`an-event-drawn-with-a-tile-takes-an-object-four-times-its-size`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/an-event-drawn-with-a-tile-takes-an-object-four-times-its-size.md)—.
+And CPU: four objects are written where one was, even all at once —the
+usual case, the whole tile on screen, goes straight to OAM—, and Zounds'
+map 96, at the edge of a tick per frame, goes past it: see
+[`a-tile-event-as-four-objects-costs-zounds-map-96-its-tick-per-frame`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-tile-event-as-four-objects-costs-zounds-map-96-its-tick-per-frame.md).
 
 ## The small pictures go at the end of the sprite bank
 
