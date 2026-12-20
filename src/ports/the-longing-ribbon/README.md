@@ -23,6 +23,10 @@ behind each one is a draft or a task in the tasks repository.
   menu and in the techniques of the game's: `\C[6]Not Learned`, where the
   original writes it greyed. Draft:
   [`a-colour-code-inside-an-actor-s-name-shows-as-it-is-written`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-colour-code-inside-an-actor-s-name-shows-as-it-is-written.md).
+* **On South Face, with both gates in view, it rains less**: the gates'
+  pieces, the friends and the drops ask for more objects than the console
+  has, and the drops are the ones left out. Draft:
+  [`the-rain-is-the-first-to-go-when-a-screen-runs-out-of-objects`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-rain-is-the-first-to-go-when-a-screen-runs-out-of-objects.md).
 * **On some maps a blow has no claw nor blade drawn**, only its flash and its
   sound: the map's characters leave no room for a battle animation. The
   street of the first battle is one.
