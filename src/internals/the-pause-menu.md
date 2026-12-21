@@ -161,8 +161,8 @@ switches when a page runs them, a `jsl` each in bank 0. It is
 `runtime/debug_switches.s` in the-advocate, which says why the screen's
 flash and shake, the pictures, the panorama, the counter and the parallel
 common events are not among them. It is part of the screen, so it comes
-and goes with `[debug] debug_screen`, and needs the MSU-1 like the rest of
-it.
+and goes with it —the debug build has it—, and needs the MSU-1 like the
+rest of it.
 
 ### The PPU's counts
 
@@ -336,47 +336,59 @@ build says which it is](../decisions/a-build-says-which-it-is.md). A
 save's id can be any, and its letters go through the cache's ring, a seek
 each, only when that row shows.
 
-## The `[debug]` knobs
+## The debug build
 
-The project file's `[debug]` table holds what a port turns on while it is
-being debugged and off for a clean delivery. Every key is required, like
-the rest of the file, but `start`:
+`advocate build` builds **the debug build**, with every debugging aid, as
+`cargo build` does; `advocate build --release`, as `cargo build -r`,
+**the clean one**, without any of them. Each goes to its own directory of
+the project's `build/`, `debug/` and `release/`. The debug build is what
+the suites run and what `just deliver` leaves to be played; the clean one is
+built only for a public delivery. taro's, on 2026-12-20: until then a
+`[debug]` table in each project turned each aid on or off for its only
+build, and the clean delivery was that build with them off, which nobody
+built. What the debug build has:
 
-* **`debug_map`**: a map of the port's own, with a door to each key point of
-  the game, where "Begin the Story" starts —see A Blurred Line's project
-  file—. It is the map of the project's `data/` numbered from 1000 on, and
-  has to be the only one. It is
-  entered in one of two ways, never both: by **`start`**, below; or by
-  `[cases] debug_map_entry`, a test page that teleports there, which needs
-  the project to carry cases. A Blurred Line uses the first since
-  2026-12-02 and carries no cases; Zounds, the second.
-* **`start`**, optional: the party's map and cell on the debug map,
-  `start = { map = 1000, x = 13, y = 9 }`, where "New Game" lands while the
-  map is in. The tools write it over the game's start position —the map
-  tree's— in the dump of a cartridge that boots on that map, so that one
-  starting where the game does boots on it, as RM2k's editor does when the
-  party's start is moved; `data/` keeps the game's own, and a clean
-  delivery starts where the game does with nothing to undo. The map has to
-  be the debug map. Until 2026-12-13 it was a `start` in the debug map's
-  JSON, which RPG Maker's files have no place for: see
-  [`the-debug-map-s-start-does-not-go-through-rpg-maker`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-debug-map-s-start-does-not-go-through-rpg-maker.md).
-  Read by `start.rs` in rm2k-project, checked by rm2k-snes-cartridge and
-  applied by `start.rs` in rm2k-snes-convert.
-* **`enemy_hp`**: the battle writes the enemies' HP, which RM2k never shows;
-  the converter's `--enemy-hp`.
-* **`debug_screen`**: START opens the debug screen from the map, above,
-  when the MSU-1 is there —its state's switches included—; the
-  converter's `--debug-screen`. Off,
-  the ROM is the same byte for byte as one built before the screen existed,
-  and the `.msu` carries nothing of it.
-* **`phasing`**: Select turns on and off the hero walking through walls and
+* **The debug map**: a map of the port's own, with a door to each key point
+  of the game, where "Begin the Story" starts —see A Blurred Line's project
+  file—. It is the map of the project's `data/` numbered from 1000 on, has
+  to be the only one, and goes in **as any other map**, by `[maps] added`;
+  the clean build leaves it out because the cartridge says so,
+  `exclude_maps = [1000]` in `[cartridges.release]`, which only the clean
+  build reads. It is entered in one of two ways, never both: by **`[maps]
+  debug_start`**, below; or by `[cases] debug_map_entry`, a test page that
+  teleports there, which needs the project to carry cases. A Blurred Line
+  uses the first since 2026-12-02 and carries no cases; Zounds, the
+  second.
+* **`[maps] debug_start`**, optional: the party's map and cell on the debug
+  map, `debug_start = { map = 1000, x = 13, y = 9 }`, where "New Game"
+  lands in a cartridge that carries it. The tools write it over the game's
+  start position —the map tree's— in the dump of a cartridge that boots on
+  that map, so that one starting where the game does boots on it, as RM2k's
+  editor does when the party's start is moved; `data/` keeps the game's
+  own, and the clean build starts where the game does with nothing to
+  undo. The map has to be the debug map. Until 2026-12-13 it was a `start`
+  in the debug map's JSON, which RPG Maker's files have no place for —see
+  [`the-debug-map-s-start-does-not-go-through-rpg-maker`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-debug-map-s-start-does-not-go-through-rpg-maker.md)—,
+  and until 2026-12-20 `[debug] start`. Read by `start.rs` in
+  rm2k-project, checked by rm2k-snes-cartridge and applied by `start.rs`
+  in rm2k-snes-convert.
+* **The debug screen**: START opens it from the map, above, when the MSU-1
+  is there —its state's switches included—; the converter's
+  `--debug-screen`. Without it the ROM is the same byte for byte as one
+  built before the screen existed, and the `.msu` carries nothing of it.
+* **Phasing**: Select turns on and off the hero walking through walls and
   events, which RPG_RT's test play does while Ctrl is held, and the hero
   blinks while it is on; the converter's `--phasing`, and
-  `runtime/phasing.s` in the-advocate. Off, the ROM is the same byte for
-  byte as one built before it existed. It is its own key and not the debug
-  screen's because every port has that one on, and this one changes how
-  the hero walks: see [Phasing is a toggle on
+  `runtime/phasing.s` in the-advocate. Without it the ROM is the same byte
+  for byte as one built before it existed. See [Phasing is a toggle on
   Select](../divergences/phasing-is-a-toggle-on-select.md).
 
-`advocate build` reads the four and passes the flags to every cartridge
-of the project.
+The debug build gives the two flags to every cartridge of the project; the
+clean one, only to a cartridge whose own `flags` ask for them, as the test
+game's do, which builds clean so that its other cartridges go without
+them. The enemies' HP in battle, which RM2k never shows, are not one of the
+debug build's aids: they are the converter's `--enemy-hp`, which a
+cartridge's own `flags` can ask for, as the test game's `lint` does. Until
+2026-12-20 they were `[debug] enemy_hp`, `false` in every project; whether
+they become a switch of the debug screen is
+[`the-enemies-hp-as-a-switch-of-the-debug-screen`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-enemies-hp-as-a-switch-of-the-debug-screen.md).

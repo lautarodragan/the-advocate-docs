@@ -10,7 +10,7 @@ options](../internals/the-pause-menu.md#the-debug-screen)— is RPG_RT
   does not have —see [The debug screen opens on
   START](the-debug-screen-opens-on-start.md); until 2026-12-11 it was the
   pause menu's last option—. RPG_RT opens it only in a test play; here it
-  is in any cartridge built with `[debug] debug_screen`, **and only with
+  is in any cartridge of a debug build, **and only with
   the MSU-1**: its font and names travel in the `.msu` —see [the `.msu`
   file](../internals/the-msu-file.md#the-debug-screen)—, so without it
   START does nothing.
