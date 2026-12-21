@@ -27,6 +27,13 @@ not do everything they do in RM2k:
   changes nothing. A picture drawn as a band of BG2 has no half, and is
   listed at 50 % too. A big one fades for real and is not listed. See
   `transparencies.rs` in `rm2k-snes/events/`.
+* **A half-transparent one that goes with the map is drawn behind the
+  characters**, since 2026-12-20: the console never mixes an object with
+  another, and in front of them it covered them where RM2k shows them
+  through it, darkened. Whole is nearer than lost (taro's). One that goes
+  with the screen stays in front. A shadow, which is not drawn but darkens
+  what is under it, characters included, is declared by the game: see
+  [What a shadow does not model](what-a-shadow-does-not-model.md).
 * **`MovePicture` does not zoom**: it changes tone, transparency and
   place —since 2026-10-16; until then not the place, and until 2026-12-19
   not one back to the place of its `ShowPicture`—, each picture with its
