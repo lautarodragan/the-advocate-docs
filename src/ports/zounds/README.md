@@ -50,10 +50,10 @@ the port's project is `zounds/` in the-advocate-ports, built on 2026-10-15,
   itself, on 2026-11-27, since no project setting stands in for them.
   Task:
   [`zounds-condition-messages-are-japanese-defaults`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/zounds-condition-messages-are-japanese-defaults.md).
-* **Its images were XYZ**, RPG Maker 2003's own format, which the tools do
-  not read on purpose: the port builds from a branch of the game's
-  repository where they are PNG, converted once with EasyRPG's `xyz2png`.
-  Task:
+* **Its images were XYZ**, RPG Maker 2003's own format, which the tools did
+  not read until `advocate import` wrote them as PNG, on 2026-12-21: the
+  port builds from a branch of the game's repository where they are PNG,
+  converted once with EasyRPG's `xyz2png`. Task:
   [`the-tools-do-not-read-xyz-images`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-tools-do-not-read-xyz-images.md).
 
 ## What the game lacks, and the port fakes

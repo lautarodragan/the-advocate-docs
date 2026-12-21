@@ -109,7 +109,7 @@ into the ROM. The fingerprint looks at contents, never at dates:
   images are looked up by it, below—, its project file and the files that
   file names —custom menus, its own font, its ExFont's sheet—;
 - **the original game's resources**: every file below `--game-dir` with an
-  extension the stages read —`.png`, `.bmp`, `.xyz`, `.mid`, `.wav`—, with
+  extension the stages read —`.png`, `.bmp`, `.mid`, `.wav`, `.mp3`—, with
   its name. Not the `.lmu`, `.ldb` and `.lmt`, which reach the ROM through
   the dump, nor the saves, which change whenever someone plays the
   original. It is what the stages *can* read, not what they read: a
@@ -290,9 +290,11 @@ it edits in its dump, not in the game —see [A port edits its game in
 
 ## The game's images, from the dump
 
-`advocate import` copies the game's image folders —RM2k's, `ChipSet/`,
+`advocate import` brings the game's image folders —RM2k's, `ChipSet/`,
 `Picture/`, `System/`…, as the game spells them— into the dump beside
-`maps/` and `db/`, and a port edits them there. The lookups that open an
+`maps/` and `db/`, and a port edits them there. Each image is copied as it
+is but an `.xyz`, which is written as [its
+PNG](../tools.md#rm2k-xyz-rpg-makers-own-image-format). The lookups that open an
 image are several, in several processes, and all of them look in
 `--game-dir`; so `Environment::unpack` does, right after the `.zip`, what
 it does with it: it builds the game with the dump's images in place of

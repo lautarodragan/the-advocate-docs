@@ -11,7 +11,8 @@ committed**: a map, a common event, a ChipSet, an image. Since
 maps and database, see [data/ is the resolved
 view](data-is-the-resolved-view.md)— **and its images**, RM2k's image
 folders as the game spells them —`ChipSet/`, `Picture/`, `System/`…—, so
-an image is edited where a map is. The build reads the game's data and
+an image is edited where a map is; an `.xyz`, RPG Maker's own format, comes
+in as its PNG, with nothing lost, since 2026-12-21. The build reads the game's data and
 images from `data/` and from nowhere else; only the music and the sounds
 come from the game's `.zip`, which is never touched.
 
@@ -65,8 +66,7 @@ the port changed. A forked map whose game's version moved went stale
 silently; an edited map shows the game's change beside the port's.
 
 **The images came in because an edit is one**: a ChipSet the port draws,
-a picture redrawn for the console, an `.xyz` the tools do not read turned
-into a PNG. Music and sounds stayed out: they are several times the
+a picture redrawn for the console. Music and sounds stayed out: they are several times the
 images' weight in the big games, no port edits one, and the build reads
 them from the `.zip` as before. The day a port has to change one, they
 come in the same way.
@@ -108,7 +108,7 @@ Frozen World's menu; until 2026-12-12 the pictures were files in
 - `advocate export` writes `data/` back as RPG Maker's files: `export.rs`
   in `rm2k-snes/advocate`, with Ditto's `pack`, which takes either view,
   and `images::export` in `rm2k-project` for the image folders.
-- `advocate import` copies the image folders: `images.rs` in
+- `advocate import` brings the image folders: `images.rs` in
   `rm2k-project`, in the-advocate. `Environment::unpack` hands every tool
   the game with the dump's images in place of its own, a directory of the
   cache named by what it holds; the cartridges' fingerprint takes each of
