@@ -3,7 +3,8 @@
 ## What
 
 RPG_RT's test play walks the hero through walls and events **while Ctrl
-is held**. A port with `[debug] phasing` in its project file does it
+is held**. A port's debug build —[The debug
+build](../internals/the-pause-menu.md#the-debug-build)— does it
 **from one press of Select to the next**, and the hero blinks —four ticks
 of every sixteen not drawn— while it is on. It is `runtime/phasing.s` in
 the-advocate. taro asked for it on 2026-11-02, for Zounds (translated):

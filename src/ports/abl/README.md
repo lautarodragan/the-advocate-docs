@@ -128,17 +128,18 @@ real map is 1.
 `abl/data/maps/`, with a door to each key point of the game
 —each one leaves what someone who played up to there has— and an NPC per
 companion; the comments of each door's page say what it sets.
-`[debug] start` in `abl/advocate.toml` is the party's map and cell in the
-room, and while `[debug] debug_map` is on the tools write it over the
-game's start position in the cartridge: `release` boots on the room, as
+`[maps] debug_start` in `abl/advocate.toml` is the party's map and cell in
+the room, and in the debug build, which carries the room, the tools write
+it over the game's start position in the cartridge: `release` boots on the room, as
 RM2k's editor does when the party's start is moved. `data/` keeps the
 game's own start; until 2026-12-13 the room's cell was a `start` in its
 JSON, which did not survive a trip through RPG Maker. An autostart page
 of the room puts Talan in the party, once, so that the hero shows. The first door is the game's own
 start, map 4.
 
-With `debug_map = false`, for a clean delivery, the room leaves the
-cartridge and "Begin the Story" starts on map 4 like the game. Until
+The clean build, `just build --release`, leaves the room out
+—`exclude_maps` in `[cartridges.release]`— and "Begin the Story" starts on
+map 4 like the game; until 2026-12-20 that was `debug_map = false`. Until
 2026-12-02 the room was entered by a test page on map 4, a `Teleport`,
 and the project carried cases only for that: see
 [`a-project-with-a-debug-map-needs-no-cases`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-project-with-a-debug-map-needs-no-cases.md).
@@ -177,7 +178,7 @@ just build     # builds the ROMs: release and the test ones
 just tests       # the whole suite; builds first whatever is needed
 ```
 
-The ROM that is played comes out at `build/release/abl.sfc`, with its
+The ROM that is played comes out at `build/debug/abl.sfc`, with its
 `abl.msu` and the MSU-1 tracks next to it. Which ROMs there are and which
 test covers what, in `tests/README.md`; what else can be run, in the
 `justfile`, with its reasons. The road from the game to those files, with

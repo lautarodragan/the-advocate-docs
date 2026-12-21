@@ -3,8 +3,9 @@
 ## What
 
 RPG_RT opens its debug screen —`Scene_Debug`, only in a test play— with
-F9, on any frame of the map. A port with `[debug] debug_screen` in its
-project file opens it **with START, from the map**, and START does nothing
+F9, on any frame of the map. A port's debug build —[The debug
+build](../internals/the-pause-menu.md#the-debug-build)— opens it **with
+START, from the map**, and START does nothing
 else there; the pause menu stays on B, where it always was. It is
 `dbg_keys` in `runtime/debug_screen.s`, in the-advocate. What the screen
 itself does, and how it differs from RPG_RT's, is in [The pause

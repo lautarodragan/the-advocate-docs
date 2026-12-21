@@ -514,7 +514,10 @@ a game declares itself with an `advocate.toml` at its root, and the tools
 find it from where they run upwards, the way cargo finds its `Cargo.toml`.
 **A missing key is an error that names the key, never a default**, since a
 default would be one game's value, and another game would be built with
-it in silence. Where the machine keeps the original game, the RTP and the
+it in silence. **Except a list or a table whose absence means "none"**
+—the maps a cartridge leaves out, the CharSets drawn opaque, the sound
+effects that go whole— and a knob at rest, which no project writes only to
+say so: until 2026-12-20 every project wrote each of them, mostly empty. Where the machine keeps the original game, the RTP and the
 SoundFont arrives by flags —`--game-dir`, `--rtp-dir`, `--soundfont`—, a
 `.zip` or a directory, with no default either. What gets built goes in
 `build/`, beside `advocate.toml`, always: the way Cargo's `target/` is,
@@ -523,7 +526,10 @@ file. The project as it resolves it goes into `build/advocate.json` with
 every build, for a game's tests to read instead of reading
 `advocate.toml` themselves; until 2026-11-25 they asked a binary of this
 library's, `rm2k-snes-project`, and `[paths] build` said where the build
-went.
+went. **The rest of the layout is fixed too**, since 2026-12-20, when
+`[paths]` went: the dump in `data/`, the versioned patches in `patches/`
+and the cases, in a project that has any, in `cases/`, all beside
+`advocate.toml`.
 
 **`rm2k-snes-bytecode`** declares the two bytecodes the cartridge reads
 —the events' and the music stream's— **once**. A bytecode has two sides
@@ -755,8 +761,10 @@ request; the text they are written as is this library's. Until
 
 - **`advocate build`** knows which cartridges the project declares
   —`release`, the one that is played, is required and carries every
-  case, in a project that has them: `[paths] cases`, `[cases]` and a
-  cartridge's `cases` are all there or none is— and builds the stale
+  case, in a project that has them: a `cases/` directory, `[cases]` and a
+  cartridge's `cases` are all there or none is; page 0, the game as it
+  boots, is the tools' own empty case, `nothing`, unless `[cases]
+  real_game` names another— and builds the stale
   ones: it calls the converter, the assembler
   and the MSU-1 tracks for each. A cartridge is stale when its **stamp**
   no longer matches: the converter's flags, its cases, and a fingerprint
@@ -1004,7 +1012,8 @@ so the way to know today's is to run it again. `grades.py` makes the
 three-way pictures of the graded maps from the test game's goldens and
 the originals kept next to it in `originals/`: a capture of RPG_RT, which
 nothing here can run, so those are made by hand when a map changes. The
-converter's reports are from the test game's `build/release/converter.log`.
+converter's reports are from the test game's `build/release/converter.log`
+(it builds `--release`, the clean build).
 
 The pictures are the [EasyRPG RTP](https://github.com/EasyRPG/RTP)'s:
 `ChipSet/Exterior.png` by Jason Perry, CC0, and `CharSet/People1.png`
