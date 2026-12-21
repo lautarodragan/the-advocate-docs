@@ -1036,13 +1036,15 @@ and it takes **no VRAM the objects did not**:
   alone only at tile 192 of a "+above" layout; first, it goes at 64. A
   layout that still leaves a band's tile out of reach stops the
   conversion.
-- **The palette** is a background one past every palette the map's cells
-  use —not past its colours counted, since its palettes repeat colours of
-  one another—, if the layer above's leave one; or else palette 0, the
-  window's, if the window leaves it all fifteen colours; never 0 or 1 on a
-  map with shades, whose 2-bit BG3 takes CGRAM's first 32 colours in mode
-  1. A map with none stops the conversion. See `band_palette` in
-  `pictures.rs` of rm2k-snes-convert.
+- **The palette** is the first background one past the map's: at 8 bits,
+  past its colours; on a map with shades, whose ground is at 4 bits, past
+  its palettes, which repeat colours of one another. If the layer above's
+  leave none there, palette 0, the window's, if the window leaves it all
+  fifteen colours; never on a map with shades, whose 2-bit BG3 takes
+  CGRAM's first 32 colours in mode 1. **A map with none goes in without
+  its pictures**, with the same warning as when they fit no layout: Wally
+  asks once it has converted the map —`bands_coloured` in its `map.rs`—.
+  See `band_palette` in its `bands.rs`.
 - **The tilemap** is rows 20 and up of the message window's, past the
   message's two planes, as ShowWindow's: a band inks twelve rows or
   fewer. Its rows are the layer above's tilemap rows under it, read out
