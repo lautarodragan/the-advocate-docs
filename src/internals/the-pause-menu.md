@@ -122,8 +122,14 @@ DEBUG_SCREEN`, and the converter writes only `DEBUG_SCREEN = 0`.
 ### The state's switches
 
 **After the variables' pages comes one that is not RPG_RT's**, since
-2026-11-17: three switches —`Tint`, `Timer` and `Weather`—,
-each `[ON]` while the game has its way and `[OFF]` once A forced it off.
+2026-11-17. Its ranges' window reads `Settings`, `Info` and the actions
+below, since 2026-12-20 —one word, `State`, until then, which listed every
+row; taro's, see [the
+task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-enemies-hp-as-a-switch-of-the-debug-screen.md)—.
+`Settings` lists five switches, and `Info` the PPU's counts and, under
+them, the build, the map and the hero's cell, below. Three of the switches
+—`Tint`, `Timer` and `Weather`— are each `[ON]` while the game has its way
+and `[OFF]` once A forced it off.
 Left from the first page goes round to it. They are for bisecting lag and
 other bugs in a game as it is played, on its own save: the state the game
 leaves on across maps, which a test's jump clears and a played game keeps.
@@ -135,8 +141,8 @@ task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/debug-s
 **Its rows carry no number**, since 2026-12-13: on the game's pages the
 number is the switch's or the variable's id, as in RPG_RT, and here it
 would name only the row's place. So the names go where the numbers go on
-the other pages, the values where they always were, and its entry on the
-left reads `State` instead of a range —taro's, see [the
+the other pages, the values where they always were, and its entries on the
+left read words instead of ranges —taro's, see [the
 task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-debug-screen-s-state-page-drops-its-row-numbers.md)—.
 
 * **`Tint`** forced off leaves the screen neutral, so the palettes and the
@@ -147,17 +153,34 @@ task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-deb
 * **`Weather`** forced off is no weather: no raindrops, no sand grains and
   no sand overlay.
 
+And two the other way round, `[OFF]` until A turns them on, for debugging
+a battle, since 2026-12-20:
+
+* **`Enemy HP`**: the target window writes each enemy's HP after its name,
+  which RM2k never shows.
+* **`Invincible`**: every attack and every skill against the party's side
+  aimed at a member of the party misses —an attack's hit chance is 0, and
+  a skill fails before it rolls anything—, so neither damage nor a state
+  reaches the party from them. taro asked for "0 damage or always dodged,
+  whichever is easier": a miss is one branch in each of the two places, and
+  keeps the states off too. **Not covered**: a state's slip damage, and
+  what the game's own events take —a troop's or a map's `ChangeHP`, a
+  damage floor—, which are not attacks.
+
 **Forcing one off keeps what the game wants** and gives it back when the
 switch goes on again, so turning a switch off and on changes nothing the
 game sees: what the game asks for meanwhile —a `TintScreen`, a timer that
 starts, a `WeatherEffects`— is kept, not shown, and a save made meanwhile
 saves the game's tint and timer, not the forced ones. A reset turns them
-all on again. The map takes a change when the screen closes, as it takes
+all on again, and `Enemy HP` and `Invincible` off. The map takes a change when the screen closes, as it takes
 a switch's.
 
 **They cost nothing per frame**: the forced state is the game's own off
 state, so the main loop asks nothing; the three commands look at the
-switches when a page runs them, a `jsl` each in bank 0. It is
+switches when a page runs them, a `jsl` each in bank 0. `Enemy HP` and
+`Invincible` cost a battle a read of a far byte where it writes a target's
+line and where it rolls an attack's or a skill's hit, and the clean build
+nothing: the battle reads them inside `.if DEBUG_SCREEN`. It is
 `runtime/debug_switches.s` in the-advocate, which says why the screen's
 flash and shake, the pictures, the panorama, the counter and the parallel
 common events are not among them. It is part of the screen, so it comes
@@ -166,7 +189,8 @@ rest of it.
 
 ### The PPU's counts
 
-**Under the three switches go two counts**, since 2026-11-17: `Range over` and `Time over`, the frames on
+**Under `Info` go two counts**, since 2026-11-17 —under the three switches
+until 2026-12-20—: `Range over` and `Time over`, the frames on
 which the console dropped objects on some line —more than 32 objects on it,
 or more than 34 slivers of 8 pixels—, since the map was entered or since A
 on the row zeroed it. Every character is a 32x32 object, four slivers, so
@@ -209,10 +233,10 @@ Each map as it is entered is counted without the ROM by the ports'
 
 ### The actions
 
-**Under `State`, in the ranges' window, go the page's actions**: `Save
-now` and `Open menu`. A on one leaves the screen as B does and does it once
-the screen has closed; while the cursor is on one, the list shows the
-state's rows as on `State`. `Save now` was the list's row under the counts
+**Under `Settings` and `Info`, in the ranges' window, go the page's
+actions**: `Save now` and `Open menu`. A on one leaves the screen as B does
+and does it once the screen has closed; while the cursor is on one, the
+list shows `Info`'s rows. `Save now` was the list's row under the counts
 from 2026-12-13 until 2026-12-14, when `Open menu` came and the page's ten
 rows —the five state rows, `Save now`, the build's, the loaded save's
 build, the map's and the hero's cell— had none left —taro's choice, see
@@ -386,9 +410,6 @@ built. What the debug build has:
 The debug build gives the two flags to every cartridge of the project; the
 clean one, only to a cartridge whose own `flags` ask for them, as the test
 game's do, which builds clean so that its other cartridges go without
-them. The enemies' HP in battle, which RM2k never shows, are not one of the
-debug build's aids: they are the converter's `--enemy-hp`, which a
-cartridge's own `flags` can ask for, as the test game's `lint` does. Until
-2026-12-20 they were `[debug] enemy_hp`, `false` in every project; whether
-they become a switch of the debug screen is
-[`the-enemies-hp-as-a-switch-of-the-debug-screen`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-enemies-hp-as-a-switch-of-the-debug-screen.md).
+them. The enemies' HP in battle, which RM2k never shows, were `[debug]
+enemy_hp` and then the converter's `--enemy-hp` until 2026-12-20; since,
+they are a switch of the debug screen, `Enemy HP` under `Settings`, above.
