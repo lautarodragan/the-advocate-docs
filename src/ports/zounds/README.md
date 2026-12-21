@@ -217,9 +217,9 @@ does not have him yet take him out.
 **The man in the room levels Uname and Kazar up**, one level or five at
 a time, as many times as wanted.
 
-`[debug] debug_map = false` in `advocate.toml` takes the room out for a
-clean delivery: "New Game" starts on map 1, and the ROM comes out byte for
-byte as without the room. Tasks:
+The clean build, `advocate build --release`, leaves the room out
+—`exclude_maps` in `[cartridges.release]`—: "New Game" starts on map 1,
+and the ROM comes out byte for byte as without the room. Tasks:
 [`zounds-a-debug-map`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/zounds-a-debug-map.md),
 [`zounds-a-debug-door-to-the-first-dungeon`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/zounds-a-debug-door-to-the-first-dungeon.md)
 and
@@ -229,9 +229,9 @@ and
 
 **Select walks the hero through walls and events**, and again stops it:
 RPG_RT's test play does it while Ctrl is held. While it is on the hero
-blinks, and there are no random encounters. It is a debug knob,
-`[debug] phasing` in `advocate.toml`, and off the ROM comes out byte for
-byte as without it. How it differs from RPG_RT: [Phasing is a toggle on
+blinks, and there are no random encounters. It is a debugging aid, in
+every port's debug build, and the clean one comes out byte for byte as
+without it. How it differs from RPG_RT: [Phasing is a toggle on
 Select](../../divergences/phasing-is-a-toggle-on-select.md). Task:
 [`a-debug-toggle-to-walk-through-everything`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-debug-toggle-to-walk-through-everything.md).
 

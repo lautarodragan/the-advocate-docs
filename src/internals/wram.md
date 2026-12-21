@@ -159,7 +159,11 @@ reach, on any map: the converter keeps them out (`BEHIND_ROOM` in
 
 * **`GOLD_BUF`**, the inn's gold window's two middle rows of tiles, with
   the party's gold composed into them: `gold_window.s`. It lives from a
-  message box's opening to its rows going up to VRAM.
+  message box's opening to its rows going up to VRAM. **On a map with a
+  shadow it is the shadow's two HDMA tables** instead, one half each —one
+  built while the HDMA reads the other—: the converter stops the build of a
+  map that has both, and a battle's coming back builds them again. See
+  `shadow.s`.
 * **`POSED_REG`** and its scratch, **`POSED_T`**, the runs of tilemap
   words of the events drawn into the background: `posed.s`. `build_oam`
   fills them and the vblank sends them up, so they live less than a

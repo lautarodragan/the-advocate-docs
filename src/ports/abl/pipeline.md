@@ -18,6 +18,8 @@ abl.sfc + MIDI                    --the MSU-1 tracks-------------> abl-N.pcm
 every cartridge                   --at the end-------------------> build/advocate.json
 
 just build release  advocate build release: all of it, with the MSU-1 tracks,
+                         in build/debug/: the debug build, with every
+                         debugging aid; `--release` builds the clean one,
                          in build/release/
 just build release --write-patches
                          and copies release's decisions to patches/auto/

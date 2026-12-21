@@ -279,6 +279,14 @@ top, when they are shown: their entries count them from their set's first,
 and the console adds the map's. A set whose palettes the map's characters
 and pictures do not leave is not shown on that map.
 
+A map with a shadow —see [What a shadow does not
+model](../divergences/what-a-shadow-does-not-model.md)— **deals its
+characters from 4**, since 2026-12-20: the colour math the shadow darkens
+with reaches only 4 to 7. If they fit in four and the map draws no
+picture as objects nor the inn's gold window, Wally moves them there whole
+—`deal_high`—, and the timer, the rain and the battle animation's box go
+in 0 to 3, which the shadow does not darken. A shadow takes no palette.
+
 ## The message arrow takes the palette under the pictures'
 
 Since 2026-10-18 a window without its background draws its arrow as two
