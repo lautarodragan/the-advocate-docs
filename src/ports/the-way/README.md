@@ -44,10 +44,6 @@ behind each one is a draft or a task in the tasks repository.
 * **The biggest map leaves events out**: E1Map14 has 372 events and the
   console holds 120, so 194 are not there, some of them walls. Draft:
   [`the-way-map-47-leaves-194-events-out`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-map-47-leaves-194-events-out.md).
-* **One sword's icon is another drawing on map 51**: the game has the
-  sheet of those icons twice, as a BMP and as a PNG that differ, and the
-  port draws the PNG where RPG Maker reads the BMP. Draft:
-  [`the-way-a-charset-is-in-data-twice-and-the-png-is-drawn`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-a-charset-is-in-data-twice-and-the-png-is-drawn.md).
 
 ## Its own files
 
