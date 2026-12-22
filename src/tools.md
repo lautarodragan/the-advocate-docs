@@ -72,8 +72,8 @@ render every track again.
 
 **The libraries under them**, which are not commands: Adeleine, Voodoo,
 LZ2, Gunter and `spc-dsp` —blargg's S-DSP, vendored C++ under the LGPL—,
-for the console's formats; Ditto, `rm2k-rules`
-and `rm2k-render`, for RPG Maker's; and `rm2k-project`,
+for the console's formats; Ditto, `rm2k-rules`,
+`rm2k-render` and `rm2k-xyz`, for RPG Maker's; and `rm2k-project`,
 `rm2k-snes-bytecode` and `rm2k-snes-text`, which join both. Each one is a
 crate of its own, with its own tests, because it knows nothing of what
 the others are for.
@@ -137,7 +137,7 @@ pipeline](internals/pipeline.md) under Internals.
 
 | Step | Reads | Writes |
 |---|---|---|
-| `advocate import` | the game's `.ldb`, `.lmt` and `.lmu`, and its images | `data/`: the same document as JSON, the resolved view, and the images |
+| `advocate import` | the game's `.ldb`, `.lmt` and `.lmu`, and its images | `data/`: the same document as JSON, the resolved view, and the images, an `.xyz` as its PNG |
 | the events' scan, `stage::scan` in `rm2k-snes-events` | `data/`, the project's cases | each variable's and switch's slot, which pages of each map compile and what they send walking |
 | the message window's colours, `stage::window` in `rm2k-snes-screens` | the System picture | how many colour-memory entries the message window takes, and what it merged to fit |
 | Wally's map stage, `stage::map` in `wally`, once per map | one map and its ChipSet, its events' CharSets | the two background layers as tiles, the 16x16 blocks, the sprite bank, the eight object palettes, and what it merged |
@@ -163,7 +163,7 @@ Maker's to a port that is not for the console.
 | Layer | Knows about | Tools |
 |---|---|---|
 | `snes/` | the console's formats, nothing of RPG Maker | [Adeleine](#adeleine-which-colours-are-lost), [Voodoo](#voodoo-a-picture-into-tiles), [LZ2](#lz2-nintendos-compression), [Gunter](#gunter-samples-for-the-sound-chip), [Goombario](#goombario-a-linter-for-the-65816) |
-| `rm2k/` | RPG Maker 2000's formats, nothing of the console | [Ditto](#ditto-reads-and-writes-the-formats), [the rules](#rm2k-rules-what-the-format-means), [`rm2k-render`](#rm2k-render-draws-like-rm2k) |
+| `rm2k/` | RPG Maker 2000's formats, nothing of the console | [Ditto](#ditto-reads-and-writes-the-formats), [the rules](#rm2k-rules-what-the-format-means), [`rm2k-render`](#rm2k-render-draws-like-rm2k), [`rm2k-xyz`](#rm2k-xyz-rpg-makers-own-image-format) |
 | `rm2k-snes/` | both | [the project](#the-project-and-the-bytecode), [the converter](#the-converter) and [its stages](#the-stages), [the emission](#rm2k-snes-mapdata-the-emission), [the patches](#rm2k-snes-patches-what-was-decided-to-lose), [the cartridge builder](#the-cartridge-builder) |
 
 A test of the tools fails if a crate in `snes/` or `rm2k/` depends on
@@ -491,6 +491,22 @@ one, what is drawn in front of them on transparency —here, the
 four trees' crowns, which the ChipSet's passability puts above—:
 
 ![The meadow's lower and upper layers](tools/rm2k-render-meadow.png)
+
+### `rm2k-xyz`: RPG Maker's own image format
+
+RPG Maker 2003 saves every image it imports as `.xyz`, and some 2000 games
+have them too: `"XYZ1"`, the width and the height, and a zlib stream of
+256 colours and an index per pixel. That is what an indexed PNG holds, and
+this library writes one as the other, **with the same palette and the same
+indices, entry by entry**: RM2k's transparent colour is index 0, whatever
+colour it is, so nothing is reordered nor left out.
+
+`advocate import` is the only one that uses it: it writes each `.xyz` of the
+game into `data/` as its PNG, and nothing after it knows the format exists.
+A damaged file stops the import, with its name and what is wrong with it.
+**When the game has several images with one name, the import brings the one
+RM2k finds first** —a `.bmp`, then a `.png`, then an `.xyz`, easyrpg-player's
+order—, and not the others, which the game never shows.
 
 ## Both sides: `rm2k-snes/`
 
@@ -979,8 +995,9 @@ What `export` does to the game's directory, so that importing it gives
 game already has —some games ship `RPG_RT.LDB` in capitals—; it removes a
 `.lmu` the dump does not have; and, when the dump has images, it leaves
 the game's image folders holding exactly the dump's, removing what the
-dump does not have —an `.xyz` the port converted to a `.png` would come
-back on the next import otherwise—. Music, sounds, `RPG_RT.ini` and the
+dump does not have —a picture the port took out would come back on the
+next import otherwise—, so an `.xyz` of the game is a `.png` in it
+afterwards, which RPG Maker reads the same. Music, sounds, `RPG_RT.ini` and the
 rest are not touched, which is why it goes over the unzipped game and not
 an empty directory: RPG Maker opens only a whole game, and `export` says so
 when there is no `RPG_RT.ini`. It also takes an exact dump written by
