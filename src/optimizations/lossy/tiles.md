@@ -11,6 +11,21 @@ make room.
   over Adeleine's `snes/adeleine/src/fuse.rs`.
 - **More**: [The VRAM split](../../internals/vram.md).
 
+## A ground with too many tiles goes at 4 bits
+
+A map that fits no VRAM layout even with its tiles fused goes in mode 1
+with its ground at 4 bits, half the bytes a tile; and one that fits by
+fusing, if its project asks for it in `[graphics] four_bit_ground`.
+
+- **Loses**: colours. Each 8x8 cell draws with fifteen, out of at most six
+  palettes for the map, chosen by what the player sees change least.
+- **Saves**: the fusion, and the room the sprites and the layer above needed.
+- **Where**: `four_bits` in `rm2k-snes/wally/src/map.rs`; `ground` in
+  `rm2k-snes/wally/src/background/mode1.rs`; `ground4_ppu` in
+  `runtime/pano.s`.
+- **More**: [The VRAM split](../../internals/vram.md#a-ground-that-does-not-fit-at-8-bits-goes-at-4),
+  [Which fused maps go at 4 bits is the project's](../../decisions/which-fused-maps-go-at-4-bits-is-the-projects.md).
+
 ## A window with a gradient is fused until it fits
 
 A System whose stretched background is a gradient is a different cell on

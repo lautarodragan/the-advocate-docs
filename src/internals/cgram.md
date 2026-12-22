@@ -58,6 +58,22 @@ is in each palette that draws it, and takes the tint. See `Clear` in
 Wally's `background/layers.rs` and `runtime/tint_nothing.s`, in
 the-advocate.
 
+## A ground at 4 bits splits the seven palettes with the layer above
+
+Since 2026-12-21, a map with nothing on a third layer whose ground goes at
+4 bits —see [the VRAM
+split](vram.md#a-ground-that-does-not-fit-at-8-bits-goes-at-4)— has the
+seven palettes after the window's for its ground and its layer above, from
+palette 1: there is no panorama to take it, and a face still borrows it on
+the window's lines, where the ground is not seen. The ground does not
+choose first here, since with palettes of fifteen it nearly always has
+colours to lose: from six for it, the layer above gets one more as long as
+that brings what the player sees —the layer above over the ground— nearer
+the game's drawing. Both are reduced by the distance in CIE Lab, where the
+8-bit split goes by luma. Its black is in the palettes that draw it, as any
+background's at 4 bits. See `best_split` in Wally's `background/mode1.rs`,
+in the-advocate.
+
 ## A message's face borrows palette 1 on the window's lines
 
 Since 2026-10-15, a box's face —`ChangeFaceGraphic`'s— takes **no entry

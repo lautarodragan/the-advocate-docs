@@ -56,6 +56,7 @@ One page per part of the port:
 ## [Tiles](lossy/tiles.md)
 
 * [Similar background tiles are fused, as a last resort](lossy/tiles.md#similar-background-tiles-are-fused-as-a-last-resort)
+* [A ground with too many tiles goes at 4 bits](lossy/tiles.md#a-ground-with-too-many-tiles-goes-at-4-bits)
 * [A window with a gradient is fused until it fits](lossy/tiles.md#a-window-with-a-gradient-is-fused-until-it-fits)
 * [The windows' background, a colour of the project's](lossy/tiles.md#the-windows-background-a-colour-of-the-projects)
 * [A panorama's similar tiles are grouped](lossy/tiles.md#a-panoramas-similar-tiles-are-grouped)

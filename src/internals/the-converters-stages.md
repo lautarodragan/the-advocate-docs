@@ -189,6 +189,14 @@ the first that fits—:
 7. the background's most alike cells fused, Adeleine's `group_tiles`
    (`background-tiles-fused`).
 
+A map that ends in none of that, or in the last, is walked down the same
+ladder once more **with its ground at 4 bits**, in mode 1, if it has no
+panorama, veil nor shades and swaps no ChipSet: `four_bits` in Wally's
+`map.rs`. It is kept if the map fitted no layout, or if the project lists
+it —see [the VRAM
+split](vram.md#a-ground-that-does-not-fit-at-8-bits-goes-at-4)—; if not, the
+log says how far each way is from the game's drawing.
+
 Around that ladder, three more comparisons of the whole map: **a map whose
 own pictures still did not go in** is converted once more with two of its
 characters' palettes made one for them, and that is kept only if the

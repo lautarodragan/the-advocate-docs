@@ -99,6 +99,42 @@ in, the cartridge carries two planes of the window —640 bytes each— and
 BG2's base. `vram_layout` has since also looked at the layer above; the
 maps that already converted all fit in 128, so none changed layout.
 
+## A ground that does not fit at 8 bits goes at 4
+
+Since 2026-12-21. A map with no panorama, veil nor shades that fits none of
+the six, or fits only with its ground's tiles fused, can go in **mode 1
+with its ground at 4 bits**: half the bytes a tile, in **the same six
+layouts**, whose background is counted in 64-byte units —an 8-bit tile or
+two 4-bit ones—. So the 384 of "+sprite" and "+above" are 768 tiles, and the
+480 of "+both", 960; past 512 units they would pass the 1,024 a tilemap
+entry names. And past the six it has **one of its own**, with both the most
+sprites the OAM names and 256 tiles for the layer above, which leaves a
+ground of 704 4-bit tiles —at 8 bits, 352, too few for the maps that ask for
+the other two—:
+
+```text
+ground4        sprites 512 | bg 352  | window_map | above 256 | window 256 | map $7000
+```
+
+It is `LAYOUT_GROUND4`, and no ground at 8 bits gets it. The layer above, the window and the tilemaps are where they
+were, BG3 is off, and what every map loads is the same: the console only
+sets the mode and puts the objects a step of priority up, as on any map in
+mode 1 —`ground4_ppu` and `ground4_find` in `runtime/pano.s`, from
+`ground4_maps`, the list the converter emits; a cartridge without one
+assembles none of it—.
+
+The whole ladder below —the slots taking turns, the cache, the animation's
+box— is walked again at 4 bits, where the ground takes less of it. One that
+fits so and fitted no layout at 8 goes so; one that fitted by fusing goes so
+only if the project lists it, and never because of the numbers its log
+gives: see [Which fused maps go at 4 bits is the
+project's](../decisions/which-fused-maps-go-at-4-bits-is-the-projects.md).
+Not on a map that swaps its ChipSet, whose drawings have to go at one depth
+and are converted one by one. How its palettes are split:
+[CGRAM](cgram.md#a-ground-at-4-bits-splits-the-seven-palettes-with-the-layer-above).
+See `four_bits` in `rm2k-snes/wally/src/map.rs` and `ground` in
+`rm2k-snes/wally/src/background/mode1.rs`, in the-advocate.
+
 ## When no layout is enough: the still ones take turns
 
 The ceiling above is the hardware's, and **Distant Paradise**, map 108,
