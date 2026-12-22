@@ -202,8 +202,10 @@ colour](what-message-escapes-do-not-model.md#the-colour)—. So in a game
 whose texts change colour the layer's palettes have to hold those too, and
 up to all fifteen entries are the text's: fewer maps have room, and where a
 copy holds them, more of the layer's colours show as the text's inside the
-cells with letters. The box's ink goes into the copies in the vblank that
-writes it into the window's palette.
+cells with letters. None goes to the box's ink, which is a colour of each
+box's own: a palette of the layer with fifteen colours, which would need
+that entry, keeps its map to the cells without letters. The box's ink goes
+into the copies in the vblank that writes it into the window's palette.
 
 **Such a game carries the layer only if its project asks**, in its
 `advocate.toml`:
