@@ -308,6 +308,11 @@ never half of two versions: it is written aside and renamed, like the
 `.zip`'s. A dump without images, from before 2026-12-12, is refused when
 the game has some: it would build a cartridge with none.
 
+**The stages' cache asks for each image by its own content**, not by that
+directory's name, which any image or song of the game changes: one picture
+edited is one picture drawn again. Until 2026-12-22 it was all of them. A
+folder a stage searches is the exception: it goes whole.
+
 The directory carries `.rm2k-game.json`: a tool that receives one already
 built keeps it. `build/advocate.json` names the same directory as the one
 the game is read from, so a game's tests see the dump's images too. See
