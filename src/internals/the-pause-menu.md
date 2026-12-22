@@ -378,12 +378,13 @@ built. What the debug build has:
   to be the only one, and goes in **as any other map**, by `[maps] added`;
   the clean build leaves it out because the cartridge says so,
   `exclude_maps = [1000]` in `[cartridges.release]`, which only the clean
-  build reads. It is entered in one of two ways, never both: by **`[maps]
-  debug_start`**, below; or by `[cases] debug_map_entry`, a test page that
-  teleports there, which needs the project to carry cases. A Blurred Line
-  uses the first since 2026-12-02 and carries no cases; Zounds, the
-  second.
-* **`[maps] debug_start`**, optional: the party's map and cell on the debug
+  build reads. Every game enters it the same way, by **`[maps]
+  debug_start`**, below, and what the room does on arrival —who joins the
+  party— is an autostart page of its own, which a switch turns off. Until
+  2026-12-21 there was another way in, `[cases] debug_map_entry`, a test
+  page that teleported there: A Blurred Line's until 2026-12-02, and
+  Zounds' until it went.
+* **`[maps] debug_start`**, required with a debug map: the party's map and cell on the debug
   map, `debug_start = { map = 1000, x = 13, y = 9 }`, where "New Game"
   lands in a cartridge that carries it. The tools write it over the game's
   start position —the map tree's— in the dump of a cartridge that boots on
