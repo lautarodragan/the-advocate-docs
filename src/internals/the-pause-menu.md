@@ -421,7 +421,9 @@ built. What the debug build has:
   that map, so that one starting where the game does boots on it, as RM2k's
   editor does when the party's start is moved; `data/` keeps the game's
   own, and the clean build starts where the game does with nothing to
-  undo. The map has to be the debug map. Until 2026-12-13 it was a `start`
+  undo. The map has to be the debug map. And `release` has to start where
+  the tree does if it carries the map: anywhere else "New Game" would never
+  reach it, so `advocate build` refuses it, naming both maps. Until 2026-12-13 it was a `start`
   in the debug map's JSON, which RPG Maker's files have no place for —see
   [`the-debug-map-s-start-does-not-go-through-rpg-maker`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-debug-map-s-start-does-not-go-through-rpg-maker.md)—,
   and until 2026-12-20 `[debug] start`. Read by `start.rs` in
