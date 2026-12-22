@@ -34,9 +34,8 @@ behind each one is a draft or a task in the tasks repository.
 146 maps, all of them in one cartridge, with nothing left out. 23 songs:
 20 MP3s, two WAVs and one MIDI. The MP3s and the WAVs are MSU-1 tracks,
 so **without the `.msu` the game is silent but for its one MIDI**,
-`puppet`. Its 279 images in RM2k's `.xyz` format, which the tools do not
-read, are carried as PNG, converted once with EasyRPG's `xyz2png`, in its
-`data/` in place of the `.xyz`. The download keeps the game in a `Data/`
+`puppet`. 279 of its images are in RM2k's `.xyz` format, which `advocate
+import` writes into its `data/` as PNG. The download keeps the game in a `Data/`
 folder; the port's `.zip` is the same files with the game at its root,
 which is where the tools look.
 

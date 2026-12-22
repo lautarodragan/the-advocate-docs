@@ -44,6 +44,10 @@ behind each one is a draft or a task in the tasks repository.
 * **The biggest map leaves events out**: E1Map14 has 372 events and the
   console holds 120, so 194 are not there, some of them walls. Draft:
   [`the-way-map-47-leaves-194-events-out`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-map-47-leaves-194-events-out.md).
+* **One sword's icon is another drawing on map 51**: the game has the
+  sheet of those icons twice, as a BMP and as a PNG that differ, and the
+  port draws the PNG where RPG Maker reads the BMP. Draft:
+  [`the-way-a-charset-is-in-data-twice-and-the-png-is-drawn`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-a-charset-is-in-data-twice-and-the-png-is-drawn.md).
 
 ## Its own files
 
@@ -70,9 +74,7 @@ pictures](../../research/2026-12-11-room-for-a-menu-of-pictures.md).
 
 53 maps, in English, with 19 MIDI songs and its own System graphic,
 `WaySystem`. It ships a `Harmony.dll`. 68 of its images are in RM2k's
-`.xyz` format, which the tools do not read: the port carries them as PNG,
-converted once with EasyRPG's `xyz2png`, in its `data/` in place of the
-`.xyz`. Its
+`.xyz` format, which `advocate import` writes into its `data/` as PNG. Its
 biggest map, 47, is 170 by 142 cells with 372 events.
 
 The start map is the tree's, a black screen with no ChipSet graphic where
