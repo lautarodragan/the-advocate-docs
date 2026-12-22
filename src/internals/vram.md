@@ -346,6 +346,16 @@ Dawn's Alaine on map 17. What it overwrites is restored, when it is
 erased, by the same load as returning from a battle: see
 `runtime/big_picture.s`.
 
+**Showing one is one black frame**, since 2026-12-22, if its DMAs fit in a
+vblank and the frame after it, which those of the usual size do. What only
+needs the CPU goes before, with the screen on: its tilemap decompressed, its
+palette built. The screen goes off at the first line of a vblank. And one that
+takes the place of another does not put the window's tilemap, its HDMA's
+table nor the empty layer above in place again: `BIG_SET` says they are
+there, and whatever loads the map's VRAM under a picture —a battle, the slot
+screen, another ChipSet— clears it, through `anim_buf_clear`. One that needs
+the sprites moved or uploaded again takes a frame or more besides.
+
 Since it is the same on every map, **nothing of it is a map's**, and two
 things follow from that, both since 2026-10-19:
 

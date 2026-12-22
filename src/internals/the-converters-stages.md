@@ -109,7 +109,9 @@ say which are its own pixels, a mask (`map_pictures::alike`).
 
 `maps::prepare` builds each map's request and `maps::run_requests` asks
 Wally's `map` —`stage::map` in wally— for all of them, in parallel
-threads. Inside, `map::convert` in Wally does
+threads. Preparing a map draws its big pictures, each on a thread too: one
+count of threads, the machine's, for the maps and their pictures —see
+`threads.rs`—. Inside, `map::convert` in Wally does
 this, in this order, in `convert_with`:
 
 1. **Which opaque tile events can be baked** into the layer above
