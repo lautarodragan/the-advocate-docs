@@ -19,7 +19,7 @@ runtime/*.s + those .inc    --the cartridge library's assemble-> <rom>.sfc + <ro
                                     (their data's bytes into      and, with [rom] msu = "required",
                                      a .bin beside each, bank     what does not fit, behind <rom>.msu;
                                      packing, ca65 + ld65)        space.json, what it has left
-<rom>.sfc + MIDI or replacements  --rm2k-snes-audio's tracks----> <rom>-N.pcm
+<rom>.sfc + MIDI or recording     --rm2k-snes-audio's tracks----> <rom>-N.pcm
                                     (fluidsynth, ffmpeg)
 every cartridge                   --advocate build, at the end--> build/advocate.json
 ```
