@@ -218,6 +218,63 @@ nothing: in the celebration they are 26. The measurement of the whole game,
 and which aids were tried, in the task [`sprite-slot-cache`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/sprite-slot-cache.md) in
 the-advocate-work.
 
+## An event drawn with a tile goes as 8x8 objects
+
+An event whose graphic is one of the ChipSet's tiles is a 16x16 picture on
+its cell. Drawn as a character it was a 32x32 object, three quarters of it
+transparent: four slivers on each of its lines where two do, a row's pieces
+reaching up into the row above, and a slot of the bank —of the cache, in a
+crowded map— like a person. The Longing Ribbon's gates, map 7, are
+twenty-four of them, twelve tiles twice each: a line of the open gate asked
+for 56 slivers of the 34 the PPU draws, and whole pieces waited for a slot.
+
+So **on a map that needs it** such an event is drawn as **up to four 8x8
+objects**, one per quarter of its tile that draws something, and **takes no
+slot**: each
+tile some of them show —a *look*— has its four 8x8 tiles **once** in the
+bank, a 2x2 square, shared by every event that shows it. The looks go
+**last of the extras**, after the timer, the drops, the pictures and the
+battle animation's box: in the columns the last row of blocks leaves free,
+both pairs of its rows, if the bank ends with blocks, and otherwise in rows
+of blocks of their own (`squares` in Wally's `sprites/extras.rs`). A map
+without them keeps its bank as it was. Which events: those whose every page
+draws an opaque tile with a palette, that no route gives another graphic,
+that do not turn toward the hero nor animate in another one's slot, and that
+are not a mask or baked into the map (Wally's `tiled.rs`). They keep their
+palette, and their row is a still one's: it walks, jumps, flashes and
+changes look with its page. Its tile byte is the look, and bit 7 of its
+attributes —the vertical flip, which no character uses— says it is one;
+`tiled_rows.s` draws it from the map's `tiled_data` (`tiled.rs` in
+rm2k-snes-mapdata). OBSEL is not touched: the small size is already 8x8 for
+the timer, the arrow, the bush and the rain.
+
+**Which maps need it** Wally finds by converting the map with them as 32x32
+objects first (`convert` in its `map.rs`): if a line with one of them would
+take more than the PPU's 34 slivers, the hero's four among them; if events
+could wait for a slot of the cache; or if it fits no layout. Then it is
+converted again with the small ones. The others keep one object an event,
+because four cost the CPU more: ten such events took Zounds' map 96 past a
+tick per frame. `converter.log` says which way each map went, and why.
+
+What it costs is **objects**: a tile is up to four of the 128 where it was
+one. Map 7's characters ask for 104 at most with both gates in view, at any
+camera; `tests/objects_per_line.py`, in the ports, counts it for every map.
+
+## The rain is in front, and gives way
+
+An object's place in the OAM is two things at once: how far in front it is,
+and whether it is left out when the 128 fill. RM2k draws the weather over
+the events, but a full screen should lose drops and not pieces of somebody.
+So `rain_oam` writes the drops **after** every character, in the entries
+they left, and tells the PPU that the first drop is the object in front of
+all: its priority rotation, OAMADD's bit 15, with `OAM_FIRST`, which
+`push_oam` leaves there after the upload. From object 127 the PPU goes on
+with 0, the characters. While the timer, the message's arrow, the counter, a
+picture or a battle animation is drawn —RM2k has them over the weather, and
+they are the first in the table— there is no rotation and the drops go
+behind everything. Another screen that uploads its own objects writes a
+plain address, and `oam_hide` puts `OAM_FIRST` back to zero.
+
 ## The small pictures go at the end of the sprite bank
 
 The `ShowPicture` pictures that go in sprites are part of the map's sprite
@@ -1007,13 +1064,15 @@ and it takes **no VRAM the objects did not**:
   alone only at tile 192 of a "+above" layout; first, it goes at 64. A
   layout that still leaves a band's tile out of reach stops the
   conversion.
-- **The palette** is a background one past every palette the map's cells
-  use —not past its colours counted, since its palettes repeat colours of
-  one another—, if the layer above's leave one; or else palette 0, the
-  window's, if the window leaves it all fifteen colours; never 0 or 1 on a
-  map with shades, whose 2-bit BG3 takes CGRAM's first 32 colours in mode
-  1. A map with none stops the conversion. See `band_palette` in
-  `pictures.rs` of rm2k-snes-convert.
+- **The palette** is the first background one past the map's: at 8 bits,
+  past its colours; on a map with shades, whose ground is at 4 bits, past
+  its palettes, which repeat colours of one another. If the layer above's
+  leave none there, palette 0, the window's, if the window leaves it all
+  fifteen colours; never on a map with shades, whose 2-bit BG3 takes
+  CGRAM's first 32 colours in mode 1. **A map with none goes in without
+  its pictures**, with the same warning as when they fit no layout: Wally
+  asks once it has converted the map —`bands_coloured` in its `map.rs`—.
+  See `band_palette` in its `bands.rs`.
 - **The tilemap** is rows 20 and up of the message window's, past the
   message's two planes, as ShowWindow's: a band inks twelve rows or
   fewer. Its rows are the layer above's tilemap rows under it, read out
