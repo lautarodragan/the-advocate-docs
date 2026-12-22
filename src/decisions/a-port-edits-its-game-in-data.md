@@ -90,18 +90,20 @@ project names it:
 
 ```toml
 [graphics]
-console_pictures = ["MenuEquipPlates", "MenuItemManage", "MenuPartyStats"]
+console_pictures = ["MyMenu"]
 ```
 
 It is shown unscaled, with its centre where RM2k's lands: the runtime
 places a picture by its centre and half its size in RM2k's pixels, so the
-converter gives it the size RM2k would scale to it —88x56 is 110x60— and
-the corner comes out the same on both sides. No runtime change, in the
+converter gives it the size RM2k would scale to it —an 88x56 picture is
+110x60— and the corner comes out the same on both sides. No runtime change, in the
 sprites and in the big pictures' layer alike. A zoom, or a picture fixed to
 the map, would scale it, and is refused. In RPG_RT such a picture would
 look small: it is the console's, not the game's. Since 2026-10-19, with
-Frozen World's menu; until 2026-12-12 the pictures were files in
-`patches/manual/Picture/` that replaced the game's by name.
+Frozen World's menu, which is a [window](show-window.md) since 2026-12-21
+and no longer uses it; Desert Nightmare's intro titles do. Until 2026-12-12
+the pictures were files in `patches/manual/Picture/` that replaced the
+game's by name.
 
 ## How it applies
 
