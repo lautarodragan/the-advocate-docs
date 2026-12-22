@@ -19,8 +19,9 @@ as text.
   [`the-slot-screen-shows-at-most-seven-faces`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-slot-screen-shows-at-most-seven-faces.md).
 * **On Valnar's balcony (map 88), after "I'm cursed for all eterny !", the
   four red words that fade in one by one are not drawn**: the screen stays
-  still for some 46 seconds. The words need one palette more than the map
-  leaves, and a picture that does not fit is left out whole. Draft:
+  still for some 46 seconds. The four together have more tiles than the
+  console's sprites can name beside the map's characters, and a picture that
+  does not fit is left out whole. Task:
   [`a-picture-with-a-few-colours-too-many-is-not-drawn-at-all`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-picture-with-a-few-colours-too-many-is-not-drawn-at-all.md).
 * **Where nine or more characters stand on one line, the ones further
   back are cut** —a column missing, or gone—: the console draws 34

@@ -214,7 +214,7 @@ palette, counted **from the top** —7, then 6—: the map's characters take
 theirs from the bottom, and 4 to 7 are the ones the console's colour math
 can blend, which is what a half-transparent picture uses. How many the map
 leaves is Wally's, which leaves the pictures out as a whole when they do not
-fit.
+fit even in the fewest they can be drawn in.
 
 The hero's feet in a bush use one of 4 to 7 too, from the bottom, while
 nothing else does: on a map whose characters fit in 0 to 3, with no picture
@@ -239,16 +239,41 @@ animation is drawn —`mixed_blend` in `runtime/terrain_steps.s`—. See
 opaque](../divergences/translucent-events-end-up-opaque.md#the-ones-that-move-are-mixed-by-the-console)
 and `fit_mixed` in `rm2k-snes/wally/src/sprites/split.rs`, in the-advocate.
 
-Since 2026-10-16 **the pictures of a map share palettes**: the converter
-puts a picture in the first palette that takes its colours —the ones it
-has, the ones that fit in what is left of fifteen, and the rest within two
-steps of 31 of one it has—, and each picture's entry in the map's table
-says which; the colours go in the cartridge once per palette. **A number the
+Since 2026-10-16 **the pictures of a map share palettes**: each picture's
+entry in the map's table says which, and the colours go in the cartridge
+once per palette. How many there are for them is known only with the map's
+characters placed, so since 2026-12-22 the converter asks Wally with **every
+way of drawing them**, from the most palettes to the fewest
+(`rm2k-snes/images/src/together.rs`):
+
+* the first, each picture in its own fifteen colours, two in one palette only
+  if their colours fit in it as they are;
+* and then a palette fewer each time, down to one, with the colours chosen
+  over all the pictures together: Adeleine groups them and chooses each
+  group's fifteen, out of the ones its pictures keep by themselves, as it
+  does a map's tiles (`reduce_drawings`), so that the least lands away from
+  the file's colours, measured in CIE Lab.
+
+Wally takes the first that goes in (`picture_way` in
+`rm2k-snes/wally/src/map.rs`): the first of all; that one with some palettes
+in a character's, below, which loses no colour; the others, from the most
+palettes on; and those with some in a character's. It first tries to leave
+whole the palettes that something else would not be drawn without —the inn's
+gold window, a set of the common events' pictures that goes up beside the
+map (`palettes_kept`)—. A map whose pictures are not in the first way says so
+in `degradations.json`, `pictures-share-colors`.
+
+There is no tolerance in it: until that day a picture went down to its
+fifteen by itself, one went in a palette without room if its colours were
+within two steps of 31 of one there, and a map without a palette for each
+that did not share drew none.
+
+**A number the
 map tones** —a `ShowPicture` or `MovePicture` with a tone other than the
 neutral, as the event compiler's scan writes it down— shares only with
 itself, since the console tones a picture by toning its fifteen entries in
 `cgram_shadow`, and the vblank uploads the palettes a picture or a ramp left
-waiting. See `share_palettes` in `rm2k-snes/convert/src/pictures.rs` and
+waiting. See `ways` in `rm2k-snes/convert/src/pictures.rs` and
 `pic_palette` in `runtime/picture.s`, in the-advocate. Until that day each
 of the two slots the console had took a palette of its own, 7 and 6.
 
