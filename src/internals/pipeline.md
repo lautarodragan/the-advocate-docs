@@ -299,8 +299,10 @@ image are several, in several processes, and all of them look in
 `--game-dir`; so `Environment::unpack` does, right after the `.zip`, what
 it does with it: it builds the game with the dump's images in place of
 its own, in `game/` in the project's cache —links to the game's other
-files, its music and sounds, and the dump's images copied—, named by the
-game's identity and by the images' names and contents, and from there on
+files, its music and sounds, and the dump's images copied, with the songs
+and sounds the port adds in the dump's `Music/` and `Sound/`—, named by the
+game's identity and by the names and contents of what came from the dump,
+and from there on
 `--game-dir` is that directory, also for the tools it runs. A copy is
 never half of two versions: it is written aside and renamed, like the
 `.zip`'s. A dump without images, from before 2026-12-12, is refused when

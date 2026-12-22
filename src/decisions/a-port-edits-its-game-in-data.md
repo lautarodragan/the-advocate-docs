@@ -68,8 +68,11 @@ silently; an edited map shows the game's change beside the port's.
 **The images came in because an edit is one**: a ChipSet the port draws,
 a picture redrawn for the console. Music and sounds stayed out: they are several times the
 images' weight in the big games, no port edits one, and the build reads
-them from the `.zip` as before. The day a port has to change one, they
-come in the same way.
+them from the `.zip` as before. **What a port adds goes in `data/` too**, since
+2026-12-21, in its `Music/` and `Sound/`: the build reads them together with
+the game's, and one of a name the game has takes its place. The first was
+the sound of a movie rebuilt out of pictures. An import leaves them alone,
+so whatever is in those two folders is the port's.
 
 **What it costs**: the games' images are committed in the ports'
 repository, which is private, as their data already was.
@@ -109,7 +112,8 @@ game's by name.
 
 - `advocate export` writes `data/` back as RPG Maker's files: `export.rs`
   in `rm2k-snes/advocate`, with Ditto's `pack`, which takes either view,
-  and `images::export` in `rm2k-project` for the image folders.
+  and `images::export` in `rm2k-project` for the image folders and the
+  songs and sounds the port adds.
 - `advocate import` brings the image folders: `images.rs` in
   `rm2k-project`, in the-advocate. `Environment::unpack` hands every tool
   the game with the dump's images in place of its own, a directory of the
