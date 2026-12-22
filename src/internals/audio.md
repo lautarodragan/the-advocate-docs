@@ -81,6 +81,15 @@ writes            --dsp_music-->        the SPC700 driver
   the theme that is playing and the new package don't fit together, the
   theme wins: [the playing theme wins and the effects
   wait](../decisions/the-playing-track-wins-and-the-sound-effects-wait.md).
+- **A song's drum kit** is the one its program changes on channel 10 ask
+  for, note by note, and the standard one if the SoundFont does not have it.
+  The bank is allocated as if every song had the standard kit, and the other
+  kits' samples go in what each package has left, so they lower nobody's
+  rate; a hit that does not fit plays as the standard's (`kits.rs`). Such a
+  hit follows its zone —pitch, loop, envelope—, since a kit is a few samples
+  at several pitches: `kit_hit` in `samples.rs`. The fall of a synthesizer's
+  tom is not played, only where in it the tom is heard: `heard_fall` in
+  `sdsp.rs`. The standard kit's hits are played as they were recorded.
 - **A package whose music would go below 6 kHz is relieved** (`relief.rs`,
   since 2026-10-15; at this floor since 2026-10-16): its songs go separate
   —each uploaded when its `PlayBGM` asks for it, with a pause, as `[music]
