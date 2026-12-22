@@ -103,6 +103,19 @@ line is what commercial games wrote to CGRAM in the horizontal blank; what
 the console can take was measured in section 2 of [The windows, made
 cheaper](../research/2026-10-11-the-windows-made-cheaper.md).
 
+**In a cartridge whose game frames its messages with pictures, the palette
+is each map's own**, since 2026-12-22. Beside such a frame, narrower than the
+screen, the map does show on the window's lines, and with entries 17 to 31
+borrowed on every map Ib's corridors came out striped in the face's colours
+on both sides of it. So there the converter names, map by map, the
+background palette fewest of its pixels are drawn with —`face_palette.rs` in
+`rm2k-snes-mapdata`, never one a band of BG2 or the text's copies of the
+layer above write—, a byte a map in `face_palettes`, which the runtime reads
+for the colours and for the cells. On most maps it is one nothing is drawn
+with; the build's log says the maps where it is not, and how many pixels.
+Every other cartridge keeps palette 1 and carries neither the table nor the
+code.
+
 **The channel goes on only with a whole line of the vblank left**
 —`hdma_on`, in `runtime/vblank.s`—. The console sets the channels up at the
 top of the frame; one turned on an instant later runs that frame from where

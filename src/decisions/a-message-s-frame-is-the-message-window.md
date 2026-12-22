@@ -22,7 +22,8 @@ transparent**:
    the window takes at the position `MessageOptions` asked for, give or take
    12 pixels;
 3. and covers 40 % of it or more. Less is a portrait or a caption, and
-   stays a picture.
+   stays a picture —or, for a portrait with no room on its map, becomes [the
+   message's face](a-portrait-with-no-room-is-the-message-s-face.md)—.
 
 **On doubt it stays a picture**: one that slides into its place, one whose
 place is in variables, one command that shows it over different pictures
