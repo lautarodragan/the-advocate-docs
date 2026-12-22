@@ -193,7 +193,7 @@ writes            --dsp_music-->        the SPC700 driver
   theme's place in the game's `Music/` —`track_numbers` in `game.rs`—, and
   its tracks at other tempos and balances, if it has them, take the numbers after the
   last theme's; `advocate build` renders them with
-  `rm2k-snes-audio`'s `tracks.rs`, from the MIDI, a replacement, or the game's own `.wav`.
+  `rm2k-snes-audio`'s `tracks.rs`, from the MIDI or the game's own `.wav`.
   A theme can be both a `.wav` and a `.mid` under the same name: the
   SPC700 plays the MIDI and the track comes from the `.wav` —`song_path`
   and `track_source` in `game.rs`—, which is how a recorded theme gets

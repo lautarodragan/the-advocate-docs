@@ -78,6 +78,10 @@ compiler's own losses). Then the converter decides, for every map at once:
   copy carries, and if one has nothing small it is decided again without
   it and the scan asked again (Desert Nightmare's notes screen, common
   12, whose copies were 13,833 bytes of bytecode in each of 181 maps).
+  The event with the copies is the last one, with an id no command names
+  and on a cell off the map (`COPY_EVENT`, `COPY_CELL`), so that nothing
+  the game asks —which event stands on a cell, for one— finds it; and in
+  its pages "this event" is nobody, as in RM2k's common events.
   Whether a map keeps its copy is decided later, when its code is laid
   out (7);
 - **which maps carry the timer's digits, the raindrops and the sandstorm's
