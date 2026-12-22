@@ -25,15 +25,17 @@ the text beside it. What does not fit is laid out differently:
 * **The actor choice shows the four**, the whole width under the item's
   line, with three lines each and the SP beside the HP: see [The actor
   choice's layout](the-actor-choice-layout.md).
-* **The menu's last line is sprites**, not tiles: the experience. The
-  other lines are on the cell grid, two cells each, and only an object can
-  sit eleven lines under another. The menu's SP are tiles: in sprites, with
-  the experience, three rows would need 144 objects, and there are 128.
-* **The menu's lines are not evenly spaced.** RPG_RT's three go every 16
-  lines; here the four in cells go every 16 too, but five at 16 are 80
-  lines of the row's 72, so the experience sits 11 under the SP, as low as
-  the bar under it lets it. Evenly they would go every 14.75 lines, off the
-  cell grid: see
+* **The menu's last line is sprites**, not tiles: the experience. A fifth
+  line of cells does not fit in the row. The menu's SP are tiles: in
+  sprites, with the experience, three rows would need 144 objects, and
+  there are 128.
+* **The menu's lines go every 14 lines, not 16.** RPG_RT's three go every
+  16; here there are five, and at 16 they are 80 lines of the row's 72. At
+  14 they are evenly spaced, with two lines of the bar over the first and
+  under the last. How, in [The lines of a
+  row](../internals/the-pause-menu.md#the-lines-of-a-row). Until
+  2026-12-22 the four in cells went every 16 and the experience 11 under
+  the SP: see
   [`the-menu-s-rows-cannot-be-evenly-spaced-on-the-cell-grid`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-menu-s-rows-cannot-be-evenly-spaced-on-the-cell-grid.md).
 * **The menu does not show the actor's title.** The skills screen shows
   the SP of the one it is opened for.
@@ -69,7 +71,7 @@ The condition is `MENU_STATE_COL` and `StateInks` in `slots.rs` of
 `test-game/tests/test_party_panel.py` in the-advocate —until 2026-11-30,
 `tests/rpgmaker/test_menu_conditions.py` of A Blurred Line— and the task
 [`the-menu-shows-the-partys-conditions`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-menu-shows-the-partys-conditions.md).
-The geometry is `MENU_LIST_ROWS`, `MENU_SHOWN`, `MENU_ARROW_Y`,
+The geometry is `MENU_LIST_ROWS`, `MENU_SHOWN`, `MENU_LINE_STEP`, `MENU_ARROW_Y`,
 `MENU_BAR`, `TARGET_BAR`, `MENU_EXP_X` and `MENU_SP_X` in `layout.rs` of
 `rm2k-snes-screens` in the-advocate; the console's side is
 `runtime/menu_list.s` —the rows, painted once each when the menu opens
