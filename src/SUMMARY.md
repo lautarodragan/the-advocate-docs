@@ -85,6 +85,7 @@
     - [A graphic that doesn't fit isn't drawn](decisions/a-graphic-that-doesnt-fit-isnt-drawn.md)
     - [The possible leaders are an approximation](decisions/the-possible-leaders-are-an-approximation.md)
     - [The windows' background is the project's, by System](decisions/the-windows-background-is-the-projects-by-system.md)
+    - [Which fused maps go at 4 bits is the project's](decisions/which-fused-maps-go-at-4-bits-is-the-projects.md)
     - [`ChangeSystemGraphics` changes the message window](decisions/change-system-graphics-changes-the-message-window.md)
     - [A message's frame is the message window](decisions/a-message-s-frame-is-the-message-window.md)
     - [A portrait with no room is the message's face](decisions/a-portrait-with-no-room-is-the-message-s-face.md)
