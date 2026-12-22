@@ -37,6 +37,15 @@ split](vram.md#a-changepbg-to-another-picture-swaps-it-in-the-same-tiles);
 and on a painted map, [cell by
 cell](vram.md#a-changepbg-on-a-painted-map-sends-the-cells-that-change).
 
+And a map with no panorama whose **ground has more tiles than VRAM holds
+at 8 bits** can go in mode 1 too, with its ground at 4 and nothing on the
+third layer: half the bytes a tile, and its colours in palettes of fifteen.
+One that would fit no other way does it by itself; one that would fit with
+its most alike tiles fused, only if its project asks: see [the VRAM
+split](vram.md#a-ground-that-does-not-fit-at-8-bits-goes-at-4) and [Which
+fused maps go at 4 bits is the
+project's](../decisions/which-fused-maps-go-at-4-bits-is-the-projects.md).
+
 Of the screens, only the debug screen leaves mode 3: it runs
 in mode 5, 512 wide, so that the switches' names fit —see [the pause
 menu](the-pause-menu.md#the-debug-screen)—.
