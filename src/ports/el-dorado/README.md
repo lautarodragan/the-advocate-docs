@@ -15,9 +15,6 @@ as text.
   back are cut** —a column missing, or gone—: the console draws 34
   slivers of 8 pixels a line and each character takes four. On map 4.
   Draft: [`el-dorado-characters-cut-on-crowded-lines`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/el-dorado-characters-cut-on-crowded-lines.md).
-* **The jaguar that jumps out of the tree is brown**, where it is orange with
-  black spots, and pinkish while it stands: the map has more characters than
-  palettes. Draft: [`el-dorado-the-jaguar-is-lent-another-s-palette`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/el-dorado-the-jaguar-is-lent-another-s-palette.md).
 
 ## As of 2026-10-10
 
