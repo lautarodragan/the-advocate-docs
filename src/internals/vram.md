@@ -945,7 +945,8 @@ covers, six by six —cells 1 to 6 of rows 1 to 6 on the left, 23 to 28 on
 the right, where RM2k puts it—, which the text does not use because it
 starts past the face. The composer copies the face's tiles into the line's
 buffer after priming its background, as it composes a letter, and the line
-goes up as always; the 36 cells' tilemap words say palette 1 while a face is
+goes up as always; the 36 cells' tilemap words say palette 1 —the map's least
+seen one, where the game draws its own frames— while a face is
 up, rewritten when the side changes over the vblanks of the box's first
 lines —one side per vblank, next to the line's own upload, and the line
 starts earlier in the vblank when its vblank carries a side, so that both

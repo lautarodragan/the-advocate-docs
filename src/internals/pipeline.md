@@ -333,7 +333,12 @@ in `build/start/frames-<hash>/`, is the frames a game draws around its
 messages with pictures, whose commands become the message window's: the
 common events and the maps that name them are written, and the rest linked.
 See `message_frames.rs`, and [A message's frame is the message
-window](../decisions/a-message-s-frame-is-the-message-window.md).
+window](../decisions/a-message-s-frame-is-the-message-window.md). The same
+walk finds **the portraits** beside those messages, and with them the
+conversion can run twice: the first time they are pictures, and if some map
+had no room for its own, a second one starts over with a dump where those
+maps' are the message's face. The stages the change does not reach answer
+from the cache, and the log keeps only the second.
 
 Until 2026-12-12 a port's edits were **manual patches**: whole files in
 `patches/manual/` that went over the dump —a map, a common event, in a

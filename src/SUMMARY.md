@@ -87,6 +87,7 @@
     - [The windows' background is the project's, by System](decisions/the-windows-background-is-the-projects-by-system.md)
     - [`ChangeSystemGraphics` changes the message window](decisions/change-system-graphics-changes-the-message-window.md)
     - [A message's frame is the message window](decisions/a-message-s-frame-is-the-message-window.md)
+    - [A portrait with no room is the message's face](decisions/a-portrait-with-no-room-is-the-message-s-face.md)
     - [Large pictures in mode 1](decisions/large-pictures-in-mode-1.md)
     - [A picture too wide for the objects is a band of BG2](decisions/a-picture-too-wide-for-the-objects-is-a-band-of-bg2.md)
     - [The playing track wins, and the sound effects wait](decisions/the-playing-track-wins-and-the-sound-effects-wait.md)

@@ -25,6 +25,10 @@ does with those pictures and the console does not:
   window BG2 is the window across the whole screen. Where a frame leaves room
   beside it, as Ib's for the portrait, the ground and the characters show and
   a roof or a treetop does not.
+* **Nor is a panorama that is BG2 itself**, a map's in mode 3: on those
+  lines it is black across the screen. Ib's crayon maps, 90 and 92 among
+  them. Task:
+  [`a-panorama-is-black-beside-a-message-s-own-frame`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-panorama-is-black-beside-a-message-s-own-frame.md).
 * **It is narrower**: a stretch of its middle is gone, as RM2k's window is
   320 pixels wide and the console's 256.
 * **A text colour that is not the box's first is not the paper's either.**
@@ -38,14 +42,12 @@ over the map at all.
 
 ## How it looks today
 
-Ib's dialogue, with its frame and the portrait beside it where the map has
-room for the portrait; Zounds' signs, on their parchment, and its pick-axe's
+Ib's dialogue, with its frame and the portrait beside it, or, where the map
+has no room for the portrait, [the portrait as the message's
+face](../decisions/a-portrait-with-no-room-is-the-message-s-face.md); Zounds' signs, on their parchment, and its pick-axe's
 box.
 
 ## When it stops being enough
 
 When a game leaves its frame up with nothing in it for long enough to be
-missed, or uses one so translucent that what is behind matters. And the
-portraits, which are still pictures and fit on few maps: the second half of
-the task
-[`a-message-s-pictures-drawn-over-the-map`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-message-s-pictures-drawn-over-the-map.md).
+missed, or uses one so translucent that what is behind matters.
