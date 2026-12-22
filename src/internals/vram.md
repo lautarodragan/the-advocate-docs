@@ -228,8 +228,9 @@ crowded map— like a person. The Longing Ribbon's gates, map 7, are
 twenty-four of them, twelve tiles twice each: a line of the open gate asked
 for 56 slivers of the 34 the PPU draws, and whole pieces waited for a slot.
 
-Since 2026-12-20 such an event is drawn as **up to four 8x8 objects**, one
-per quarter of its tile that draws something, and **takes no slot**: each
+So **on a map that needs it** such an event is drawn as **up to four 8x8
+objects**, one per quarter of its tile that draws something, and **takes no
+slot**: each
 tile some of them show —a *look*— has its four 8x8 tiles **once** in the
 bank, a 2x2 square, shared by every event that shows it. The looks go
 **last of the extras**, after the timer, the drops, the pictures and the
@@ -247,15 +248,32 @@ attributes —the vertical flip, which no character uses— says it is one;
 rm2k-snes-mapdata). OBSEL is not touched: the small size is already 8x8 for
 the timer, the arrow, the bush and the rain.
 
+**Which maps need it** Wally finds by converting the map with them as 32x32
+objects first (`convert` in its `map.rs`): if a line with one of them would
+take more than the PPU's 34 slivers, the hero's four among them; if events
+could wait for a slot of the cache; or if it fits no layout. Then it is
+converted again with the small ones. The others keep one object an event,
+because four cost the CPU more: ten such events took Zounds' map 96 past a
+tick per frame. `converter.log` says which way each map went, and why.
+
 What it costs is **objects**: a tile is up to four of the 128 where it was
-one. Map 7 with both gates on screen, four characters and the rain fills
-the 128, and the drops, drawn last, are the ones left out —about half of
-them on that screen; see the task
-[`an-event-drawn-with-a-tile-takes-an-object-four-times-its-size`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/an-event-drawn-with-a-tile-takes-an-object-four-times-its-size.md)—.
-And CPU: four objects are written where one was, even all at once —the
-usual case, the whole tile on screen, goes straight to OAM—, and Zounds'
-map 96, at the edge of a tick per frame, goes past it: see
-[`a-tile-event-as-four-objects-costs-zounds-map-96-its-tick-per-frame`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-tile-event-as-four-objects-costs-zounds-map-96-its-tick-per-frame.md).
+one. Map 7's characters ask for 104 at most with both gates in view, at any
+camera; `tests/objects_per_line.py`, in the ports, counts it for every map.
+
+## The rain is in front, and gives way
+
+An object's place in the OAM is two things at once: how far in front it is,
+and whether it is left out when the 128 fill. RM2k draws the weather over
+the events, but a full screen should lose drops and not pieces of somebody.
+So `rain_oam` writes the drops **after** every character, in the entries
+they left, and tells the PPU that the first drop is the object in front of
+all: its priority rotation, OAMADD's bit 15, with `OAM_FIRST`, which
+`push_oam` leaves there after the upload. From object 127 the PPU goes on
+with 0, the characters. While the timer, the message's arrow, the counter, a
+picture or a battle animation is drawn —RM2k has them over the weather, and
+they are the first in the table— there is no rotation and the drops go
+behind everything. Another screen that uploads its own objects writes a
+plain address, and `oam_hide` puts `OAM_FIRST` back to zero.
 
 ## The small pictures go at the end of the sprite bank
 
