@@ -31,7 +31,9 @@ same layer as the one above the map, and mode 3 does not have a third.
   layer off its lines across the whole screen, as before that day, and
   one under which the camera moves keeps the layer as it was when it
   opened. So does a window with a face, a choice or a number's digits,
-  and one in a game whose boxes type colours (`\c[n]`).
+  and one in a game whose boxes type colours (`\c[n]`), unless its
+  project asks for the layer: `[graphics] layer_under_coloured_text`, see
+  [Coloured text asks for it](#coloured-text-asks-for-it).
 
   Where the window does not carry the layer the old look holds: on those
   lines BG2 shows the window's cells, so the layer above disappears from
@@ -182,11 +184,44 @@ map by map, in a game with a `MessageOptions` without the background
   nearest until its palettes have room, **only if they are near** —no two
   more than some two steps of 31 apart, and none losing its tint—: the
   layer above loses those shades on that map, with or without a message.
-  Otherwise the map keeps the old look, and the converter's log says why.
+* otherwise the line carries the layer **in the cells without letters
+  alone**, since 2026-12-20: a letter's cell goes over nothing, in the
+  window's palette, and the rest of the line keeps its roofs and walls.
+  Until that day such a map lost the layer on the whole line. The
+  converter's log says why.
 
 The text's entries are written again after every tint with the window's
 colours, untinted, so the letters are not toned and the layer is, as RM2k
 tones the map and not the window.
+
+### Coloured text asks for it
+
+A letter in another colour takes other entries of the window's palette: the
+box's ink, and the window's nearest of a second colour —see [The
+colour](what-message-escapes-do-not-model.md#the-colour)—. So in a game
+whose texts change colour the layer's palettes have to hold those too, and
+up to all fifteen entries are the text's: fewer maps have room, and where a
+copy holds them, more of the layer's colours show as the text's inside the
+cells with letters. None goes to the box's ink, which is a colour of each
+box's own: a palette of the layer with fifteen colours, which would need
+that entry, keeps its map to the cells without letters. The box's ink goes
+into the copies in the vblank that writes it into the window's palette.
+
+**Such a game carries the layer only if its project asks**, in its
+`advocate.toml`:
+
+```toml
+[graphics]
+layer_under_coloured_text = true
+```
+
+Off when it is missing (taro's, 2026-12-21): the code that carries the
+layer, and its far RAM, do not fit beside an ink in every cartridge, and a
+game that does not need it does not pay for it. The Longing Ribbon asks,
+whose walls went black on every line of text. A game whose texts never
+change colour carries the layer with nothing to write, and the key does
+nothing there. `--layer-under-coloured-text`, in a cartridge's `flags`, is
+the same for one cartridge.
 
 ## The limit: beside the text
 
@@ -246,11 +281,16 @@ the-advocate, and no longer over ABL's memory:
   lines, the last under the same sepia, over the crowns of the grove's
   trees —`test_the_layer_shows_beside_and_under_the_text`—, on a cartridge
   of the reading room alone, `no-ink`, because a cartridge whose boxes
-  type a colour does not carry the layer under the letters. There the
+  type a colour does not carry the layer unless it is asked to. There the
   crowns' palette has no room for the text's colours, so two of them give
   way inside the cells with letters, and eight pixels of a crown's outline
   come out its green: the draft
   [`a-crown-s-outline-turns-green-under-a-box-s-letters`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-crown-s-outline-turns-green-under-a-box-s-letters.md).
+* `test-game/tests/test_coloured_text_over_the_layer.py`: boxes in two
+  colours, on a cartridge that asks for the layer, `coloured-over-layer`:
+  the orchard, whose palettes have room for a copy with the text's, and the
+  bazaar, whose have not. Every pixel outside the letters' cells and the
+  arrow is the map's, with the box up and after it closes.
 * `test-game/tests/test_message_window.py`: the reading room's notice
   board puts a box at the top, in the middle and at the bottom, with the
   window and without it —`test_the_notice_boards_six_places`, what was
@@ -274,7 +314,8 @@ board with the text over it, without a background— stand in caves whose
 dark edges are the layer above, and RM2k draws the board under the text,
 which the console leaves out of those maps for lack of VRAM; drawn, it
 would hide the bands, but as objects it would also go over the text. Its
-boxes type colours, so its windows do not carry the layer.
+boxes type colours and its project does not ask for the layer, so its
+windows do not carry it.
 
 The camera moving under a message is its own task, in the wishlist:
 [`a-transparent-message-under-a-moving-camera`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-transparent-message-under-a-moving-camera.md).
