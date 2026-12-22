@@ -31,6 +31,36 @@ Until 2026-12-11 the debug screen, below, was one more row, the last; now
 START opens it from the map, and the menu of a cartridge with it is the
 same as one without.
 
+## The lines of a row
+
+A member's row has five lines —the name, the level and condition, the HP,
+the SP and the experience—, **one every 14 lines**, since 2026-12-22. The
+experience is in sprites, which go anywhere. The other four are tiles of
+BG2, two cells each, and in the tilemap they go every 16, with the tiles and
+the texts of the slot screen and the actor choice; on screen each one is
+raised two lines more than the one before it. The two lines that go are the
+blank ones a line has over its glyphs, so 14 is the least that cuts nothing
+(`MENU_LINE_STEP` in `rm2k-snes-screens`'s `layout.rs`).
+
+BG2 has also the faces, the commands and the gold, which must not move, so
+its vertical scroll cannot be what raises them. **The menu is in mode 2**,
+where BG3 is not a layer: the PPU reads from its tilemap a scroll of its own
+for each column of BG1 or BG2, what is called *offset per tile*. Only the
+text's columns have one. Which row of that tilemap the PPU reads does not
+depend on the line it draws, only on BG3's vertical scroll; so an HDMA, on
+channel 7, writes that register at the start of each line of text, and the
+columns take the next offset. The rows of offsets are at the end of BG2's
+own tilemap, below what is seen, so they take no VRAM. The converter writes
+both tables, `menu_line_offsets` and `menu_line_hdma`, and the runtime's
+part is `runtime/menu_lines.s` in the-advocate.
+
+Mode 2 has its two layers at 4 bits per pixel and no other, so **the
+menu's bars** —the command's cursor and the one over the party, on BG1—
+**have tiles of their own**, and their colours in BG2's palette 6, the first
+the faces leave. The slot screen's cursor and the actor choice are in mode
+3, with 8-bit tiles. Every screen the menu opens puts mode 3 back and turns
+the HDMA off, and coming back from it uploads the whole menu again.
+
 ## The debug screen
 
 RPG_RT's F9 —`Scene_Debug`, only in a test play—, which the console has no
