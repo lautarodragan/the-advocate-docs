@@ -9,7 +9,7 @@ stays fused unless its project lists it**, since 2026-12-21, taro's:
 
 ```toml
 [graphics]
-four_bit_ground = [148, 250]
+four_bit_ground = [148]
 ```
 
 **One that fits no layout even so goes at 4 bits by itself**, if it fits
