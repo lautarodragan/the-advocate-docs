@@ -62,6 +62,8 @@ six maps, its forests' foregrounds and a shadow, and Sunset Over
 Imdahl's clouds and mist would have turned maps the player walks black;
 they are not shown, as before, and the map is seen without them. The mist is the task
 [`the-way-the-mist-pictures-are-not-drawn`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-the-mist-pictures-are-not-drawn.md).
+On three of its six maps the port has drawn it into the panorama since
+2026-12-22: see [The Way](../ports/the-way/README.md#its-own-files).
 A small one over 100 % goes in the sprites as any small one.
 
 The code: `zooms.rs` in `rm2k-snes/events/`, which settles the commands
