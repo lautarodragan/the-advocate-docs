@@ -15,8 +15,15 @@ Smaller things that go with it:
 
 * **Names are cut** at eleven cells, as in the battle's list; RM2k lets a
   long name run into its cost ("Field/Battery Repair- 0").
-* **The cost has two places**, as in the battle: no cost the cartridge
-  carries reaches 100 (see the draft
+* **The cost has as many places as the game's costs take**, where RM2k
+  always gives it three: two, or three if a skill the party can come to
+  have costs 100 SP or more, and then names are cut at ten cells. It is one
+  number for the whole cartridge, which the converter reads from the
+  database and the events —`cost_digits` in `rm2k-snes-battle`'s
+  `rules.rs`—, and the battle's list, this one and the cost on the actor
+  choice take their columns from it. Until 2026-12-22 it was always two, and
+  a dearer skill was left out of the cartridge: Vampires Dawn's Apocalypse
+  and Vampire Healing (see
   [`skills-that-cost-100-or-more-are-left-out`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/skills-that-cost-100-or-more-are-left-out.md)).
 * **The actor's name is cut at six cells** in the status line, which is
   what leaves room for the SP's maximum before the frame.

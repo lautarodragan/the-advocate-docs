@@ -135,7 +135,8 @@ with eight palettes of their own: 0 is the text's and 1 the menu's
 disabled commands'. Each face shown takes one more, uploaded with its
 tiles when the screen opens —see [the faces' slots](vram.md#the-menus-and-the-slot-screens-faces-go-up-when-shown)—:
 the menu's four rows 2 to 5, and the slot screen's faces 2 to 7 and then
-1, which it does not otherwise use. So no face borrows another's palette
+1, which it does not otherwise use. The pause menu's bars take 6, since
+2026-12-22 —see [the lines of a row](the-pause-menu.md#the-lines-of-a-row)—. So no face borrows another's palette
 any more; until 2026-12-14 the bank carried a palette per face, and a
 seventh face was drawn with the nearest of the others'.
 
