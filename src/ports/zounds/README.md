@@ -217,9 +217,13 @@ does not have him yet take him out.
 **The man in the room levels Uname and Kazar up**, one level or five at
 a time, as many times as wanted.
 
-The clean build, `advocate build --release`, leaves the room out
+"New Game" lands in the room by `[maps] debug_start`, as in A Blurred
+Line, and an autostart page of the room puts Uname and Kazar in the party,
+once. The clean build, `advocate build --release`, leaves the room out
 —`exclude_maps` in `[cartridges.release]`—: "New Game" starts on map 1,
-and the ROM comes out byte for byte as without the room. Tasks:
+and the ROM comes out byte for byte as without the room. The game's own
+start position is on Delmar, where its author last test-played; the port's
+is on map 1, "Intro (Start Here)". Tasks:
 [`zounds-a-debug-map`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/zounds-a-debug-map.md),
 [`zounds-a-debug-door-to-the-first-dungeon`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/zounds-a-debug-door-to-the-first-dungeon.md)
 and
