@@ -41,6 +41,10 @@ and they do not do everything they do in RM2k:
   color: exact over the black screen, which is where the game shows them.
   With a tone that lightens and transparency at the same time it is an
   approximation, which no picture in the game asks for.
+* **It goes up in a black frame**, or a few when the map's sprites have to be
+  moved out of its way, also when it takes the place of another big one: in
+  RM2k there is nothing in between. Two pictures of the whole screen do not
+  fit in VRAM together —see [the VRAM split](../internals/vram.md)—.
 * **The map is not visible while it is there**: not its layers, not the
   characters, not the timer. The instructions on 285, which in RM2k go
   over the map with the map around them, here go over black. And the menu
