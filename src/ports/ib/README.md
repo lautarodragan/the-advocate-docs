@@ -22,9 +22,6 @@ behind each one is a draft or a task in the tasks repository.
   the maps with room for it. On map 1 the portraits are faces in the
   System's window, an edit of the port's. Task:
   [`a-message-s-pictures-drawn-over-the-map`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-message-s-pictures-drawn-over-the-map.md).
-* **The crayon storybook blinks**: its movie is a slideshow here, and each
-  change of picture is two to four frames of black. Draft:
-  [`a-big-picture-that-replaces-another-blinks`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-big-picture-that-replaces-another-blinks.md).
 * **Nothing returns to the title**: the original's Shift does, and the
   pad has no Shift. It stays so: [A wait for a key the pad does not
   have](../../divergences/a-wait-for-a-key-the-pad-does-not-have.md).
