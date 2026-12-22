@@ -251,7 +251,8 @@ cartridge—, behind the effects go **each package's own versions of its
 music's samples**: one entry of the `.msu` per package that has any, so
 the signature covers them, with its versions in directory order —the
 order `upload_placed` uploads them in—. A version that came out equal to
-the bank's is not there: the ROM uploads that one from itself. A package's
+the bank's is not there, nor one that would have been worse: the ROM uploads
+that one from itself. A package's
 run also carries its exit songs' versions, each allocated alone, so it can
 be longer than the ARAM: they go up one at a time.
 
