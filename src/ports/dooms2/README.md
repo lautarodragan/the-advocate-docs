@@ -15,6 +15,9 @@ as text.
   while the victory song, which is another, is uploaded. Not measured.
   Draft:
   [`a-victory-song-other-than-a-changed-battle-songs-uploads-at-victory`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-victory-song-other-than-a-changed-battle-songs-uploads-at-victory.md).
+* **The movie of the sacrifice is not played**, on map 54: "Loading
+  movie..." is shown and the scene goes on. Draft:
+  [`dooms2-the-sacrifice-s-movie`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/dooms2-the-sacrifice-s-movie.md).
 
 ## What it leaves out (2026-10-11)
 
