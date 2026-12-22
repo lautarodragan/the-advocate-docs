@@ -23,6 +23,12 @@ behind each one is a draft or a task in the tasks repository.
   menu and in the techniques of the game's: `\C[6]Not Learned`, where the
   original writes it greyed. Draft:
   [`a-colour-code-inside-an-actor-s-name-shows-as-it-is-written`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-colour-code-inside-an-actor-s-name-shows-as-it-is-written.md).
+* **On South Face, with both gates in view, it rains less**: the gates and
+  the people leave the drops 24 of the console's 128 objects.
+* **In "FARCHIE!", map 103, pieces of the figures are missing**: they are
+  made of sixty-seven events, more than the map's sprite slots and, on some
+  screens, than the console's objects. Draft:
+  [`the-longing-ribbon-s-map-103-figures-miss-pieces`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-longing-ribbon-s-map-103-figures-miss-pieces.md).
 * **On some maps a blow has no claw nor blade drawn**, only its flash and its
   sound: the map's characters leave no room for a battle animation. The
   street of the first battle is one.
