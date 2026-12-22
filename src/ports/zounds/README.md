@@ -278,10 +278,6 @@ current: whoever fixes one removes its line in the same change.
   back, and the talk with the two guards there on to map 9, since the same
   day. Task:
   [`zounds-pictures-and-the-picture-made-screens`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/zounds-pictures-and-the-picture-made-screens.md).
-* **Unamë's face on the skill screen has orange hair**, not green: a face
-  shown as a picture keeps its fifteen most used colours, and they are all
-  her skin's. Draft:
-  [`a-small-picture-s-fifteen-colours-lose-a-whole-hue`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-small-picture-s-fifteen-colours-lose-a-whole-hue.md).
 * **The boxes shown in battle lose their accents**: a box a troop page
   shows draws each letter as its plain stand-in, `é` as `e` and `¡` as
   `!`. The menu, the shops, the battle's lists and lines and every other

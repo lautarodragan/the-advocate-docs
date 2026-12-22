@@ -384,7 +384,11 @@ that, and its palettes against what the characters and the pictures
 leave— and kept as a bit per set in `picture_common_maps`: a picture whose
 set does not fit the loaded map is not shown, as a map's own that does not
 fit its bank. The converter's log says on how many maps each set fits, and
-a set that fits on none carries no tiles. See `common_pictures` in
+a set that fits on none carries no tiles. The cartridge carries a set once,
+so it goes in one number of palettes for every map: the one that fits on the
+most of them (`common_ways` in rm2k-snes-mapdata). And a map's own pictures
+leave it the palettes it needs, if they can be drawn in fewer. See
+`common_pictures` in
 rm2k-snes-convert, `picture_common_section` in rm2k-snes-mapdata and
 `runtime/picture_common.s`, in the-advocate.
 

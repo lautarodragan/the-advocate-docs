@@ -203,6 +203,13 @@ it —see [the VRAM
 split](vram.md#a-ground-that-does-not-fit-at-8-bits-goes-at-4)—; if not, the
 log says how far each way is from the game's drawing.
 
+The palettes are no step of the ladder: the pictures come with every way of
+drawing them in fewer, and in each conversion they go in with the most its
+characters leave, their colours chosen together for those
+(`pictures-share-colors`, see [CGRAM](cgram.md#the-small-pictures-take-sprite-palettes-from-the-top)).
+Sharing them is never counted as a loss when two conversions are compared: it
+is what being drawn costs the pictures, and nothing else on the map.
+
 Around that ladder, three more comparisons of the whole map: **a map whose
 own pictures still did not go in** is converted once more with two of its
 characters' palettes made one for them, and that is kept only if the

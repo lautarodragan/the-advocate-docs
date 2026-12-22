@@ -65,11 +65,16 @@ not do everything they do in RM2k:
   leave too few, a picture's palette can go in the free entries of one of
   theirs —see [CGRAM](../internals/cgram.md#the-small-pictures-take-sprite-palettes-from-the-top)—,
   but not a number the map tones or draws half transparent, nor beside a
-  character that can be flashed: those still lose their pictures.
-* **Pictures that share a palette lose their least used colours** to the
-  nearest one the palette has, two steps of 31 away at most —the blends a
-  digit's scaling leaves at its edges—. A number the map tones does not
-  share: the console tones a picture by toning its palette.
+  character that can be flashed. And since 2026-12-22 what is left is enough
+  if it is one palette, and one more for each number the map tones: a map
+  loses its pictures for want of palettes only when its characters leave
+  none.
+* **Pictures that share a palette have colours chosen for all of them**: as
+  they are while they fit, and if not, fifteen over all of them, the ones
+  that leave the least away from its own. The fewer palettes the map leaves,
+  the further: see [CGRAM](../internals/cgram.md#the-small-pictures-take-sprite-palettes-from-the-top).
+  A number the map tones does not share: the console tones a picture by
+  toning its palette.
 * **They count against the line's objects and slivers**: the console shows
   32 objects on a line and 34 slivers of eight pixels. A block of a picture
   with four of its sixteen cells drawn or fewer goes as 8x8 objects, and
@@ -89,9 +94,11 @@ not do everything they do in RM2k:
   than 256 —nor taller than 128 if it is placed by a constant with the
   screen, which is then a big one; one placed by variables, or with the map,
   goes up to 256 tall since 2026-10-20—: those belong to the BG1 plane.
-* **Fifteen colors**, those of one sprite palette, counted by use: gradients
-  get banded, and a colour few pixels use can go —the title of Zounds'
-  record-player bar comes out the bar's blue—.
+* **Fifteen colors**, those of one sprite palette: gradients get banded.
+  The ones that show the least go, by their pixels and how far the nearest
+  is. Until 2026-12-22 they were the fifteen most used, and what is small
+  lost its hue: Ib's portraits their eyes', and a blue face of Vampires
+  Dawn's came out red.
 * **They go above the message window**: object priority 3, which is the one
   from before. In RM2k the window covers the pictures. But for one under a
   lower number than a picture drawn into its map, which goes at the

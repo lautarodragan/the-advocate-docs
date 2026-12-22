@@ -16,14 +16,19 @@ does not fit, the map is built without them.
 
 A small `ShowPicture` picture goes in sprites, in fifteen colours, and one
 tied to the screen is scaled from RM2k's 320x240 to the console's 256x224.
-The pictures of a map share sprite palettes when their colours fit
-together, the least used of them moved to the nearest the palette has, two
-steps of 31 at most.
+With palettes enough each picture keeps its best fifteen, merging what shows
+the least —its pixels times how far they go, so an eye keeps its blue—, and
+two share a palette only if their colours fit in it as they are. Where the
+map's characters leave fewer, which pictures share and which fifteen colours
+each palette has are chosen over all of the map's pictures together, for as
+many palettes as there are, down to one.
 
-- **Loses**: gradients band; the scaling; transparency in three steps; a
-  shared picture's least used colours.
-- **Where**: `rm2k-snes/images/src/show_picture.rs`; `share_palettes` in
-  `rm2k-snes/convert/src/pictures.rs`; `runtime/picture.s`.
+- **Loses**: gradients band; the scaling; transparency in three steps; and
+  on a map with few palettes left, colours of every picture: it is the
+  `pictures-share-colors` of `degradations.json`.
+- **Where**: `rm2k-snes/images/src/show_picture.rs` and `together.rs`;
+  `reduce_drawings` in `snes/adeleine/src/pack.rs`; `picture_way` in
+  `rm2k-snes/wally/src/map.rs`; `runtime/picture.s`.
 - **More**: [What pictures as sprites do not model](../../divergences/what-pictures-as-sprites-do-not-model.md).
 
 ## Big pictures in mode 1, 105 colours
