@@ -81,6 +81,26 @@ writes            --dsp_music-->        the SPC700 driver
   the theme that is playing and the new package don't fit together, the
   theme wins: [the playing theme wins and the effects
   wait](../decisions/the-playing-track-wins-and-the-sound-effects-wait.md).
+- **A song's drum kit** is the one its program changes on channel 10 ask
+  for, note by note, and the standard one if the SoundFont does not have it.
+  The bank is allocated as if every song had the standard kit, and the other
+  kits' samples go in what each package has left, so they lower nobody's
+  rate; a hit that does not fit plays as the standard's (`kits.rs`).
+- **A hit plays as its zone in the SoundFont says** —pitch, loop, envelope—,
+  the standard kit's too since 2026-12-22, since a kit is a few samples at
+  several pitches: the six toms are one, and the ARAM has it once. `hit_zone`
+  in `samples.rs`. The bend does not move it. The fall of a synthesizer's tom
+  is not played, only where in it the tom is heard: `heard_fall` in
+  `sdsp.rs`. A standard hit's loop is kept only where the sample is stored
+  whole anyway, half a second at most, and the room is shared out by what it
+  takes without it: `Samples::whole` in `bank.rs`.
+- **Each drum is where its kit places it**, since 2026-12-22: the pan of its
+  zone is added to its channel's, as fluidsynth does, and so the tracks have
+  it. `SoundFontSamples::pan`. It does not count in how loud a note is when
+  the eight voices are not enough, or a drum at a side would lose its voice
+  for being there. A stereo sample, which is two zones, one panned to each
+  side, is played once and in the middle. A song near the cap pays for a drum
+  at a side, which is louder on that side, with a lower ceiling.
 - **A package whose music would go below 6 kHz is relieved** (`relief.rs`,
   since 2026-10-15; at this floor since 2026-10-16): its songs go separate
   —each uploaded when its `PlayBGM` asks for it, with a pause, as `[music]
@@ -257,7 +277,9 @@ writes            --dsp_music-->        the SPC700 driver
   samples_per_package_in_msu` (off by default; `--msu-versions` for one
   cartridge), each audio package also gets its own version of its music's
   samples, allocated alone at the rate its ARAM allows, in the `.msu`
-  (`versions.rs`). The ROM takes them only with its `.msu` and **no
+  (`versions.rs`). **None is at a lower rate than the bank's**, since
+  2026-12-22: each has at least the bytes the bank gave it, which fit in every
+  package, and what is left is shared out evenly among the rest (`fill`). The ROM takes them only with its `.msu` and **no
   tracks** —track `MSV_PROBE` missing from the card, asked once at the
   first package (`msv_prepare`)—; then no song asks for its track, the
   effects come from the ROM, and the bank is what plays without the
