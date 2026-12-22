@@ -23,10 +23,6 @@ behind each one is a draft or a task in the tasks repository.
   mist over the dream forest, and the port shows the forest and its sky
   without it. Draft:
   [`the-way-the-mist-on-forestrun-has-no-layer`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-the-mist-on-forestrun-has-no-layer.md).
-* **The mist is missing on the bridge, E1Map6 to E1Map8**: the original
-  lays a pale, tinted mist over the whole map, and the port shows the
-  bridge without it. Draft:
-  [`the-way-the-mist-on-maps-36-to-38-is-fixed-to-the-map`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-the-mist-on-maps-36-to-38-is-fixed-to-the-map.md).
 * **The opening's logo and the title are over black**: "Crestfallen
   Studios" comes up over a black screen where the original's is white,
   and on the intro's hill, when "The Way" comes up, the hill and the sky
@@ -65,6 +61,17 @@ The task:
 What it would take to draw the original's pictures instead, by giving
 them the map's sprites while the menu is open: [Room for a menu of
 pictures](../../research/2026-12-11-room-for-a-menu-of-pictures.md).
+
+**The mist on E1Map6 to E1Map8 is drawn into their panoramas**
+(2026-12-22). The original lays `cloudsky` over the three maps, enlarged,
+tinted and at a quarter's opacity, fixed to the map, in two copies that
+take turns growing, sliding left and fading; the console has no layer left
+for it there. The port's panoramas carry it as it is when the first slide
+ends, and the pages that moved it are empty. It is still: it neither
+slides, grows nor fades, and it goes under the characters, where the
+original's goes over them. It is taro's choice, and an edit of the images and
+maps in `the-way/data/`, whose `README.md` has the arithmetic. The task:
+[`the-way-the-mist-on-maps-36-to-38-is-fixed-to-the-map`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-the-mist-on-maps-36-to-38-is-fixed-to-the-map.md).
 
 ## The game
 
