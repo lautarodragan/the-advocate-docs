@@ -86,7 +86,8 @@ compiler's own losses). Then the converter decides, for every map at once:
   out (7);
 - **which maps carry the timer's digits, the raindrops and the sandstorm's
   grains** (`scan.rs`): each costs those maps sprite tiles and a palette's
-  room, decided before Wally sees the map;
+  room, decided before Wally sees the map. A timer a page starts hidden,
+  as the games that only count with it do, asks for no digits;
 - **where the hero can arrive** (`reach.rs`), which the layer above, the
   posed events and the painted pieces ask for.
 
@@ -219,7 +220,7 @@ no longer (`convert_fitting`, `palette-shared`); **the common
 events' copied pictures** go in only if the map loses nothing more with
 them (`pictures-not-drawn` names theirs), and **the dressed rows** only if
 they cost nothing else (`dressed-not-drawn`) —a tile lent a palette is
-not a cost, nor a `rain-colors-lent` on a map where no page can make it
+not a cost, nor one of the graphics only they show, nor a `rain-colors-lent` on a map where no page can make it
 rain (the converter's `rain_reach`) or whose drops are drawn a shade off
 their greys (`RAIN_SHADE` in `map.rs`)—. The rest of what Wally
 reports —`rain-not-drawn`, `sand-grains-not-drawn`— comes from the extras

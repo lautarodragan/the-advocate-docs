@@ -29,10 +29,6 @@ behind each one is a draft or a task in the tasks repository.
   corridor with the doors, her hair white where Garry finds her rose—, **and
   in the ending with her dolls TRASH is not written.** Draft:
   [`ib-mary-changes-colours-in-her-bad-ending`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-mary-changes-colours-in-her-bad-ending.md).
-* **On some rooms a character or a picture on the wall is drawn with very few
-  colours**, five or six: a face goes flat. The timer's digits take the rest,
-  though it is not running. Draft:
-  [`ib-a-character-is-drawn-in-five-colours-to-make-room-for-the-timer`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-a-character-is-drawn-in-five-colours-to-make-room-for-the-timer.md).
 * **Where the original darkens the room it goes black**, behind "Return to
   title?" for one. Draft:
   [`ib-a-dimmed-map-is-a-black-one`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-a-dimmed-map-is-a-black-one.md).
