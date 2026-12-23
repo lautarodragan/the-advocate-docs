@@ -137,14 +137,48 @@ from the map. On that day's emission request of Vampires Dawn: 1,498 pose
 banks to 1,163, and the maps with some graphic drawn with someone else's
 palette from 365 to 77.
 
+**Where every leader is an event of the map too there is no such slot** —a
+leader an event draws has a palette of the map's—, and until 2026-12-23 the
+hero's graphics went back among the map's there, last. Now, if with that
+nobody of the map is drawn farther from its own colours by what is seen
+—one unit of CIE Lab, the mean of its pixels—, nobody is left out and no
+palette more is taken:
+
+- each goes **beside the colours of a leader that leaves it room**: the
+  console uploads that leader's colours again and the graphic's after them,
+  so the event does not change. The Frozen World's battle, map 1, has a
+  wizard of five colours and its cursor, the hero, drawn as one of fourteen
+  plates of three to nine;
+- and the ones that fit beside none share **a slot of their own**. The
+  Longing Ribbon's girl is drawn by an event on most of its maps, and her
+  nightgown and the other things she turns into took up to three palettes, or
+  were lent one.
+
 - **Saves**: ROM —a pose bank for the whole cartridge instead of one per
   map— and sprite palettes in every map; and the graphic is seen with its
   own colours.
-- **Where**: `own` in Wally, and the colours of every graphic of command
+- **Where**: `own`, `beside` and `Looks` in Wally's split, and the colours of every graphic of command
   34 that ends in a leaders' palette; `hero_colors` and `route_graphic` in
   `rm2k-snes/mapdata/`; `route_gfx_colors`, `hero_poses_of_graphic` in
   `runtime/party.s`, and `graphic_hero`, which runs `apply_tint`.
 - **More**: [Move route command 34 on the hero](../../decisions/move-route-command-34-on-the-hero.md).
+
+## A page that can never show takes nothing
+
+RM2k shows the last page whose conditions hold, so a page under a later one
+with no condition is hidden for good: its commands run only called from
+another page, and what it draws only the editor shows. Since 2026-12-23 it
+looks like the page that hides it: an event whose live pages draw nothing has
+no row, and no palette, slot or pose bank is taken for a graphic nobody can
+see. The Frozen World's battle keeps each blow of a monster's in an event
+marked with a plate, under a blank page: eight plates in line for the sprite
+palettes before the cursor's.
+
+- **Saves**: rows of the events' table, slots, sprite palettes and pose
+  banks.
+- **Where**: `looks_of` in `rm2k/rules/src/event.rs`; `events` in
+  `rm2k-snes/wally/src/events.rs` and `decorated` in
+  `rm2k-snes/convert/src/game.rs`, which read it.
 
 ## Finished routes give up their slot
 

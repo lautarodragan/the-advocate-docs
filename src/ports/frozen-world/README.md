@@ -24,12 +24,6 @@ as text.
   sound effects —`Holy1`, `Flame7`, `Recovery3`… `Buzzer2`— are left out and
   do not play there (the build's `degradations.json`, 2026-12-23). Task:
   [`frozen-world-map-1-audio-package-does-not-fit-in-aram`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/frozen-world-map-1-audio-package-does-not-fit-in-aram.md).
-* **In a fight, some plates come out in other colours**: picked in the
-  command grid, the Fire plate shows on the battle screen with its flame
-  grey instead of orange (seen in an emulator, 2026-10-19), and the build
-  says twelve more plates are drawn there with another graphic's colours,
-  on the cursor and on the battle's own events. Draft:
-  [`frozen-world-plates-in-the-battle-are-drawn-with-other-colours`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/frozen-world-plates-in-the-battle-are-drawn-with-other-colours.md).
 * **Part of two screens is off the picture until one walks toward it**: the
   console shows 256 pixels of the original's 320, so the command grid's
   fifth plate and its stamina gauge, and the party's faces in the Use menu,

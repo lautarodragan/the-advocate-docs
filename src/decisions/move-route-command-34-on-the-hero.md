@@ -26,7 +26,8 @@ the hero's graphic to board it.
   because `apply_tint` uploads them **into the row `hero_pal` says**.
   Since 2026-10-11 that holds only for a graphic some event also gets: one
   only the hero shows goes in the leaders' slot with colours of its own —see
-  [The graphics only the hero shows go in the leaders' slot](../optimizations/lossless/characters-and-sprites.md#the-graphics-only-the-hero-shows-go-in-the-leaders-slot)—.
+  [The graphics only the hero shows go in the leaders' slot](../optimizations/lossless/characters-and-sprites.md#the-graphics-only-the-hero-shows-go-in-the-leaders-slot)—,
+  or, where every leader is an event of the map too, beside one of them.
 * **It doesn't survive a `Teleport`**, and neither does RM2k's:
   `Game_Player::MoveTo`, which every teleport runs, ends with
   `ResetGraphic`, the leader's CharSet again. The ROM restores it in

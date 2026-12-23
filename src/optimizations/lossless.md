@@ -39,6 +39,7 @@ One page per part of the port:
 * [The sprite slots as a cache](lossless/characters-and-sprites.md#the-sprite-slots-as-a-cache)
 * [The possible leaders share one CGRAM slot](lossless/characters-and-sprites.md#the-possible-leaders-share-one-cgram-slot)
 * [The graphics only the hero shows go in the leaders' slot](lossless/characters-and-sprites.md#the-graphics-only-the-hero-shows-go-in-the-leaders-slot)
+* [A page that can never show takes nothing](lossless/characters-and-sprites.md#a-page-that-can-never-show-takes-nothing)
 * [Finished routes give up their slot](lossless/characters-and-sprites.md#finished-routes-give-up-their-slot)
 * [Battle animations: one box for the whole ROM](lossless/characters-and-sprites.md#battle-animations-one-box-for-the-whole-rom)
 * [A battle animation's frame: without its empty tiles, one at a time](lossless/characters-and-sprites.md#a-battle-animations-frame-without-its-empty-tiles-one-at-a-time)
