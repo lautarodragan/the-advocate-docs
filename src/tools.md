@@ -373,15 +373,18 @@ put it and nothing is disassembled by guessing.
 
 It is a lint and not a test: the-advocate's `just lint` runs it over every
 cartridge of the test game, and no game's suite runs it. Since it sees only
-what was assembled, one of those cartridges, `lint`, carries every flag the
-runtime assembles code on —and `--slot-text-last`, which puts the slot
-screen's text last in the menu's bank, the branch only a bank too full
-for the names takes on its own—, the others carry what those flags leave
-out, and the runtime's branches on what a game has are content of the test
-game —except the few only other ports have, a painted map or a sandstorm,
-which nothing lints yet: the task
-[`the-test-game-lacks-content-abl-s-runtime-branches-need`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-test-game-lacks-content-abl-s-runtime-branches-need.md)
-names them—. What it lints is the runtime the tools were installed from.
+what was assembled, the cartridges have to assemble everything between
+them. No single one can —the code banks do not hold it all—: `lint` is the
+whole game with the flags that change what a player's cartridge carries
+—and `--slot-text-last`, which puts the slot screen's text last in the
+menu's bank, the branch only a bank too full for the names takes on its
+own—, `lint-debug` the debugging aids, the others carry what those flags
+leave out, and the runtime's branches on what a game has are content of the
+test game. `test_every_branch_is_assembled.py`, in the test game, holds it:
+it reads every conditional of the runtime and the `.dbg` of every cartridge,
+and is red on a branch none assembles. The few it lets by are named in it
+with why —a sandstorm, which only a port has; a game with no parallel
+common event—. What it lints is the runtime the tools were installed from.
 
 ## RPG Maker's side: `rm2k/`
 
