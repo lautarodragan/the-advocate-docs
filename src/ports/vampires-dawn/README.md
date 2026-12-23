@@ -144,6 +144,25 @@ as text.
   villager at its foot can be one of them. Task:
   [`vampires-dawn-the-execution-s-crowd-still-waits-far-from-the-hero`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-the-execution-s-crowd-still-waits-far-from-the-hero.md).
 
+## The debug map
+
+**In the debug build "New Game" starts in a room of the port's own**, map
+1000 of `vampires-dawn/data/maps/`, so a part being tested is reached
+without replaying the way there. "Continue" is untouched. Its two doors are
+the gaps in the bottom wall, and each asks before jumping:
+
+* **The game**, on the left: map 3, from its start, with the intro.
+* **Valnar's room**, on the right: map 87, in Asgar's castle, in the bed
+  where he wakes after his escape, with the switches and the variables of a
+  saved game there. Valnar is a vampire, alone and at level 1; the scene
+  where Asgar and Alaine come in plays on arrival.
+
+As in [Zounds](../zounds/README.md#the-debug-map), `[maps] debug_start` is
+where the room is entered, an autostart page of it puts Valnar in the party
+once, and the clean build, `advocate build --release`, leaves the room out.
+Task:
+[`vampires-dawn-a-debug-map`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-a-debug-map.md).
+
 ## Its own System again (2026-10-12)
 
 It builds with `VDBlutsys` and no longer with A Blurred Line's System:

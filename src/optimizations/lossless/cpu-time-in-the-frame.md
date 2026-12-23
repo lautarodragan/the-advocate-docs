@@ -207,6 +207,23 @@ highest one used since the map loaded.
   `runtime/far_ram.s`; `route_ev_cap` in `runtime/low_ram.s`.
 - **More**: the comments there.
 
+## A route that ended costs only the question
+
+An event a `MoveEvent` moved keeps its route slot for as long as the map
+lasts: it is where the speed, the frequency and the flags the route left
+live, which RM2k keeps after a route. Once the route is over, with no step,
+jump or wait in progress, the walk cycle settled and the row already showing
+its pose, the slot's work is skipped. It is asked on every tick and not
+noted, since a page, another route, a turn toward the hero or the end of a
+battle can all give a character at rest something to do.
+
+- **Saves**: CPU on every frame of a map whose scene moved many events —two
+  thirds of what their slots took—. On The Longing Ribbon's South Face, whose
+  scene closes two gates with eleven routes, that was what the rain needed.
+- **Where**: `slot_rests` in `runtime/far_npcs.s`; `slot_frame` in
+  `runtime/event_routes.s`.
+- **More**: the comment on `slot_rests`.
+
 ## The events' passability is looked at only when some row imposes it
 
 When the map loads, one pass says whether any event row carries
