@@ -29,6 +29,12 @@ behind each one is a draft or a task in the tasks repository.
   made of sixty-seven events, more than the map's sprite slots and, on some
   screens, than the console's objects. Draft:
   [`the-longing-ribbon-s-map-103-figures-miss-pieces`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-longing-ribbon-s-map-103-figures-miss-pieces.md).
+* **On some maps somebody is drawn with very few colours**, three or four, as
+  on Ib: the big one of map 95. Draft:
+  [`ib-a-character-is-drawn-in-five-colours-to-make-room-for-the-timer`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-a-character-is-drawn-in-five-colours-to-make-room-for-the-timer.md).
+* **On twenty maps Jeannine, if she gets there in her nightgown or as one of
+  her other selves, is in other colours.** Draft:
+  [`the-longing-ribbon-some-maps-draw-the-hero-s-looks-in-others-colours`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-longing-ribbon-some-maps-draw-the-hero-s-looks-in-others-colours.md).
 * **On some maps a blow has no claw nor blade drawn**, only its flash and its
   sound: the map's characters leave no room for a battle animation. The
   street of the first battle is one.
