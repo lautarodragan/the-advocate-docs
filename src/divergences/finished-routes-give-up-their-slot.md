@@ -19,8 +19,9 @@ What the event loses with its slot is what RM2k keeps for it after a route:
 to those of its page. **Going through walls and the stopped animation it does
 keep**, since 2026-12-23, until the map is loaded again, as in RM2k: a bit each
 in `ev_flags`, which its next slot takes back. Before, the dead bats of The
-Longing Ribbon's cave, map 31, shut the hero in. **Where it faces it does keep**: it is written into its row (+10),
-which is where the new slot reads it from if it walks again.
+Longing Ribbon's cave, map 31, shut the hero in. **Where it faces it does keep
+too**: it is written into its row (+10), which is where the new slot reads it
+from if it walks again.
 And **whether it steps in place**, since 2026-12-19: its row goes on with
 it, from the game clock (`release_slot`).
 
