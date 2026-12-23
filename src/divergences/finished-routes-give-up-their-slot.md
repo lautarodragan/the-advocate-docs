@@ -15,10 +15,13 @@ instead of stopping. See `reclaim_slot` in `runtime/event_pages.s` in
 the-advocate.
 
 What the event loses with its slot is what RM2k keeps for it after a route:
-**the speed, the frequency and the flags** the route changed —walking
-through walls, the fixed animation, the locked facing— go back to those of
-its page. **Where it faces it does keep**: it is written into its row (+10),
-which is where the new slot reads it from if it walks again.
+**the speed, the frequency and the locked facing** the route changed go back
+to those of its page. **Going through walls and the stopped animation it does
+keep**, since 2026-12-23, until the map is loaded again, as in RM2k: a bit each
+in `ev_flags`, which its next slot takes back. Before, the dead bats of The
+Longing Ribbon's cave, map 31, shut the hero in. **Where it faces it does keep
+too**: it is written into its row (+10), which is where the new slot reads it
+from if it walks again.
 And **whether it steps in place**, since 2026-12-19: its row goes on with
 it, from the game clock (`release_slot`).
 
@@ -38,11 +41,14 @@ they never run out of free slots and `reclaim_slot` does not run.
 
 ## When it stops being enough
 
-An event that a route leaves with its speed changed, or walking through
-walls, and that after another one takes its slot walks on its own or gets
-pushed: it would walk with what its page says. And a map with more than
+An event that a route leaves with its speed changed and that after another one
+takes its slot walks on its own or gets pushed: it would walk with what its
+page says. And a map with more than
 twelve moving at once, where the route that finds no slot is lost without
-warning, as always.
+warning, as always. Since 2026-12-23 that takes twelve forced routes, or
+pages' own that are not by a movement type, all moving: one that walks by a
+type gives its slot up before (`walk_yields`; see
+[What walking by a movement type does not model](what-walking-by-a-movement-type-does-not-model.md)).
 
 ## As an optimization
 
