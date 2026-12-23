@@ -12,7 +12,7 @@ the-advocate-ports: the second RPG Maker 2003 game, after
 It can be finished. On 2026-12-23 it was played from New Game to its two
 endings —"The End", and the Game Over past the last tape— by the pad and the
 maps' own doors, beside EasyRPG Player: the same map, cell, gold and
-switches at every milestone. One optional tape has no way back, below. The
+switches at every milestone. The
 walk is `tests/test_lisa_played.py` in the ports, in parts, which skips the
 rooms of the spiders; what was compared, in the task
 [`frozen-world-and-lisa-played-against-the-original`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/frozen-world-and-lisa-played-against-the-original.md).
