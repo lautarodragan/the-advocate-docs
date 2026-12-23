@@ -585,6 +585,44 @@ rule is `pieces.rs` in rm2k-snes-convert, how they share the layer out
 `pieces.rs` in rm2k-snes-images, and the console's part `big_piece` in
 `runtime/big_picture.s`.
 
+### One taller than the layer is fed row by row
+
+The layer holds 64 rows of cells and 1024 tiles, and a picture is drawn
+whole into it wherever that is enough. One a `MovePicture` takes up or down
+whose canvas —the screen where it is shown, and all of it above or below—
+fits neither, credits that go by for a minute, is kept whole all the same,
+since 2026-12-23, and **the console uploads it as it scrolls**.
+
+The layer is then one screen of tilemap, 32 rows, which wraps: canvas row
+`r` lives in tilemap row `r` modulo 32, and **owns the 32 tiles of that
+number** —tiles `32 * (r % 32)` to `32 * (r % 32) + 31`—, which are all the
+tiles a row of 32 cells can need. So where a row goes depends only on its
+number: nothing is allocated, no tile is shared between two rows, and the
+row that leaves the screen is overwritten by the one 32 further on. What it
+costs is that a tile repeated down the picture is in the cartridge once per
+row that uses it.
+
+The cartridge carries a table with a far pointer per row —null for one that
+draws nothing— and, for each that draws, a record: how many tiles, its 32
+tilemap entries, already naming the row's own tiles, and the tiles. The
+converter cuts them in `fed_rows`, in `background.rs` of rm2k-snes-images,
+and `big_fed_section` in rm2k-snes-mapdata writes them. They are never in
+the `.msu`: a row goes up inside a vblank.
+
+The console keeps `BIG_FED_TOP`, the first of the 32 rows in VRAM. Every
+vblank it looks at the scroll and uploads the rows that came into reach, two
+at most, from either end —`big_fed_vblank` in `runtime/big_picture.s`—; a
+row outside the canvas, or one that draws nothing, is blanked. The screen
+shows 29 of the 32, so the scroll can go two rows ahead of the upload, 16
+lines a frame. **A move that outruns that, or one that jumps**, takes the
+screen off and loads the 32 rows around where it lands, as showing the
+picture does.
+
+Such a layer has every tile taken by some row, so the small pictures do not
+stay over it, it has no second screen to slide sideways into, and no
+texture to zoom with. All of that is assembled only into a cartridge that
+has one.
+
 ## A big picture with zoom uses the other half
 
 Mode 7 owns words `$0000` to `$3FFF` —its 128x128 map in the low bytes and
