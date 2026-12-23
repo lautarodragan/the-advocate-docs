@@ -132,6 +132,7 @@ One page per part of the port:
 * [The tint is a table per channel](lossless/cpu-time-in-the-frame.md#the-tint-is-a-table-per-channel)
 * [The screen flash walks its table](lossless/cpu-time-in-the-frame.md#the-screen-flash-walks-its-table)
 * [A moving event's row and its slot are remembered](lossless/cpu-time-in-the-frame.md#a-moving-events-row-and-its-slot-are-remembered)
+* [A route that ended costs only the question](lossless/cpu-time-in-the-frame.md#a-route-that-ended-costs-only-the-question)
 * [The events' passability is looked at only when some row imposes it](lossless/cpu-time-in-the-frame.md#the-events-passability-is-looked-at-only-when-some-row-imposes-it)
 * [The NPC table is copied to RAM when the map loads](lossless/cpu-time-in-the-frame.md#the-npc-table-is-copied-to-ram-when-the-map-loads)
 * [A picture's palette, only when its tone really changed](lossless/cpu-time-in-the-frame.md#a-pictures-palette-only-when-its-tone-really-changed)
