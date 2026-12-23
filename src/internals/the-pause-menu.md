@@ -156,7 +156,7 @@ DEBUG_SCREEN`, and the converter writes only `DEBUG_SCREEN = 0`.
 below, since 2026-12-20 —one word, `State`, until then, which listed every
 row; taro's, see [the
 task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-enemies-hp-as-a-switch-of-the-debug-screen.md)—.
-`Settings` lists five switches, and `Info` the PPU's counts and, under
+`Settings` lists six switches, and `Info` the PPU's counts and, under
 them, the build, the map and the hero's cell, below. Three of the switches
 —`Tint`, `Timer` and `Weather`— are each `[ON]` while the game has its way
 and `[OFF]` once A forced it off.
@@ -197,12 +197,19 @@ a battle, since 2026-12-20:
   what the game's own events take —a troop's or a map's `ChangeHP`, a
   damage floor—, which are not attacks.
 
+And the last says what Select is, since 2026-12-23:
+
+* **`Select is Shift`**: `[ON]`, a page that waits for RM2k's Shift gets it
+  from Select, as in the clean build; `[OFF]`, Select is phasing. It starts
+  as the project's `[pad] debug_select` says —[The debug
+  build](#the-debug-build)—, and turning it ends phasing.
+
 **Forcing one off keeps what the game wants** and gives it back when the
 switch goes on again, so turning a switch off and on changes nothing the
 game sees: what the game asks for meanwhile —a `TintScreen`, a timer that
 starts, a `WeatherEffects`— is kept, not shown, and a save made meanwhile
 saves the game's tint, timer and weather, not the forced ones. A reset turns
-them all on again, and `Enemy HP` and `Invincible` off. The map takes a change when the screen closes, as it takes
+them all on again, `Enemy HP` and `Invincible` off, and Select as it starts. The map takes a change when the screen closes, as it takes
 a switch's.
 
 **They cost nothing per frame**: the forced state is the game's own off
@@ -437,8 +444,12 @@ built. What the debug build has:
   events, which RPG_RT's test play does while Ctrl is held, and the hero
   blinks while it is on; the converter's `--phasing`, and
   `runtime/phasing.s` in the-advocate. Without it the ROM is the same byte
-  for byte as one built before it existed. See [Phasing is a toggle on
-  Select](../divergences/phasing-is-a-toggle-on-select.md).
+  for byte as one built before it existed. **Select is RM2k's Shift
+  instead** while the debug screen's `Select is Shift` is on; the project's
+  `[pad] debug_select = "shift"`, the converter's `--select-is-shift`, makes
+  the cartridge start so, and `"phasing"`, or no key, as phasing. The clean
+  build does not read it: there Select is always Shift. See [Phasing is a
+  toggle on Select](../divergences/phasing-is-a-toggle-on-select.md).
 
 The debug build gives the two flags to every cartridge of the project; the
 clean one, only to a cartridge whose own `flags` ask for them, as the test

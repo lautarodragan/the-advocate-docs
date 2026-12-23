@@ -27,13 +27,6 @@ behind each one is a draft or a task in the tasks repository.
   original plays it at volume 70 and tempo 150, with three seconds of
   fade-in. Draft:
   [`the-game-over-song-ignores-its-volume-tempo-and-fade-in`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-game-over-song-ignores-its-volume-tempo-and-fade-in.md).
-* **Nothing asks "Return to the lobby?"**: the original asks it on
-  Shift, and the pad has no Shift: [A wait for a key the pad does not
-  have](../../divergences/a-wait-for-a-key-the-pad-does-not-have.md). One
-  walks back, **except from the "mart tea time" tape**: its room, map 44,
-  has no other way out, and only the console's reset ends it. The tape is
-  optional; save before playing it. Draft:
-  [`lisa-the-first-the-marty-tape-has-no-way-out-without-shift`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/lisa-the-first-the-marty-tape-has-no-way-out-without-shift.md).
 * **In the spiders' rooms, some spiders do not walk** when there are more on
   their way than the console keeps routes for. Draft:
   [`own-route-walkers-keep-their-slot-out-of-sight`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/own-route-walkers-keep-their-slot-out-of-sight.md).
@@ -57,6 +50,12 @@ The game carries everything it uses
 (`FullPackageFlag=1`), so no RTP is read. Its RPG Maker 2003 battle data
 is the editor's template and no event starts a battle: what 2003 reaches
 outside battle is the menu's commands and the experience curve.
+
+**The console's Select is the game's Shift**, which asks "Return to the
+lobby?" from anywhere past the first house, and is the only way out of the
+"mart tea time" tape. The TV's lines name SELECT, in the port's data. In the
+debug build the debug screen can turn Select into
+[phasing](../../divergences/phasing-is-a-toggle-on-select.md).
 
 It came as a `.rar`, which the tools do not read: the port's `.zip` is its
 folder zipped, every file as it came. The start map is the System's,

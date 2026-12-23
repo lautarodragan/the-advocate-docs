@@ -41,9 +41,6 @@ behind each one is a draft or a task in the tasks repository.
 * **The credits' texts change at once**, and do not fade one into the
   other: each screen of theirs is one picture, in the port's data. It stays
   so.
-* **Nothing returns to the title**: the original's Shift does, and the
-  pad has no Shift. It stays so: [A wait for a key the pad does not
-  have](../../divergences/a-wait-for-a-key-the-pad-does-not-have.md).
 
 ## The game
 
@@ -54,6 +51,11 @@ so **without the `.msu` the game is silent but for its one MIDI**,
 import` writes into its `data/` as PNG. The download keeps the game in a `Data/`
 folder; the port's `.zip` is the same files with the game at its root,
 which is where the tools look.
+
+**The console's Select is the game's Shift**, which asks "Return to
+title?". The pamphlets' line about it names SELECT, in the port's data. In
+the debug build the debug screen can turn Select into
+[phasing](../../divergences/phasing-is-a-toggle-on-select.md).
 
 **The storybook's movie is rebuilt**, since 2026-12-21: the game plays its
 one video in the Small Room, 86 seconds of a theater of drawings, and the
