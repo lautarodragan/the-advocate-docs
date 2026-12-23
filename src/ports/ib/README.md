@@ -33,9 +33,6 @@ behind each one is a draft or a task in the tasks repository.
   colours**, five or six: a face goes flat. The timer's digits take the rest,
   though it is not running. Draft:
   [`ib-a-character-is-drawn-in-five-colours-to-make-room-for-the-timer`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-a-character-is-drawn-in-five-colours-to-make-room-for-the-timer.md).
-* **Where the original darkens the room it goes black**, behind "Return to
-  title?" for one. Draft:
-  [`ib-a-dimmed-map-is-a-black-one`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-a-dimmed-map-is-a-black-one.md).
 * **The Ib that walks away in the last hallucination stands still.** Task:
   [`order-34-in-a-page-own-route`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/order-34-in-a-page-own-route.md).
 * **The credits' texts change at once**, and do not fade one into the
