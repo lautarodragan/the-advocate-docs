@@ -19,10 +19,6 @@ What playing the port shows today that the original does not. It is kept
 current: whoever fixes one removes its line in the same change. The work
 behind each one is a draft or a task in the tasks repository.
 
-* **The names of what she can do show their colour codes** in a battle's
-  menu and in the techniques of the game's: `\C[6]Not Learned`, where the
-  original writes it greyed. Draft:
-  [`a-colour-code-inside-an-actor-s-name-shows-as-it-is-written`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-colour-code-inside-an-actor-s-name-shows-as-it-is-written.md).
 * **On South Face, with both gates in view, it rains less**: the gates and
   the people leave the drops 24 of the console's 128 objects.
 * **A game saved under the rain loads dry.** Task:
