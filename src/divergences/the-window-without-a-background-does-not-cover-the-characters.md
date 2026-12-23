@@ -39,10 +39,12 @@ same layer as the one above the map, and mode 3 does not have a third.
   lines BG2 shows the window's cells, so the layer above disappears from
   them **across the whole width of the screen**, beside the text too, and
   the lower layer and the characters are visible. In a map whose panorama
-  goes in mode 3 the panorama is that BG2, so it is the panorama that
-  disappears from those lines: Vampires Dawn's intro, which is all
+  goes in mode 3 the panorama is that BG2: since 2026-12-23 it is carried
+  as the layer is, [in the cells without
+  letters](#a-panorama-that-is-bg2), and where it is not it is the panorama
+  that disappears from those lines. Vampires Dawn's intro, which is all
   panorama, asks "Skip Intro ?" without a background, and the ROM shows it
-  over a black band where RM2k shows the picture. And where the lower
+  over a black band where RM2k shows the picture: it is a choice. And where the lower
   layer has nothing under the layer above —the dark edge of a cave, a wall
   drawn only on top— what is left is the backdrop, so those cells turn
   **black** on the window's lines: Zounds' signs on maps 86 and 96,
@@ -223,6 +225,24 @@ change colour carries the layer with nothing to write, and the key does
 nothing there. `--layer-under-coloured-text`, in a cartridge's `flags`, is
 the same for one cartridge.
 
+### A panorama that is BG2
+
+In a map whose panorama goes in mode 3 the window's cells take the
+panorama's entries, **in the cells without letters alone**: a letter's cell
+goes over black where the map has no ground. A Blurred Line's farewell to
+Lashe City had a black band across its sky until 2026-12-23. It is not
+carried if it scrolls on its own or stops between two cells, nor under a
+veil; and if a `ChangePBG` swaps it with the box up, the box's lines go
+back to black until the next one.
+
+The letters are not composed over it as over the layer above, for two
+reasons, both measured on that scene. A letter's cell goes in front of the
+ground, and the panorama is behind it: composed together, the sky came out
+in front of the wall. And its palettes are full: leaving the text its five
+colours merged twenty-five of the sky's, up to three steps of 31 apart, on
+the whole map and not only under the text. Task:
+[`a-panorama-is-black-behind-a-message-without-its-background`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-panorama-is-black-behind-a-message-without-its-background.md).
+
 ## The limit: beside the text
 
 Where the window does not carry the layer —see above—, the cells to the
@@ -291,6 +311,9 @@ the-advocate, and no longer over ABL's memory:
   the orchard, whose palettes have room for a copy with the text's, and the
   bazaar, whose have not. Every pixel outside the letters' cells and the
   arrow is the map's, with the box up and after it closes.
+* `test-game/tests/test_panorama_behind_messages.py`: the easel's critic
+  speaks over a painting that is BG2, on the vblank probe's cartridge:
+  beside his letters every pixel is the painting's.
 * `test-game/tests/test_message_window.py`: the reading room's notice
   board puts a box at the top, in the middle and at the bottom, with the
   window and without it —`test_the_notice_boards_six_places`, what was

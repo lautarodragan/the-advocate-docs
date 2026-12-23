@@ -21,14 +21,17 @@ does with those pictures and the console does not:
   game's patches, under `@frame-` and its name, like a System's.
 * **Its border is drawn with sixteen tiles**, the window's arrow among them:
   one whose edge is a texture, as the sign's wood, repeats a piece of it.
-* **The layer above the map is not seen beside it.** On the lines of the
-  window BG2 is the window across the whole screen. Where a frame leaves room
-  beside it, as Ib's for the portrait, the ground and the characters show and
-  a roof or a treetop does not.
-* **Nor is a panorama that is BG2 itself**, a map's in mode 3: on those
-  lines it is black across the screen. Ib's crayon maps, 90 and 92 among
-  them. Task:
-  [`a-panorama-is-black-beside-a-message-s-own-frame`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-panorama-is-black-beside-a-message-s-own-frame.md).
+* **What BG2 draws beside it stands still.** On the lines of the window BG2
+  is the window across the whole screen, so the cells the frame leaves free
+  carry the map's: its layer above, or its panorama in mode 3 —see [Beside
+  the frame](#beside-the-frame)—. They are as they were when the camera
+  last stood on a cell: if it moves under an open box, they follow when it
+  stops.
+* **And in some places nothing of BG2 is seen beside it**, black where the
+  ground is not: a panorama that scrolls on its own or that stops between
+  two cells, a map with a veil or with a big picture up, a box over an
+  inn's gold, and the pixels of a cell the frame covers in part —three
+  columns at the right of Ib's, and two lines over it beside a face—.
 * **It is narrower**: a stretch of its middle is gone, as RM2k's window is
   320 pixels wide and the console's 256.
 * **A text colour that is not the box's first is not the paper's either.**
@@ -46,6 +49,20 @@ Ib's dialogue, with its frame and the portrait beside it, or, where the map
 has no room for the portrait, [the portrait as the message's
 face](../decisions/a-portrait-with-no-room-is-the-message-s-face.md); Zounds' signs, on their parchment, and its pick-axe's
 box.
+
+## Beside the frame
+
+The two tilemaps of BG2, the map's and the window's, name the same tiles,
+so an entry of one is valid in the other, and what goes beside a frame
+costs no tile, no colour and no VRAM. While the box's four lines go up with
+the window still closed, two vblanks read the ten rows of the map's tilemap
+under it, the main loop puts the frame's cells and the face's over them,
+and another vblank writes them: the box opens on the frame it did. See
+`runtime/message_beside.s` in the-advocate. Until 2026-12-23 those cells
+were empty, and Ib's crayon maps went black beside its messages.
+
+The test game's easel asks for it on both cores, against the screen without
+the box: `test-game/tests/test_panorama_behind_messages.py`.
 
 ## When it stops being enough
 

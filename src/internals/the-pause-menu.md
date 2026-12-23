@@ -201,8 +201,8 @@ a battle, since 2026-12-20:
 switch goes on again, so turning a switch off and on changes nothing the
 game sees: what the game asks for meanwhile —a `TintScreen`, a timer that
 starts, a `WeatherEffects`— is kept, not shown, and a save made meanwhile
-saves the game's tint and timer, not the forced ones. A reset turns them
-all on again, and `Enemy HP` and `Invincible` off. The map takes a change when the screen closes, as it takes
+saves the game's tint, timer and weather, not the forced ones. A reset turns
+them all on again, and `Enemy HP` and `Invincible` off. The map takes a change when the screen closes, as it takes
 a switch's.
 
 **They cost nothing per frame**: the forced state is the game's own off
