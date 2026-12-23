@@ -27,8 +27,9 @@ What differs from RM2k:
   in a page's own route, and not after a step's.
 * **The pause of a random walker** stands still a random part of a freshly
   drawn wait, not of the one left by its last step: the same distribution.
-* **Frequency 1 waits 255 frames after a step**, not 256: the ROM's wait
-  is a byte. A route that goes down to 1 is still rejected; a page that
+* **Frequency 1 waits 255 frames after a step**, not 256: the
+  ROM's wait is a byte. So does a page's own route that goes down to 1,
+  since 2026-12-23; a `MoveEvent` that does is still rejected. A page that
   walks by a type at 1 —Sunset over Imdahl's ravens— walks a frame early
   rather than stand still. Its random waits, three to six fifths of that,
   are held at 255 too.
@@ -37,8 +38,14 @@ What differs from RM2k:
   pages' own routes and of `MoveEvent`. It only takes one while at least
   four others are free —the page that sends the most events walking at once
   in ABL moves four—, so on a map with more walkers than eight the rest
-  stand at their cell; and a walker never gives its slot to a forced
-  route that finds none, as an own route does not. See
+  stand at their cell. The four can go one by one: a forced route's slot,
+  once the route ends, may be a walker's next. Since 2026-12-23 a walker
+  gives its slot to a route that finds none —one out of sight first, and one
+  between two steps before one in the middle of a step, which ends it at
+  once— and stands where it is until it finds another. Before, the route was
+  lost: in The Longing Ribbon's cave, map 31, the bats had all twelve and the
+  chest the story needs never fell. An own route that is not by a type still
+  gives its slot to nobody. See
   [Finished routes give up their slot](finished-routes-give-up-their-slot.md).
 * **On such a map, the ones in sight walk.** The eight go to the first
   eight walkers in the map's order when it loads, wherever they are. Since

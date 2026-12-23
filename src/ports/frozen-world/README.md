@@ -1,5 +1,14 @@
 # The Frozen World
 
+It can be finished. On 2026-12-23 it was played from New Game to the
+credits and back to the title, by the pad and the maps' own doors, beside
+EasyRPG Player: the same milestones, but for what chance decides. The heroes
+were made stronger than the game's, so how hard its fights are at their own
+numbers was not tried, nor was the optional part of Selmina. The walk is
+`tests/test_frozen_world_played.py` in the ports, in parts; what was
+compared, in the task
+[`frozen-world-and-lisa-played-against-the-original`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/frozen-world-and-lisa-played-against-the-original.md).
+
 ## Known issues
 
 What playing the port shows today that the original does not. It is kept
@@ -11,22 +20,21 @@ as text.
   screen's sound effects are silent.** Map 1 ("Battle Screen") is in the
   cartridge since 2026-10-15, but its music does not fit in the sound
   chip's memory: each of its six battle themes is uploaded when the fight
-  starts it, with the picture frozen for about a second, and 25 of its 41
-  sound effects —the ones at the end of its list: `Cold8`, `Holy5`,
-  `Pollen`… `Buzzer2`— are left out and do not play there (read in the
-  build's `degradations.json`, not played; nobody has fought yet). Task:
+  starts it, with the picture frozen for about a second, and 40 of its 56
+  sound effects —`Holy1`, `Flame7`, `Recovery3`… `Buzzer2`— are left out and
+  do not play there (the build's `degradations.json`, 2026-12-23). Task:
   [`frozen-world-map-1-audio-package-does-not-fit-in-aram`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/frozen-world-map-1-audio-package-does-not-fit-in-aram.md).
-* **Every turn of a fight goes black for about a second, twice**: going
-  from the command grid to the battle screen and back, the screen stays
-  black ~1 s and ~0.5 s while the sound chip gets each map's sounds again
-  (measured in an emulator, 2026-10-17). Task:
-  [`frozen-world-every-turn-re-uploads-the-battle-screens-audio`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/frozen-world-every-turn-re-uploads-the-battle-screens-audio.md).
 * **In a fight, some plates come out in other colours**: picked in the
   command grid, the Fire plate shows on the battle screen with its flame
   grey instead of orange (seen in an emulator, 2026-10-19), and the build
   says twelve more plates are drawn there with another graphic's colours,
   on the cursor and on the battle's own events. Draft:
   [`frozen-world-plates-in-the-battle-are-drawn-with-other-colours`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/frozen-world-plates-in-the-battle-are-drawn-with-other-colours.md).
+* **Part of two screens is off the picture until one walks toward it**: the
+  console shows 256 pixels of the original's 320, so the command grid's
+  fifth plate and its stamina gauge, and the party's faces in the Use menu,
+  are out of sight on arriving. The cursor walks there and the screen
+  follows.
 
 ## Its own files
 

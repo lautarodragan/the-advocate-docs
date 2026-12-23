@@ -25,8 +25,6 @@ behind each one is a draft or a task in the tasks repository.
   [`an-icon-in-an-actor-s-name-is-dropped-from-a-message`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/an-icon-in-an-actor-s-name-is-dropped-from-a-message.md).
 * **On South Face, with both gates in view, it rains less**: the gates and
   the people leave the drops 24 of the console's 128 objects.
-* **A game saved under the rain loads dry.** Task:
-  [`weather-is-not-saved`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/weather-is-not-saved.md).
 * **In "FARCHIE!", map 103, pieces of the figures are missing**: they are
   made of sixty-seven events, more than the map's sprite slots and, on some
   screens, than the console's objects. Draft:
@@ -40,6 +38,10 @@ behind each one is a draft or a task in the tasks repository.
   stairs down, the cliffs of the first wilderness, the last boss' picture
   and "The End" are missing too. Draft:
   [`the-longing-ribbon-its-credits-and-chapter-pictures-are-not-drawn`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-longing-ribbon-its-credits-and-chapter-pictures-are-not-drawn.md).
+* **The credits after the end are black**: the last scene scrolls them up for
+  a minute, and only their music is there; then the title comes back, as in
+  the original. Draft:
+  [`the-longing-ribbon-the-end-has-no-credits`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-longing-ribbon-the-end-has-no-credits.md).
 * **The paintings have no caption, and stand on black**: the original shows
   each one over the map, with its title and its painter below. In the port
   the map goes while it is up, and the text is not seen. Draft:

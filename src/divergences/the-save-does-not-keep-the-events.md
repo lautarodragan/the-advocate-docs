@@ -20,6 +20,11 @@ after it, as RM2k's `SaveEventExecState` does (see `fg_capture` in
 `runtime/save_game.s`, and the task
 [`a-saved-game-does-not-resume-the-page-that-saved-it`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-saved-game-does-not-resume-the-page-that-saved-it.md)).
 
+The weather **is** carried too, since 2026-12-23: its type and its strength,
+which RM2k keeps in `SaveScreen` beside the tint. The drops and the grains
+are not, and start over on loading. Until then a game saved under the rain
+loaded dry, for good if the page that asks for it runs only once.
+
 There are four slots, not fifteen: see `SRAM_SLOTS`.
 
 ## Measured
