@@ -35,6 +35,11 @@ flashes**: the target is decided at run time and the hero is the only one
 that can be known at conversion time, so a flash on another event would leak
 just the same.
 
+Since 2026-12-23 a graphic only the hero shows can go **beside a leader an
+event draws**, in the entries his palette leaves: a flash on that event tints
+the hero while he wears it. The Frozen World's battle: a blow on the wizard,
+with a plate as the cursor.
+
 ## When it stops being enough
 
 When the one sharing the palette is next to the one that flashes and it

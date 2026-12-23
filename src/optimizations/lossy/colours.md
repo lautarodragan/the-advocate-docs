@@ -72,8 +72,14 @@ barely sees blue: a chest of greys on A Blurred Line's map 38 was drawn
 golden. The measurements of the change are in [The palette a character is
 lent](../../research/2026-10-17-the-palette-a-character-is-lent.md).
 
+**The entries the map's palettes leave free go to the borrowers**, since
+2026-12-23, on a map where nothing else may want them —a timer, the rain, the
+sand, a picture, the inn's gold window—: one colour at a time, the one that
+brings all of them closest to their CharSets. Whoever owns the palette does
+not change.
+
 - **Loses**: some colours of the borrowing graphic.
-- **Where**: `drawable_npcs` in `rm2k-snes/wally/src/sprites/split.rs`.
+- **Where**: `drawable_npcs` and `fill` in `rm2k-snes/wally/src/sprites/split.rs`.
 - **More**: [Every event is drawn](../../decisions/every-event-is-drawn.md),
   the principle; [A graphic that doesn't fit isn't drawn](../../decisions/a-graphic-that-doesnt-fit-isnt-drawn.md).
 
