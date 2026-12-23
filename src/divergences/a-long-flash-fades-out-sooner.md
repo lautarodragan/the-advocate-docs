@@ -24,4 +24,7 @@ compile, and the game stuck on its first square.
 
 When a long flash at low power is what is seen: there the faster fade
 shows. Doing it whole is counting the frames in a word and dividing by
-sixteen bits, which the hardware does not do in one go.
+sixteen bits, which the hardware does not do in one go. **The whole
+screen's flash already does it** since 2026-12-23: while more than 255 frames
+are left, `flash_fall`, in `runtime/battle_tone.s`, halves both sides of the
+division. This page is only about a character's.
