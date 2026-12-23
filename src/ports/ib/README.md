@@ -17,9 +17,6 @@ What playing the port shows today that the original does not. It is kept
 current: whoever fixes one removes its line in the same change. The work
 behind each one is a draft or a task in the tasks repository.
 
-* **On some maps the drawing behind the room goes black beside a message**,
-  on the crayon ones above all. Task:
-  [`a-panorama-is-black-beside-a-message-s-own-frame`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-panorama-is-black-beside-a-message-s-own-frame.md).
 * **Mary's portrait may be missing from what she says while she explores**:
   those lines are common events', which run on any map. Task:
   [`ib-the-portraits-common-events-show-are-pictures-that-may-not-fit`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-the-portraits-common-events-show-are-pictures-that-may-not-fit.md).
