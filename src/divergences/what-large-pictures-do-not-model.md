@@ -148,7 +148,8 @@ and they do not do everything they do in RM2k:
   picture's is another one. The white on 213, 214 and 216, which starts
   right before the photo, is cut when it appears.
 * **It moves by scrolling its layer**: `MovePicture` moves it up or down
-  —the layer is taller than the screen if the picture is— and, since
+  —the layer is taller than the screen if the picture is, and one taller
+  than the layer is fed to it as it goes, as said below— and, since
   2026-12-07, sideways, and changes its tone, transparency, saturation and
   waves. Its pixels are where the conversion drew them: where its
   `ShowPicture` puts it, or, if the screen's sides cut it there, where a
@@ -162,10 +163,27 @@ and they do not do everything they do in RM2k:
   move to another x was left out whole, its fade with it, and the portraits
   never appeared: see the task
   [`vampires-dawn-portraits-do-not-slide-in`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-portraits-do-not-slide-in.md).
-* **A move longer than 255 frames steps every second frame**, up to 510:
-  the ramp's arithmetic is a byte's. One longer than that arrives at 510
-  frames, early, and the page still waits its whole time. Until 2026-12-07
-  a big picture's move past 255 frames was left out.
+* **A move's tone, transparency and waves step every second frame past
+  255 frames, every third past 511**, and so on: their ramp's arithmetic is
+  a byte's. Up and down it moves every frame, a line at a time when it is
+  that slow, whatever the distance and the time, since 2026-12-23: the
+  scroll has a ramp of its own, in sixteen bits. Until then a move went 255
+  lines at most and arrived at 510 frames, however long, and Desert
+  Nightmare's and Vampires Dawn's credits, screens that each go by in ten
+  or twenty seconds, ask for more of both. Sideways it still steps with the
+  tone. One longer than 65,279 frames, eighteen minutes, arrives then.
+* **One taller than its layer scrolls whole only if it stands alone**: a
+  picture a move takes up or down, that fits neither the layer's 64 rows
+  nor its 1024 tiles, is uploaded row by row as it scrolls, since
+  2026-12-23 —see [the VRAM
+  split](../internals/vram.md#one-taller-than-the-layer-is-fed-row-by-row)—.
+  The Longing Ribbon's credits, 939 lines that go up for 56 seconds, are
+  one. While it is up no small picture is seen over it, it does not slide
+  sideways and it does not zoom; and **a move faster than 16 lines a frame,
+  or one at once, to rows that are not on screen, is a black frame**, where
+  the rows are loaded again. One as tall that no move scrolls —or that is
+  cropped, drawn over a panorama or moved to another size— is still cut to
+  the screen where it is shown.
 * **Waves show the edges mirrored**, if the picture goes past the sides of
   the screen: RM2k shows what the picture has beyond them, and the console
   has no room for that. `GTest4` is 389 wide. If it does not go past them,

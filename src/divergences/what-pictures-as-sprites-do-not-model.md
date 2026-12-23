@@ -46,9 +46,9 @@ not do everything they do in RM2k:
   one with the map under its number —Desert Nightmare's hit dog, on map
   11—, goes with the map unscaled, since scaled to the console's screen it
   would land apart from that one, and moves as a screen picture does.
-* **A move longer than 255 frames steps every second frame**, up to 510, as
-  [a big picture's](what-large-pictures-do-not-model.md) does: the ramp's
-  arithmetic is a byte's. One longer than that, eight and a half seconds, is
+* **A move longer than 255 frames steps every second frame**, up to 510:
+  the ramp's arithmetic is a byte's. [A big
+  picture's](what-large-pictures-do-not-model.md) is no longer cut there. One longer than that, eight and a half seconds, is
   not done, and the converter says so —`picture-move-not-done`—; only its
   wait is. Until 2026-12-19 no move past 255 was.
 * **One that goes with the map moves by RPG Maker 2000's own rule**, since

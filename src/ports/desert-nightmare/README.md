@@ -70,6 +70,10 @@ as text.
   and looking at the lock shows its instruction and nothing more, where
   the original opens a plate with four wheels that turn. Draft:
   [`desert-nightmare-the-locks-pictures-are-drawn-into-their-rooms`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/desert-nightmare-the-locks-pictures-are-drawn-into-their-rooms.md).
+* **In the credits, the second card's last lines stay a few seconds when the
+  third comes**: they creep near the top of the screen while the third one
+  goes up. Draft:
+  [`desert-nightmare-a-credits-card-lingers-under-the-one-in-sprites`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/desert-nightmare-a-credits-card-lingers-under-the-one-in-sprites.md).
 
 ## The towns, painted (2026-11-19)
 
