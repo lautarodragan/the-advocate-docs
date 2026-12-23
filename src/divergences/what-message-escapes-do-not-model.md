@@ -34,8 +34,7 @@ Dropped, and what is lost with each one:
   `\s[n]` whose argument carries a `\V[n]`, which RPG_RT reads when the
   box is typed: the colour or the speed.
 * The colour, the speed and the instant text in a box that is not a
-  `ShowMessage`'s —a choice's options, an `InputNumber`'s, an inn's, a
-  troop page's—, which the console draws plain. And a wait in the middle of
+  `ShowMessage`'s —a choice's options, an inn's, a troop page's—, which the console draws plain. And a wait in the middle of
   any of them, which is not waited for. Only a troop page's is a
   `ShowMessage`, typed and in colours in RM2k; until 2026-12-18 the battle
   drew its marks as letters, and cut the line by as many.

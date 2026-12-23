@@ -82,7 +82,8 @@ from any map**. The message window is palette 0 and every other entry below
 17 to 31, only while the window's lines are drawn**: HDMA channel 5 writes
 them on the window's first fifteen lines, one colour a line, before the face
 starts on line 16, and writes the map's own back —from `cgram_shadow`,
-tinted as they are on screen— on the fifteen lines after the face ends on
+tinted as they are on screen, or from the big picture's colours while one
+is up— on the fifteen lines after the face ends on
 63. Over a window with its background no pixel of the map is on those lines,
 so the swap shows nowhere; and a box with a face always has its background,
 even if `MessageOptions` asked for none, because without it the map took

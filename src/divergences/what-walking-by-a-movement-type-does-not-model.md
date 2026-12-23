@@ -27,8 +27,9 @@ What differs from RM2k:
   in a page's own route, and not after a step's.
 * **The pause of a random walker** stands still a random part of a freshly
   drawn wait, not of the one left by its last step: the same distribution.
-* **Frequency 1 waits 255 frames after a step**, not 256: the ROM's wait
-  is a byte. A route that goes down to 1 is still rejected; a page that
+* **Frequency 1 waits 255 frames after a step**, not 256: the
+  ROM's wait is a byte. So does a page's own route that goes down to 1,
+  since 2026-12-23; a `MoveEvent` that does is still rejected. A page that
   walks by a type at 1 —Sunset over Imdahl's ravens— walks a frame early
   rather than stand still. Its random waits, three to six fifths of that,
   are held at 255 too.
