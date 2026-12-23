@@ -95,6 +95,9 @@ and they do not do everything they do in RM2k:
   neither rule takes —placed by a variable, or not over the whole screen—
   is listed in the build's `degradations.json` as
   `translucent-picture-hides-the-map`.
+  **Nor is a black one with a hole**, since 2026-12-23: the screen is
+  blacked around the hole and the map seen through it —see [What a hole in
+  the black does not model](what-a-hole-in-the-black-does-not-model.md)—.
   **And one that draws little is not a large one**, since 2026-11-21:
   a file of the whole screen that the objects take in sixteen of them or
   fewer —its transparent colour is no object— is a small picture, over the

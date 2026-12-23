@@ -23,10 +23,6 @@ behind each one is a draft or a task in the tasks repository.
 * **Mary's portrait may be missing from what she says while she explores**:
   those lines are common events', which run on any map. Task:
   [`ib-the-portraits-common-events-show-are-pictures-that-may-not-fit`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-the-portraits-common-events-show-are-pictures-that-may-not-fit.md).
-* **In the second round's dark room the candle lights nothing**: the
-  original shows a circle around the player, and here the whole screen is
-  black. It is crossed by touch. Task:
-  [`ib-the-candle-s-circle-in-the-dark-room-is-black`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-the-candle-s-circle-in-the-dark-room-is-black.md).
 * **Nothing returns to the title**: the original's Shift does, and the
   pad has no Shift. It stays so: [A wait for a key the pad does not
   have](../../divergences/a-wait-for-a-key-the-pad-does-not-have.md).

@@ -114,6 +114,7 @@
         - [Screen ticks run after the interpreter](divergences/screen-ticks-run-after-the-interpreter.md)
         - [The teleport transitions](divergences/the-teleport-transitions.md)
         - [What pictures as sprites do not model](divergences/what-pictures-as-sprites-do-not-model.md)
+        - [What a hole in the black does not model](divergences/what-a-hole-in-the-black-does-not-model.md)
         - [What a shadow does not model](divergences/what-a-shadow-does-not-model.md)
         - [What large pictures do not model](divergences/what-large-pictures-do-not-model.md)
         - [Pictures that grow are shown at one size](divergences/pictures-that-grow-are-shown-at-one-size.md)
