@@ -9,6 +9,14 @@ the-advocate-ports: the second RPG Maker 2003 game, after
 [Zounds](../zounds/README.md). Task:
 [`ib-and-lisa-the-first-become-ports`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-and-lisa-the-first-become-ports.md).
 
+It can be finished. On 2026-12-23 it was played from New Game to its two
+endings —"The End", and the Game Over past the last tape— by the pad and the
+maps' own doors, beside EasyRPG Player: the same map, cell, gold and
+switches at every milestone. One optional tape has no way back, below. The
+walk is `tests/test_lisa_played.py` in the ports, in parts, which skips the
+rooms of the spiders; what was compared, in the task
+[`frozen-world-and-lisa-played-against-the-original`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/frozen-world-and-lisa-played-against-the-original.md).
+
 ## Known issues
 
 What playing the port shows today that the original does not. It is kept
@@ -20,8 +28,18 @@ behind each one is a draft or a task in the tasks repository.
   fade-in. Draft:
   [`the-game-over-song-ignores-its-volume-tempo-and-fade-in`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-game-over-song-ignores-its-volume-tempo-and-fade-in.md).
 * **Nothing asks "Return to the lobby?"**: the original asks it on
-  Shift, and the pad has no Shift. It stays so, and one walks back: [A
-  wait for a key the pad does not have](../../divergences/a-wait-for-a-key-the-pad-does-not-have.md).
+  Shift, and the pad has no Shift: [A wait for a key the pad does not
+  have](../../divergences/a-wait-for-a-key-the-pad-does-not-have.md). One
+  walks back, **except from the "mart tea time" tape**: its room, map 44,
+  has no other way out, and only the console's reset ends it. The tape is
+  optional; save before playing it. Draft:
+  [`lisa-the-first-the-marty-tape-has-no-way-out-without-shift`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/lisa-the-first-the-marty-tape-has-no-way-out-without-shift.md).
+* **In the spiders' rooms, some spiders do not walk** when there are more on
+  their way than the console keeps routes for. Draft:
+  [`own-route-walkers-keep-their-slot-out-of-sight`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/own-route-walkers-keep-their-slot-out-of-sight.md).
+* **A spider that crosses the hero while a step of his is under way may not
+  bite**: the original's does. Draft:
+  [`event-touch-does-not-fire-while-the-hero-is-in-a-step`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/event-touch-does-not-fire-while-the-hero-is-in-a-step.md).
 * **The TV of the first house stays on the left in its own room** (map 1):
   in the hall it sounds on the left, as in the original, which moves it to
   the middle as one walks in. Draft:
