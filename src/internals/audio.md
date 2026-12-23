@@ -246,6 +246,16 @@ writes            --dsp_music-->        the SPC700 driver
   divergence](../divergences/a-song-that-plays-keeps-its-track-with-msu-1.md).
   `music.json`, beside the ROM, lists each theme's tracks, and `advocate
   build` prints what they add and warns of a theme with many.
+- **Except the songs a project names in `[music] balance_starts_over`**, a
+  list of the game's songs, `["TV"]`, in any case: asked for at another balance
+  while its track plays, one of those starts over on the side asked for, with
+  the fade-in asked for, by a `PlayBGM` or as the song of the map being
+  entered. Another tempo or volume alone starts nothing over. A name nothing
+  in the game plays stops the build, and one played at a single balance is
+  warned about and does nothing. Missing, or in a cartridge that carries none
+  of them, the runtime has no code for it: `SONGS_STARTING_OVER` in
+  `musicdata.inc`, and `song_playing` in `runtime/bgm_level.s`. LISA: The
+  First names one.
 - **How a track loops**: the ROM plays it with the MSU-1's repeat bit
   (`msu_track_on`, in `runtime/bgm_level.s`), so the hardware goes back to the
   loop point in the `.pcm`'s header. A track from a MIDI loops like
@@ -297,7 +307,10 @@ Which test covers what: the test game's bandstand, in the-advocate
 `test_song_fade.py`—, runs the ROM: a map's song and its level, a
 `PlayBGM`'s volume, tempo and fade-in, the package beside what plays, the
 sound effects through a fade. The rehearsal, `test_msu_tempos.py`, hears
-which of a theme's tracks starts, at each way a theme has of starting. A Blurred Line's suite keeps what runs over
+which of a theme's tracks starts, at each way a theme has of starting; the
+side stage, `test_msu_balances.py`, on which side; and the listening room,
+`test_msu_balance_starts_over.py`, a song that starts over for another
+balance. A Blurred Line's suite keeps what runs over
 its own songs —the writes, the drum kit— and its title's song. The tests
 of `rm2k-snes-audio` (`just crate-test rm2k-snes-audio`, in the-advocate)
 look at the stream without a ROM.

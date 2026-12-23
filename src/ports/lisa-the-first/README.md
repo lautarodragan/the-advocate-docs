@@ -40,10 +40,6 @@ behind each one is a draft or a task in the tasks repository.
 * **A spider that crosses the hero while a step of his is under way may not
   bite**: the original's does. Draft:
   [`event-touch-does-not-fire-while-the-hero-is-in-a-step`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/event-touch-does-not-fire-while-the-hero-is-in-a-step.md).
-* **The TV of the first house stays on the left in its own room** (map 1):
-  in the hall it sounds on the left, as in the original, which moves it to
-  the middle as one walks in. Draft:
-  [`lisa-s-tv-stays-on-the-left-in-its-own-room`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/lisa-s-tv-stays-on-the-left-in-its-own-room.md).
 
 ## The game
 
@@ -53,7 +49,11 @@ an MP3 and a WAV of the same length, and three short WAV loops used as
 ambience; the 141 MIDIs it carries are RPG Maker 2003's RTP, copied in
 and never played. Only the MSU-1 plays a recording, so [the game requires
 it](decisions/the-msu-1-is-required-for-the-music.md): without the `.msu`
-it shows a screen that asks for it and does not start. The game carries everything it uses
+it shows a screen that asks for it and does not start. The TV of the first
+house moves from the left to the middle as one walks into its room, as in
+the original, but [the broadcast starts again
+there](../../divergences/a-song-that-plays-keeps-its-track-with-msu-1.md).
+The game carries everything it uses
 (`FullPackageFlag=1`), so no RTP is read. Its RPG Maker 2003 battle data
 is the editor's template and no event starts a battle: what 2003 reaches
 outside battle is the menu's commands and the experience curve.
