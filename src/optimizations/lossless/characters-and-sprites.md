@@ -174,9 +174,15 @@ see. The Frozen World's battle keeps each blow of a monster's in an event
 marked with a plate, under a blank page: eight plates in line for the sprite
 palettes before the cursor's.
 
+The palettes go first come first served, so leaving a graphic out moves
+everybody behind it. One that a route gives somebody keeps the turn of its
+hidden page; and on a map where somebody would still be drawn farther from
+their colours, by more than a unit of CIE Lab, all of them keep their place.
+
 - **Saves**: rows of the events' table, slots, sprite palettes and pose
   banks.
-- **Where**: `looks_of` in `rm2k/rules/src/event.rs`; `events` in
+- **Where**: `looks_of` in `rm2k/rules/src/event.rs`; `Ask::hidden` in
+  Wally's split; `events` in
   `rm2k-snes/wally/src/events.rs` and `decorated` in
   `rm2k-snes/convert/src/game.rs`, which read it.
 
