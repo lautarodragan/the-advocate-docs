@@ -196,15 +196,18 @@ twelve moving at once, not twelve on the whole map.
 - **Where**: `reclaim_slot` in `runtime/event_pages.s`.
 - **More**: [Finished routes give up their slot](../../divergences/finished-routes-give-up-their-slot.md).
 
-## Battle animations: one box for the whole ROM
+## Battle animations: one copy for each room, not for each map
 
-A battle animation on the map is drawn in a box that is the same for
-every map —a row of the sprite bank, four 32x32 objects—, so its frames
-are converted once and every map that shows it shares them in the
-cartridge. What the box costs in fidelity is in
-[Lossy](../lossy/pictures-and-animations.md#battle-animations-on-the-map-shrunk-to-a-box).
+A battle animation on the map is converted once for each *room* —how
+many rows of blocks of sprite tiles a map has for it—, not once for each
+map: the maps with the same room share its drawings in the cartridge, and
+a room is carried only if a map that shows the animation has it. Frames
+that draw the same share one drawing. What a small room costs in fidelity
+is in
+[Lossy](../lossy/pictures-and-animations.md#battle-animations-on-the-map-shrunk-where-the-map-has-no-room).
 
-- **Saves**: ROM —one copy of each animation's frames, not one per map—.
+- **Saves**: ROM —one copy of each animation's drawings for each room, not
+  one per map—.
 - **Where**: `rm2k-snes/convert/src/animations.rs`.
 - **More**: [The shrunk battle animation](../../divergences/the-shrunk-battle-animation.md).
 

@@ -2,7 +2,7 @@
 
 ## What
 
-The battle animation's box needs **a whole sprite palette to itself**: its
+A battle animation on the map needs **a whole sprite palette to itself**: its
 fifteen colors belong to the animation and are overwritten when another one
 starts, so a character placed there would change color with it. On the maps
 that show animations the characters share **seven** palettes instead of
@@ -17,7 +17,7 @@ many palettes the characters share.
 ## Measured
 
 On 2026-09-12 the maps with animations were 2 and 3, the intro's. The one
-left without a box because of the timer was 9.
+left without one because of the timer was 9.
 
 ## How it looks today
 

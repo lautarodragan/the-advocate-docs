@@ -76,7 +76,7 @@ One page per part of the port:
 
 ## [Pictures and animations](lossy/pictures-and-animations.md)
 
-* [Battle animations on the map, shrunk to a box](lossy/pictures-and-animations.md#battle-animations-on-the-map-shrunk-to-a-box)
+* [Battle animations on the map, shrunk where the map has no room](lossy/pictures-and-animations.md#battle-animations-on-the-map-shrunk-where-the-map-has-no-room)
 * [Pictures in sprites: scaled, fifteen colours](lossy/pictures-and-animations.md#pictures-in-sprites-scaled-fifteen-colours)
 * [Big pictures in mode 1, 105 colours](lossy/pictures-and-animations.md#big-pictures-in-mode-1-105-colours)
 * [Pieces over a big picture, a palette a number](lossy/pictures-and-animations.md#pieces-over-a-big-picture-a-palette-a-number)

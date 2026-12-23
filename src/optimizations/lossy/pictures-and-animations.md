@@ -1,14 +1,18 @@
 # Lossy: pictures and animations
 
-## Battle animations on the map, shrunk to a box
+## Battle animations on the map, shrunk where the map has no room
 
-A battle animation on the map is shrunk, whole and keeping its
-proportions, to a 64x64 box, and without alpha: an object is opaque or not
-there. If the space they need in the sprite bank is the only thing that
-does not fit, the map is built without them.
+A battle animation on the map is drawn at its size where the map's sprite
+tiles hold its biggest drawing, and shrunk, whole and keeping its
+proportions, where they do not; and without alpha: an object is opaque or
+not there. If the palette they need is the only thing that does not fit,
+the map is built without them.
 
-- **Loses**: big animations look small; a fading cell disappears at once.
-- **Where**: `fit_size` in `rm2k-snes/images/src/animation.rs`.
+- **Loses**: a big animation looks smaller on a map with few rows of
+  sprite tiles left; a fading cell disappears at once; a drawing of three
+  rows of blocks or more shows late.
+- **Where**: `convert` in `rm2k-snes/images/src/animation.rs`, and
+  `animation_rooms` in `rm2k-snes/mapdata/src/record.rs`.
 - **More**: [The shrunk battle animation](../../divergences/the-shrunk-battle-animation.md),
   [Seven palettes on a map with animations](../../divergences/seven-palettes-on-a-map-with-animations.md).
 

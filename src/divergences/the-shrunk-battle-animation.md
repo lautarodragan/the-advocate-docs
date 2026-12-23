@@ -2,36 +2,71 @@
 
 ## What
 
-A battle animation on the map is drawn **shrunk, whole and keeping its
-proportions, until it fits a 64x64 box**, and without transparency: a console
-object is either opaque or not there. RM2k draws it at its size, with each
-cell's alpha.
+A battle animation on the map is drawn **at its size where the map has the
+sprite tiles for its biggest drawing, and shrunk whole, keeping its
+proportions, where it does not**; and without transparency: a console
+object is either opaque or not there. RM2k draws it at its size on every
+map, with each cell's alpha.
 
-Where the box comes from, and the full list of what is lost —the rounded
-alpha, the screen flash that does not reach it, the target without a row,
-the `global` ones—, is in the module documentation of
-`rm2k-snes/images/src/animation.rs` and `rm2k-snes/convert/src/animations.rs`
-in the-advocate, which is where it is decided. taro accepted the price on
-2026-09-12.
+Each frame is composed at RM2k's size, cropped to what it draws and cut
+into 32x32 and 8x8 objects, whose tiles are packed in **rows of blocks**:
+64 tiles, 2 KB, what one vblank uploads. A map has a *room*: the row of
+blocks in its sprite bank and the rows past the bank that nothing else
+draws from, up to its layout's sprite tiles. The cartridge carries a
+*version* of an animation for each room of the maps that show it: at 100 %
+where its biggest drawing fits the room, and at the largest percent that
+fits where it does not. The percent is searched, not chosen.
+
+Until 2026-12-23 every animation was shrunk into one 64x64 box, the same
+for the whole cartridge; taro had accepted that price on 2026-09-12 and
+asked for it back on 2026-12-23
+([`abl-the-battle-animations-on-the-map-whole-and-at-their-size`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/abl-the-battle-animations-on-the-map-whole-and-at-their-size.md)).
+
+Where it is decided: the module documentation of
+`rm2k-snes/images/src/animation.rs` and
+`rm2k-snes/convert/src/animations.rs` in the-advocate, `animation_rooms`
+in `rm2k-snes/mapdata/src/record.rs`, and `runtime/battle_animation.s`.
+
+## What is still lost
+
+* **Size, on a map with few rows.** The converter's log says each map's
+  rows and each animation's percent for them.
+* **A cell's transparency.** The cells are composed with their alpha and
+  the result is rounded: a pixel is drawn from half its alpha. A cell that
+  fades out disappears once it passes the halfway point, and an animation
+  whose cells are all half transparent is not drawn
+  ([`abl-a-battle-animation-all-half-transparent-is-not-drawn`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/abl-a-battle-animation-all-half-transparent-is-not-drawn.md)).
+* **Frames, where a drawing takes three rows of blocks or more.** One row
+  goes up a vblank and a frame lasts two, so such a drawing shows late and
+  the next may be skipped; the animation's clock, with its sounds and
+  flashes, does not wait. On a map without rows for two drawings beside
+  each other, a drawing of two rows is half up for a frame
+  ([`a-battle-animation-s-drawing-of-three-rows-shows-late`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-battle-animation-s-drawing-of-three-rows-shows-late.md)).
+* **The screen's tint and flash do not reach it**: the first as in RM2k,
+  the second because its palette is above the characters'.
+
+A target with no graphic and a `global` animation —the drawing at each
+point of a 320x160 grid fixed to the map— are drawn since 2026-12-23.
 
 ## Measured
 
-How much each one shrinks is reported by the converter. On 2026-09-12: a
-96x96 one ends up at 64x64, 67%; number 78 in the intro at 36%, and number
-82, which measures 536x416, at 11%.
-
-## How it looks today
-
-The big ones in the intro look small. A cell that fades out disappears once
-it passes the halfway point instead of going away little by little.
+On 2026-12-23, A Blurred Line, with the-advocate `97f3466a`: of the 42
+animations its maps show, 29 are at 100 % on every map that shows them;
+three are at 100 % except on the maps with one row —3, 78 and 82, at 74,
+85 and 47 % there—; five are shrunk wherever they show —62 at 47 to 95 %,
+79 at 69 %, 35 at 52 %, 96 at 99 %, 148 at 42 %—; four are not drawn,
+on a map without a palette for them; and one is all half transparent. In
+the 64x64 box 78 was at 36 %, 62 at 17 % and 82 at 12 %. Their data in the
+cartridge went from 58 KB to 352 KB.
 
 ## When it stops being enough
 
-A map that fills all eight sprite palettes and also needs the timer: there
-the box is left without a palette, and the converter says so and does not
-draw it. See
+A map that fills all eight sprite palettes: there the animation has no
+palette, and the converter says so and does not draw it. See
 [Seven palettes on a map with animations](seven-palettes-on-a-map-with-animations.md).
+And a map whose sprite tiles are full, like A Blurred Line's opening:
+[`abl-the-opening-s-maps-have-one-row-for-the-battle-animations`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/abl-the-opening-s-maps-have-one-row-for-the-battle-animations.md).
 
 ## As an optimization
 
-What it saves, and where it lives in the code: [Battle animations on the map, shrunk to a box](../optimizations/lossy/pictures-and-animations.md#battle-animations-on-the-map-shrunk-to-a-box), in Optimizations.
+What it saves, and where it lives in the code: [Battle animations on the map, shrunk where the map has no room](../optimizations/lossy/pictures-and-animations.md#battle-animations-on-the-map-shrunk-where-the-map-has-no-room), in Optimizations.

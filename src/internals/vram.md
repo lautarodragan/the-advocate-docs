@@ -124,7 +124,7 @@ mode 1 —`ground4_ppu` and `ground4_find` in `runtime/pano.s`, from
 assembles none of it—.
 
 The whole ladder below —the slots taking turns, the cache, the animation's
-box— is walked again at 4 bits, where the ground takes less of it. One that
+row— is walked again at 4 bits, where the ground takes less of it. One that
 fits so and fitted no layout at 8 goes so; one that fitted by fusing goes so
 only if the project lists it, and never because of the numbers its log
 gives: see [Which fused maps go at 4 bits is the
@@ -270,7 +270,7 @@ slot**: each
 tile some of them show —a *look*— has its four 8x8 tiles **once** in the
 bank, a 2x2 square, shared by every event that shows it. The looks go
 **last of the extras**, after the timer, the drops, the pictures and the
-battle animation's box: in the columns the last row of blocks leaves free,
+battle animation's row: in the columns the last row of blocks leaves free,
 both pairs of its rows, if the bank ends with blocks, and otherwise in rows
 of blocks of their own (`squares` in Wally's `sprites/extras.rs`). A map
 without them keeps its bank as it was. Which events: those whose every page
@@ -399,7 +399,7 @@ key as two 8x8 objects —see [The window without a background does not
 cover the characters](../divergences/the-window-without-a-background-does-not-cover-the-characters.md#the-arrow-as-objects)—,
 and their two tiles are **the first two past the sprite bank**, when the
 layout's sprite tiles still reach them. Everything the console writes into
-the bank —the slots, the cache's, the battle animation's box, a picture's
+the bank —the slots, the cache's, the battle animation's row, a picture's
 8x8 objects— is inside its length, so nobody else touches them; they take
 nothing from the bank either, and a map whose bank fills its layout keeps
 the arrow in the window's cells. The console copies the window's own arrow
@@ -415,6 +415,19 @@ party's gold composed into them; a map without the room opens its inn
 without the window, and the build says so. See [What the inn's gold window
 does not model](../divergences/what-the-inn-s-gold-window-does-not-model.md)
 and `runtime/gold_window.s`, in the-advocate.
+
+**A battle animation's other rows are the last past the bank**, since
+2026-12-23: besides the row of blocks in the bank, a map that shows
+animations has for them every whole row of blocks from the top of its
+layout's sprite tiles down to what the arrow, the gold window and the
+largest set of a common event's pictures that fits the map take past the
+bank —those keep what they had—. How many, and from which row of blocks,
+is `anim_battle_room`, two bytes a map; `animation_rooms` in
+rm2k-snes-mapdata counts it, and the converter carries each animation for
+the rooms of the maps that show it. The console uploads a drawing a row a
+vblank, into the rows the drawing on the screen does not use when the map
+has rows for both: `runtime/battle_animation.s`, in the-advocate. See
+[The shrunk battle animation](../divergences/the-shrunk-battle-animation.md).
 
 ## A big picture doesn't use the layout
 
