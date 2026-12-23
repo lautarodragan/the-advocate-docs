@@ -25,8 +25,6 @@ behind each one is a draft or a task in the tasks repository.
   [`a-colour-code-inside-an-actor-s-name-shows-as-it-is-written`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-colour-code-inside-an-actor-s-name-shows-as-it-is-written.md).
 * **On South Face, with both gates in view, it rains less**: the gates and
   the people leave the drops 24 of the console's 128 objects.
-* **A game saved under the rain loads dry.** Task:
-  [`weather-is-not-saved`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/weather-is-not-saved.md).
 * **In "FARCHIE!", map 103, pieces of the figures are missing**: they are
   made of sixty-seven events, more than the map's sprite slots and, on some
   screens, than the console's objects. Draft:
