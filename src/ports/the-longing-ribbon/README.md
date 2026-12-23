@@ -19,6 +19,10 @@ What playing the port shows today that the original does not. It is kept
 current: whoever fixes one removes its line in the same change. The work
 behind each one is a draft or a task in the tasks repository.
 
+* **The menus of her techniques do not draw the icon of what each costs**:
+  `Rage [2x ]`, where the original has a little drawing before the bracket.
+  Draft:
+  [`an-icon-in-an-actor-s-name-is-dropped-from-a-message`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/an-icon-in-an-actor-s-name-is-dropped-from-a-message.md).
 * **On South Face, with both gates in view, it rains less**: the gates and
   the people leave the drops 24 of the console's 128 objects.
 * **A game saved under the rain loads dry.** Task:
