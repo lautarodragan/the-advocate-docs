@@ -29,8 +29,9 @@ And then, in English:
 ## Why
 
 The console has no F9, and START was the one button nothing read on the
-map: RM2k's `KeyInputProc` reaches B, A and the arrows only, X is A's
-autofire, L and R the hero's speed, and Select is phasing —[Phasing is a
+map: RM2k's `KeyInputProc` reaches B, A, the arrows and Shift, which is
+Select, X is A's autofire, L and R the hero's speed, and Select may also be
+phasing —[Phasing is a
 toggle on Select](phasing-is-a-toggle-on-select.md)—. So no game loses a
 key it could read. A row of the pause menu depended on the game letting the
 menu open, which `ChangeMainMenuAccess` and a game's own menu take away; a

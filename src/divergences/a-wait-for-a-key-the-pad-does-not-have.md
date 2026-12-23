@@ -3,8 +3,8 @@
 ## What
 
 `KeyInputProc`, RM2k's "Enter Password", can ask for keys the pad has no
-button for: Shift, the number keys and the operator keys. What happens
-depends on what else it asks for:
+button for: the number keys and the operator keys. What happens depends on
+what else it asks for:
 
 * **Other keys too**: it compiles and waits for those. The missing key
   never comes, and the build warns of it, `key-not-on-the-pad`.
@@ -12,27 +12,24 @@ depends on what else it asks for:
   In the original it would wait for that key; here the wait would never
   end.
 
-No button of the pad stands for Shift.
+**Shift is Select**, since 2026-12-23: a page that asks for it reads 7 from
+that button, by its press if it waits and held if it does not, and before
+every other key, as RPG_RT looks at them. A debug build can have Select as
+phasing instead: [Phasing is a toggle on
+Select](phasing-is-a-toggle-on-select.md#select-is-phasing-or-shift-one-at-a-time).
 
 ## What it costs
 
-Two of the ported games wait for Shift alone, each in parallel common
-events that nothing else waits for:
-
-* **Ib**: Shift asks "Return to title?", in common events 10, 14 and 25.
-  Here the way back to the title is the console's reset.
-* **LISA The First**: Shift asks "Return to the lobby?", in common event 1.
-  Here one walks: seven maps have a way of their own to the lobby. **Map 44
-  has none**, the room of the "mart tea time" tape: one who plays that tape
-  is left with the console's reset. It is not decided what to do there:
-  [`lisa-the-first-the-marty-tape-has-no-way-out-without-shift`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/lisa-the-first-the-marty-tape-has-no-way-out-without-shift.md).
+No ported game waits for a number or an operator alone. Zounds asks for
+them beside every other key, and there only they are lost.
 
 ## Why
 
-taro's, on 2026-12-19: in these games it is a shortcut of the keyboard's,
-not worth a button. If a game comes up where it matters, it is decided
-then —LISA's map 44, found on 2026-12-23, is one—; the options are in the task,
-[`ib-shift-returns-to-the-title`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-shift-returns-to-the-title.md).
+taro's, on 2026-12-23: the numbers and the operators stay out until a game
+needs them. Shift was out too, from 2026-12-19, as a shortcut of the
+keyboard's not worth a button, until LISA The First turned out to have a
+room with no other way out:
+[`lisa-the-first-the-marty-tape-has-no-way-out-without-shift`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/lisa-the-first-the-marty-tape-has-no-way-out-without-shift.md).
 
 See the arm of `KeyInputProc` in `rm2k-snes/events/src/compile.rs` in
-the-advocate.
+the-advocate, and `key_value` in `runtime/menu.s`.
