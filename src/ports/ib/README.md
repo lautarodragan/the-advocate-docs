@@ -17,13 +17,30 @@ What playing the port shows today that the original does not. It is kept
 current: whoever fixes one removes its line in the same change. The work
 behind each one is a draft or a task in the tasks repository.
 
-* **Mary's portrait may be missing from what she says while she explores**:
-  those lines are common events', which run on any map. Task:
+* **Mary's portrait is missing from what she says alone in the gallery**,
+  after the ending where she takes Ib's place. Task:
   [`ib-the-portraits-common-events-show-are-pictures-that-may-not-fit`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-the-portraits-common-events-show-are-pictures-that-may-not-fit.md).
 * **In the second round's dark room the candle lights nothing**: the
   original shows a circle around the player, and here the whole screen is
   black. It is crossed by touch. Task:
   [`ib-the-candle-s-circle-in-the-dark-room-is-black`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-the-candle-s-circle-in-the-dark-room-is-black.md).
+* **The rose in the corner shows on some rooms and not on others**: it is
+  the health, and the menu, on cancel, has it always. Draft:
+  [`ib-the-rose-in-the-corner-shows-on-58-maps`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-the-rose-in-the-corner-shows-on-58-maps.md).
+* **The yellow door's password has one of its three colours.** Draft:
+  [`ib-a-door-s-password-is-told-by-three-colours`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-a-door-s-password-is-told-by-three-colours.md).
+* **Mary is in the wrong colours in two scenes** —her dress white in the
+  corridor with the doors, her hair white where Garry finds her rose—, **and
+  in the ending with her dolls TRASH is not written.** Draft:
+  [`ib-mary-changes-colours-in-her-bad-ending`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-mary-changes-colours-in-her-bad-ending.md).
+* **Where the original darkens the room it goes black**, behind "Return to
+  title?" for one. Draft:
+  [`ib-a-dimmed-map-is-a-black-one`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-a-dimmed-map-is-a-black-one.md).
+* **The Ib that walks away in the last hallucination stands still.** Task:
+  [`order-34-in-a-page-own-route`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/order-34-in-a-page-own-route.md).
+* **The credits' texts change at once**, and do not fade one into the
+  other: each screen of theirs is one picture, in the port's data. It stays
+  so.
 * **Nothing returns to the title**: the original's Shift does, and the
   pad has no Shift. It stays so: [A wait for a key the pad does not
   have](../../divergences/a-wait-for-a-key-the-pad-does-not-have.md).
