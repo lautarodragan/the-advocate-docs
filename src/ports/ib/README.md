@@ -28,8 +28,9 @@ behind each one is a draft or a task in the tasks repository.
   [`ib-the-rose-in-the-corner-shows-on-58-maps`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-the-rose-in-the-corner-shows-on-58-maps.md).
 * **The yellow door's password has one of its three colours.** Draft:
   [`ib-a-door-s-password-is-told-by-three-colours`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-a-door-s-password-is-told-by-three-colours.md).
-* **Mary's dress is white in the corridor with the doors, and in the ending
-  with her dolls TRASH is not written.** Draft:
+* **Mary is in the wrong colours in two scenes** —her dress white in the
+  corridor with the doors, her hair white where Garry finds her rose—, **and
+  in the ending with her dolls TRASH is not written.** Draft:
   [`ib-mary-changes-colours-in-her-bad-ending`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-mary-changes-colours-in-her-bad-ending.md).
 * **Where the original darkens the room it goes black**, behind "Return to
   title?" for one. Draft:
