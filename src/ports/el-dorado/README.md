@@ -1,5 +1,8 @@
 # El Dorado
 
+What the port changes in the game itself is in [What the port
+changes](changes.md).
+
 ## Known issues
 
 What playing the port shows today that the original does not. It is kept
@@ -10,7 +13,8 @@ as text.
 * **The timer's box slides away from the timer**: the box is painted on
   the map's top-left corner, as every map is RM2k's screen exactly and
   never scrolls there; on the console the camera follows the hero, and the
-  box goes with the map. `el-dorado-the-timer-s-box-is-painted-on-the-map`.
+  box goes with the map. Not on maps 2 and 3, where [the port took it
+  off](changes.md#no-box-under-the-timer-on-two-maps). `el-dorado-the-timer-s-box-is-painted-on-the-map`.
 * **Where nine or more characters stand on one line, the ones further
   back are cut** —a column missing, or gone—: the console draws 34
   slivers of 8 pixels a line and each character takes four. On map 4.

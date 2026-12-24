@@ -36,8 +36,8 @@ now and why, with a picture of both where it is something seen. The JSON
 has no room for a comment, and here there is room for the picture. One page
 per game, the same in every game, and written only there: the port's
 `data/README.md` says so and no more. taro's, since 2026-12-24, when it
-began with [A Blurred Line's](../ports/abl/changes.md); a game that has no
-page yet keeps its whys in its `data/README.md`, where they all were.
+began with [A Blurred Line's](../ports/abl/changes.md). Until then the whys
+were in each `data/README.md`. A port with no edits has no page.
 
 **A map numbered from 1000 on is one the port added**: its JSON and
 `.tiles` in `data/maps/`, its node in `maps.json` like any other. Today
@@ -130,8 +130,7 @@ game's by name.
 - `[graphics] console_pictures`: `Cropped` in
   `rm2k-snes/convert/src/pictures.rs`, and `Screens::place_unscaled` in
   `rm2k-snes/images/src/show_picture.rs`.
-- Each port's edits and their why: its "What the port changes", here, or
-  its `data/README.md` in the-advocate-ports until it has that page.
+- Each port's edits and their why: its "What the port changes", here.
 - It replaced two decisions, deleted that day: "A port's own files replace
   the game's, by name" (2026-10-19) and "The manual patches are one folder
   per kind of asset" (2026-10-19); their URLs lead here.
