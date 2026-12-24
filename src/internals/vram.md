@@ -475,9 +475,24 @@ animations has for them every whole row of blocks from the top of its
 layout's sprite tiles down to what the arrow, the gold window and the
 largest set of a common event's pictures that fits the map take past the
 bank —those keep what they had—. How many, and from which row of blocks,
-is `anim_battle_room`, two bytes a map; `animation_rooms` in
-rm2k-snes-mapdata counts it, and the converter carries each animation for
-the rooms of the maps that show it. The console uploads a drawing a row a
+is `anim_battle_room`, four bytes a map —how many rows, a bit for each row
+of blocks that is one, and which of the cartridge's rooms it is—;
+`animation_rooms` in rm2k-snes-mapdata counts it, and the converter carries
+each animation for the rooms of the maps that show it.
+
+**And, in a layout of 256 sprite tiles, the sprites' second name table**,
+since 2026-12-23: there the bank is the whole first table, so past it
+there is nothing. An object's tile has nine bits, and `OBSEL` says where
+the second 256 are: at 4, 8, 12 or 16 KB from the first, which in those
+layouts is inside the ground's piece. Nothing of the map is numbered past
+tile 255 there, so what the ground does not fill of its piece —after its
+own tiles and those of its largest variant— is free, and the rows of
+blocks of the second table that fall whole inside it are the animation's:
+block rows 4 to 7, which the console finds through the name select in
+`M_OBSEL_VALUE`. `second_table` in rm2k-snes-mapdata picks the select that
+leaves the most rows, and none on a map with a veil, a painted panorama or
+no animation. A big picture puts its tiles in the same stretch: while one
+is on the screen an animation on such a map is not drawn. The console uploads a drawing a row a
 vblank, into the rows the drawing on the screen does not use when the map
 has rows for both: `runtime/battle_animation.s`, in the-advocate. See
 [The shrunk battle animation](../divergences/the-shrunk-battle-animation.md).

@@ -18,7 +18,9 @@ shape remains on purpose:
   was data. `FAR4` came on 2026-11-20, for the font's composers, when every
   other code bank was close to full in some game; the data still starts at
   `$C2:0000`, and only `$FF` became a half. Which code goes in which of the
-  five is said by the header of `runtime/main.s` in the-advocate.
+  five is said by the header of `runtime/main.s` in the-advocate, or by the
+  build: see [The code whose bank the build
+  chooses](#the-code-whose-bank-the-build-chooses).
 - **Only the first 4 MB are fast** (FastROM doesn't reach `$40`–`$7D`), so
   the packer fills those first.
 - **There is ROM that is not used**: the low halves of `$70`–`$7D`, where
@@ -31,6 +33,40 @@ All of that came out of a test ROM run on five emulators before moving the
 game —ABL's `exhirom` experiment in the-advocate-ports—; the detail is in
 the documentation of `banks.rs`, in `rm2k-snes/cartridge/src/` in
 the-advocate. Why 8 MB: [The cartridge goes to 8 MB](../decisions/the-cartridge-goes-to-8-mb.md).
+
+## The code whose bank the build chooses
+
+`FAR2`, `FAR3` and `FAR4` are the same to the code in them: fast, and entered
+at a 24-bit address the linker writes. So a subsystem that is entered only
+with `jsl` and calls nothing near does not say which one it goes in. Its
+segment is called `LOOSE_` and a name of its own, `.segment
+"LOOSE_screen_dim"`, declared nowhere else, and `advocate build` places it:
+
+- **It reads each segment's size from the object `ca65` writes**, which is
+  the first moment it is known, and puts each one in what the three banks
+  have left after their own segments: the largest first, each in the bank
+  with most room; and if that leaves one out, each in the bank it fills
+  best. Pinned code can grow in any of the three, and the loose code makes
+  way for it.
+- **It is one segment per subsystem, not a sixth bank's**, because what the
+  banks have left is in three pieces. In a cartridge with no free bank those
+  pieces are all there is, and a single segment would stop at the first.
+- **Where they do not fit, the code takes the whole of `$FF`**, whose upper
+  half is otherwise the last fast slot of the data. If the data was in it,
+  it is packed again without it, and goes on into the slow banks. Only the
+  cartridge that needs it pays, and what it pays is one half.
+- **Where that does not fit either, the build stops**, and says which
+  segment, what each bank has left and by how many bytes it is over.
+
+It costs nothing at run time: the three banks are equally fast, and a `jsl`
+takes the same to any of them. What it asks for is that nothing in the
+segment is reached near from outside it, nor the other way round: a `jsr`
+between two segments lands in whatever bank its own is in. The assembler
+does not see it, and Goombario's `near` check does, in every cartridge.
+
+A build ends saying how long a loose segment could still be with nothing
+else moving, and `just space` prints it with what each bank has left. That,
+and not the tightest bank, is how much new code fits.
 
 ## Tables live in bank 0
 
