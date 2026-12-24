@@ -35,6 +35,10 @@ The same as in RM2k with this System.
 
 ## When it stops being enough
 
+Ib is one: its two drawings are a grey of 43 and one of 72. Under "Return to
+title?", over a white floor darkened to 41, the first could not be told from the
+map, so its port's data has the second in both places, since 2026-12-23.
+
 With a System whose two drawings differ: there RM2k's bar blinks and the
 ROM's stays still on the first one. The fix in the message window is a second
 `window_bar` and recomposing the highlighted line every ten frames from

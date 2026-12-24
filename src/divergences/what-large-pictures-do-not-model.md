@@ -87,7 +87,10 @@ and they do not do everything they do in RM2k:
   `Lichteffekt_*` masks light its interiors and nights that way, and the
   rest of their pictures are still big ones. **And one translucent over
   the whole screen is a veil**, since 2026-11-28: blended over the map in
-  BG2 —see [What a veil does not model](what-a-veil-does-not-model.md)—;
+  BG2 —see [What a veil does not model](what-a-veil-does-not-model.md)—.
+  **And one that is all black** darkens what is under it, since 2026-12-23,
+  and hides nothing —see [What a black over the whole screen does not
+  model](what-a-black-over-the-whole-screen-does-not-model.md)—;
   Vampires Dawn's Tradan drifts its clouds that way. On a map whose own
   panorama is seen, and takes that layer, such a picture is left out
   since 2026-12-01, and not left a big one: the map and its panorama are

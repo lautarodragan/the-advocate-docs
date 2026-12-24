@@ -86,12 +86,22 @@ not change.
 ## The timer borrows a character's palette
 
 The timer has no palette of its own: its digits go into the palette of
-any character that uses thirteen colours or fewer. Having one cost an
+any character that leaves them room. Having one cost an
 undrawn event on ABL's map 2 —the middle cell of the door Core breaks—.
 
-On a map that fills the eight palettes at fifteen colours, room is made by
-lowering a character to fourteen —the one that moves the fewest pixels,
-never a leader, and only in a palette with a single character—. If not
+**Where no palette has room for all their colours, the digits are drawn in
+fewer**, since 2026-12-23: as many as the first palette with room takes,
+merging each time the one that shows least, down to `[graphics]
+timer_min_colors` in the game's `advocate.toml`. Without the key it is 4: a
+shadow and three shades, with which digits that fade from one colour to
+another still do. RM2k's stock System draws them with eleven; digits with
+fewer colours than the minimum keep them all.
+
+Only where not even the fewest fit is room for those made by lowering a
+character —the one that moves the fewest pixels,
+never a leader, and only in a palette with a single character—, which with
+4 keeps eleven or more. Until 2026-12-23 it made room for all of the
+digits' colours, and was left with three to six. If not
 even that is enough —every palette full, and each shared or lent—, the
 timer is **lent** a palette, as an event is: the one whose nearest colours
 change the digits the least, each glyph colour drawn with its nearest, and
@@ -103,9 +113,9 @@ Since the palette belongs to a character, the tint cannot skip it whole:
 while they are visible.
 
 - **Loses**: the colours the character shares with the digits go untinted
-  while the timer is visible; when lent, the digits' exact colours.
+  while the timer is visible; the digits' shades, or, when lent, their exact colours.
 - **Where**: the end of `drawable_npcs` in
-  `rm2k-snes/wally/src/sprites/split.rs`, `timer_digits` in
+  `rm2k-snes/wally/src/sprites/split.rs`, `timer_looks` and `timer_digits` in
   `rm2k-snes/wally/src/sprites/extras.rs`; `upload_timer_pal` in
   `runtime/tint.s`.
 - **More**: [The timer and its neighbor share colors](../../divergences/the-timer-and-its-neighbor-share-colors.md);
