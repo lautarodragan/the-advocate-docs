@@ -439,9 +439,20 @@ block rows 4 to 7, which the console finds through the name select in
 `M_OBSEL_VALUE`. `second_table` in rm2k-snes-mapdata picks the select that
 leaves the most rows, and none on a map with a veil, a painted panorama or
 no animation. A big picture puts its tiles in the same stretch: while one
-is on the screen an animation on such a map is not drawn. The console uploads a drawing a row a
-vblank, into the rows the drawing on the screen does not use when the map
-has rows for both: `runtime/battle_animation.s`, in the-advocate. See
+is on the screen an animation on such a map is not drawn.
+
+The console uploads a drawing a row a vblank, first into the rows the
+drawing on the screen does not use, and shows it with the last one: while
+no more than one row goes over the drawing shown, that one goes last and
+the two change in one frame —`runtime/battle_animation.s`, in
+the-advocate—. For two drawings of two rows that takes three, so **a map
+whose layout leaves fewer gets another that has them**, since 2026-12-24,
+if its ground and its upper layer fit there: the first layout it fits in
+is chosen before anyone counts these rows, and may keep for the ground
+tiles the map does not use. `roomier_layout` in rm2k-snes-mapdata; only a
+layout with no fewer sprite tiles, and not for a map with a panorama,
+shades or a picture shown as a band of BG2. The converter's log says which
+maps moved. See
 [The shrunk battle animation](../divergences/the-shrunk-battle-animation.md).
 
 ## A big picture doesn't use the layout
