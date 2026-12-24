@@ -17,6 +17,9 @@ in the [divergences](../../divergences/README.md), not here.
   lightning): its sprite tiles and its ground's are both full, and it has
   one row of an animation.
   Draft: [`abl-map-2-has-one-row-for-its-battle-animations`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/abl-map-2-has-one-row-for-its-battle-animations.md).
+* **The orange flashes of the last bursts leave the black around the map
+  black** (map 311), where the original's cover the whole screen.
+  Draft: [`the-screen-s-flash-leaves-the-black-around-abl-s-map-311-black`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-screen-s-flash-leaves-the-black-around-abl-s-map-311-black.md).
 * **The tutorial's detect aura is not drawn** (map 58): it is half
   transparent all over.
   Draft: [`abl-a-battle-animation-all-half-transparent-is-not-drawn`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/abl-a-battle-animation-all-half-transparent-is-not-drawn.md).
