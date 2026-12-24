@@ -347,7 +347,10 @@ on the screen with it: The Longing Ribbon's credits, four cards one after
 another over a road that leaves room for one. The bank only reserves the
 tiles; each picture has a place of its own there, a row of the name grid or
 more, and two that can be up at once never overlap (`in_turns` and `places` in
-`pictures.rs` of rm2k-snes-convert). Their palettes take turns too, since
+`pictures.rs` of rm2k-snes-convert). Nor does a 32x32 object of any start where
+it would wrap over its name table of 256 tiles; since that depends on where the
+bank leaves the pictures, each has a place for each of the four rows of blocks
+of a table they can start at, and the bank reserves what the worst takes. Their palettes take turns too, since
 showing a picture writes its own, so each keeps its fifteen colours where all
 of them at once would share. It is taken only if the map loses nothing for it
 (`with_turns` in Wally's `map.rs`), and last: a picture in the bank is there on
