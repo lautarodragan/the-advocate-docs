@@ -25,9 +25,8 @@ already, in one frame, behind its own text, and costs no sprite tile.
 
 ## How it applies
 
-The edits and how the System was made are told in
-`desert-nightmare/data/README.md`, in the ports; until 2026-12-12 they
-were manual patches. What is lost:
+The edits are told in [What the port
+changes](../changes.md#the-message-box-is-the-message-window). What is lost:
 the fade, 0.3 seconds each way; four lines of the box's height, since the
 window is 80 high; and the box stays up only while a message does. The
 menu's windows, which [ShowWindow](../../../decisions/show-window.md)

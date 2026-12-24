@@ -9,6 +9,9 @@ numbers was not tried, nor was the optional part of Selmina. The walk is
 compared, in the task
 [`frozen-world-and-lisa-played-against-the-original`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/frozen-world-and-lisa-played-against-the-original.md).
 
+What the port changes in the game itself is in [What the port
+changes](changes.md).
+
 ## Known issues
 
 What playing the port shows today that the original does not. It is kept
@@ -29,32 +32,6 @@ as text.
   fifth plate and its stamina gauge, and the party's faces in the Use menu,
   are out of sight on arriving. The cursor walks there and the screen
   follows.
-
-## Its own files
-
-**The B menu is a window of the console's own** (2026-12-21). The game
-builds it of three `ShowPicture`s, one per lit row, and on some twenty maps
-their tiles do not fit in the map's sprites: B opened the menu and nothing
-was drawn. The port keeps the game's common event 15, `BringUpMenu`, and
-puts a `@window` comment in front of each picture —[ShowWindow: a window in
-a picture's place](../../decisions/show-window.md)—: the console draws a
-window of the game's System, 112x64 in the middle of the screen, with
-"Equip Plates / Item Management / Party Stats" and the System's cursor on
-the row, on every map. The event's own key loop, sounds and jumps are the
-game's; a variable it did not use, 212, holds the row for the cursor.
-RPG_RT skips the comments and shows the pictures, the game's own. What
-differs from the picture: the row is marked with the System's cursor, an
-arrow in this game, and not with a lit bar, the letters are the console's
-font, and the window's background is one colour, as the other windows'
-here, and not a gradient. The edit and its why are in the port's
-`data/README.md`; the task:
-[`frozen-world-the-original-b-menu-with-today-s-tools`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/frozen-world-the-original-b-menu-with-today-s-tools.md).
-
-From 2026-10-19 until then it was RM2k's own `ShowChoice`, the message
-window the screen's width
-([the task](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/frozen-world-the-b-menu-is-blind-on-the-maps-without-room.md)),
-and before that, for some hours, three pictures the port drew at the
-console's resolution, shown unscaled with `[graphics] console_pictures`.
 
 ## What it leaves out (2026-10-11)
 
