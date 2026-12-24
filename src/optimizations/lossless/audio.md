@@ -173,6 +173,30 @@ The sound effects do not hold the fade: see the next one.
   `runtime/enter_map.s`.
 - **More**: the comments in `upload_placed` and `package_settle`.
 
+## The effects a map leaves behind stay in ARAM
+
+A sound effect that went up stays where it is after the map that asked for
+it is left, whether the next one wants it or not, until something takes its
+room: it does not play, and a package that wants it finds it there. What a package brings goes around what is kept; if something does
+not fit so, all that is kept goes and the package is placed again. With
+MSU-1 each package has its own version of an effect, at the rate its room
+allows, and **the length says which one is there**: until 2026-12-24 nothing
+did, and every load uploaded every effect of its package again, the four
+of the System included.
+
+- **Saves**: uploads after a teleport, which go in the idle end of the
+  ticks, and the still picture of an effect asked for before its turn, some
+  20 frames for 16 KB. The case is A Blurred Line's race, map 49, whose
+  crash goes to another map and back: with the tracks and 48 KB of effects
+  to upload again, on ticks with no idle end, the crash's explosion,
+  thunder and fire stopped the picture 20, 24 and 18 frames
+  ([`abl-the-car-crash-stops-for-up-to-46-frames-and-shows-half-a-fire`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/abl-the-car-crash-stops-for-up-to-46-frames-and-shows-half-a-fire.md)).
+- **Costs**: two bytes of far RAM per place of the effects, and a second
+  placing, on the CPU alone and in the load, when what is kept is in the way.
+- **Where**: `runtime/kept_effects.s`, called from `package_load_done` in
+  `runtime/audio_package.s`.
+- **More**: the comment at the top of `kept_effects.s`.
+
 ## A teleport's sound effects go up when they are needed
 
 A teleport's package places its sound effects with the rest, but the fade
@@ -180,15 +204,15 @@ does not wait for them: they go up block by block in the idle end of the
 game's ticks once the map is playing —`package_idle_l`, from the main
 loop, stopping before line 180 and never in a tick that overran—, and an
 effect asked for while it still waits goes up whole right then, before
-it starts (`effect_now_l`, from `sound_play`). The ones from the `.msu`
+it starts (`effect_now_l`, from `sound_play`) —what is left of it, if part
+went up already—. The ones from the `.msu`
 go up the same way, in pieces, each piece seeking only if the stream was
 left somewhere else (`se_msu_chunk`). A new package lets go of
 what the previous one left waiting instead of uploading it. A `PlayBGM`
 that rebuilds the same package keeps its effects waiting; any other load
 outside a fade —a battle's, the boot's, a save's— uploads everything at
 once, as before. And **the package that is already in ARAM, whole,
-uploads nothing**: a jump within the same map, which with the `.msu`
-uploaded every effect again.
+uploads nothing**: a jump within the same map.
 
 - **Saves**: the black stall of a jump between two maps whose packages do
   not fit together. The case is The Frozen World's battle, whose every
