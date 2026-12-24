@@ -46,11 +46,16 @@ not do everything they do in RM2k:
   one with the map under its number —Desert Nightmare's hit dog, on map
   11—, goes with the map unscaled, since scaled to the console's screen it
   would land apart from that one, and moves as a screen picture does.
-* **A move longer than 255 frames steps every second frame**, up to 510:
-  the ramp's arithmetic is a byte's. [A big
-  picture's](what-large-pictures-do-not-model.md) is no longer cut there. One longer than that, eight and a half seconds, is
-  not done, and the converter says so —`picture-move-not-done`—; only its
-  wait is. Until 2026-12-19 no move past 255 was.
+* **A move longer than 255 frames steps every second frame, past 510 every
+  third**, and so on, up to every eighth: the ramp's arithmetic is a byte's.
+  A card of credits that goes up for twenty seconds, Desert Nightmare's
+  third, moves two lines every five frames, where the ones beside it, [big
+  pictures](what-large-pictures-do-not-model.md), move one every two or
+  three. It arrives up to seven frames early if its frames are not a multiple
+  of its pace. One longer than 2,040 frames, thirty-four seconds, is not
+  done, and the converter says so —`picture-move-not-done`—; only its wait
+  is. Until 2026-12-23 no move past 510 was, and until 2026-12-19 none past
+  255.
 * **One that goes with the map moves by RPG Maker 2000's own rule**, since
   2026-12-18; until then it stayed where it was shown. See
   [below](#a-move-of-a-picture-that-goes-with-the-map): a game of a later
