@@ -16,7 +16,10 @@ as text.
   Draft:
   [`a-victory-song-other-than-a-changed-battle-songs-uploads-at-victory`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-victory-song-other-than-a-changed-battle-songs-uploads-at-victory.md).
 * **The movie of the sacrifice is not played**, on map 54: "Loading
-  movie..." is shown and the scene goes on. Draft:
+  movie..." is shown and the scene goes on. The tools play a movie from
+  the MSU-1 since 2026-12-23 ([Movies](../../internals/movies.md)), for a
+  port whose project asks for it with `[movie]`; this one does not yet.
+  Draft:
   [`dooms2-the-sacrifice-s-movie`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/dooms2-the-sacrifice-s-movie.md).
 
 ## What it leaves out (2026-10-11)

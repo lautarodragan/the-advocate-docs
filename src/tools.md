@@ -720,6 +720,14 @@ converter's. More: [Pictures and
 animations](optimizations/lossy/pictures-and-animations.md), [The picture
 system](research/2026-10-01-the-picture-system.md).
 
+**`rm2k-snes-movies`**, the movies of a game whose project asks for them:
+each decoded and scaled by `ffmpeg`, a picture for every so many of the
+console's fields, each picture brought down to 255 colours and black with
+Adeleine, and all of them laid out as the stream the ROM reads from the
+MSU-1's data port; and the arithmetic of which sizes and rates the console
+can show. A library the converter calls, with a cache of its own in the
+conversion cache. More: [Movies](internals/movies.md).
+
 **`rm2k-snes-audio`**, the music, last. A game's songs are MIDIs written
 for a General MIDI synthesizer with as many voices as it wants; the S-DSP
 has eight voices playing samples out of 64 KB. From each MIDI and the
