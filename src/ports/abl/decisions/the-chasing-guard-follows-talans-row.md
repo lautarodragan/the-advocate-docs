@@ -17,8 +17,9 @@ planks and 328 turns on too. In the port, event 6 also turns 329 off where
 it turns 328 on, and 328 off where it turns 329 on: the guard's page
 follows the row Talan is on.
 
-It is the first change of this kind: the other forks of ABL's maps change
-what a map costs the cartridge, not what the game does.
+It was the first change of this kind: the others until then changed what a
+map costs the cartridge, not what the game does. See [What the port
+changes](../changes.md).
 
 ## Why
 
@@ -50,8 +51,7 @@ the guard now heads down after him first.
 
 The edit is `abl/data/maps/Map0105.json`, in the-advocate-ports: the
 game's map with the two `ControlSwitches` added and nothing else changed,
-which `git diff` shows after `just dump`; the port's `data/README.md`
-lists it with the others. Until 2026-12-12 it was a fork in
+which `git diff` shows after `just dump`. Until 2026-12-12 it was a fork in
 `abl/patches/manual/maps/`.
 
 The patched game was measured too: the same two commands applied to the
