@@ -301,6 +301,7 @@
         - [Research]()
             - [Where Shannar and Asgars Schloss spend their frames (2026-12-06)](ports/vampires-dawn/research/2026-12-06-where-shannar-and-asgars-schloss-spend-their-frames.md)
     - [Zounds](ports/zounds/README.md)
+        - [What the port changes](ports/zounds/changes.md)
 
 - [Contributing](contributing/README.md)
     - [JetBrains](contributing/jetbrains.md)
