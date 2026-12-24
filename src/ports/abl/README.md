@@ -101,6 +101,9 @@ What sets it apart from the other ports:
   ROM already has.
 - **`just deliver`**, which hands over a build to be played.
 
+What it changes in the game itself —a bug fixed, a map drawn in another
+way— is in [What the port changes](changes.md).
+
 What is **not** here:
 
 - **the tools and the runtime** —what converts the game and the engine

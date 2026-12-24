@@ -39,7 +39,11 @@ the hero's graphic to board it.
   the graphic **after** the jump —The Frozen World's command grid, which
   jumps to the battle and gives the hero the plate picked— has it numbered
   in the destination's table since that day: see `landings.rs` in the
-  events compiler of the-advocate.
+  events compiler of the-advocate. And what survives is **the route**: one
+  given right before the jump has walked nothing yet, and its change of
+  graphic runs on the other side, over the leader's, in RPG_RT too. Since
+  2026-12-24 the two maps number such a graphic the same; until then ABL's
+  map 14 drew a gang member where the hero is hidden.
 * **In the cartridge**, measured on `abl`: the graphic a route changes the
   hero to goes into the map's sprite bank, like any event's. On map 9 that
   is two more —`Future2:7` and `Future1:0`— and with them an event drawn
