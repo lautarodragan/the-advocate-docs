@@ -177,8 +177,7 @@ The sound effects do not hold the fade: see the next one.
 
 A sound effect that went up stays where it is after the map that asked for
 it is left, whether the next one wants it or not, until something takes its
-room: its place is set aside, and a package that wants it takes it back as
-it is. What a package brings goes around what is kept; if something does
+room: it does not play, and a package that wants it finds it there. What a package brings goes around what is kept; if something does
 not fit so, all that is kept goes and the package is placed again. With
 MSU-1 each package has its own version of an effect, at the rate its room
 allows, and **the length says which one is there**: until 2026-12-24 nothing
@@ -192,7 +191,7 @@ of the System included.
   to upload again, on ticks with no idle end, the crash's explosion,
   thunder and fire stopped the picture 20, 24 and 18 frames
   ([`abl-the-car-crash-stops-for-up-to-46-frames-and-shows-half-a-fire`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/abl-the-car-crash-stops-for-up-to-46-frames-and-shows-half-a-fire.md)).
-- **Costs**: four bytes of far RAM per place of the effects, and a second
+- **Costs**: two bytes of far RAM per place of the effects, and a second
   placing, on the CPU alone and in the load, when what is kept is in the way.
 - **Where**: `runtime/kept_effects.s`, called from `package_load_done` in
   `runtime/audio_package.s`.
