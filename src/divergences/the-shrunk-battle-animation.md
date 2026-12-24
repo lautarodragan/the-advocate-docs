@@ -3,8 +3,9 @@
 ## What
 
 A battle animation on the map is drawn **at its size where the map has the
-sprite tiles for its biggest drawing, and shrunk whole, keeping its
-proportions, where it does not**; and without transparency: a console
+sprite tiles for its biggest drawing and that drawing is no more than two
+rows of them, and shrunk whole, keeping its proportions, where not**; and
+without transparency: a console
 object is either opaque or not there. RM2k draws it at its size on every
 map, with each cell's alpha.
 
@@ -12,10 +13,24 @@ Each frame is composed at RM2k's size, cropped to what it draws and cut
 into 32x32 and 8x8 objects, whose tiles are packed in **rows of blocks**:
 64 tiles, 2 KB, what one vblank uploads. A map has a *room*: the row of
 blocks in its sprite bank and the rows past the bank that nothing else
-draws from, up to its layout's sprite tiles. The cartridge carries a
+draws from, up to its layout's sprite tiles —and, in a layout whose bank
+is the whole first name table, the rows of the second one that fall in
+what the ground leaves of its piece: see
+[VRAM](../internals/vram.md)—, and the entries of its palette, fifteen
+unless it shares one. The cartridge carries a
 *version* of an animation for each room of the maps that show it: at 100 %
 where its biggest drawing fits the room, and at the largest percent that
 fits where it does not. The percent is searched, not chosen.
+
+**Smooth unless the game says whole**, since 2026-12-23: one row of blocks
+goes up a vblank and RM2k's frame is two of the console's, so a drawing of
+three rows or more shows late, and the next is skipped or goes over it half
+up. By default an animation is drawn for no more than two rows, even on a
+map with rows for its size: what is that big are explosions and lightning,
+where the frames matter more (taro's). An animation that has to line up
+with its map is listed in the game's `advocate.toml`,
+`[graphics] whole_battle_animations = [numbers]`, and takes every row its
+map has, late frames and all.
 
 Until 2026-12-23 every animation was shrunk into one 64x64 box, the same
 for the whole cartridge; taro had accepted that price on 2026-09-12 and
@@ -36,11 +51,12 @@ in `rm2k-snes/mapdata/src/record.rs`, and `runtime/battle_animation.s`.
   fades out disappears once it passes the halfway point, and an animation
   whose cells are all half transparent is not drawn
   ([`abl-a-battle-animation-all-half-transparent-is-not-drawn`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/abl-a-battle-animation-all-half-transparent-is-not-drawn.md)).
-* **Frames, where a drawing takes three rows of blocks or more.** One row
-  goes up a vblank and a frame lasts two, so such a drawing shows late and
-  the next may be skipped; the animation's clock, with its sounds and
-  flashes, does not wait. On a map without rows for two drawings beside
-  each other, a drawing of two rows is half up for a frame
+* **Frames, for an animation listed as whole whose drawings take three
+  rows of blocks or more.** One row goes up a vblank and a frame lasts
+  two, so such a drawing shows late and the next may be skipped; the
+  animation's clock, with its sounds and flashes, does not wait. And for
+  any animation on a map without rows for two drawings beside each other,
+  where a drawing of two rows is half up for a frame
   ([`a-battle-animation-s-drawing-of-three-rows-shows-late`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-battle-animation-s-drawing-of-three-rows-shows-late.md)).
 * **The screen's tint and flash do not reach it**: the first as in RM2k,
   the second because its palette is above the characters'.
@@ -59,12 +75,23 @@ on a map without a palette for them; and one is all half transparent. In
 the 64x64 box 78 was at 36 %, 62 at 17 % and 82 at 12 %. Their data in the
 cartridge went from 58 KB to 352 KB.
 
+With the-advocate's change of the same night that gave the second name
+table and the shared palette: maps 3 and 105 went from one and two rows to
+five and six, so 78, 79, 82 and 62 fit at 100 % there; the four that were
+not drawn, on map 157, are, with thirteen colours; and map 2 keeps its one
+row, with 78, 3 and 62 at 85, 74 and 47 %. And smooth, which is how they
+are built: 79 at 99 %, 82 and 81 at 72 %, 62 at 70 %, 91 at 86 %, 72 at
+84 %, 96 at 65 %, 93 at 53 %, 35 at 38 % and 148 at 31 %; no frame of
+theirs is skipped.
+
 ## When it stops being enough
 
-A map that fills all eight sprite palettes: there the animation has no
-palette, and the converter says so and does not draw it. See
+A map that fills all eight sprite palettes with its characters and the
+inn's gold window: there the animation has no palette, and the converter
+says so and does not draw it. See
 [Seven palettes on a map with animations](seven-palettes-on-a-map-with-animations.md).
-And a map whose sprite tiles are full, like A Blurred Line's opening:
+And a map whose sprite tiles and whose ground's are both full, like the
+first of A Blurred Line's opening:
 [`abl-the-opening-s-maps-have-one-row-for-the-battle-animations`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/abl-the-opening-s-maps-have-one-row-for-the-battle-animations.md).
 
 ## As an optimization
