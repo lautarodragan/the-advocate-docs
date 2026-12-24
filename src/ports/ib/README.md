@@ -23,15 +23,10 @@ behind each one is a draft or a task in the tasks repository.
 * **The rose in the corner shows on some rooms and not on others**: it is
   the health, and the menu, on cancel, has it always. Draft:
   [`ib-the-rose-in-the-corner-shows-on-58-maps`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-the-rose-in-the-corner-shows-on-58-maps.md).
-* **The yellow door's password has one of its three colours.** Draft:
-  [`ib-a-door-s-password-is-told-by-three-colours`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-a-door-s-password-is-told-by-three-colours.md).
 * **Mary is in the wrong colours in two scenes** —her dress white in the
   corridor with the doors, her hair white where Garry finds her rose—, **and
   in the ending with her dolls TRASH is not written.** Draft:
   [`ib-mary-changes-colours-in-her-bad-ending`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-mary-changes-colours-in-her-bad-ending.md).
-* **Behind "Return to title?" the floor is a black band** in some rooms, the
-  gallery's main hall for one, across the text's lines. Draft:
-  [`ib-the-floor-is-black-behind-return-to-title-where-it-is-the-panorama`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-the-floor-is-black-behind-return-to-title-where-it-is-the-panorama.md).
 * **The credits' texts change at once**, and do not fade one into the
   other: each screen of theirs is one picture, in the port's data. It stays
   so.
@@ -51,13 +46,18 @@ title?". The pamphlets' line about it names SELECT, in the port's data. In
 the debug build the debug screen can turn Select into
 [phasing](../../divergences/phasing-is-a-toggle-on-select.md).
 
-**The storybook's movie is rebuilt**, since 2026-12-21: the game plays its
-one video in the Small Room, 86 seconds of a theater of drawings, and the
-console plays none. The port's data shows its shots instead, seventy
-pictures of the whole screen, each for as long as it lasts in the movie, and
-plays its sound as one more recorded song. The pictures are in the ROM, so
-the story is seen without the MSU-1, in silence. Task:
-[`ib-the-storybook-s-movie`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-the-storybook-s-movie.md).
+**The storybook's movie is played from the MSU-1**, since 2026-12-23: the
+game plays its one video in the Small Room, 86 seconds, and the cartridge
+plays it [as any movie](../../internals/movies.md), at 192x160 and thirty
+pictures a second —the movie is 4:3, and on the console's wide pixels that
+is nearly it—, in the middle of the screen, with its sound as one more
+MSU-1 track. **Without the MSU-1 it is skipped**, and the scene goes on:
+the door opens all the same. From 2026-12-21 until then the port's data
+showed its shots as seventy pictures of the whole screen, in the ROM, with
+the sound as a recorded song
+([`ib-the-storybook-s-movie`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-the-storybook-s-movie.md));
+the movie itself took their place with
+[`playmovie-plays-the-movie-from-the-msu`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/playmovie-plays-the-movie-from-the-msu.md).
 
 The start map is the tree's, map 2: the intro's text over black. The
 player first walks on map 1, the gallery's reception, which is where the

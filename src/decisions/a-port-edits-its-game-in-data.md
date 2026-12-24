@@ -30,9 +30,14 @@ taro's: the task
 [`advocate-export-cannot-write-back-a-port-s-data`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/advocate-export-cannot-write-back-a-port-s-data.md);
 how, in [The tools](../tools.md#a-ports-game-in-rpg-maker-and-back).
 
-**The why of each edit lives in the port's `data/README.md`**: the JSON
-has no room for a comment. What each edit is, which map or record, and
-why it was made, with its task.
+**What each edit is, and why, lives in the book**, in a page of the game's
+port, "What the port changes": where in the game, what it was, what it is
+now and why, with a picture of both where it is something seen. The JSON
+has no room for a comment, and here there is room for the picture. One page
+per game, the same in every game, and written only there: the port's
+`data/README.md` says so and no more. taro's, since 2026-12-24, when it
+began with [A Blurred Line's](../ports/abl/changes.md); a game that has no
+page yet keeps its whys in its `data/README.md`, where they all were.
 
 **A map numbered from 1000 on is one the port added**: its JSON and
 `.tiles` in `data/maps/`, its node in `maps.json` like any other. Today
@@ -71,7 +76,8 @@ images' weight in the big games, no port edits one, and the build reads
 them from the `.zip` as before. **What a port adds goes in `data/` too**, since
 2026-12-21, in its `Music/` and `Sound/`: the build reads them together with
 the game's, and one of a name the game has takes its place. The first was
-the sound of a movie rebuilt out of pictures. An import leaves them alone,
+the sound of a movie rebuilt out of pictures, which went when the movie
+itself could be played. An import leaves them alone,
 so whatever is in those two folders is the port's.
 
 **What it costs**: the games' images are committed in the ports'
@@ -124,8 +130,8 @@ game's by name.
 - `[graphics] console_pictures`: `Cropped` in
   `rm2k-snes/convert/src/pictures.rs`, and `Screens::place_unscaled` in
   `rm2k-snes/images/src/show_picture.rs`.
-- Each port's edits and their why: its `data/README.md` in
-  the-advocate-ports, and its page here.
+- Each port's edits and their why: its "What the port changes", here, or
+  its `data/README.md` in the-advocate-ports until it has that page.
 - It replaced two decisions, deleted that day: "A port's own files replace
   the game's, by name" (2026-10-19) and "The manual patches are one folder
   per kind of asset" (2026-10-19); their URLs lead here.

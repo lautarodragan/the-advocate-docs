@@ -12,15 +12,20 @@ in the [divergences](../../divergences/README.md), not here.
   back are cut** —a column missing, or gone—: the console draws 34
   slivers of 8 pixels a line and each character takes four. On maps 267, 318, 3, 52, 54, 199 and 20.
   Draft: [`abl-characters-cut-on-crowded-lines`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/abl-characters-cut-on-crowded-lines.md).
-* **Four battle animations of the opening are smaller than the
-  original's**, and the lightning on the road to Paradise: maps 2 and 3
-  have sprite tiles for one row of an animation, and map 105 for two.
-  Draft: [`abl-the-opening-s-maps-have-one-row-for-the-battle-animations`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/abl-the-opening-s-maps-have-one-row-for-the-battle-animations.md).
+* **Three battle animations of the opening's first map are smaller than
+  the original's** (map 2: the punch on the security door, a hit and the
+  lightning): its sprite tiles and its ground's are both full, and it has
+  one row of an animation.
+  Draft: [`abl-map-2-has-one-row-for-its-battle-animations`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/abl-map-2-has-one-row-for-its-battle-animations.md).
+* **The orange flashes of the last bursts leave the black around the map
+  black** (map 311), where the original's cover the whole screen.
+  Draft: [`the-screen-s-flash-leaves-the-black-around-abl-s-map-311-black`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-screen-s-flash-leaves-the-black-around-abl-s-map-311-black.md).
 * **The tutorial's detect aura is not drawn** (map 58): it is half
   transparent all over.
   Draft: [`abl-a-battle-animation-all-half-transparent-is-not-drawn`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/abl-a-battle-animation-all-half-transparent-is-not-drawn.md).
-* **The biggest battle animations on the map skip frames**: a drawing of
-  three rows of sprite tiles or more goes up over three frames.
+* **The biggest battle animations on the map are smaller than the
+  original's**, so that none of their frames is skipped: the fires of the
+  emitter room and of the burning town at 72 %, the lightning at 70 %.
   Draft: [`a-battle-animation-s-drawing-of-three-rows-shows-late`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-battle-animation-s-drawing-of-three-rows-shows-late.md).
 * **A device in the Emitter Room is a shade lighter** (map 3, event 42,
   shown by switch 19): drawn into the background, its greys take a merge
@@ -95,6 +100,9 @@ What sets it apart from the other ports:
   works the same: what comes from the `.msu` only replaces something the
   ROM already has.
 - **`just deliver`**, which hands over a build to be played.
+
+What it changes in the game itself —a bug fixed, a map drawn in another
+way— is in [What the port changes](changes.md).
 
 What is **not** here:
 

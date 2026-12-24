@@ -7,6 +7,10 @@ current: whoever fixes one removes its line in the same change. The work
 behind each one is a draft or a task in the tasks repository, named here
 as text.
 
+* **A box with two colours shows one of them nearly white**: the towns'
+  names in the intro,
+  for one. Draft:
+  [`a-second-colour-in-a-box-is-white-in-vampires-dawn-and-zounds`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-second-colour-in-a-box-is-white-in-vampires-dawn-and-zounds.md).
 * **The song of the escape from map 176 does not speed up with the
   `.msu`**: it starts slow and stays so, where the original goes faster
   every sixteen seconds. Why, in [its divergence
