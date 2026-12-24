@@ -292,6 +292,7 @@
         - [Decisions](ports/the-longing-ribbon/decisions/README.md)
             - [The MSU-1 is required, for the music and the room](ports/the-longing-ribbon/decisions/the-msu-1-is-required-for-the-music-and-the-room.md)
     - [The Way](ports/the-way/README.md)
+        - [What the port changes](ports/the-way/changes.md)
     - [Vampires Dawn](ports/vampires-dawn/README.md)
         - [Decisions](ports/vampires-dawn/decisions/README.md)
             - [Schauerwald goes over mode 1](ports/vampires-dawn/decisions/schauerwald-goes-over-mode-1.md)
