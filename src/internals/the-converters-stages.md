@@ -153,7 +153,8 @@ this, in this order, in `convert_with`:
    but background tiles it has room for. Frees objects and frame time;
    costs background tiles, and a cell rewrite when the pose changes.
 9. **The characters**: the eight object palettes split among them
-   (`palette-lent`, `timer-colors-lent`, `rain-colors-lent`; seven
+   (`palette-lent`, `timer-fewer-colors`, `timer-colors-lent`,
+   `rain-colors-lent`; seven
    palettes on a map with the battle animation box) and the sprite bank.
    On a map that opens an inn's gold window, which wants a palette above
    them all, the timer, the rain and the sand are lent colours instead of
