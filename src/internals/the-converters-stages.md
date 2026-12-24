@@ -210,7 +210,7 @@ characters leave, their colours chosen together for those
 Sharing them is never counted as a loss when two conversions are compared: it
 is what being drawn costs the pictures, and nothing else on the map.
 
-Around that ladder, three more comparisons of the whole map: **a map whose
+Around that ladder, four more comparisons of the whole map: **a map whose
 own pictures still did not go in** is converted once more with two of its
 characters' palettes made one for them, and that is kept only if the
 pictures go in, the pair changes at most `JOIN_FOR_PICTURES_PERCENT` of
@@ -221,7 +221,12 @@ them (`pictures-not-drawn` names theirs), and **the dressed rows** only if
 they cost nothing else (`dressed-not-drawn`) —a tile lent a palette is
 not a cost, nor a `rain-colors-lent` on a map where no page can make it
 rain (the converter's `rain_reach`) or whose drops are drawn a shade off
-their greys (`RAIN_SHADE` in `map.rs`)—. The rest of what Wally
+their greys (`RAIN_SHADE` in `map.rs`)—. And **a map whose
+pictures did not all go in** is converted once more with them taking turns in
+the bank, which is kept only if it loses nothing the map has (`with_turns`;
+see [the VRAM
+split](vram.md#pictures-that-are-never-up-together-take-turns-in-the-same-tiles)).
+The rest of what Wally
 reports —`rain-not-drawn`, `sand-grains-not-drawn`— comes from the extras
 at the end of the sprite bank.
 
