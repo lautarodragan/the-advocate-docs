@@ -139,6 +139,26 @@ not reach those —they turn toward the hero, which keeps them objects—, but
 it takes many other crowded lines back under the PPU's limit. The other
 games do not turn `baked_events` on.
 
+## When the project does not say
+
+A project without the key is told when it would give something back.
+`advocate build` ends with one line for the whole game when there are still
+events drawn as objects in colours that are not all theirs —no sprite
+palette was left for them— or not drawn at all, and the rules above let them
+into the background, where they would have all their colours: how many, on
+which maps, and the key to write. Which events, by map, is `suggested` in
+the `degradations.json` beside the ROM. The same for
+`baked_events_over_panoramas` on the maps where the panorama is what keeps
+them out.
+
+It is a suggestion and changes nothing of what is drawn. The key costs
+background tiles, and whether a map has them, and the colours, is known only
+by converting it with the events in: some of the ones named may stay objects
+when the key is on. It does not see the groups below, nor counts an event
+whose colours are all in the palette it takes, however crowded the map. **A
+project that has the key is told nothing**, with `false` or with a list of
+maps too: that is a decision taken.
+
 ## Coming and going together: groups
 
 What an event draws past its cell is drawn around it once, so one that
