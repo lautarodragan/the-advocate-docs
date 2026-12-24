@@ -281,6 +281,7 @@
         - [What the port changes](ports/frozen-world/changes.md)
     - [Ib](ports/ib/README.md)
     - [LISA: The First](ports/lisa-the-first/README.md)
+        - [What the port changes](ports/lisa-the-first/changes.md)
         - [Decisions](ports/lisa-the-first/decisions/README.md)
             - [The MSU-1 is required, for the music](ports/lisa-the-first/decisions/the-msu-1-is-required-for-the-music.md)
     - [Sunset Over Imdahl](ports/sunset-over-imdahl/README.md)
