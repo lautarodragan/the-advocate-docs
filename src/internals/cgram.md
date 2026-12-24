@@ -199,9 +199,10 @@ of the System's colour block, row by row, weighted by how many of the
 font's pixels each row has— and its letters are recoloured to it as they
 are composed. The window gives up one of its own colours for it, so the
 entries it takes, and with them every map's background, stay where they
-were: the converter asks the screens for the window with `--text-ink`,
-and Adeleine merges whichever of the window's colours costs least. The
-ink is not in `cgram_shadow`, so the tint leaves it alone, as it does the
+were: the converter asks the screens for the window with `--text-inks`,
+and Adeleine merges whichever of the window's colours costs least. With
+more than one, `[text] inks`, the second colour's is the entry before the
+last, and so on. The ink is not in `cgram_shadow`, so the tint leaves it alone, as it does the
 rest of the window; a map's load or a `ChangeSystemGraphics` writes the
 window's palette again and zeroes it, and the next coloured box writes it
 back. What it does not model is in [What message escapes do not

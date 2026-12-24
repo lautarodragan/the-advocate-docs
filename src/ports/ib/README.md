@@ -23,8 +23,6 @@ behind each one is a draft or a task in the tasks repository.
 * **The rose in the corner shows on some rooms and not on others**: it is
   the health, and the menu, on cancel, has it always. Draft:
   [`ib-the-rose-in-the-corner-shows-on-58-maps`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-the-rose-in-the-corner-shows-on-58-maps.md).
-* **The yellow door's password has one of its three colours.** Draft:
-  [`ib-a-door-s-password-is-told-by-three-colours`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-a-door-s-password-is-told-by-three-colours.md).
 * **Mary is in the wrong colours in two scenes** —her dress white in the
   corridor with the doors, her hair white where Garry finds her rose—, **and
   in the ending with her dolls TRASH is not written.** Draft:

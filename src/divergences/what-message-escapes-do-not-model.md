@@ -87,7 +87,8 @@ letters a frame; at speed `n`, one every `n / 2 + 1` frames —easyrpg's
 
 ### The colour
 
-**A box's colours take one palette entry, its ink.** RM2k draws a colour
+**A box's colours take one palette entry, its ink**, unless the project
+[asks for more](#more-than-one-ink). RM2k draws a colour
 with the System's 16x16 block, a gradient of some eight shades; the
 console's window is palette 0, the maps' backgrounds start right after it,
 and Systems that fill its fifteen entries are common. So:
@@ -108,6 +109,23 @@ and Systems that fill its fifteen entries are common. So:
   loses. In the test game it is the darkest band of the window's gradient,
   on its bottom eight lines. The maps lose nothing: the entries the window
   takes are the same with the ink as without it.
+
+#### More than one ink
+
+Since 2026-12-24 a project may ask for more, in its `advocate.toml`:
+
+```toml
+[text]
+inks = 3
+```
+
+is how many colours a box may type, each with an entry of its own; the ones
+past them go with the window's nearest. One when it is missing. Each costs
+the window one more of its colours, in every box of the game, so a project
+asks for as many as its boxes are worth: Ib has a door whose password is told
+by three colours, and what its window loses for them is a shade at the
+frame's corners. `--text-inks`, in a cartridge's `flags`, is the same for one
+cartridge.
 
 ## Why
 
@@ -141,7 +159,9 @@ the-advocate; the ink's colours, `inks` in `rm2k-snes-screens`'
 `message_window.rs`. Tested by the test game's `test_escapes.py` —a box
 with the gold window, a half space and an unknown letter shows its text,
 and `degradations.json` lists each one— and `test_colours.py`: a box with
-three colours, one half typed, and three speeds counted frame by frame.
+three colours, one half typed, and three speeds counted frame by frame. More
+than one ink, in `test_coloured_text_over_the_layer.py`, on the cartridge
+`three-inks`.
 Tasks:
 [`unknown-message-escapes-are-dropped-with-a-warning`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/unknown-message-escapes-are-dropped-with-a-warning.md)
 and [`message-colours-and-speed`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/message-colours-and-speed.md).
