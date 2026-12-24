@@ -66,9 +66,14 @@ in `rm2k-snes/mapdata/src/record.rs`, and `runtime/battle_animation.s`.
 * **Frames, for an animation listed as whole whose drawings take three
   rows of blocks or more.** One row goes up a vblank and a frame lasts
   two, so such a drawing shows late and the next may be skipped; the
-  animation's clock, with its sounds and flashes, does not wait. And for
-  any animation on a map without rows for two drawings beside each other,
-  where a drawing of two rows is half up for a frame
+  animation's clock, with its sounds and flashes, does not wait.
+* **A clean change between two drawings that share more than one row of
+  blocks.** A drawing goes up around the one on the screen and the two
+  change in one frame as long as at most one of its rows goes over it:
+  between two of two rows, on a map with three. With fewer, or between
+  bigger ones, the rows change a frame apart and for that long the screen
+  has the upper part of one and the lower of the other, never less than a
+  drawing
   ([`a-battle-animation-s-drawing-of-three-rows-shows-late`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-battle-animation-s-drawing-of-three-rows-shows-late.md)).
 * **The screen's tint and flash do not reach it**: the first as in RM2k,
   the second because its palette is above the characters'.
