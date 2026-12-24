@@ -39,7 +39,10 @@ and "What does not fit in the ROM" below. LISA: The First is one by its
 all recordings, though its ROM reaches; and The Longing Ribbon, [by
 both](../ports/the-longing-ribbon/decisions/the-msu-1-is-required-for-the-music-and-the-room.md). **And the other is the debug
 screen**, which is not the game: without the MSU-1 START does not open
-it, and the rest is the same game. See "The debug screen" below.
+it, and the rest is the same game. See "The debug screen" below. **And a
+game's movies**, which no ROM could hold: without the MSU-1 a `PlayMovie` is
+skipped and the page goes on, as it did before any movie was played. See
+"The movies" below.
 
 ## The port, from the console's side
 
@@ -272,6 +275,25 @@ the uploads left it, under the key. **It is only taken without tracks**:
 with them, the effects' versions are the ones that go, as above. The test
 game's `tests/test_msu_versions.py` covers it, on its `test-msu-versions`
 cartridge.
+
+## The movies
+
+Behind those, **an entry per movie the cartridge plays**, in a project with
+`[movie]`: the movie's two tilemaps and its pictures, each row of tiles and
+each palette behind two bytes that count them, as [Movies](movies.md) says.
+`rm2k-snes-movies` makes the entry and `cartridge::msu` gives it its place
+and emits `movie_table`, a row per movie: where its entry starts, and what
+the player needs of its layout. They are entries like the others, so the
+signature covers them: a `.msu` with a byte of a movie changed is another
+build's, and the ROM plays nothing of it.
+
+**The ROM reads a movie in order**, by DMA from the port into VRAM, a part
+of a picture a field (`movie_play`, in `runtime/movie.s`). It seeks once to
+start, and again only to skip pictures it could not show in time. A movie
+is by far the biggest thing in the file: 224x144 at thirty pictures a second
+is a megabyte a second.
+
+Its sound is not here: it is an MSU-1 track, beside the songs'.
 
 ## What does not fit in the ROM
 
