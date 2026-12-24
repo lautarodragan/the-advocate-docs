@@ -25,7 +25,13 @@ The exception is the **panorama** (a map's parallax background). For
 each map, the tools choose how to show it: not at all if it is never seen,
 baked into the background if it doesn't move against the map, in the
 second layer if the map draws little above the hero, or with the map in
-mode 1 at 4 bits and the panorama on a third layer. One of a single colour
+mode 1 at 4 bits and the panorama on a third layer. Baked is tried on a map
+no bigger than RM2k's screen, if it fits as it is; and where a message without
+its background would have the panorama behind its letters, on any map it does
+not move against, fused if it takes that and is no farther from RM2k's
+drawing: see [A panorama that is
+BG2](../divergences/the-window-without-a-background-does-not-cover-the-characters.md#a-panorama-that-is-bg2).
+One of a single colour
 looks the same wherever it moves, so it is baked too: it is a colour of the
 map, and not the screen's backdrop, which no tint reaches. And a map whose
 panorama *is* the map —a painting, as in Sunset Over Imdahl— can go in mode

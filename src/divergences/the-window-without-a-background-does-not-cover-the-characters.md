@@ -39,13 +39,13 @@ same layer as the one above the map, and mode 3 does not have a third.
   lines BG2 shows the window's cells, so the layer above disappears from
   them **across the whole width of the screen**, beside the text too, and
   the lower layer and the characters are visible. In a map whose panorama
-  goes in mode 3 the panorama is that BG2: since 2026-12-23 it is carried
-  as the layer is, [in the cells without
-  letters](#a-panorama-that-is-bg2), and where it is not it is the panorama
-  that disappears from those lines. Vampires Dawn's intro, which is all
-  panorama, asks "Skip Intro ?" without a background, and the ROM shows it
-  over a black band where RM2k shows the picture: its boxes type colours,
-  and it has no room for [the layer under
+  goes in mode 3 the panorama is that BG2, and since 2026-12-24 **a message
+  whose letters the panorama would be behind is drawn with its background**,
+  or the map and its panorama are one picture: see [A panorama that is
+  BG2](#a-panorama-that-is-bg2). A choice without its window is not: Vampires
+  Dawn's intro, which is all panorama, asks "Skip Intro ?" so, and the ROM
+  shows it over a black band where RM2k shows the picture: its boxes type
+  colours, and it has no room for [the layer under
   them](#coloured-text-asks-for-it). And where the lower
   layer has nothing under the layer above —the dark edge of a cave, a wall
   drawn only on top— what is left is the backdrop, so those cells turn
@@ -173,8 +173,9 @@ that palette has to hold the text's colours at the window's entries —the
 glyph's rows' and the shadow's, five in A Blurred Line—, and in entries no
 pixel of the layer uses: under a tint, an entry the layer and the text
 shared would be tinted for both or for neither. The converter decides it
-map by map, in a game with a `MessageOptions` without the background
-—`layer_text` in rm2k-snes-mapdata—:
+map by map, for the maps that can show a message without the background
+—`layer_text` in rm2k-snes-mapdata; until 2026-12-24 for every map of a game
+with one, which cost maps that never show it shades of their layer above—:
 
 * if the layer's palettes have room, its colours move off the text's
   entries, and nothing changes;
@@ -249,21 +250,67 @@ the same for one cartridge.
 
 ### A panorama that is BG2
 
-In a map whose panorama goes in mode 3 the window's cells take the
-panorama's entries, **in the cells without letters alone**: a letter's cell
-goes over black where the map has no ground. A Blurred Line's farewell to
-Lashe City had a black band across its sky until 2026-12-23. It is not
-carried if it scrolls on its own or stops between two cells, nor under a
-veil; and if a `ChangePBG` swaps it with the box up, the box's lines go
-back to black until the next one.
+In a map whose panorama goes in mode 3 there is nothing under the letters:
+they are BG2, as it is, and each letter's cell would show black where the map
+has no ground. So, in this order (taro's, 2026-12-24):
 
-The letters are not composed over it as over the layer above, for two
-reasons, both measured on that scene. A letter's cell goes in front of the
-ground, and the panorama is behind it: composed together, the sky came out
-in front of the wall. And its palettes are full: leaving the text its five
-colours merged twenty-five of the sky's, up to three steps of 31 apart, on
-the whole map and not only under the text. Task:
-[`a-panorama-is-black-behind-a-message-without-its-background`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-panorama-is-black-behind-a-message-without-its-background.md).
+* **The map and its panorama go as one picture**, in BG1, and the letters go
+  over all of it. Only where the panorama does not move against the map: it
+  neither scrolls nor loops, no page changes it, and on each axis it is as big
+  as the map or the map is no bigger than RM2k's screen. If the picture has
+  more tiles than a layout holds, the cells most alike are fused; and it is
+  taken only if what is seen is no farther from RM2k's drawing than with the
+  panorama apart, by the mean over the map of the squared distance in CIE Lab.
+  Nor may it cost the map anything else: its sprites keep a bank as big as they
+  had, no event waits for a slot that did not, and no picture is lost
+  —`with_its_panorama` in Wally's `map.rs`—. In the most tiles any layout
+  gives, that same map had one of the three rows of blocks of its battle
+  animation.
+  Only for a message the map's own pages show, called common events included:
+  one that a common event that starts on its own may show, or that is bare only
+  if a page before left the window so, is no reason to draw the map another way.
+  A Blurred Line's farewell to Lashe City goes so, and its sky, which apart
+  had half of its cells grouped, came out nearer than it was.
+* **If not, a box with its background**, and the build's log has a WARNING
+  with the map, the event, the page and the lines, as `message-in-a-box` in
+  `degradations.json`. Not over a big picture, which is there instead of the
+  map, nor for a message that writes nothing.
+
+**Only where the panorama can be behind the letters.** The converter walks
+every page with the common events it calls, and from one page to the next,
+since `MessageOptions` lasts —`bare_messages.rs` in rm2k-snes-convert—, for
+the boxes a map can show without a background; and from the cells the hero
+can stand on, and so the camera, which part of the map each is over
+—`text_over.rs` in Wally—. A Blurred Line's beach, whose sky is some rows
+above any of its boxes, keeps them bare. **A box over a screen tinted black
+is not counted**, where the black under the letters is the map's too: the
+runtime looks at the tint as the box opens —`bare_boxed`, in
+`message_place.s`—.
+
+**A choice and a number never take the background**, with their question or
+alone (Hornero's, 2026-12-24): the panorama goes on beside their letters, and
+under them it is black.
+
+Beside the letters the window's cells take the panorama's entries, since
+2026-12-23, if it is still and on the 8-pixel grid. Where it scrolls on its
+own, and in a game whose boxes type colours and does not ask for the layer,
+nothing is carried and the panorama is lost on the whole line: there the box
+has its background if the panorama is anywhere on its lines.
+
+**The console boxes a position of a map and not a message**: a table with a
+bit for the top, the middle and the bottom. So two messages of one map at the
+same position are both in a box if the panorama is behind either; and one
+that is not of the map's own pages says nothing of a position one of theirs
+takes. The log names those apart, in a line of each map, without a WARNING. What it does not see: a box after a
+`RecallToLocation` to another map than the page's, and one whose background a
+troop's page took away.
+
+The letters are not composed over the panorama as over the layer above, for
+two reasons, both measured on Lashe City. A letter's cell goes in front of
+the ground, and the panorama is behind it: composed together, the sky came
+out in front of the wall. And its palettes are full: leaving the text its
+five colours merged twenty-five of the sky's on the whole map. Task:
+[`the-letters-of-a-bare-message-go-on-black-over-a-panorama`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-letters-of-a-bare-message-go-on-black-over-a-panorama.md).
 
 ## The limit: beside the text
 
@@ -333,10 +380,15 @@ the-advocate, and no longer over ABL's memory:
   the orchard, whose palettes have room for a copy with the text's, and the
   bazaar, whose have not. Every pixel outside the letters' cells and the
   arrow is the map's, with the box up and after it closes.
-* `test-game/tests/test_panorama_behind_messages.py`: the easel's critic
-  speaks over a painting that is BG2, on the vblank probe's cartridge:
-  beside his letters every pixel is the painting's. And the bidder asks a
-  choice there: the same, on every frame while the bar moves.
+* `test-game/tests/test_letters_over_a_panorama.py`: the canvas's painter
+  speaks over a painting that is one picture with the map; the pier's
+  ferryman over the grass with the sky beside his words, over the sky, in a
+  box, and over a black screen; and the easel's critic over a painting a
+  page swaps, in a box.
+* `test-game/tests/test_panorama_behind_messages.py`: the easel's bidder
+  asks a choice over a painting that is BG2, on the vblank probe's cartridge:
+  beside its letters every pixel is the painting's, on every frame while the
+  bar moves.
 * `test-game/tests/test_message_window.py`: the reading room's notice
   board puts a box at the top, in the middle and at the bottom, with the
   window and without it —`test_the_notice_boards_six_places`, what was
