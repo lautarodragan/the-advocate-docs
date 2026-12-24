@@ -361,10 +361,11 @@ put it and nothing is disassembled by guessing.
   N and Z from what came off the stack, the bug that bit the runtime four
   times—; a routine entered with `jsl` that returns with `rts`; a path that
   leaves something on the stack; an instruction run at a width other than
-  the one the source declares. The walk knows two ways out of a routine
-  that are not its own return: an `rts` or `rtl` over a return address the
-  routine pushed itself (`phk`, `pea`, `per`) is a jump, and taking off
-  exactly its own return address and then returning returns from its
+  the one the source declares; a `jsr`, `jmp` or branch that lands outside
+  its own linker segment, which may be in another bank. The walk knows two
+  ways out of a routine that are not its own return: an `rts` or `rtl` over
+  a return address the routine pushed itself (`phk`, `pea`, `per`) is a
+  jump, and taking off exactly its own return address and then returning returns from its
   caller, which is checked at the caller's call.
 - **Exceptions**: a `; goombario: <check>: <why>` comment on the line it
   allows. One that allows nothing is a finding too, except on a line of code
@@ -720,6 +721,14 @@ converter's. More: [Pictures and
 animations](optimizations/lossy/pictures-and-animations.md), [The picture
 system](research/2026-10-01-the-picture-system.md).
 
+**`rm2k-snes-movies`**, the movies of a game whose project asks for them:
+each decoded and scaled by `ffmpeg`, a picture for every so many of the
+console's fields, each picture brought down to 255 colours and black with
+Adeleine, and all of them laid out as the stream the ROM reads from the
+MSU-1's data port; and the arithmetic of which sizes and rates the console
+can show. A library the converter calls, with a cache of its own in the
+conversion cache. More: [Movies](internals/movies.md).
+
 **`rm2k-snes-audio`**, the music, last. A game's songs are MIDIs written
 for a General MIDI synthesizer with as many voices as it wants; the S-DSP
 has eight voices playing samples out of 64 KB. From each MIDI and the
@@ -794,14 +803,17 @@ request; the text they are written as is this library's. Until
   a cartridge failed: what a game's tests read instead of knowing any of
   this, and "up to date" in it is what the build saw.
 - **The assembling** packs what the two `.inc` send to `RODATA` into
-  banks, writes the bytecodes' equates, runs `ca65` and `ld65` with the
-  runtime, fixes the header's checksum and writes the symbols. It refuses
-  to build if a generated `.inc` is found inside the runtime's folder,
-  since `ca65` would take it over the cartridge's without a word.
+  banks, writes the bytecodes' equates, runs `ca65` with the runtime, gives
+  the code that does not say its bank the one with room, runs `ld65`, fixes
+  the header's checksum and writes the symbols. It refuses to build if a
+  generated `.inc` is found inside the runtime's folder, since `ca65` would
+  take it over the cartridge's without a word.
 - **The space** each bank and each RAM area has left is measured when a
   cartridge is built, into a `space.json` beside its ROM and into the
   file, and `advocate build` ends with one line per cartridge: its free
-  data banks and its tightest bank. It is **written down nowhere else**:
+  data banks, its tightest bank and how much [loose
+  code](internals/exhirom.md#the-code-whose-bank-the-build-chooses) still
+  goes in. It is **written down nowhere else**:
   how much is left is a property of the build, not of the documentation.
 
 Until 2026-11-25 this was `rm2k-snes-cartridges`, with `assemble` and

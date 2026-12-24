@@ -30,9 +30,6 @@ behind each one is a draft or a task in the tasks repository.
 * **In the spiders' rooms, some spiders do not walk** when there are more on
   their way than the console keeps routes for. Draft:
   [`own-route-walkers-keep-their-slot-out-of-sight`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/own-route-walkers-keep-their-slot-out-of-sight.md).
-* **A spider that crosses the hero while a step of his is under way may not
-  bite**: the original's does. Draft:
-  [`event-touch-does-not-fire-while-the-hero-is-in-a-step`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/event-touch-does-not-fire-while-the-hero-is-in-a-step.md).
 
 ## The game
 
