@@ -265,6 +265,7 @@
             - [Room for still events in the background (2026-11-16)](ports/abl/research/2026-11-16-room-for-still-events-in-the-background.md)
     - [The Book of Three](ports/book-of-three/README.md)
     - [Desert Nightmare](ports/desert-nightmare/README.md)
+        - [What the port changes](ports/desert-nightmare/changes.md)
         - [Decisions](ports/desert-nightmare/decisions/README.md)
             - [The MSU-1 is required, for now](ports/desert-nightmare/decisions/the-msu-1-is-required-for-now.md)
             - [The message box is the message window](ports/desert-nightmare/decisions/the-message-box-is-the-message-window.md)
