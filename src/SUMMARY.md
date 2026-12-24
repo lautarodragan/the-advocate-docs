@@ -276,6 +276,7 @@
             - [The dream's two lights (2026-12-18)](ports/desert-nightmare/research/2026-12-18-the-dream-s-two-lights.md)
     - [Dooms 2](ports/dooms2/README.md)
     - [El Dorado](ports/el-dorado/README.md)
+        - [What the port changes](ports/el-dorado/changes.md)
     - [The Frozen World](ports/frozen-world/README.md)
     - [Ib](ports/ib/README.md)
     - [LISA: The First](ports/lisa-the-first/README.md)
