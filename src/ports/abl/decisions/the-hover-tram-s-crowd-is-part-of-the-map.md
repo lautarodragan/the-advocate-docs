@@ -71,7 +71,7 @@ the whole trip.
 
 The map and its ChipSet, 57, are edits of `abl/data/` in the ports
 —`maps/Map0013.*`, the record in `db/chipsets.json` and
-`ChipSet/BLchp1_13.png`—, described in its `data/README.md`. Until
+`ChipSet/BLchp1_13.png`—. Until
 2026-12-12 they were a fork and a recipe in `abl/patches/manual/`, the
 image built on every build by `from_charset` composing over a
 background. RPG_RT running the same patch under Wine shows

@@ -244,6 +244,10 @@ Select](../../divergences/phasing-is-a-toggle-on-select.md). Task:
 What playing the port shows today that the original does not. It is kept
 current: whoever fixes one removes its line in the same change.
 
+* **A box with two colours shows one of them nearly white**: a thing's name
+  after the speaker's,
+  for one. Draft:
+  [`a-second-colour-in-a-box-is-white-in-vampires-dawn-and-zounds`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-second-colour-in-a-box-is-white-in-vampires-dawn-and-zounds.md).
 * **The message box's frame has its inner grey line almost black**, and
   the choice cursor's with it, since the notebook's System joined the
   cartridge. Draft:
