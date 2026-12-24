@@ -294,6 +294,7 @@
     - [The Way](ports/the-way/README.md)
         - [What the port changes](ports/the-way/changes.md)
     - [Vampires Dawn](ports/vampires-dawn/README.md)
+        - [What the port changes](ports/vampires-dawn/changes.md)
         - [Decisions](ports/vampires-dawn/decisions/README.md)
             - [Schauerwald goes over mode 1](ports/vampires-dawn/decisions/schauerwald-goes-over-mode-1.md)
         - [Research]()

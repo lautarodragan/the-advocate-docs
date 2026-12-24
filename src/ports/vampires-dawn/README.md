@@ -1,5 +1,8 @@
 # Vampires Dawn
 
+What the port changes in the game itself is in [What the port
+changes](changes.md).
+
 ## Known issues
 
 What playing the port shows today that the original does not. It is kept
