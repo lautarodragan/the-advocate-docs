@@ -21,8 +21,9 @@ almost pure black, and dithering punches holes in the flame.
 
 - **Loses**: nothing is seen through them; two over different backgrounds are two
   graphics; and, on a map where those take the palettes a character
-  needs, the ones that only stand there as a drawing share palettes and
-  lose colours first. The CharSets in the project's `[graphics] opaque`
+  needs, the ones that only stand there as a drawing, or lie on the floor or
+  over the hero and never move —a trap's stain, whatever it does to who steps
+  on it—, share palettes and lose colours first. The CharSets in the project's `[graphics] opaque`
   —the save point— go opaque instead.
 - **Where**: `decorate_translucent` in `rm2k-snes/convert/src/game.rs`,
   which names the graphic; `rm2k-snes/wally/src/sheets.rs`, which draws it

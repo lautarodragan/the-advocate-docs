@@ -83,6 +83,34 @@ not change.
 - **More**: [Every event is drawn](../../decisions/every-event-is-drawn.md),
   the principle; [A graphic that doesn't fit isn't drawn](../../decisions/a-graphic-that-doesnt-fit-isnt-drawn.md).
 
+## Two palettes that look alike make room for a leader in a scene
+
+A character who can lead the party, and whom a route gives an event, needs its
+colours in the map's palettes: in the leaders' it is drawn in those of whoever
+leads. Where the map's are taken, the pairs that lose least become one until
+it has a place.
+
+- **When**: nobody is drawn farther from its CharSet for it than what is not
+  seen, a unit of Lab. Otherwise the leader stays in the leaders' palette.
+- **Loses**: a shade here and there. The converter's log says which pairs.
+- **Where**: `split_given` in `rm2k-snes/wally/src/sprites/split.rs`.
+
+## The characters make room for a health in a corner
+
+A picture a common event keeps up needs a sprite palette of its own, and where
+the characters take the eight it is not drawn. For the common events a game
+names in `[graphics] hud`, the pair of the characters' palettes that loses least
+becomes one, as for an inn's gold window.
+
+- **When**: the map has room for the picture's tiles, and it loses nothing but
+  shades for it: no event that waits for a slot, no rain, no animation.
+- **Loses**: some colours of the characters in those two palettes, each drawn
+  with the nearest. The converter's log says which.
+- **Where**: `convert` and `HudKept` in `rm2k-snes/wally/src/map.rs`, and
+  `join_two` in `sprites/split.rs`.
+- **More**: [The common events' small pictures go up when
+  shown](../../internals/vram.md#the-common-events-small-pictures-go-up-when-shown).
+
 ## The timer borrows a character's palette
 
 The timer has no palette of its own: its digits go into the palette of

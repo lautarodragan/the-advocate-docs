@@ -20,15 +20,13 @@ behind each one is a draft or a task in the tasks repository.
 * **Mary's portrait is missing from what she says alone in the gallery**,
   after the ending where she takes Ib's place. Task:
   [`ib-the-portraits-common-events-show-are-pictures-that-may-not-fit`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-the-portraits-common-events-show-are-pictures-that-may-not-fit.md).
-* **The rose in the corner shows on some rooms and not on others**: it is
-  the health, and the menu, on cancel, has it always. Draft:
+* **The rose in the corner is missing in five rooms** —two corridors halfway
+  and three rooms far in—, where the characters
+  leave no place for it: it is the health, and the menu, on cancel, has it
+  always. Task:
   [`ib-the-rose-in-the-corner-shows-on-58-maps`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-the-rose-in-the-corner-shows-on-58-maps.md).
 * **The yellow door's password has one of its three colours.** Draft:
   [`ib-a-door-s-password-is-told-by-three-colours`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-a-door-s-password-is-told-by-three-colours.md).
-* **Mary is in the wrong colours in two scenes** —her dress white in the
-  corridor with the doors, her hair white where Garry finds her rose—, **and
-  in the ending with her dolls TRASH is not written.** Draft:
-  [`ib-mary-changes-colours-in-her-bad-ending`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-mary-changes-colours-in-her-bad-ending.md).
 * **Behind "Return to title?" the floor is a black band** in some rooms, the
   gallery's main hall for one, across the text's lines. Draft:
   [`ib-the-floor-is-black-behind-return-to-title-where-it-is-the-panorama`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-the-floor-is-black-behind-return-to-title-where-it-is-the-panorama.md).
