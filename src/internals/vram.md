@@ -339,6 +339,62 @@ two of its rows, not two whole rows side by side— goes as 8x8 objects too:
 a 32x32 costs four of the line's 34 slivers on each of its lines, drawn or
 not. See `as_cells` in `pictures.rs` of rm2k-snes-convert.
 
+### Pictures that are never up together take turns in the same tiles
+
+Since 2026-12-23, a map whose pictures do not all fit is tried once more with
+each one **uploaded when it is shown**, over the tiles of another that is never
+on the screen with it: The Longing Ribbon's credits, four cards one after
+another over a road that leaves room for one. The bank only reserves the
+tiles; each picture has a place of its own there, a row of the name grid or
+more, and two that can be up at once never overlap (`in_turns` and `places` in
+`pictures.rs` of rm2k-snes-convert). Nor does a 32x32 object of any start where
+it would wrap over its name table of 256 tiles; since that depends on where the
+bank leaves the pictures, each has a place for each of the four rows of blocks
+of a table they can start at, and the bank reserves what the worst takes. Their palettes take turns too, since
+showing a picture writes its own, so each keeps its fifteen colours where all
+of them at once would share. It is taken only if the map loses nothing for it
+(`with_turns` in Wally's `map.rs`), and last: a picture in the bank is there on
+the frame it is shown, and one that goes up is there a few vblanks later.
+
+**Which ones are never up together is read from the commands**
+(`together.rs` in rm2k-snes-convert), and what is not known counts as
+together. Every page is walked with its branches, loops, labels and calls,
+starting from what the other pages leave up; a parallel page's pictures are
+together with everything; and a page of another map that jumps to this one
+is walked from its jump on. A picture is up while the console draws it: at
+transparency 76 or more it is not, though the game never erases it, once the
+commands have waited for as long as its fade takes. And one that another
+replaces on the spot is together with it until a tenth of a second passes, or
+a face that changes in the middle of a conversation would blink. A
+`CallEvent` by variables, or one that calls itself, leaves the map as it was.
+
+On the console (`runtime/picture_turns.s`, assembled only in a cartridge with
+such pictures) a picture shown at a transparency that is drawn, or moved to
+one, takes its tiles, and whoever had any of them is **away**: not drawn, and
+not writing its palette, until a move brings it back. So if the converter were
+ever wrong a picture would be missing, and never drawn with another's tiles.
+After what reloads the bank, a battle or the menu, the ones that are up go up
+again at once, with the screen off. Pictures that can be up with a big
+one do not take turns: nothing is uploaded under its layer. Nor do those of a
+map with a band of BG2.
+
+A map still draws all its pictures or none. Its project can name the ones it
+goes without, so that the others fit: `[graphics] left_out_pictures`, a list
+of names by map.
+
+### After a jump, the pictures are the map's the page is on
+
+A page that jumps goes on there, and what it shows is looked up in **that**
+map's table: the scan counts it among that map's pictures and not the page's own
+map's —after its own, which go in alone if all of them do not fit—, and the
+compiler changes tables at the jump (`Pictures::land` in rm2k-snes-events). A
+big picture is the cartridge's, the same on every map, and goes as the map of
+the page that shows it judged it, by the page's commands; unless the map it is
+shown on has it in its sprite bank, as its veil or drawn into it. Until 2026-12-23 the table was the one of the map the page left, and a
+small picture shown after a jump was whichever the new map had under that
+index, or none. Not followed: a jump to a place kept in variables, and a map
+that carries a copy of a common event with pictures.
+
 ## The common events' small pictures go up when shown
 
 A common event compiled without a map —an automatic one with the bodies it
