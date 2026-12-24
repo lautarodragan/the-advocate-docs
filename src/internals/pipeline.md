@@ -20,7 +20,7 @@ runtime/*.s + those .inc    --the cartridge library's assemble-> <rom>.sfc + <ro
                                      a .bin beside each, bank     what does not fit, behind <rom>.msu;
                                      packing, ca65 + ld65)        space.json, what it has left
 <rom>.sfc + MIDI or recording     --rm2k-snes-audio's tracks----> <rom>-N.pcm
-                                    (fluidsynth, ffmpeg)
+  and the movies' sound             (fluidsynth, ffmpeg)
 every cartridge                   --advocate build, at the end--> build/advocate.json
 ```
 
@@ -34,6 +34,15 @@ versioned patches compared, the memory map and the runtime's sources,
 which is what a game's tests and recipes read instead of asking a
 binary. Until 2026-11-25 the build was `rm2k-snes-cartridges`, which ran
 `rm2k-snes-convert` and `rm2k-snes-audio msu` as processes.
+
+**`ffmpeg` is a program of the machine, run from the PATH**, and has two
+uses. The tracks: a song that the game ships as a recording, and a movie's
+sound, are decoded with it. And, since 2026-12-23, the converter itself: a
+project with `[movie]` has its movies decoded and scaled by it, into the
+pictures that go in the `.msu` —see [Movies](movies.md)—. That is the one
+place the converter runs a program, and only for a game that converts a
+movie: without `ffmpeg` that build stops, saying so, and every other game
+builds as before.
 
 How A Blurred Line calls it, with which recipes and which flags: [its
 pipeline](../ports/abl/pipeline.md). In which order the converter's
@@ -213,7 +222,8 @@ What a build computes and another can reuse goes into one directory,
 `--cache` —by default `cache/` in the project's build—: each stage's
 answer, `ca65`'s objects, the volume ceilings, the MSU-1 tracks —hard
 links to the build's `.pcm`, so they cost nothing while a build keeps
-them—, and the games unpacked from their `.zip` and with the port's own
+them—, each movie's pictures as they go in the `.msu`, and the games
+unpacked from their `.zip` and with the port's own
 files on top, below. Each value is a file `<category>/<key>`, and its key
 carries the contents of what it was made from and with —the inputs, the
 code that made it—, never a checkout's paths, so a machine can point

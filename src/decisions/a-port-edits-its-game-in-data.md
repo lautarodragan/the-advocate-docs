@@ -71,7 +71,8 @@ images' weight in the big games, no port edits one, and the build reads
 them from the `.zip` as before. **What a port adds goes in `data/` too**, since
 2026-12-21, in its `Music/` and `Sound/`: the build reads them together with
 the game's, and one of a name the game has takes its place. The first was
-the sound of a movie rebuilt out of pictures. An import leaves them alone,
+the sound of a movie rebuilt out of pictures, which went when the movie
+itself could be played. An import leaves them alone,
 so whatever is in those two folders is the port's.
 
 **What it costs**: the games' images are committed in the ports'
