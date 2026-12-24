@@ -25,9 +25,10 @@ behind each one is a draft or a task in the tasks repository.
   [`an-icon-in-an-actor-s-name-is-dropped-from-a-message`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/an-icon-in-an-actor-s-name-is-dropped-from-a-message.md).
 * **On South Face, with both gates in view, it rains less**: the gates and
   the people leave the drops 24 of the console's 128 objects.
-* **In "FARCHIE!", map 103, pieces of the figures are missing**: they are
-  made of sixty-seven events, more than the map's sprite slots and, on some
-  screens, than the console's objects. Draft:
+* **In "FARCHIE!", map 103, pieces of the figures are missing, and the two
+  that dance stand still**: they are made of sixty-seven events, more than the
+  map's sprite slots and, on some screens, than the console's objects; and the
+  forty that dance, than the routes it walks at once. Draft:
   [`the-longing-ribbon-s-map-103-figures-miss-pieces`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-longing-ribbon-s-map-103-figures-miss-pieces.md).
 * **On nineteen maps Jeannine, if she gets there in her nightgown or as one of
   her other selves, is in other colours.** Draft:

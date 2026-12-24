@@ -67,8 +67,13 @@ What differs from RM2k:
   its slot to one in sight and to a forced route, and starts from its first
   command when its event gets another. It takes any of the twelve that is
   free. With more than twelve in sight the rest stand still, where RM2k moves
-  them all: The Longing Ribbon's dance floor, map 103, has forty. See
-  `route::lends` in `rm2k-snes-events`.
+  them all. See `route::lends` in `rm2k-snes-events`.
+* **Routes in step go all or none.** Of those same routes, the ones with the
+  same commands at the same frequency turn on the same frame. If more than
+  twelve are on one screen none is walked, and the build says so
+  (`own-route-out-of-step`): The Longing Ribbon's map 103 draws two dancers
+  with forty events, and a third of them dancing would be a figure cut in
+  two. They stand still. See `route::out_of_step`.
 * **A walker that takes a slot goes at its page's speed.** The speed a forced
   route left is the slot's, and goes with it. RM2k keeps it until the next
   page, as the console does for who keeps its slot.
