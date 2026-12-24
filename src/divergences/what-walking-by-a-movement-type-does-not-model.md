@@ -44,8 +44,8 @@ What differs from RM2k:
   between two steps before one in the middle of a step, which ends it at
   once— and stands where it is until it finds another. Before, the route was
   lost: in The Longing Ribbon's cave, map 31, the bats had all twelve and the
-  chest the story needs never fell. An own route that is not by a type still
-  gives its slot to nobody. See
+  chest the story needs never fell. An own route that is not by a type
+  gives its slot to nobody, unless it is the one below. See
   [Finished routes give up their slot](finished-routes-give-up-their-slot.md).
 * **On such a map, the ones in sight walk.** The eight go to the first
   eight walkers in the map's order when it loads, wherever they are. Since
@@ -61,6 +61,14 @@ What differs from RM2k:
   is found where it was left, not where its walk would have taken it. More
   than eight in sight at once still leaves the rest standing. See
   `walk_rotate` in `runtime/walk_by_type.s`, in the-advocate.
+* **A route that stays on its cell lends its slot as a walker's.** Since
+  2026-12-24, a page's own route that repeats and only turns, waits and
+  changes graphic —a flower that opens and closes, a dancer in place— gives
+  its slot to one in sight and to a forced route, and starts from its first
+  command when its event gets another. It takes any of the twelve that is
+  free. With more than twelve in sight the rest stand still, where RM2k moves
+  them all: The Longing Ribbon's dance floor, map 103, has forty. See
+  `route::lends` in `rm2k-snes-events`.
 * **A walker that takes a slot goes at its page's speed.** The speed a forced
   route left is the slot's, and goes with it. RM2k keeps it until the next
   page, as the console does for who keeps its slot.
