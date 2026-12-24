@@ -32,8 +32,6 @@ behind each one is a draft or a task in the tasks repository.
 * **Behind "Return to title?" the floor is a black band** in some rooms, the
   gallery's main hall for one, across the text's lines. Draft:
   [`ib-the-floor-is-black-behind-return-to-title-where-it-is-the-panorama`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-the-floor-is-black-behind-return-to-title-where-it-is-the-panorama.md).
-* **The Ib that walks away in the last hallucination stands still.** Task:
-  [`order-34-in-a-page-own-route`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/order-34-in-a-page-own-route.md).
 * **The credits' texts change at once**, and do not fade one into the
   other: each screen of theirs is one picture, in the port's data. It stays
   so.
