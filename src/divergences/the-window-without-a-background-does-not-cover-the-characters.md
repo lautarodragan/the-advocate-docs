@@ -30,8 +30,8 @@ same layer as the one above the map, and mode 3 does not have a third.
   cells are on: a window that opens while the camera moves takes the
   layer off its lines across the whole screen, as before that day, and
   one under which the camera moves keeps the layer as it was when it
-  opened. So does a window with a face, a choice or a number's digits,
-  and one in a game whose boxes type colours (`\c[n]`), unless its
+  opened. So does a window with a face or a number's digits, and one in a
+  game whose boxes type colours (`\c[n]`), unless its
   project asks for the layer: `[graphics] layer_under_coloured_text`, see
   [Coloured text asks for it](#coloured-text-asks-for-it).
 
@@ -44,7 +44,9 @@ same layer as the one above the map, and mode 3 does not have a third.
   letters](#a-panorama-that-is-bg2), and where it is not it is the panorama
   that disappears from those lines. Vampires Dawn's intro, which is all
   panorama, asks "Skip Intro ?" without a background, and the ROM shows it
-  over a black band where RM2k shows the picture: it is a choice. And where the lower
+  over a black band where RM2k shows the picture: its boxes type colours,
+  and it has no room for [the layer under
+  them](#coloured-text-asks-for-it). And where the lower
   layer has nothing under the layer above —the dark edge of a cave, a wall
   drawn only on top— what is left is the backdrop, so those cells turn
   **black** on the window's lines: Zounds' signs on maps 86 and 96,
@@ -196,6 +198,20 @@ The text's entries are written again after every tint with the window's
 colours, untinted, so the letters are not toned and the layer is, as RM2k
 tones the map and not the window.
 
+### A choice
+
+Since 2026-12-23 a choice carries them too, **in the cells without letters
+alone**, whatever room its map has: an option's letters go over nothing. The
+bar is drawn again on every move, and reading the layer's tiles under the
+letters each time would make it slow; and the grey of an option nobody can
+pick is not in the copies of the palettes. **The bar's line is the window's
+from one end to the other**: where the System's cursor is transparent —its
+first and last rows, in Ib's— RM2k shows the map and the console black.
+
+When the bar moves only the two lines it moves between are drawn again, two
+frames each, and each line's cells go up in the same vblank as its tiles. An
+arrow held moves the bar every four frames.
+
 ### Coloured text asks for it
 
 A letter in another colour takes other entries of the window's palette: the
@@ -217,7 +233,13 @@ into the copies in the vblank that writes it into the window's palette.
 layer_under_coloured_text = true
 ```
 
-Off when it is missing (taro's, 2026-12-21): the code that carries the
+**With `"exact"` the letters go over the layer only where it loses no colour
+to the text**, and beside them on the other maps. The more of a palette's
+entries are the text's, the farther from them are the colours that give way,
+and they show untinted, as the letters: on a map of Ib's darkened to a fifth
+the statues under a question came out orange and cyan. Ib asks for it so.
+
+Off when the key is missing (taro's, 2026-12-21): the code that carries the
 layer, and its far RAM, do not fit beside an ink in every cartridge, and a
 game that does not need it does not pay for it. The Longing Ribbon asks,
 whose walls went black on every line of text. A game whose texts never
@@ -313,7 +335,8 @@ the-advocate, and no longer over ABL's memory:
   arrow is the map's, with the box up and after it closes.
 * `test-game/tests/test_panorama_behind_messages.py`: the easel's critic
   speaks over a painting that is BG2, on the vblank probe's cartridge:
-  beside his letters every pixel is the painting's.
+  beside his letters every pixel is the painting's. And the bidder asks a
+  choice there: the same, on every frame while the bar moves.
 * `test-game/tests/test_message_window.py`: the reading room's notice
   board puts a box at the top, in the middle and at the bottom, with the
   window and without it —`test_the_notice_boards_six_places`, what was
