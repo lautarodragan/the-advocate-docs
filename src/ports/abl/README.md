@@ -26,8 +26,11 @@ in the [divergences](../../divergences/README.md), not here.
 * **The tutorial's detect aura is not drawn** (map 58): it is half
   transparent all over.
   Draft: [`abl-a-battle-animation-all-half-transparent-is-not-drawn`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/abl-a-battle-animation-all-half-transparent-is-not-drawn.md).
-* **The biggest battle animations on the map skip frames**: a drawing of
-  three rows of sprite tiles or more goes up over three frames.
+* **The biggest battle animations on the map are smaller than the
+  original's**, so that none of their frames is skipped: the fires of the
+  emitter room and of the burning town at 72 %, the lightning at 70 %.
+  And two of them still play slower than the original's, on maps 215 and
+  311.
   Draft: [`a-battle-animation-s-drawing-of-three-rows-shows-late`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-battle-animation-s-drawing-of-three-rows-shows-late.md).
 * **A device in the Emitter Room is a shade lighter** (map 3, event 42,
   shown by switch 19): drawn into the background, its greys take a merge
