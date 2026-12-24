@@ -457,7 +457,9 @@ project's word (taro's, 2026-12-23: Ib's rose). For those:
   has none left: see [The characters make room for a health in a
   corner](../optimizations/lossy/colours.md#the-characters-make-room-for-a-health-in-a-corner).
   They go before the message's arrow, and before what the map did not draw for
-  want of a palette, which the freed one does not let in.
+  want of a palette, which the freed one does not let in. They go before
+  the pictures of the common events the map runs a copy of, too, where both do
+  not fit: a map has a copy of each that can run there, and most never do.
 * **One picture at a time**, when a single number shows them all, since a
   number holds one: the set reserves the tiles of the largest, each picture's
   own go up when it is shown, and its colours are its own. It is off the
