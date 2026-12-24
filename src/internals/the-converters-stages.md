@@ -86,7 +86,8 @@ compiler's own losses). Then the converter decides, for every map at once:
   out (7);
 - **which maps carry the timer's digits, the raindrops and the sandstorm's
   grains** (`scan.rs`): each costs those maps sprite tiles and a palette's
-  room, decided before Wally sees the map;
+  room, decided before Wally sees the map. A timer a page starts hidden,
+  as the games that only count with it do, asks for no digits;
 - **where the hero can arrive** (`reach.rs`), which the layer above, the
   posed events and the painted pieces ask for.
 
@@ -152,7 +153,8 @@ this, in this order, in `convert_with`:
    but background tiles it has room for. Frees objects and frame time;
    costs background tiles, and a cell rewrite when the pose changes.
 9. **The characters**: the eight object palettes split among them
-   (`palette-lent`, `timer-colors-lent`, `rain-colors-lent`; seven
+   (`palette-lent`, `timer-fewer-colors`, `timer-colors-lent`,
+   `rain-colors-lent`; seven
    palettes on a map with the battle animation box) and the sprite bank.
    On a map that opens an inn's gold window, which wants a palette above
    them all, the timer, the rain and the sand are lent colours instead of
@@ -210,7 +212,7 @@ characters leave, their colours chosen together for those
 Sharing them is never counted as a loss when two conversions are compared: it
 is what being drawn costs the pictures, and nothing else on the map.
 
-Around that ladder, three more comparisons of the whole map: **a map whose
+Around that ladder, four more comparisons of the whole map: **a map whose
 own pictures still did not go in** is converted once more with two of its
 characters' palettes made one for them, and that is kept only if the
 pictures go in, the pair changes at most `JOIN_FOR_PICTURES_PERCENT` of
@@ -219,9 +221,14 @@ no longer (`convert_fitting`, `palette-shared`); **the common
 events' copied pictures** go in only if the map loses nothing more with
 them (`pictures-not-drawn` names theirs), and **the dressed rows** only if
 they cost nothing else (`dressed-not-drawn`) —a tile lent a palette is
-not a cost, nor a `rain-colors-lent` on a map where no page can make it
+not a cost, nor one of the graphics only they show, nor a `rain-colors-lent` on a map where no page can make it
 rain (the converter's `rain_reach`) or whose drops are drawn a shade off
-their greys (`RAIN_SHADE` in `map.rs`)—. The rest of what Wally
+their greys (`RAIN_SHADE` in `map.rs`)—. And **a map whose
+pictures did not all go in** is converted once more with them taking turns in
+the bank, which is kept only if it loses nothing the map has (`with_turns`;
+see [the VRAM
+split](vram.md#pictures-that-are-never-up-together-take-turns-in-the-same-tiles)).
+The rest of what Wally
 reports —`rain-not-drawn`, `sand-grains-not-drawn`— comes from the extras
 at the end of the sprite bank.
 

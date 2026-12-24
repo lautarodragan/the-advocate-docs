@@ -119,6 +119,21 @@ in RAM.
   `LZ2_TRAMPOLINE_LIT` in `runtime/far_ram.s`.
 - **More**: the header of `runtime/decompress.s`.
 
+## A battle animation's rows uploaded from the cartridge
+
+The rows of a battle animation listed in `[graphics]
+uncompressed_battle_animations` travel as they go up, and the vblank uploads
+them straight from the cartridge. In LZ2, a row is decompressed, its tiles
+put in their place and the ones of the row before erased, all in the turn.
+
+- **Saves**: 70 to 250 of the turn's 262 lines, on every turn of an
+  animation that changes two rows a frame; and costs two to three times the
+  ROM of the rows in LZ2.
+- **Where**: `anim_row_next` and `anim_drawing_dma` in
+  `runtime/battle_animation.s`; `row_as_it_goes_up` in
+  `rm2k-snes/mapdata/src/emit.rs`.
+- **More**: [The shrunk battle animation](../../divergences/the-shrunk-battle-animation.md).
+
 ## One vblank budget, counted in poses
 
 Everything uploaded to VRAM in the vblank takes from the same budget,

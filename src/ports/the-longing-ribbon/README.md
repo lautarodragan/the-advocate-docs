@@ -29,21 +29,20 @@ behind each one is a draft or a task in the tasks repository.
   made of sixty-seven events, more than the map's sprite slots and, on some
   screens, than the console's objects. Draft:
   [`the-longing-ribbon-s-map-103-figures-miss-pieces`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-longing-ribbon-s-map-103-figures-miss-pieces.md).
-* **On some maps somebody is drawn with very few colours**, three or four, as
-  on Ib. Draft:
-  [`ib-a-character-is-drawn-in-five-colours-to-make-room-for-the-timer`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-a-character-is-drawn-in-five-colours-to-make-room-for-the-timer.md).
 * **On nineteen maps Jeannine, if she gets there in her nightgown or as one of
   her other selves, is in other colours.** Draft:
   [`the-longing-ribbon-some-maps-draw-the-hero-s-looks-in-others-colours`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-longing-ribbon-some-maps-draw-the-hero-s-looks-in-others-colours.md).
 * **On some maps a blow has no claw nor blade drawn**, only its flash and its
   sound: the map's characters leave no room for a battle animation. The
   street of the first battle is one.
-* **The intro has no title and no credits**: the house comes up dark and
-  without the game's name, and the road goes by empty where the original
-  puts four cards over it. Later, the
+* **The intro has no title, and one of its four cards is missing**: the
+  house comes up without the game's name over it, and the road goes by empty
+  where the original names Gibmaker. Draft:
+  [`the-longing-ribbon-the-intro-s-title-and-gibmaker-s-card`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-longing-ribbon-the-intro-s-title-and-gibmaker-s-card.md).
+* **Pictures are missing on some maps**: the smoke of the crashed car, the
   stairs down, the cliffs of the first wilderness, the last boss' picture
-  and "The End" are missing too. Draft:
-  [`the-longing-ribbon-its-credits-and-chapter-pictures-are-not-drawn`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-longing-ribbon-its-credits-and-chapter-pictures-are-not-drawn.md).
+  and "The End". Draft:
+  [`the-longing-ribbon-the-pictures-of-its-other-maps`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-longing-ribbon-the-pictures-of-its-other-maps.md).
 * **The paintings have no caption, and stand on black**: the original shows
   each one over the map, with its title and its painter below. In the port
   the map goes while it is up, and the text is not seen. Draft:
