@@ -13,6 +13,9 @@ Its license, as its installer carries it:
 > characters, and locations of The Way are the property of Luke Wacholtz.
 > The Way is freeware and may be freely distributed.
 
+What the port changes in the game itself is in [What the port
+changes](changes.md).
+
 ## Known issues
 
 What playing the port shows today that the original does not. It is kept
@@ -40,38 +43,6 @@ behind each one is a draft or a task in the tasks repository.
 * **The biggest map leaves events out**: E1Map14 has 372 events and the
   console holds 120, so 194 are not there, some of them walls. Draft:
   [`the-way-map-47-leaves-194-events-out`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-map-47-leaves-194-events-out.md).
-
-## Its own files
-
-**The main menu is a choice, not the original's pictures** (2026-12-11).
-The game opens its own menu with B —RM2k's cancel, read by common event
-134— and builds it of five `ShowPicture`s around the screen, picked with
-the arrows. On 52 of its 53 maps their tiles did not fit in the map's
-sprites, and the menu opened unseen. The port redoes common event 135,
-`CHOICE MAIN MENU`, as RM2k's own `ShowChoice` —"Auras / Notches /
-Stats"—, which is the message window and fits on every map; each option
-calls the screen its arrow called. Blade Arts and Links are not in it:
-in Episode 1 they only beep, their pictures tinted red, and a choice
-holds four options. The same on every map, as The Frozen World's B menu,
-taro's choice. It is an edit of `the-way/data/db/commonevents.json` in
-the-advocate-ports, whose `data/README.md` says why: see [A port edits
-its game in `data/`](../../decisions/a-port-edits-its-game-in-data.md).
-The task:
-[`the-way-its-main-menu-is-not-drawn-on-52-maps`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-its-main-menu-is-not-drawn-on-52-maps.md).
-What it would take to draw the original's pictures instead, by giving
-them the map's sprites while the menu is open: [Room for a menu of
-pictures](../../research/2026-12-11-room-for-a-menu-of-pictures.md).
-
-**The mist on E1Map6 to E1Map8 is drawn into their panoramas**
-(2026-12-22). The original lays `cloudsky` over the three maps, enlarged,
-tinted and at a quarter's opacity, fixed to the map, in two copies that
-take turns growing, sliding left and fading; the console has no layer left
-for it there. The port's panoramas carry it as it is when the first slide
-ends, and the pages that moved it are empty. It is still: it neither
-slides, grows nor fades, and it goes under the characters, where the
-original's goes over them. It is taro's choice, and an edit of the images and
-maps in `the-way/data/`, whose `README.md` has the arithmetic. The task:
-[`the-way-the-mist-on-maps-36-to-38-is-fixed-to-the-map`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-way-the-mist-on-maps-36-to-38-is-fixed-to-the-map.md).
 
 ## The game
 

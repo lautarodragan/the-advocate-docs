@@ -11,6 +11,9 @@ Its manual asks not to reprint or misappropriate any of the game's
 material: the game is kept only in the ports repository, which is
 private, and nothing of it is in this book.
 
+What the port changes in the game itself is in [What the port
+changes](changes.md).
+
 ## Known issues
 
 What playing the port shows today that the original does not. It is kept
