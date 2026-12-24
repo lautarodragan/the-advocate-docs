@@ -119,6 +119,15 @@ and they do not do everything they do in RM2k:
   first; if that costs the map something, the small ones are settled alone,
   and the titles go over it only where the small ones did not go in: neither
   takes out the other. See `over_map`, beside `sparse`.
+* **A number is one picture's, big or small**, since 2026-12-23: a
+  `ShowPicture` takes down what its number showed, wherever the console had
+  it, as in RM2k. Until then a small one left the big one of its number up,
+  over it, and the moves meant for the small one moved the big one: Desert
+  Nightmare's third card of credits was not seen, and the second's last
+  lines crept in its place. **One the console leaves out takes down the big
+  one of its number too**, so the map is seen, and not the old picture; but
+  not a small one, which is often another drawing of the same thing and
+  better than none.
 * **One faded to nothing is taken down**, since 2026-11-20: a
   `MovePicture` that takes a big picture to transparency 100 and waits,
   with no other big one seen by its page and no later move of the page
@@ -147,6 +156,13 @@ and they do not do everything they do in RM2k:
   not apply to pictures either—: both are the map's palette, and the
   picture's is another one. The white on 213, 214 and 216, which starts
   right before the photo, is cut when it appears.
+* **Coming back from a battle, a shop or the slot screen to one takes a few
+  more black frames than to the map**, since 2026-12-23: the map's VRAM is
+  loaded and then the picture's over it, with the tone and the place it had.
+  Until then the map came back in its place, broken. One that a move had
+  left at another size comes back at the one it was shown at, and one of a
+  common event with pieces over it, without them. No port is known to do any
+  of these.
 * **It moves by scrolling its layer**: `MovePicture` moves it up or down
   —the layer is taller than the screen if the picture is, and one taller
   than the layer is fed to it as it goes, as said below— and, since
