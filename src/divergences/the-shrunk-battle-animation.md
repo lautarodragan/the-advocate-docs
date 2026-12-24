@@ -12,7 +12,11 @@ Each frame is composed at RM2k's size, cropped to what it draws and cut
 into 32x32 and 8x8 objects, whose tiles are packed in **rows of blocks**:
 64 tiles, 2 KB, what one vblank uploads. A map has a *room*: the row of
 blocks in its sprite bank and the rows past the bank that nothing else
-draws from, up to its layout's sprite tiles. The cartridge carries a
+draws from, up to its layout's sprite tiles —and, in a layout whose bank
+is the whole first name table, the rows of the second one that fall in
+what the ground leaves of its piece: see
+[VRAM](../internals/vram.md)—, and the entries of its palette, fifteen
+unless it shares one. The cartridge carries a
 *version* of an animation for each room of the maps that show it: at 100 %
 where its biggest drawing fits the room, and at the largest percent that
 fits where it does not. The percent is searched, not chosen.
@@ -59,12 +63,20 @@ on a map without a palette for them; and one is all half transparent. In
 the 64x64 box 78 was at 36 %, 62 at 17 % and 82 at 12 %. Their data in the
 cartridge went from 58 KB to 352 KB.
 
+With the-advocate's change of the same night that gave the second name
+table and the shared palette: maps 3 and 105 went from one and two rows to
+five and six, so 78, 79, 82 and 62 are at 100 % there; the four that were
+not drawn, on map 157, are, with thirteen colours; and map 2 keeps its one
+row, with 78, 3 and 62 at 85, 74 and 47 %.
+
 ## When it stops being enough
 
-A map that fills all eight sprite palettes: there the animation has no
-palette, and the converter says so and does not draw it. See
+A map that fills all eight sprite palettes with its characters and the
+inn's gold window: there the animation has no palette, and the converter
+says so and does not draw it. See
 [Seven palettes on a map with animations](seven-palettes-on-a-map-with-animations.md).
-And a map whose sprite tiles are full, like A Blurred Line's opening:
+And a map whose sprite tiles and whose ground's are both full, like the
+first of A Blurred Line's opening:
 [`abl-the-opening-s-maps-have-one-row-for-the-battle-animations`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/abl-the-opening-s-maps-have-one-row-for-the-battle-animations.md).
 
 ## As an optimization

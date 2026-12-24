@@ -12,10 +12,17 @@ in the [divergences](../../divergences/README.md), not here.
   back are cut** —a column missing, or gone—: the console draws 34
   slivers of 8 pixels a line and each character takes four. On maps 267, 318, 3, 52, 54, 199 and 20.
   Draft: [`abl-characters-cut-on-crowded-lines`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/abl-characters-cut-on-crowded-lines.md).
-* **Four battle animations of the opening are smaller than the
-  original's**, and the lightning on the road to Paradise: maps 2 and 3
-  have sprite tiles for one row of an animation, and map 105 for two.
-  Draft: [`abl-the-opening-s-maps-have-one-row-for-the-battle-animations`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/abl-the-opening-s-maps-have-one-row-for-the-battle-animations.md).
+* **Three battle animations of the opening's first map are smaller than
+  the original's** (map 2: the punch on the security door, a hit and the
+  lightning): its sprite tiles and its ground's are both full, and it has
+  one row of an animation.
+  Draft: [`abl-map-2-has-one-row-for-its-battle-animations`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/abl-map-2-has-one-row-for-its-battle-animations.md).
+* **The bursts over the whole screen come out cut along a straight edge**
+  (map 311): a battle animation shown `global`.
+  Draft: [`a-global-battle-animation-of-screen-scope-is-cut-at-the-screen-s-edge`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-global-battle-animation-of-screen-scope-is-cut-at-the-screen-s-edge.md).
+* **The screen stays red under the fire** (maps 215 and 311), where the
+  original flashes it briefly.
+  Draft: [`the-screen-stays-red-under-a-big-battle-animation-where-rm2k-flashes-it-briefly`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-screen-stays-red-under-a-big-battle-animation-where-rm2k-flashes-it-briefly.md).
 * **The tutorial's detect aura is not drawn** (map 58): it is half
   transparent all over.
   Draft: [`abl-a-battle-animation-all-half-transparent-is-not-drawn`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/abl-a-battle-animation-all-half-transparent-is-not-drawn.md).
