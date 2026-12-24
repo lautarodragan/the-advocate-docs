@@ -17,19 +17,62 @@ knowing. In order:
 | Row | Command | What it opens |
 |---|---|---|
 | RM2k's first three | Items, Skills, Equipment | the item screen, and the skills and equipment screens after choosing whom on the menu itself; grey with the party empty |
+| Status | an RPG Maker 2003 game's, or a 2000 one's that asks for it | the status screen, after choosing whom on the menu itself; grey with the party empty |
+| Order | the same | the order screen; grey with fewer than two in the party |
 | one per custom menu | the game's custom menus | a full-screen menu the game describes as data, while its condition holds —the console in A Blurred Line; see [the custom menu](../research/2026-10-04-the-custom-menu.md)— |
 | RM2k's last two | Save, End Game | the slot screen, grey while `ChangeSaveAccess` forbids it; the End Game screen |
 
-RM2k's five are commands 0 to 4, and the custom menus 5 and on. The labels
+That is an RPG Maker 2000 game's column. **A 2003 game's is its database's**,
+`System.menu_commands`, in its order and with End Game always last; of what
+it can ask for, Row and Wait have nothing behind them on the console and are
+left out (see [The status and the order
+screens](../divergences/the-status-and-the-order-screens.md)).
+
+RM2k's five are commands 0 to 4; Status and Order, in a cartridge that has
+them, go next, and then the custom menus. The labels
 are drawn by `rm2k-snes-screens` into the menu's bank, two blocks each
 —the normal one and the grey one—, by command; the row they go on is the
 runtime's. Every option that opens a full screen —the custom menus, the
-skills screen— takes the whole VRAM, and the map comes back as from a big
+skills, status and order screens— takes the whole VRAM, and the map comes back as from a big
 picture when the menu closes: `CM_DIRTY`, and `big_back_far`.
 
 Until 2026-12-11 the debug screen, below, was one more row, the last; now
 START opens it from the map, and the menu of a cartridge with it is the
 same as one without.
+
+### Status and Order in a 2000 game
+
+RPG Maker 2000's menu has neither command, and its database no name for
+them. A game asks for them in its `advocate.toml`, each with the name it
+shows:
+
+    [menu]
+    status = "Status"
+    order = "Order"
+
+Either one alone will do; without a key the cartridge carries nothing of its
+screen. They go after Equipment, in that order. In a 2003 game the two keys
+stop the build: its database already says whether its menu has them, and its
+terms what they are called.
+
+What the two screens write that no database says —RPG_RT 2003 has it in its
+program, in English— is `[menu.words]`, in a game of either kind. These are
+RPG_RT's, and a word that is missing is the one here:
+
+    [menu.words]
+    name = "Name"
+    class = "Class"
+    title = "Title"
+    condition = "Condition"
+    confirm = "Confirm"
+    redo = "Redo"
+
+The status screen of a 2000 game has no class. With Order anyone who can
+join the party can lead it, so every map carries the walking poses of all of
+them.
+
+`--menu-status` and `--menu-order`, among a cartridge's `flags`, are the two
+keys for that cartridge alone.
 
 ## The lines of a row
 
