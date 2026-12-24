@@ -32,6 +32,18 @@ with its map is listed in the game's `advocate.toml`,
 `[graphics] whole_battle_animations = [numbers]`, and takes every row its
 map has, late frames and all.
 
+**And on time**, since 2026-12-24. A row's tiles travel in LZ2, and building
+one takes the console up to two thirds of a turn: an animation whose every
+frame is a new drawing of two rows builds one on every turn, and with a busy
+map or a flash besides, each turn took two frames and the animation lasted
+twice RM2k's. One listed in `[graphics] uncompressed_battle_animations =
+[numbers]` travels as it goes up, and its turn builds nothing: two to three
+times the ROM, so the game says which.
+
+An animation shown `global` is a version of its own: one with `screen` scope
+shown once loses what is past the edge of a screen centred on it, which it
+could not show, and a `global` one shows it from the next point of the grid.
+
 Until 2026-12-23 every animation was shrunk into one 64x64 box, the same
 for the whole cartridge; taro had accepted that price on 2026-09-12 and
 asked for it back on 2026-12-23
@@ -83,6 +95,11 @@ row, with 78, 3 and 62 at 85, 74 and 47 %. And smooth, which is how they
 are built: 79 at 99 %, 82 and 81 at 72 %, 62 at 70 %, 91 at 86 %, 72 at
 84 %, 96 at 65 %, 93 at 53 %, 35 at 38 % and 148 at 31 %; no frame of
 theirs is skipped.
+
+How long they last, on 2026-12-24, in console frames, with the-advocate
+`0d9f5064`: 82 on map 311, 57 where RPG_RT's lasts 56 and it was 87; 81 on
+map 215, 51 where RPG_RT's lasts 50 and it was 96. Uncompressed, 82's
+version goes from 28 to 74 KB and 81's from 37 to 81.
 
 ## When it stops being enough
 

@@ -17,20 +17,12 @@ in the [divergences](../../divergences/README.md), not here.
   lightning): its sprite tiles and its ground's are both full, and it has
   one row of an animation.
   Draft: [`abl-map-2-has-one-row-for-its-battle-animations`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/abl-map-2-has-one-row-for-its-battle-animations.md).
-* **The bursts over the whole screen come out cut along a straight edge**
-  (map 311): a battle animation shown `global`.
-  Draft: [`a-global-battle-animation-of-screen-scope-is-cut-at-the-screen-s-edge`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-global-battle-animation-of-screen-scope-is-cut-at-the-screen-s-edge.md).
-* **The screen stays red under the fire** (maps 215 and 311), where the
-  original flashes it briefly.
-  Draft: [`the-screen-stays-red-under-a-big-battle-animation-where-rm2k-flashes-it-briefly`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-screen-stays-red-under-a-big-battle-animation-where-rm2k-flashes-it-briefly.md).
 * **The tutorial's detect aura is not drawn** (map 58): it is half
   transparent all over.
   Draft: [`abl-a-battle-animation-all-half-transparent-is-not-drawn`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/abl-a-battle-animation-all-half-transparent-is-not-drawn.md).
 * **The biggest battle animations on the map are smaller than the
   original's**, so that none of their frames is skipped: the fires of the
   emitter room and of the burning town at 72 %, the lightning at 70 %.
-  And two of them still play slower than the original's, on maps 215 and
-  311.
   Draft: [`a-battle-animation-s-drawing-of-three-rows-shows-late`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-battle-animation-s-drawing-of-three-rows-shows-late.md).
 * **A device in the Emitter Room is a shade lighter** (map 3, event 42,
   shown by switch 19): drawn into the background, its greys take a merge
