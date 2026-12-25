@@ -16,10 +16,15 @@ changes](changes.md).
 
 What playing the port shows today that the original does not:
 
-* **Twelve maps are not there**, of 356: 175, 178, 200, 205, 216, 217, 220,
-  221, 298, 312, 313 and 314 have no room in the console's video memory. A door
+* **Eleven maps are not there**, of 356: 175, 178, 205, 216, 217, 220, 221, 298,
+  312, 313 and 314 have no room in the console's video memory. A door
   to one shows a box that says so. Task:
   [`unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram.md).
+* **On Klipping, map 200, the sea is black, most trees are missing and some
+  people wear others' colours.** Its ground, which passes what a tilemap entry
+  names, leaves the panorama no room, and its 503 events are four times what
+  the console's memory holds. The ground itself has some tiles drawn as the
+  ones most like them: a door's dark, the foot of the well.
 * **The intro's first scene shows the three heroes and not the vampire behind
   them**, and as they slide down they come round at the top. Task:
   [`unterwegs-in-dusterburg-the-first-scene-shows-the-heroes-and-not-the-vampire`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/unterwegs-in-dusterburg-the-first-scene-shows-the-heroes-and-not-the-vampire.md).
