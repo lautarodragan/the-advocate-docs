@@ -7,6 +7,9 @@ preceded the port is
 the port's project is `zounds/` in the-advocate-ports, built on 2026-10-15,
 **without MSU-1**.
 
+What the port changes in the game itself is in [What the port
+changes](changes.md).
+
 ## What is 2003 about it, and what the port does with it
 
 * **Ditto reads it whole.** The 2003 fields —classes, battle commands,
@@ -264,13 +267,14 @@ current: whoever fixes one removes its line in the same change.
   do not fit the sprite tiles. The race's score board on map 75 shows all
   its numbers since 2026-10-16, and the skill screen on map 190 its panels,
   list, selector and face since 2026-10-20 —without the selector's
-  half-transparent fill, which the port leaves out: see its
-  `data/README.md`—. Drafts:
+  half-transparent fill, which [the port leaves
+  out](changes.md#the-skill-screens-selector-has-no-fill)—. Drafts:
   [`zounds-pick-axe-and-notebook-fit-beside-no-map`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/zounds-pick-axe-and-notebook-fit-beside-no-map.md),
   [`zounds-menu-pictures-on-map-136-need-512-tiles`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/zounds-menu-pictures-on-map-136-need-512-tiles.md).
   The notebook (common events 29, 30 and 41) is drawn since 2026-12-14
   as windows of the port's own, with a System cut from its background
-  —see its `data/README.md`—:
+  —[The notebook is made of
+  windows](changes.md#the-notebook-is-made-of-windows)—:
   [`zounds-the-notebook-is-a-window-of-our-own`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/zounds-the-notebook-is-a-window-of-our-own.md);
   and since 2026-12-15 a note's description (40) is an opaque message
   window with a System cut from its box picture, on every map:
