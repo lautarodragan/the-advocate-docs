@@ -96,10 +96,6 @@ as text.
   people walk around on their own takes at most eight of them walking
   —Limm (141) has fifty-six, Thessa (164) thirty-six—, and the rest stay
   at their cell. See [What walking by a movement type does not model](../../divergences/what-walking-by-a-movement-type-does-not-model.md).
-* **In the Giftwasser of maps 201, 236 and 240 the hero's feet are drawn
-  whole**: in the original they are half transparent, as they are on map
-  435 in the port. Draft:
-  [`a-bush-on-a-map-with-more-than-four-character-palettes`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-bush-on-a-map-with-more-than-four-character-palettes.md).
 * **Shannar still stutters now and then**, near its centre, standing or
   walking: a frame lost every so often, where the original runs at full
   speed. It is drawing its walking people. The garden of Asgars Schloss
