@@ -63,7 +63,7 @@ with the hero in a bush —none at depth 3, which only changes the hero's
 palette—, no VRAM, one sprite palette and a 32-byte DMA to it in each
 vblank, and the terrain of the hero's cell looked up once per frame.
 
-By place, no object, palette nor VRAM: 18 bytes of RAM, the HDMA's table
+By place, no object, palette nor VRAM: 18 bytes of low RAM, the HDMA's table
 written in each vblank and the look at every object's place. Measured with
 the ports' profiler on The Book of Three's map 56, on 2026-12-24: 0.018 of a
 frame more standing in the water, 0.004 on the same map out of it.
