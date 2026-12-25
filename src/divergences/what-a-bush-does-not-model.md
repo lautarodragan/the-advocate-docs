@@ -45,9 +45,16 @@ The colour math is the console's only way to draw half of an opacity, and
 it is per layer: for the objects, palettes 4 to 7, all of them. By place it
 takes the PPU's window 2 and an HDMA channel to say on which lines, the
 seventh, which a message window leaves free: with one up, the other six are
-taken —see `registers.s`—. A shadow and a hole in the black take the same two
-(`shadow.s`, `screen_hole.s`), but both are pictures. The objects are kept
-where they are enough because they blend nobody else.
+taken —see `registers.s`—. Everyone else who wants the window, the channel or
+the colour math wins, and the feet are opaque meanwhile:
+
+* a shadow (`shadow.s`) and a hole in the black (`screen_hole.s`), which take
+  the same window and channel;
+* a `ShowWindow`'s windows and a picture's band, which take the masks that say
+  where the window counts;
+* a veil that is up and a translucent picture, which take the colour math.
+
+The objects are kept where they are enough because they blend nobody else.
 
 ## How it applies
 
@@ -56,7 +63,7 @@ with the hero in a bush —none at depth 3, which only changes the hero's
 palette—, no VRAM, one sprite palette and a 32-byte DMA to it in each
 vblank, and the terrain of the hero's cell looked up once per frame.
 
-By place, no object, palette nor VRAM: 19 bytes of far RAM, the HDMA's table
+By place, no object, palette nor VRAM: 18 bytes of RAM, the HDMA's table
 written in each vblank and the look at every object's place. Measured with
 the ports' profiler on The Book of Three's map 56, on 2026-12-24: 0.018 of a
 frame more standing in the water, 0.004 on the same map out of it.
