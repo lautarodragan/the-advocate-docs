@@ -32,6 +32,8 @@ walks there was only fog. Drawing it into the map's tiles was tried, and it
 gives nearly every cell a drawing of its own: 50 maps no longer fitted, against
 13. What is lost is the mood, not the game.
 
+![Where the player first walks, in the original under its fog, and in the port](changes/fog.png)
+
 | picture | maps |
 |---|---|
 | `nacht`, the night | 6, 16, 17, 37, 45 to 55, 79, 80, 85 to 87, 99, 105, 107 to 109, 116, 122 to 124, 141, 142, 158, 159, 164, 165, 178, 213, 215, 231, 255, 325, 349, 350, 354 |
@@ -62,3 +64,27 @@ clear, and what was done:
 - **The laboratory, 27, and the cave, 36.** `schwarz` over the two halves of the
   first is a curtain its scene opens, and over a part of the second hides a room
   until it is found. Both stay.
+
+## Drawn in another way
+
+### The intro's credits are text over the forest and the snow
+
+**Where:** Wolfswald, map 17, event 1, and the snow of map 37, event 126: the
+last two maps of the intro, which the camera goes along.
+
+**It was:** eleven pictures one after another, red letters with the names of who
+made the game, each fading in and out over the map.
+
+**It is:** the same names, in the same order and for as long, as messages with
+no window, in the console's white letters, in the first lines of the screen.
+Some go at the left and not in the middle, where the treetops would cover them.
+On the snow the trees' tips go from the lines the names are on, and come back.
+
+**Why:** a picture that size is a layer of its own, which hides the map: it was
+names over black, with the forest between one and the next, and three of the
+names had no room at all. As objects over the map they would take up to 240 of
+the 384 tiles there are for everything that moves, and the forest's trees and
+wolves, which are events, already ask for more than there is. What else there
+was: the names over black, with no forest; or the forest without the names.
+
+![Above, the original; in the middle, the port; below, the pictures as the console showed them](changes/credits.png)

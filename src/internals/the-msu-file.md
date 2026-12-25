@@ -308,8 +308,8 @@ are byte for byte the ones from before it existed.
 
 **What may go** is marked by its emitter, with a `.msu` in front of its
 `.block`, and only what the ROM reads through something that knows how to
-read the port, and **when a map or a battle loads, never on every frame**:
-a seek costs Mednafen one or two frames (see "How long it takes" above).
+read the port, and **when a map or a battle loads or a box opens, never on
+every frame**: a seek costs Mednafen one or two frames (see "How long it takes" above).
 
 ```text
 the map's LZ2 streams      tiles, upper layer, sprites, the ChipSet
@@ -323,7 +323,19 @@ a big picture's tiles      one DMA, with the screen off, through
                            `msu_dma0`
 the samples                `upload_sample`, which uploads them to ARAM
                            like the `.msu`'s effects: `msu_sample_l`
+a message's face           one DMA into WRAM, when a box changes face:
+                           `face_from_msu`, since 2026-12-24
 ```
+
+**A face is read whole and once**, 1182 bytes, into the text layer's RAM,
+which only a screen uses —the pairs of its cells, past what the `ShowWindow`
+windows keep there—, and the box takes it from there: its rows as its lines
+are composed, its colours, and the 36 tiles at once in a window kept up. The
+next box with the same face reads nothing, unless a screen opened in between:
+`tl_reset` lets go of it. **A face a troop's page or a common event names stays
+in the ROM**: a battle uploads them a piece a vblank (`battle_face.s`). Being
+among the smallest pieces, faces are the last to go. In Unterwegs in
+Düsterburg they are 879, a megabyte.
 
 **The poses stay in the ROM**, and they are the biggest thing there is
 (4.3 MB in Vampires Dawn): they are uploaded on the fly, in the vblank —see
