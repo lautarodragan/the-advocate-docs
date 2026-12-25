@@ -241,8 +241,11 @@ whose block table does not fit in WRAM even then is left out
 rm2k-snes-mapdata and
 [Maps](maps.md#a-grid-too-big-for-wram-stays-in-the-cartridge).
 
-**So is every other map the console has no room for**: one whose background
-passes the 1024 tiles a tilemap entry names, or that no VRAM layout holds.
+**So is every other map the console has no room for**: one that no VRAM
+layout holds, whatever is done with it. A background past the 1024 tiles a
+tilemap entry names is not enough: its tiles most like each other are
+[fused](../optimizations/lossy/tiles.md#similar-background-tiles-are-fused-as-a-last-resort)
+until it converts, and it goes on as any other.
 Wally and the layouts say so with an error of its own kind —`does_not_fit`
 in `fail.rs` of each—, which only leaves that map out, and Wally's is an
 answer the cache keeps. `advocate build` ends with a line for each. What
