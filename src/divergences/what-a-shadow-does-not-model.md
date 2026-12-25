@@ -45,5 +45,8 @@ What is lost, against RM2k:
   HDMA, and the shadow is not there.
 * **One at a time**, the highest number's; at most 160 lines tall and as
   wide as the screen, or it stays a picture, with a warning.
-* **Not on a map with the inn's gold window**: the shadow's tables are in
-  its RAM, and the build stops.
+* **Not on a map with the inn's gold window, nor on one whose messages go
+  in [a frame the game draws](../decisions/a-message-s-frame-is-the-message-window.md)**:
+  the shadow's tables are in the RAM where the console composes the gold's
+  rows and what is beside the frame, and the build stops, saying which
+  picture's name to take out of which list.

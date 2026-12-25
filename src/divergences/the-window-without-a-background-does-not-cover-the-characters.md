@@ -282,10 +282,10 @@ since `MessageOptions` lasts —`bare_messages.rs` in rm2k-snes-convert—, for
 the boxes a map can show without a background; and from the cells the hero
 can stand on, and so the camera, which part of the map each is over
 —`text_over.rs` in Wally—. A Blurred Line's beach, whose sky is some rows
-above any of its boxes, keeps them bare. **A box over a screen tinted black
-is not counted**, where the black under the letters is the map's too: the
-runtime looks at the tint as the box opens —`bare_boxed`, in
-`message_place.s`—.
+above any of its boxes, keeps them bare. **A box over a black screen
+is not counted**, whether a tint or a picture of black at transparency 0 made
+it so, since the black under the letters is the map's too: the runtime looks
+as the box opens —`bare_boxed`, in `message_place.s`—.
 
 **A choice and a number never take the background**, with their question or
 alone (Hornero's, 2026-12-24): the panorama goes on beside their letters, and
