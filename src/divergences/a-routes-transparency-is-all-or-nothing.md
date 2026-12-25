@@ -31,8 +31,8 @@ translucent events and left out: see "Colour math for translucent events" in
 
 ## Measured
 
-On 2026-11-16, over the eight ports' forced routes —no page's own route has
-a 40 or a 41—: in A Blurred Line, only the computer screen of map 2, four
+On 2026-11-16, over the eight ports' forced routes —a page's own go the same
+way since 2026-12-24, and The Longing Ribbon's map 33 has one—: in A Blurred Line, only the computer screen of map 2, four
 events that five 40s each fade into the starry panorama when Core gets in
 and five 41s bring back; RM2k leaves them at 95 out of 255, and the stars
 are seen with the screen's grid faint on top. El Dorado has the most, about

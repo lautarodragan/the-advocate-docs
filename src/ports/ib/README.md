@@ -27,8 +27,6 @@ behind each one is a draft or a task in the tasks repository.
   characters leave no place for it: it is the health, and the menu, on cancel,
   has it always. Draft:
   [`ib-the-rose-in-the-corner-has-no-room-on-three-maps`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-the-rose-in-the-corner-has-no-room-on-three-maps.md).
-* **The Ib that walks away in the last hallucination stands still.** Task:
-  [`order-34-in-a-page-own-route`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/order-34-in-a-page-own-route.md).
 * **The credits' texts change at once**, and do not fade one into the
   other: each screen of theirs is one picture, in the port's data. It stays
   so.
