@@ -337,11 +337,12 @@ in the ROM**: a battle uploads them a piece a vblank (`battle_face.s`). Being
 among the smallest pieces, faces are the last to go. In Unterwegs in
 Düsterburg they are 879, a megabyte.
 
-**The poses stay in the ROM**, and they are the biggest thing there is
-(4.3 MB in Vampires Dawn): they are uploaded on the fly, in the vblank —see
+**The poses stay in the ROM**, and they are the biggest thing there is: they
+are uploaded on the fly, in the vblank —see
 [poses are uploaded on the fly](../optimizations/lossless/characters-and-sprites/poses-on-the-fly.md)—,
-and a seek per pose is not affordable. Nor what the CPU reads while the map
-is played: the event pages, the panorama's tilemap, the music streams, the
+and a seek per pose is not affordable. A game may ask for its maps' to be read
+into WRAM instead: see "The poses, in WRAM" below. Nor does what the CPU reads
+while the map is played go: the event pages, the panorama's tilemap, the music streams, the
 texts.
 
 **Which ones go is decided by the bank packing**, `pack_with_msu` in
@@ -359,7 +360,8 @@ rest:
 start          8 bytes: the region's signature, from the sha256 of
                everything from start + 256 up to the tail
 start + 256    the pieces, each from a multiple of 256 —its "unit"—
-               and padded with zeros to the next one
+               and padded with zeros to the next one; in a region past
+               16 MB, of 512, or of 1024
 tail           the pieces marked `.msu_last`, the same way: what
                changes with the build's id and nothing else
 ```
@@ -369,7 +371,10 @@ the entries end, not the region**: that is how the region is appended
 without the other signature changing —for a `.msu` without a region it is
 the same signature as always—. Each piece that went leaves its label as a
 constant: bank `$3D` —in `$00-$3F`, where the cartridge has no data— and
-its unit. The ROM seeks `MSU_SPILL_AT + unit`, times 256, and a stream
+its unit. The ROM seeks `MSU_SPILL_AT + unit`, times 256, and in a region past
+16 MB the unit doubles first `MSU_SPILL_SHIFT` times, the fewest with which
+sixteen bits name every piece (`shift` in `msu.rs`); in the others it is zero and
+the ROM the same. A stream
 asked for at unit `$FFFF` goes on from where the port was left: that is how
 `lz2_grid` and `lz2_backdrop` chain the streams of one piece.
 
@@ -412,6 +417,66 @@ from another build. **Not run by the tests**: a big picture from the
 `.msu` —no map of `test-msu` shows one—, a light backdrop from it —with
 the MSU-1 the battle uses the quality one—, the seeks' wait, and the
 console.
+
+### The poses, in WRAM
+
+Since 2026-12-25 a game that requires the MSU-1 may say `[rom] poses_in_msu =
+true`: then **the characters' poses travel in the `.msu`, and each map's are
+read into WRAM as it loads, with the table that points at them**. The vblank
+uploads a pose from wherever its pointer says, so it does not know. It is a
+decision of the game and not the packing's, because it changes where every map's
+table is: asked for without `msu = "required"`, the build stops. taro's, for
+Unterwegs in Düsterburg, whose poses are 3 MB; what it was measured against is in
+[the poses in less ROM](../research/2026-12-25-the-poses-in-less-rom.md).
+
+**Where they go** is what the map's grid and what lives behind it leave of the
+two upper halves of WRAM, which only a battle writes over: see [the WRAM
+map](wram.md#the-upper-halves-the-grid-and-the-buffers). The converter lays them
+out, `poses_in_msu.rs` in `rm2k-snes-mapdata`: the table first, then the poses,
+the largest first, each whole in the half with more left. Each map's is one piece
+of the region, its *image*, marked `.msu_only`, read in order after one seek:
+
+```text
+word, word    where in $7E, and how many bytes
+...           the bytes: one DMA
+word, word    the same, for $7F
+...
+word, word    what of the table points at the ROM: where in the table a
+...           character's twelve pointers are, and which row of `pose_rows`
+$FFFF         has them
+```
+
+**What stays in the ROM**, chosen for the whole cartridge:
+
+* **The leaders' poses.** The table of who can lead is the same on most maps, and
+  points at them by address.
+* **The poses that make every map fit**, for the fewest bytes: while a map does
+  not fit, the one that solves the most of what the maps are over by for each of
+  its own bytes; and at the end, back go the ones that turned out not to be
+  needed. A greedy choice, with no number to tune, and not proven the smallest.
+* The table of a map without room for it, with every pose it names.
+
+Only the linker knows where those are, so the image does not have their pointers:
+the ROM has a **row** of twelve for each character with some pose in it, each row
+once however many maps share it, with a bank of 0 for the poses that are in the
+image. The converter says how many poses went and how many rows there are, in
+`converter.log`.
+
+**`lz2_grid` ends in `poses_from_msu`** (`runtime/poses_from_msu.s`), so whoever
+decompresses the grid brings the poses: a map's load —a door, a save loaded, the
+debug screen's jump— and the way back from a battle. The menus, the shop, the save
+slots, the big pictures and the movies write neither half, and read nothing again.
+
+**What it costs**: a seek at each load and each return from a battle, and the DMA
+of the image, under a frame and a half if it filled both halves. In a map being
+played, nothing: a DMA takes the same from WRAM as from the ROM.
+
+**How it is tested**: the test game's `test-msu-poses` against its twin with the
+poses in the ROM, `tests/test_msu_poses.py`: what every pointer of a map's table
+points at, byte for byte, after a teleport, a battle, a menu, a save and its load,
+and the concourse, map 920, tick by tick —its grid leaves no room for all its
+crowd, so it shows some poses from WRAM and some from the ROM—. **Not run by the
+tests**: a region past 16 MB, a seek that takes time, and the console.
 
 ## The debug screen
 

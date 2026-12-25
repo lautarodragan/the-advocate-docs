@@ -5,7 +5,9 @@ A lossless optimization —see [Lossless](../../lossless.md)—: how the charact
 ## What
 
 **One pose per character lives in VRAM.** The twelve poses of each
-character that changes pose live in the cartridge, and the current one is
+character that changes pose live in the cartridge —or in WRAM, read from the
+`.msu` with the map, in a game that asks for it: [The poses, in
+WRAM](../../../internals/the-msu-file.md#the-poses-in-wram)—, and the current one is
 uploaded by DMA during vblank, as FF5 does. Still characters keep sharing a
 slot per (CharSet, index, pose), because they don't change.
 
