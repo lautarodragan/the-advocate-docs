@@ -6,8 +6,15 @@ A map with more distinct tiles than any VRAM layout holds has its most
 similar tiles fused until it fits, only after everything else that could
 make room.
 
+One with more than the 1,024 a tilemap entry can name, which converts in no
+way at all, has them fused in the same way since 2026-12-25: first until it
+converts, so that every other way of making room can be tried, and at the end,
+from the map as it was, to what its layout holds. Until then it was left out
+of the cartridge.
+
 - **Loses**: detail where two tiles were almost the same.
-- **Where**: `fuse_lower` in `rm2k-snes/wally/src/background/fuse.rs`,
+- **Where**: `fused_first` in `rm2k-snes/wally/src/layers.rs`, `fused_to_fit`
+  in `rm2k-snes/wally/src/map.rs`, `fuse_lower` in `rm2k-snes/wally/src/background/fuse.rs`,
   over Adeleine's `snes/adeleine/src/fuse.rs`.
 - **More**: [The VRAM split](../../internals/vram.md).
 
