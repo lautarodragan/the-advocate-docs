@@ -159,6 +159,24 @@ writes            --dsp_music-->        the SPC700 driver
   counts for the destination, since RM2k moves the party in that same
   frame. A map the party only reaches with the switch already on doesn't
   carry them, and there they are silent.
+- **A map's effects go up once it is on screen, except on the maps a project
+  lists in `[sound_effects] effects_uploaded_on_entry`**, by number, `[49,
+  52]`. On any map a teleport's effects wait past the fade for the idle end of
+  the ticks, and one asked for before its turn stops the picture while it goes
+  up: some 0.7 KB a frame, so 2.5 KB of one from the cartridge are 4 frames,
+  and 36 KB of a three-second one from the `.msu`, 50. It is heard on the frame the
+  ROM starts it, right after. On a listed map all of them go up in the fade's
+  black, before the map is seen, and the black lasts what that takes beyond
+  the fade's own; what the map before left in ARAM does not go up again. It is
+  for a map that plays its effects from its first moments on ticks with little
+  time to spare, as A Blurred Line's race does. A map the game does not have
+  stops the build. The build does not suggest which maps to list: it would
+  have to know what sounds in a map's first ticks, which depends on what the
+  player does and on the switches they arrive with, and how much of each tick
+  is left, which only playing it says. Missing, or in a cartridge that carries
+  none of them, the runtime has no code for it: `EFFECTS_ON_ENTRY` in
+  `musicdata.inc`, and `on_entry_l` and `package_settle` in
+  `runtime/audio_package.s`.
 - **`FadeOutBGM` lowers the theme and nothing else**: the volume of each
   music voice, or that of the MSU-1 track, and never the DSP's master
   volume, which is also the effects'. `bgm_fade_tick`, in
@@ -310,7 +328,9 @@ sound effects through a fade. The rehearsal, `test_msu_tempos.py`, hears
 which of a theme's tracks starts, at each way a theme has of starting; the
 side stage, `test_msu_balances.py`, on which side; and the listening room,
 `test_msu_balance_starts_over.py`, a song that starts over for another
-balance. A Blurred Line's suite keeps what runs over
+balance. The porch and the lobby, `test_effects_on_entry.py`, measure what an
+effect that has not gone up costs when it is asked for, and that a listed map
+is shown with its own up. A Blurred Line's suite keeps what runs over
 its own songs —the writes, the drum kit— and its title's song. The tests
 of `rm2k-snes-audio` (`just crate-test rm2k-snes-audio`, in the-advocate)
 look at the stream without a ROM.
