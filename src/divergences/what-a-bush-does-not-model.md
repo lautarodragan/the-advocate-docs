@@ -25,10 +25,11 @@ the-advocate—, and not all of it:
   and right above someone, whose head covers the feet, all of them. The
   frame counts whole, drawn or not. The rain's drops and the sand's grains
   that cross the feet are blended with them.
-* **Not by place on a map with a veil or shades, or whose own translucent
-  events are blended**: they have the colour math. There the feet stay
-  opaque, and the converter says it, map by map: `bush-not-drawn` in
-  `degradations.json`.
+* **Not by place on a map with shades, or whose own translucent events are
+  blended, nor while a veil is up**: they have the colour math. There the
+  feet stay opaque, and the converter says it, map by map: `bush-not-drawn`
+  in `degradations.json`. The one there is among the ports is Vampires Dawn's
+  world map, while its clouds are up.
 * **Nor while a picture is up or a battle animation drawn**; and the
   palette of 4 to 7 the objects take is one the timer, the rain or the
   window's objects do not use. With all four taken, opaque.
@@ -55,7 +56,7 @@ with the hero in a bush —none at depth 3, which only changes the hero's
 palette—, no VRAM, one sprite palette and a 32-byte DMA to it in each
 vblank, and the terrain of the hero's cell looked up once per frame.
 
-By place, no object, palette nor VRAM: 18 bytes of far RAM, the HDMA's table
+By place, no object, palette nor VRAM: 19 bytes of far RAM, the HDMA's table
 written in each vblank and the look at every object's place. Measured with
 the ports' profiler on The Book of Three's map 56, on 2026-12-24: 0.018 of a
 frame more standing in the water, 0.004 on the same map out of it.
