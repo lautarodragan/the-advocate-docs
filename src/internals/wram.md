@@ -76,7 +76,8 @@ rest, in each subsystem's file, at its own size.
   two tenants**: the text layer's tilemap is also the `ShowWindow`
   windows' screen, which are never alive at once —the windows are
   composed only on the map, the text only on a screen; see
-  [`ShowWindow`](../decisions/show-window.md)—.
+  [`ShowWindow`](../decisions/show-window.md)—. So do the line those windows hold,
+  and, in a game that needs the MSU-1, the message's face read from the `.msu`.
 * **What travels in the save** is listed by `save_table`, whatever
   segment it is in: see `bank1.s`.
 

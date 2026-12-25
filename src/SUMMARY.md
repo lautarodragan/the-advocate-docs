@@ -296,6 +296,8 @@
             - [The MSU-1 is required, for the music and the room](ports/the-longing-ribbon/decisions/the-msu-1-is-required-for-the-music-and-the-room.md)
     - [The Way](ports/the-way/README.md)
         - [What the port changes](ports/the-way/changes.md)
+    - [Unterwegs in Düsterburg](ports/unterwegs-in-dusterburg/README.md)
+        - [What the port changes](ports/unterwegs-in-dusterburg/changes.md)
     - [Vampires Dawn](ports/vampires-dawn/README.md)
         - [What the port changes](ports/vampires-dawn/changes.md)
         - [Decisions](ports/vampires-dawn/decisions/README.md)

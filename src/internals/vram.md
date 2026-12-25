@@ -763,7 +763,7 @@ from a battle, which overwrites the same words. See
 ## A map that shows its panorama uses one of its own
 
 Since 2026-10-05, the maps whose panorama Wally gives a layer of its own
-—see `Way` in `background/panorama.rs`—. There are seven, and a map takes
+—see `Way` in `background/panorama.rs`—. There are eight, and a map takes
 the first one of its mode where its background, its sprites and its
 panorama fit: Wally converts the panorama with the tiles left by the first
 one that is enough for the background.
@@ -776,14 +776,15 @@ panorama_bg_sprite       sprites 256 | map $1000 | window_map | bg 384 | panoram
 panorama_bg_ceiling      sprites 256 | map $1000 | window_map | bg 448 | window 256 | panorama 256 | its tilemap $7800
 panorama_veil            sprites 256 | map $1000 | veil map $1800 | bg at 4 bits + veil at 2 bits, 16 KB | panorama 256 | window 256 | panorama 320 | window_map | its tilemap $7800
 panorama_m1_veil         sprites 256 | map $1000 | veil map $1800 | bg 128 at 4 bits | veil 1024 at 2 bits | above 256 | window 256 | window_map | its tilemap $7800
+panorama_m1_above        sprites 384 | its tilemap $1800 | bg 384 at 4 bits | panorama 640 at 2 bits | window_map | above 256 | window 256 | map $7000
 ```
 
 In the code they are `LAYOUT_PANORAMA_MODE3`, `LAYOUT_PANORAMA_MODE1`,
 `LAYOUT_PANORAMA_MODE3_BG`, `LAYOUT_PANORAMA_MODE3_BG_SPRITE`,
-`LAYOUT_PANORAMA_MODE3_BG_CEILING`, `LAYOUT_PANORAMA_VEIL` and
-`LAYOUT_PANORAMA_MODE1_VEIL`.
+`LAYOUT_PANORAMA_MODE3_BG_CEILING`, `LAYOUT_PANORAMA_VEIL`,
+`LAYOUT_PANORAMA_MODE1_VEIL` and `LAYOUT_PANORAMA_MODE1_ABOVE`.
 
-**The last one moves BG2's base**, which is at `$5000`, inside the
+**The fifth moves BG2's base**, which is at `$5000`, inside the
 background tiles: BG2's first 128 belong to the background, and nobody in
 BG2 names them —the window is at 128, as in "window", and the panorama
 after it—. That is why `load_above` uploads nothing to BG2's base in a map
@@ -796,7 +797,7 @@ its flags—; only its scroll is not the camera's but the picture's. See
 [What a veil does not model](../divergences/what-a-veil-does-not-model.md)
 and `runtime/veil.s` in the-advocate.
 
-**A veil over a panorama of the map's own has the last one**, since
+**A veil over a panorama of the map's own has the sixth**, since
 2026-12-01, which is mode 1 and the only one of its mode, 5 in the code:
 the panorama in BG2 at 4 bits as in mode 3, around the window at 256; the
 map flattened at 4 bits in BG1; and the veil at 2 bits in BG3, with a
@@ -846,6 +847,15 @@ it, and such a map no other of mode 1: a map that today goes another way
 would fit in it and change. The record is mode 1's with the veil's bit
 and bit 6. Which maps, and what they lose, in [What a veil does not
 model](../divergences/what-a-veil-does-not-model.md#over-mode-1-by-the-projects-choice).
+
+**A crowded map in mode 1 has the eighth**, since 2026-12-24: 384 sprite
+tiles and 256 in the layer above, where the second gives 256 and 128, for a
+quarter less of ground and a sixth less of panorama. Unterwegs in Düsterburg's
+Wolfswald asked for it, the forest its intro ends in: 170 units of ground, 166
+upper tiles, 566 of panorama and more events in view than slots. It is tried
+after the second, so a map that fits there stays. Its panorama's tiles start
+at `$3800`, halfway through one of BG3's steps, so they are numbered from 256
+of the base at `$3000`: `bg3_base` in `vram.rs`.
 
 **In mode 3 the panorama is BG2**, so it has to fit, together with the
 window, in what BG2's ten bits reach from its base: it goes before and
@@ -1152,10 +1162,13 @@ starts earlier in the vblank when its vblank carries a side, so that both
 fit (`LINE_LATEST_FACE` in `runtime/messages.s`)—. A box that takes a
 window kept up with another face blanks its lines with no face, clearing
 the old side's cells row by row with them, and then puts the new face's 36
-tiles straight from the ROM into the text area's and its side's cells in
+tiles straight from the ROM —or from the WRAM one read from the `.msu` is kept
+in— into the text area's and its side's cells in
 palette 1, in one vblank (`face_swap_begin` and `msg_face_put`).
 Its colours are in [the CGRAM split](cgram.md#a-messages-face-borrows-palette-1-on-the-windows-lines).
-Each face the game names is in ROM once, drawn by `faces.rs` in
+Each face the game names is in ROM once —or in the `.msu`, in a game that needs
+it: see [What does not fit in the
+ROM](the-msu-file.md#what-does-not-fit-in-the-rom)—, drawn by `faces.rs` in
 `rm2k-snes-screens`, and the runtime side is `runtime/message_face.s`. What
 it does not model is in [What faces do not
 model](../divergences/what-faces-do-not-model.md).
