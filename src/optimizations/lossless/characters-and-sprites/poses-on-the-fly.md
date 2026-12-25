@@ -36,6 +36,16 @@ pose. So the last entry is kept for him and his pose goes at the front
 for. The task:
 [`book-of-three-the-hero-freezes-in-caer-dallben-east`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/book-of-three-the-hero-freezes-in-caer-dallben-east.md).
 
+**A character that changes graphic keeps its old look while its pose
+waits** (2026-12-25). The new palette is in the object, which always goes
+up, and the pose is in the queue, which may leave it for the next vblank:
+for a frame it was the old drawing in the new one's colours. Now the
+vblank that leaves poses behind gives those objects back the palette they
+had, or keeps off the screen one that was not drawn. It costs nothing in
+any other vblank. How, and what it leaves out, in `runtime/old_looks.s`.
+The task:
+[`a-route-s-graphic-change-shows-the-old-pose-in-the-new-colours-for-a-frame`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-route-s-graphic-change-shows-the-old-pose-in-the-new-colours-for-a-frame.md).
+
 ## And a pose goes up without its empty tiles
 
 From taro, on 2026-10-14, so that ABL's whole game fits in 8 MB without
