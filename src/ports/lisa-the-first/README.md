@@ -17,6 +17,9 @@ walk is `tests/test_lisa_played.py` in the ports, in parts, which skips the
 rooms of the spiders; what was compared, in the task
 [`frozen-world-and-lisa-played-against-the-original`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/frozen-world-and-lisa-played-against-the-original.md).
 
+What the port changes in the game itself is in [What the port
+changes](changes.md).
+
 ## Known issues
 
 What playing the port shows today that the original does not. It is kept

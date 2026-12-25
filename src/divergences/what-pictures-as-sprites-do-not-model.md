@@ -93,8 +93,8 @@ not do everything they do in RM2k:
   slivers each, and where more than two share a line it is the title that
   goes, or loses letters, and the copies behind it that stay (measured on
   2026-12-18). Zounds' skill screen goes in only without its
-  selector's fill, which its port leaves out —see its `data/README.md` in
-  the-advocate-ports—.
+  selector's fill, which [its port leaves
+  out](../ports/zounds/changes.md#the-skill-screens-selector-has-no-fill).
 * **No rotation or waving, no saturation**, and nothing wider
   than 256 —nor taller than 128 if it is placed by a constant with the
   screen, which is then a big one; one placed by variables, or with the map,
