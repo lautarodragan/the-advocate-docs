@@ -272,7 +272,9 @@ bank, a 2x2 square, shared by every event that shows it. The looks go
 **last of the extras**, after the timer, the drops, the pictures and the
 battle animation's row: in the columns the last row of blocks leaves free,
 both pairs of its rows, if the bank ends with blocks, and otherwise in rows
-of blocks of their own (`squares` in Wally's `sprites/extras.rs`). A map
+of blocks of their own (`spare_squares` in Wally's `sprites/extras.rs`).
+Where the squares are not enough, a look that draws only its left half goes
+in the odd column the drops leave beside them (`spare_columns`). A map
 without them keeps its bank as it was. Which events: those whose every page
 draws an opaque tile with a palette, that no route gives another graphic,
 that do not turn toward the hero nor animate in another one's slot, and that
@@ -405,8 +407,8 @@ The cartridge carries each set's tiles once; its pictures have entries in a
 table every map shares, after the maps' own in `picture_data`, which the
 bytecode names with bit 7 of the image set. When one of them is shown, the
 console **uploads its set past the loaded map's bank** —after its message
-arrow's and its gold window's tiles, rounded to a row of blocks—, a few
-blocks per vblank out of the poses' budget, and draws its pictures once it
+arrow's and its gold window's tiles, at the next row of blocks if the set has
+a 32x32 object and right there if it is of 8x8 ones alone—, a few blocks per vblank out of the poses' budget, and draws its pictures once it
 is all there; their palettes go under the map's pictures' and the arrow's,
 from the top. One set at a time: showing another's takes down the pictures
 of the one that was. The pause menu's full screens, a battle and a big
@@ -443,8 +445,32 @@ fit its bank. The converter's log says on how many maps each set fits, and
 a set that fits on none carries no tiles. The cartridge carries a set once,
 so it goes in one number of palettes for every map: the one that fits on the
 most of them (`common_ways` in rm2k-snes-mapdata). And a map's own pictures
-leave it the palettes it needs, if they can be drawn in fewer. See
-`common_pictures` in
+leave it the palettes it needs, if they can be drawn in fewer.
+
+**The ones a game's project names go first**: `[graphics] hud` in its
+`advocate.toml` lists the common events whose pictures the player has to read
+all the time, a health in a corner. No rule tells one from any other picture a
+parallel common event keeps up, and it costs characters colours, so it is the
+project's word (taro's, 2026-12-23: Ib's rose). For those:
+
+* **Every map keeps their palette**, two of its characters' becoming one if it
+  has none left: see [The characters make room for a health in a
+  corner](../optimizations/lossy/colours.md#the-characters-make-room-for-a-health-in-a-corner).
+  They go before the message's arrow, and before what the map did not draw for
+  want of a palette, which the freed one does not let in. They go before
+  the pictures of the common events the map runs a copy of, too, where both do
+  not fit: a map has a copy of each that can run there, and most never do.
+* **One picture at a time**, when a single number shows them all, since a
+  number holds one: the set reserves the tiles of the largest, each picture's
+  own go up when it is shown, and its colours are its own. It is off the
+  screen for the frame its tiles take to go up.
+* **In 8x8 objects**, if they are no more than 32: Ib's rose reserves the
+  tiles it draws and not a row of 64.
+* **Not where they cannot be up**: on the maps no page takes their common
+  event's switch to —`switch_reach` in `scan.rs`, which errs by too many—, nor
+  on the ones `[graphics] hud_never_in` lists, nobody pays.
+
+See `common_pictures` in
 rm2k-snes-convert, `picture_common_section` in rm2k-snes-mapdata and
 `runtime/picture_common.s`, in the-advocate.
 

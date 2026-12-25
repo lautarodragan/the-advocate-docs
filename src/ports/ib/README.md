@@ -23,13 +23,10 @@ behind each one is a draft or a task in the tasks repository.
 * **Mary's portrait is missing from what she says alone in the gallery**,
   after the ending where she takes Ib's place. Task:
   [`ib-the-portraits-common-events-show-are-pictures-that-may-not-fit`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-the-portraits-common-events-show-are-pictures-that-may-not-fit.md).
-* **The rose in the corner shows on some rooms and not on others**: it is
-  the health, and the menu, on cancel, has it always. Draft:
-  [`ib-the-rose-in-the-corner-shows-on-58-maps`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-the-rose-in-the-corner-shows-on-58-maps.md).
-* **Mary is in the wrong colours in two scenes** —her dress white in the
-  corridor with the doors, her hair white where Garry finds her rose—, **and
-  in the ending with her dolls TRASH is not written.** Draft:
-  [`ib-mary-changes-colours-in-her-bad-ending`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-mary-changes-colours-in-her-bad-ending.md).
+* **The rose in the corner is missing in three rooms** far into the game, whose
+  characters leave no place for it: it is the health, and the menu, on cancel,
+  has it always. Draft:
+  [`ib-the-rose-in-the-corner-has-no-room-on-three-maps`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-the-rose-in-the-corner-has-no-room-on-three-maps.md).
 * **The credits' texts change at once**, and do not fade one into the
   other: each screen of theirs is one picture, in the port's data. It stays
   so.

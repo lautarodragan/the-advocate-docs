@@ -337,7 +337,9 @@ shown](vram.md#the-common-events-small-pictures-go-up-when-shown)— take
 theirs under the map's pictures' and the message arrow's, also from the
 top, when they are shown: their entries count them from their set's first,
 and the console adds the map's. A set whose palettes the map's characters
-and pictures do not leave is not shown on that map.
+and pictures do not leave is not shown on that map. One the project puts
+first, `[graphics] hud`, goes before the arrow, and two characters share a
+palette to leave it one.
 
 A map with a shadow —see [What a shadow does not
 model](../divergences/what-a-shadow-does-not-model.md)— **deals its
