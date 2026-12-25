@@ -69,6 +69,7 @@ to the terrace.
 **It is:** the same picture at 56 %, drawn into tiles of the map, which cover
 who walks under them as the picture did. The map has a ChipSet of its own, 55,
 `ChipSet1_32`: the game's without what this map never draws, and with the tram.
+The event at (38, 28) no longer shows the picture.
 
 **Why:** the picture stays there as long as the terrace is seen, so it can be
 map; as tiles it costs none of what a picture does. At 65 % it asked for more
