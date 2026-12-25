@@ -19,8 +19,9 @@ there are and to which maps.
 A map is not carried when the game's project excludes it, or since
 2026-10-17 when its grid does not fit in WRAM even one byte a cell, and
 since 2026-12-19 when the console has no room for it for any other reason
-—more than 1024 distinct background tiles, or no VRAM layout that holds its
-tiles—: the converter leaves it out on its own, with a warning, a
+—no VRAM layout that holds its tiles, and until 2026-12-25 more than 1024
+distinct background tiles, [which are fused
+now](../optimizations/lossy/tiles.md#similar-background-tiles-are-fused-as-a-last-resort)—: the converter leaves it out on its own, with a warning, a
 `map-left-out` in `degradations.json` and a line at the end of `advocate
 build` (see [The converter's stages](../internals/the-converters-stages.md)).
 Until that day a map without room in VRAM stopped the whole build.
