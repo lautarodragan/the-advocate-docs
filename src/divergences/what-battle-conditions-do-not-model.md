@@ -36,8 +36,13 @@ right after the releases, a condition changes its HP and SP by
   `state_chance`. Vampires Dawn has twenty such weapons, ABL three.
 * **An actor that cannot act is still asked for its command**, and then
   does nothing —or attacks, with Berserk and Chaos— when its turn comes,
-  as RM2k; RM2k skips it in the command menu. Its status line says
-  `normal_status` or the dead one.
+  as RM2k; RM2k skips it in the command menu.
+* **An actor's condition is named in white** in the party's lines, and cut
+  at its 40 pixels, where RM2k draws it in the condition's colour: the text
+  has two palettes in battle, and the backdrop takes the rest. Which one is
+  named is RM2k's, the held one of highest priority. Until 2026-12-25 the
+  lines said `normal_status` or the dead one's name and no other: see
+  [`the-battle-s-party-lines-say-normal-for-whatever-condition`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/the-battle-s-party-lines-say-normal-for-whatever-condition.md).
 * **The enemies' AI does not look at conditions**: a skill on its own side
   that only takes conditions away weighs as if it did nothing —see
   [What the enemies' AI does not model](what-the-enemies-ai-does-not-model.md)—.
