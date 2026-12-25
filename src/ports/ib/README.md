@@ -23,10 +23,9 @@ behind each one is a draft or a task in the tasks repository.
 * **Mary's portrait is missing from what she says alone in the gallery**,
   after the ending where she takes Ib's place. Task:
   [`ib-the-portraits-common-events-show-are-pictures-that-may-not-fit`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-the-portraits-common-events-show-are-pictures-that-may-not-fit.md).
-* **The rose in the corner is missing in five rooms** —two corridors halfway
-  and three rooms far in—, where the characters
-  leave no place for it: it is the health, and the menu, on cancel, has it
-  always. Task:
+* **The rose in the corner is missing in three rooms** far into the game, whose
+  characters leave no place for it: it is the health, and the menu, on cancel,
+  has it always. Task:
   [`ib-the-rose-in-the-corner-shows-on-58-maps`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/ib-the-rose-in-the-corner-shows-on-58-maps.md).
 * **The Ib that walks away in the last hallucination stands still.** Task:
   [`order-34-in-a-page-own-route`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/order-34-in-a-page-own-route.md).
