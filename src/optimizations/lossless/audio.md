@@ -224,10 +224,13 @@ uploads nothing**: a jump within the same map.
   map's load. See
   [`frozen-world-every-turn-re-uploads-the-battle-screens-audio`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/frozen-world-every-turn-re-uploads-the-battle-screens-audio.md).
 - **Costs**: an effect that plays before its turn freezes the picture
-  while it goes up —a few frames for one from the cartridge, up to some
-  fifteen for a 22 kHz one from the `.msu`—, with the music going on; and
+  while it goes up, some 0.7 KB a frame —a few frames for one from the
+  cartridge, some eighteen for each second of a 22 kHz one from the
+  `.msu`—, with the music going on; and
   with the `.msu`, a seek whenever another reader moved the stream between
-  two pieces.
+  two pieces. A map where that is too much is listed in `[sound_effects]
+  effects_uploaded_on_entry`, and there they go up before it is shown: see
+  [Audio](../../internals/audio.md).
 - **Where**: `upload_placed`, `package_drop`, `package_idle_l`,
   `effect_now_l`, `pump` and `PKG_WHOLE` in `runtime/audio_package.s`;
   `se_msu_chunk` in `runtime/msu_effects.s`; the hook in `count_lost`, in
