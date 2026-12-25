@@ -71,3 +71,5 @@ By date:
   — 2026-12-15
 - [The name screen](2026-12-18-the-name-screen.md)
   — 2026-12-18
+- [The poses in less ROM](2026-12-25-the-poses-in-less-rom.md)
+  — 2026-12-25
