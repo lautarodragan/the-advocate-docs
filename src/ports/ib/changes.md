@@ -62,19 +62,3 @@ texts no longer fade one into the other, nor the scenes behind them: the screen
 changes at once, halfway through where the fade was, and the whole lasts the
 same. Where the drawings had more than 256 colours between them, the closest
 ones are merged.
-
-## The same, for the console
-
-### A route given by a command
-
-**Where:** map 57, events 2 and 4.
-
-**It was:** event 2 moved by the route of its own page, with sounds, changes of
-graphic and a switch at its end. Event 4 waited for its routes to finish.
-
-**It is:** the same route, step by step, given by a `MoveEvent` of the same page,
-which then waits. Event 4 waits seven tenths of a second each time, what its
-own routes take, because now it would wait for event 2's too.
-
-**Why:** the tools had no room for a sound or a change of graphic in a page's
-own route and left the whole of it out, so the event never moved.
