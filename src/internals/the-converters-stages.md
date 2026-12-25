@@ -310,7 +310,9 @@ rm2k-snes-cartridge): **first-fit decreasing**, the fast 4 MB before the
 slow ones. In a game with `[rom] msu = "required"`, what does not fit goes
 behind the `.msu` (`pack_with_msu`): the fewest pieces that make the rest
 fit, the largest first. Each one costs a seek when it loads. See [the
-`.msu`](the-msu-file.md#what-does-not-fit-in-the-rom).
+`.msu`](the-msu-file.md#what-does-not-fit-in-the-rom). The poses of a game with
+`poses_in_msu` go before any of that, chosen as the maps' tables are written: see
+[The poses, in WRAM](the-msu-file.md#the-poses-in-wram).
 
 ## The pairs known to compete
 

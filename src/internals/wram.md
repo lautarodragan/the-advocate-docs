@@ -135,11 +135,19 @@ GRID_HIGH   the grid past 32 KB, if it goes that far
             each block's BG3 cells, on a map with shades (shade.s)
             the event bytecode                  (map_code)
             the event page table                (map_pages)
-            ...free...
+            ...free, or the map's poses...
 GRID_TOP    GOLD_BUF                            the inn's gold window's rows
             POSED_REG, POSED_T                  the drawn-in events' runs
 $7FFFFF
 ```
+
+**In a game with `[rom] poses_in_msu`, what the grid leaves free of `$7E`'s half
+and what all this leaves of `$7F`'s hold the map's poses** and the table that
+points at them, read from the `.msu` as it loads: see [The poses, in
+WRAM](the-msu-file.md#the-poses-in-wram). The converter lays them out in `rooms`,
+`poses_in_msu.rs`: up to a painted map's queue in the one and up to `GRID_TOP` in
+the other. So **nothing else may live there with the map up** without taking its
+place from `rooms`: until 2026-12-25 what was free there was nobody's.
 
 `lz2_grid` decompresses them in a row, one stream after another, and does
 not compute any address: **the converter lays them out** and writes where
@@ -195,7 +203,8 @@ what it borrows, with an `.assert` that it fits, and so is a full
 screen's image (`SCREEN_BUFFER`, the whole of `$7F`). Nothing of the map runs while the
 battle lasts —its intro composes the scene with the map stopped—, and
 `back_from_battle` puts it back: `lz2_grid` decompresses the grid and
-what lives behind it again, the bytecode and the page table included;
+what lives behind it again, the bytecode and the page table included, and the
+map's poses if they live there;
 `posed_sync` writes the drawn-in events' cells back into the grid, and
 `group_sync` the cells of the groups that showed, and `posed_sync`
 empties their runs —`GRID_TOP` is not put back: its tenants rebuild

@@ -41,6 +41,13 @@ exception is written down.
 - **Only what is read when a map or a battle loads may go**, never what is
   read on every frame: in Mednafen each seek costs one or two frames. That
   is why the poses, the biggest thing there is, stay in the ROM.
+- **Unless the game asks for them to be read into WRAM with each map**, `[rom]
+  poses_in_msu = true`, taro's on 2026-12-25: a seek and under a frame and a half
+  more at each load and each return from a battle, and nothing while it is
+  played. Another key and not part of `"required"`, because a game whose ROM
+  reaches without it would pay that for nothing. Unterwegs in Düsterburg is the
+  one that asks: see [The poses, in
+  WRAM](../internals/the-msu-file.md#the-poses-in-wram).
 - **The packing sends the fewest it can**, and the ROM keeps the rest.
 - **One game requires it and its ROM does reach**: LISA: The First, since
   2026-12-17, because every song it plays is a recording and without the
