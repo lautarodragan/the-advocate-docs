@@ -46,8 +46,9 @@ takes its slot walks on its own or gets pushed: it would walk with what its
 page says. And a map with more than
 twelve moving at once, where the route that finds no slot is lost without
 warning, as always. Since 2026-12-23 that takes twelve forced routes, or
-pages' own that are not by a movement type, all moving: one that walks by a
-type gives its slot up before (`walk_yields`; see
+pages' own that leave their cell and are not by a movement type, all moving:
+one that walks by a type, or changes on its cell, gives its slot up before
+(`walk_yields`; see
 [What walking by a movement type does not model](what-walking-by-a-movement-type-does-not-model.md)).
 
 ## As an optimization
