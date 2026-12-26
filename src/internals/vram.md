@@ -823,7 +823,7 @@ Since 2026-10-05, the maps whose panorama Wally gives a layer of its own
 —see `Way` in `background/panorama.rs`—. There are eight, and a map takes
 the first one of its mode where its background, its sprites and its
 panorama fit: Wally converts the panorama with the tiles left by the first
-one that is enough for the background and for what goes above the hero. Where
+one that is enough for the background. Where
 events wait for a slot of the [cache](#when-not-even-taking-turns-is-enough-a-slot-cache)
 it tries the layouts with the most sprite tiles first, and keeps that if the
 map shows more of its events than the panorama loses: map 37 of Unterwegs in
