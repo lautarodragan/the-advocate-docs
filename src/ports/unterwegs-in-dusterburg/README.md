@@ -30,7 +30,10 @@ What playing the port shows today that the original does not:
 * **On Klipping, map 200, the sea is black by day and most trees are missing**:
   its ground leaves neither much room. Task:
   [`klipping-still-misses-most-of-its-trees`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/klipping-still-misses-most-of-its-trees.md).
-* **On the credits' forest, some trees and part of the hut come in late**: more
-  events are in view than there are places for.
+* **On the credits' forest, a few events still come in late**, and a white stone
+  is brown: more events are in view than there are places and palettes for.
+* **On the credits, the treetops are cut on the lines of the text** while the
+  camera moves. Task:
+  [`unterwegs-in-dusterburg-the-credits-trees-are-cut-on-the-lines-of-the-text`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/unterwegs-in-dusterburg-the-credits-trees-are-cut-on-the-lines-of-the-text.md).
 * **A grey frame is missing around some speech, when it is at the top.** Task:
   [`a-frame-chosen-by-a-branch-is-the-message-window-only-on-the-last-of-its-sides`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-frame-chosen-by-a-branch-is-the-message-window-only-on-the-last-of-its-sides.md).
