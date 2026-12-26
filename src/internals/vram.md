@@ -224,6 +224,11 @@ the first one carries a pose made for all of them, and an X past its cell, in
 the cartridge, and the runtime knows nothing of it. The others have no row,
 like an event whose page draws nothing: they run, block and trigger.
 
+The rows it frees go first to the events the table left out (`with_room`):
+those as still as the ones that go together and whose character already has a
+palette on the map, since the palettes are split as if they were not there and
+nobody's colours change for them.
+
 It can also ask for more slots than it saves: pieces that repeat share a slot
 already, and joined with different neighbours they no longer do. That is why it
 is converted both ways and compared.
