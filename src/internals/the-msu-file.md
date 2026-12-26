@@ -374,7 +374,11 @@ constant: bank `$3D` —in `$00-$3F`, where the cartridge has no data— and
 its unit. The ROM seeks `MSU_SPILL_AT + unit`, times 256, and in a region past
 16 MB the unit doubles first `MSU_SPILL_SHIFT` times, the fewest with which
 sixteen bits name every piece (`shift` in `msu.rs`); in the others it is zero and
-the ROM the same. A stream
+the ROM the same. **A place inside a piece is not counted in units**: the
+converter writes it before the packing knows how large a unit is, so it is in
+256s, or in bytes, and the ROM adds it after the doubling. The debug screen's
+blocks of letters and its maps' names are the only ones there are: `dbg_seek` in
+`debug_screen.s`. A stream
 asked for at unit `$FFFF` goes on from where the port was left: that is how
 `lz2_grid` and `lz2_backdrop` chain the streams of one piece.
 
@@ -413,7 +417,10 @@ load against the converter, like for the ROM; `test_msu_twins.py`
 compares the boot frame by frame, a battle with its battler, and the
 bandstand's music's envelope, with the samples zeroed as the control; and
 `test_msu_required.py` the screen, without the `.msu` and with a region
-from another build. **Not run by the tests**: a big picture from the
+from another build. A region past 16 MB is run by two cartridges more,
+`test-msu-poses` and `lint-debug`, with the converter's `--msu-past-16-mb`:
+the packing puts 16 MB of zeros before the pieces, so the file is that long and
+the region counts in 512s because of it, with no shift set by hand. **Not run by the tests**: a big picture from the
 `.msu` —no map of `test-msu` shows one—, a light backdrop from it —with
 the MSU-1 the battle uses the quality one—, the seeks' wait, and the
 console.
@@ -475,8 +482,8 @@ played, nothing: a DMA takes the same from WRAM as from the ROM.
 poses in the ROM, `tests/test_msu_poses.py`: what every pointer of a map's table
 points at, byte for byte, after a teleport, a battle, a menu, a save and its load,
 and the concourse, map 920, tick by tick —its grid leaves no room for all its
-crowd, so it shows some poses from WRAM and some from the ROM—. **Not run by the
-tests**: a region past 16 MB, a seek that takes time, and the console.
+crowd, so it shows some poses from WRAM and some from the ROM—. Its region is past
+16 MB. **Not run by the tests**: a seek that takes time, and the console.
 
 ## The debug screen
 
@@ -525,6 +532,11 @@ composed and the    slots past what the blocks take —at least 32—, taken
 cache lacks it      in turn: a variable's value, and what a block that
                     does not fit leaves out
 ```
+
+How many letters a block has is its first word, read from the `.msu`: a block
+that says more than the converter's longest, `DBG_BLOCK_MAX`, or whose list does
+not fit in what is left of the cache is not read, and its letters come one at a
+time.
 
 The names go to the buffer the screen does not show, and a page flip waits
 until the text on screen is the last one written: the text layer keeps a

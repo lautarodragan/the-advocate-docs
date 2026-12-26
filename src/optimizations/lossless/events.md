@@ -277,6 +277,22 @@ that does run, and given back once after the last.
 - **Where**: `compar_tick` and `compar_one` in `runtime/common_events.s`.
 - **More**: the comment on `compar_tick`.
 
+## The automatic common events' switches are read when something changed
+
+An automatic common event starts when its switch is on and nothing else is
+running, which is asked twice a tick: by the hero, who does not walk with one
+about to start, and by the interpreter. One look that finds none on is worth
+until the next refresh, which whoever writes a switch already asks for: with
+one pending they are read on that same tick, and whoever takes it, or loads a
+map, has them read again.
+
+- **Saves**: CPU on every tick of every map, for each automatic common event of
+  the game: Unterwegs in Düsterburg has twenty-eight, and reading them was a
+  tenth of the frame.
+- **Costs**: a byte of bank 0's RAM.
+- **Where**: `common_none` in `runtime/common_events.s`.
+- **More**: the comment on it.
+
 ## Only the variables the game names get a slot
 
 RM2k declares thousands of variables; the compiler sweeps every page,

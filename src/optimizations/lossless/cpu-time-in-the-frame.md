@@ -1,15 +1,17 @@
 # Lossless: CPU time in the frame
 
-## The hottest NPC code in bank 1, unrolled
+## The hottest NPC code, unrolled
 
 What runs for every NPC row on every frame lives in bank 1, run from the
-fast mirror, because bank 0 had no room to make it faster: hiding the 128
-objects at the start of each frame is unrolled, and a row that moved is
-moved to its place in the sorted table in one search and one block move
+fast mirror, because bank 0 had no room to make it faster: a row that moved
+is moved to its place in the sorted table in one search and one block move
 —`mvn`/`mvp`—, instead of re-sorting the table or swapping one place at a
-time.
+time. And hiding the 128 objects at the start of each frame is one store for
+each, with no loop.
 
 - **Saves**: scan lines of every frame, on every map.
+- **Costs**: some four hundred bytes for the hiding, in whichever code bank has
+  room.
 - **Where**: `oam_hide` and `fit_far` in `runtime/far_npcs.s`.
 - **More**: the header of `runtime/far_npcs.s`.
 
@@ -44,10 +46,10 @@ per palette and saturation and kept.
 
 ## An NPC off screen is discarded before its row is built
 
-`build_oam` looks at a row's X before calling anything for it, and the
-rows outside the screen go no further; the Y, with the jump's arc, is
-looked at first thing in `place_npc`. It discards the same objects as
-`emit_object` would, so the OAM comes out the same.
+`build_oam` looks at whether a row draws anything and at its X before calling
+anything for it, and the rows outside the screen go no further; the Y, with the jump's arc, is looked at first thing in `place_npc`. It
+discards the same objects as `emit_object` would, so the OAM comes out the
+same.
 
 - **Saves**: CPU on every frame —on a map with many events, most rows are
   off screen—.
@@ -222,6 +224,30 @@ highest one used since the map loaded.
   `runtime/far_ram.s`; `route_ev_cap` in `runtime/low_ram.s`.
 - **More**: the comments there.
 
+## A row that did not move keeps its place
+
+An event that walks spends part of its ticks standing on its cell, between a
+step and the next. If its row already says where it stands, only its pose is
+looked at: its position is not written again, nor its place in the sorted
+table looked for.
+
+- **Saves**: CPU on every frame, for each walker between steps.
+- **Where**: `refresh_npc` in `runtime/npcs.s`.
+- **More**: the comment there.
+
+## A character that keeps its slot of the cache is told so at once
+
+On a map whose sprite slots are a cache, every character on screen asks on
+every frame for the slot that holds its pose, and nearly always it is the one
+it had. That answer has a way of its own, which notes nothing for whoever
+would have to look for another slot.
+
+- **Saves**: CPU on every frame of those maps, over half of what asking cost
+  for each character on screen.
+- **Where**: `runtime/cache_quick.s`, before `cache_want` in
+  `runtime/cache_slots.s`.
+- **More**: its header.
+
 ## A route that ended costs only the question
 
 An event a `MoveEvent` moved keeps its route slot for as long as the map
@@ -243,11 +269,41 @@ battle can all give a character at rest something to do.
 
 When the map loads, one pass says whether any event row carries
 passability bits of its own —an event drawn with a tile—, and if none
-does, the collision does not walk the rows to ask.
+does, the collision does not walk the rows to ask. If one event does, it is
+asked whether that one stands there. And if several do, the rows are walked
+from the last one, four at a time and asking first for the event's column, up
+to the first of a higher layer: the table is sorted by layer, and only a tile
+below the hero imposes.
 
-- **Saves**: CPU on every step that asks for passability.
-- **Where**: `pass_look` and `pass_has` in `runtime/far_npcs.s`.
-- **More**: the comment on `pass_look`.
+- **Saves**: CPU on every step that asks for passability, twice a step.
+- **Where**: `pass_look`, `pass_near` and `pass_with_event` in
+  `runtime/hero.s`.
+- **More**: the comments on them.
+
+## Who stands on a cell is looked for eight events a turn
+
+A step asks who stands on the cell it goes to, and so does every frame the
+hero is held against something. Both walk the positions of all the map's
+events, a hundred and twenty at most, in one loop unrolled by eight that
+holds the x it looks for in the accumulator and looks at the y only where the
+x is the same.
+
+- **Saves**: CPU on every step and every bump, more than half of the walk.
+- **Where**: `ev_on_cell` in `runtime/ev_on_cell.s`, for `cell_blocked` and
+  `action_in_cell`.
+- **More**: the header of the routine.
+
+## An event drawn with tiles, across the edge of the screen
+
+An event drawn with a ChipSet tile is four 8x8 objects. The four were already
+written at once with the tile whole on screen; now the ones a tile lacks and
+the half past the top or the bottom are left out once for the tile, and what
+is left goes straight to OAM too. Only at the sides of the screen, or with the
+OAM about to fill up, is each one asked where it is.
+
+- **Saves**: CPU on every frame of a map with rows of such events.
+- **Where**: `tiled_npc` in `runtime/tiled_rows.s`.
+- **More**: the comments there.
 
 ## The NPC table is copied to RAM when the map loads
 
