@@ -85,8 +85,9 @@ A still event whose routes only turn it —a face, a turn, a wait, a switch,
 a sound; no step, no jump, no graphic— and whose pages draw a CharSet that
 stands is not taken as one that walks on a map with a slot cache: it asks
 for the still pose it shows, which its twins share, and a turn moves it to
-another still pose of the same character, all twelve of which the cache
-carries. Zounds' map 96 has fifty-six floor switches that each turn
+another still pose of the same character. The cache names only the ones a
+turn can show, as far apart in its list as in the character, which is what a
+turn counts on; what is between them goes to others. Zounds' map 96 has fifty-six floor switches that each turn
 themselves when pressed: they wanted a slot each from a cache of 28, and
 now two poses serve all of them.
 

@@ -108,30 +108,44 @@ else, a person or an AI: `advocate build` ends with a few lines a map and the
 file's path, and the converter's log has the same as text.
 
 - **`map`** and **`name`**, as RPG Maker's editor names it: `Map 0028 "Asgars
-  Schloss"`. The events in the rest are ids, and **`events`** names each:
-  `event 0012 "Guard" at (14, 7)`.
-- **`stats`**: its size, its ChipSet, its panorama, how many events it has, how
-  many the console's RAM left out before, how many are sprites and how many
-  went into the map, and the console's mode and the bits of its ground in the
-  conversion that came nearest.
+  Schloss"`. The events in the rest are ids, a run of them by its ends —`3,
+  12-17`—, and **`events`** names the ones that ask for sprites: `event 0012
+  "Guard" at (14, 7)`.
+- **`stats`**: its size, its ChipSet, its panorama, its events —how many the
+  console's RAM left out before, how many are sprites, how many went into the
+  map, some of the first among them, and how many draw nothing—, the keys of
+  `[graphics]` that make room and the project has on, and the console's mode
+  and the bits of its ground in the conversion that came nearest.
 - **`problem`**: what is in the way. Whether one kind of tile is too much on
   its own, in every way tried, or they only do not fit together; how near it
   came and with what; and what its two layers took before and after events
-  were drawn into them.
+  were drawn into them. The counts are the nearest conversion's. There can be
+  two for one kind of tile, and the text says so: what passes the most any
+  layout has, and what passes the layout that lacked the least in all.
 - **`sprites_asked_by`**: the sheets that ask for the sprite tiles, the most
   first, with their events. With a slot for each drawing, 16 tiles, which is
   how a map goes that fits.
+- **`cache_names_asked_by`**, only when a [cache of
+  slots](vram.md#when-not-even-taking-turns-is-enough-a-slot-cache) has too few
+  names for the map: how many each character asks it for, how many of those a
+  page shows, and which events a route turns, and from where.
 - **`strategies_tried`**: each way of making room that was tried: what the map
   took so (`takes`), the layout that lacked the least (`nearest_layout`), what
   it lacked (`short_by`) and what else was on at once (`together_with`). One
-  that takes events out of the sprites says which it did not take and why, in
-  `events_not_taken`, with the sprite tiles only those ask for.
-- **`strategies_that_do_not_apply`**: the ones that were not, and why.
+  that changed no number says only whose they are. One that takes events out of
+  the sprites says which it did not take and why, in `events_not_taken`, with
+  the sprite tiles only those ask for.
+- **`strategies_not_qualified_for`**: the ones the map did not qualify for, and
+  why; several for one same reason, together.
 - **`ways_out`**: what somebody can do: a key of `advocate.toml`, an edit of
   the game's `data/` (see [`data/` is the resolved
   view](../decisions/data-is-the-resolved-view.md)), or going without the map.
   Each has `what` in a few words, `how` —the key, or the file and the edit—,
-  what it `gives`, as far as is known, and the page of this book that explains it.
+  what it `gives`, as far as is known, and the page of this book that explains
+  it. When what to edit was worked out, **`edits`** has it one by one, the ones
+  that give the most first: which cells to draw again and the 8x8 tiles each
+  saves, which events to stop turning, which to leave with a single page and
+  what they stop changing with.
 - **`see_the_original`**: the command that opens the map in [EasyRPG
   Player](https://easyrpg.org/player/), as a new game has its switches.
 
