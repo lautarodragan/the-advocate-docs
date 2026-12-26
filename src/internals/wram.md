@@ -115,14 +115,14 @@ them with an `.assert` of how far it goes:
   and then `pano_image` rebuilds the buffer's tenants—; and once the
   map is loaded, in that same place, the bytecode a page carries across
   a teleport (`CODE_CARRY`, see [Events](events.md)), the battle
-  animation's frames, a big picture's tilemap, the wide text stage, the
+  animation's frames, the wide text stage, the
   menu's rows, the debug screen's caches while it is open, and the image
   of a full screen (`SCREEN_BUFFER`) —each one
   `.assert`s it does not reach the next—.
 * `ANIM_DRAWINGS`, at `$7F6000`, the ChipSet animation's drawings, which
   stay for as long as the map lasts because they go up every time the
-  clock changes; a big picture's palette and waves live there while it
-  is shown.
+  clock changes; a big picture's palette, waves and tilemap live there
+  while it is shown.
 
 **`$7F8000`–`$7FFFFF` is the grid past its first 32 KB, and behind it
 what the CPU reads of the map while it is played**, in this order, each
