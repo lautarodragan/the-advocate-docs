@@ -27,8 +27,9 @@ What playing the port shows today that the original does not:
   console's memory holds, so what is only a drawing is painted into the map, as
   much as goes in: the most repeated first. Some of the ground is drawn with the
   tiles most like its own, and a few people wear others' colours.
-* **On Klipping, map 200, the sea is black**: its ground leaves the panorama no
-  room.
+* **On Klipping, map 200, the sea is black by day and most trees are missing**:
+  its ground leaves neither much room. Task:
+  [`klipping-still-misses-most-of-its-trees`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/klipping-still-misses-most-of-its-trees.md).
 * **On the credits' forest, some trees and part of the hut come in late**: more
   events are in view than there are places for.
 * **A grey frame is missing around some speech, when it is at the top.** Task:
