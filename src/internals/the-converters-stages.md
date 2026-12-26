@@ -248,7 +248,9 @@ tilemap entry names is not enough: its tiles most like each other are
 until it converts, and it goes on as any other.
 Wally and the layouts say so with an error of its own kind —`does_not_fit`
 in `fail.rs` of each—, which only leaves that map out, and Wally's is an
-answer the cache keeps. `advocate build` ends with a line for each. What
+answer the cache keeps, with [its
+report](pipeline.md#a-map-left-out-says-why-and-what-can-be-done). `advocate
+build` ends with a few lines for each. What
 still stops the build is the map the ROM boots on, one a project's case runs
 on, and whatever is not a lack of room: a missing file, or an event that
 changes its graphic and cannot be drawn.
