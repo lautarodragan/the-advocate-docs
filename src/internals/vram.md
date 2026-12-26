@@ -179,8 +179,9 @@ Zounds' map 96 has fifty-six floor switches
 that turn when pressed, and until 2026-11-02 each wanted a slot of its
 own. **It names at most 128 still poses**, since a byte says what a slot
 holds and its other half are the events with a slot of their own
-(`STILLS_MAX`): a map whose still events show more, by day and by night for
-one, has no cache at all, however few are seen at once. `wally` decides it
+(`STILLS_MAX`), and all twelve of a character a route turns count: a map whose
+still events ask for more has no cache at all, however few are seen at once.
+`wally` decides it
 —`Mode::Cache` in its `map.rs`, with the count in `sprites::cache`—, and
 gives the cache all the blocks that fit in the best layout for its
 background, after the extras; the table is emitted by `cache_table` in `rm2k-snes-mapdata`,
