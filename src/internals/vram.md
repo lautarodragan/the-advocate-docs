@@ -710,6 +710,27 @@ rule is `pieces.rs` in rm2k-snes-convert, how they share the layer out
 `pieces.rs` in rm2k-snes-images, and the console's part `big_piece` in
 `runtime/big_picture.s`.
 
+### Past the ends of the layer there is nothing
+
+The layer's tilemap goes round: 32 rows of cells, 256 lines, or 64 for a
+picture taller than the screen. A `MovePicture` scrolls it any distance, and
+until 2026-12-26 what left at one end came in at the other: a picture as
+tall as the screen that slid down out of it showed again at the top past 32
+lines. Now **the rows in VRAM follow the scroll**: they are the canvas's
+—the screen and the picture, as the converter drew them— from `BIG_TOP` on,
+canvas row `r` in tilemap row `r` modulo 32, or 64. When the scroll nears an
+end of them, the next row goes up in the vblank over the one that left at
+the other: the canvas's own, or a blank one past its ends.
+
+A row is 64 bytes of tilemap, 128 with what a wave brings in past the sides,
+and its tiles are in VRAM already, so nothing else of the layer changes: the
+small pictures stay over it, and it slides and waves. The rows come from the
+tilemap itself, which stays decompressed in WRAM while the picture is up
+—`BIG_MAP`, where the ChipSet animation's drawings are on the map—. At most
+four go up in a vblank, 32 lines of scroll a frame; **a move that outruns
+that**, a jump mostly, takes the screen off for a frame and brings them all.
+See `runtime/big_picture_rows.s`.
+
 ### One taller than the layer is fed row by row
 
 The layer holds 64 rows of cells and 1024 tiles, and a picture is drawn
@@ -734,9 +755,10 @@ converter cuts them in `fed_rows`, in `background.rs` of rm2k-snes-images,
 and `big_fed_section` in rm2k-snes-mapdata writes them. They are never in
 the `.msu`: a row goes up inside a vblank.
 
-The console keeps `BIG_FED_TOP`, the first of the 32 rows in VRAM. Every
-vblank it looks at the scroll and uploads the rows that came into reach, two
-at most, from either end —`big_fed_vblank` in `runtime/big_picture.s`—; a
+The console follows the scroll as with any other —[past the ends of the
+layer there is nothing](#past-the-ends-of-the-layer-there-is-nothing)—, but
+a row brings its tiles too, so it uploads two a vblank at most
+—`big_fed_row` in `runtime/big_picture_rows.s`—; a
 row outside the canvas, or one that draws nothing, is blanked. The screen
 shows 29 of the 32, so the scroll can go two rows ahead of the upload, 16
 lines a frame. **A move that outruns that, or one that jumps**, takes the

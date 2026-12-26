@@ -75,9 +75,9 @@ the order RM2k draws them in. What changes with respect to RM2k:
 * **One the console's RAM left out is painted at a cost.** An event in the
   table that is not painted is a sprite, and nothing is lost; one left out is
   drawn by nobody. So, since 2026-12-26, to paint those the map may lose as many
-  pixels as they draw, to the colour or the tile most like theirs —the ground is
-  fused further if some layout holds the layer above with them—, and if not
-  all go in, the most repeated drawings do. And one on the hero's layer that
+  pixels as they draw, to the colour or the tile most like theirs —a ground that
+  was fused already is fused further, if some layout holds the layer above with
+  them—, and if not all go in, the most repeated drawings do. And one on the hero's layer that
   sticks out of its cell goes in two: the rows of its cell in the background and
   the ones above in the layer above, so the hero goes behind its top and before
   its foot; standing beside it, his head goes under the four pixels it takes of
