@@ -182,6 +182,13 @@ and they do not do everything they do in RM2k:
   move to another x was left out whole, its fade with it, and the portraits
   never appeared: see the task
   [`vampires-dawn-portraits-do-not-slide-in`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/vampires-dawn-portraits-do-not-slide-in.md).
+* **A move up or down faster than 32 lines a frame, or one at once, is a
+  black frame** if it goes past what the layer leaves free around the
+  picture —32 lines, for one as tall as the screen—, where the layer's rows
+  are brought again. Slower than that, what goes past its ends is nothing,
+  as in RM2k, since 2026-12-26; until then it came in again at the other end
+  of the screen: see [the VRAM
+  split](../internals/vram.md#past-the-ends-of-the-layer-there-is-nothing).
 * **A move's tone, transparency and waves step every second frame past
   255 frames, every third past 511**, and so on: their ramp's arithmetic is
   a byte's. Up and down it moves every frame, a line at a time when it is
