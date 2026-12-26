@@ -79,21 +79,25 @@ the order RM2k draws them in. What changes with respect to RM2k:
   was fused already is fused further, if some layout holds the layer above with
   them—, and if not all go in, the most repeated drawings do. And one on the hero's layer that
   sticks out of its cell goes in two: the rows of its cell in the background and
-  the ones above in the layer above, so the hero goes behind its top and before
-  its foot; standing beside it, his head goes under the four pixels it takes of
+  the ones above in the layer above, under the ChipSet's tiles there, so the
+  hero goes behind its top and before its foot; standing beside it, his head goes under the four pixels it takes of
   the next cell.
-* **So is one that waits for a slot, by how much it waits.** An object is
-  not always seen: a map with a cache of slots draws the nearest to the middle
-  of the screen and the rest wait, and past the console's table one has no row.
-  Since 2026-12-26 such a map is converted a second time, where painting may
-  cost what it lets be seen. What an event that waits is worth is its pixels by
-  the share of the places the camera can be, of those with it on screen, where
-  it has no slot; and it is counted for the whole map, since the slot a painted
-  one leaves goes to somebody else. The second one goes if in the end what it
-  does not show and what it draws in another colour are fewer pixels than what
-  the first does not show, and it loses nothing else. The ones on the hero's
-  layer that stick out of their cell go in two there too. See `waits.rs` in
-  `rm2k-snes/wally`.
+* **So is one that may wait for a slot, for what it does not show.** An object
+  is not always seen: a map with a cache of slots draws the nearest to the
+  middle of the screen and the rest wait, and past the console's table one has
+  no row. Since 2026-12-26 such a map is converted once more, where painting
+  may cost what it lets be seen. Both are counted by how far each pixel is from
+  its own colour: one not seen shows the ground, and one of the ground whose
+  colour was merged, the nearest that stayed. What an event that waits loses is
+  that of its pixels, by the share of the places the camera can be, of those
+  with it on screen, where it has no slot; and it is counted for the whole map,
+  since the slot a painted one leaves goes to somebody else. What is painted
+  over the hero loses the lines a box without its background takes while the
+  camera moves —see [the window without a
+  background](the-window-without-a-background-does-not-cover-the-characters.md)—,
+  which an object does not. As many are painted as leave the least lost, the
+  ones on the hero's layer that stick out of their cell in two; and it goes only
+  if the map loses nothing else. See `waits.rs` in `rm2k-snes/wally`.
 * **Not all of them.** On the hero's layer, of the ones in the table, only the ones whose drawing does
   not stick out of its cell: one that sticks out would be drawn behind a
   hero standing on the cell below, who covers it in RM2k. Above the hero,
