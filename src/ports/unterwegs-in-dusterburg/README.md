@@ -1,7 +1,9 @@
 # Unterwegs in Düsterburg
 
-The English translation, 1.3, of a long RPG Maker 2000 game: 356 maps, by far
-the most of any port. It is **not finished**: what it took to get here is in
+*Unterwegs in Düsterburg*, by Ingmar Hahnemann, in its English translation,
+1.3: a long RPG Maker 2000 game, 356 maps, by far the most of any port. Its
+own credits thank *Vampires Dawn*, another of [the ports](../vampires-dawn/README.md),
+among the games it took material from. It is **not finished**: what it took to get here is in
 the [survey of 2026-12-15](../../research/2026-12-15-unterwegs-in-dusterburg.md),
 and what is left, in the tasks named
 `unterwegs-in-dusterburg-…`. The MSU-1 is required, taro's choice: the game is
