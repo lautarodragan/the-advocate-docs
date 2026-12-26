@@ -25,9 +25,6 @@ What playing the port shows today that the original does not:
   names, leaves the panorama no room, and its 503 events are four times what
   the console's memory holds. The ground itself has some tiles drawn as the
   ones most like them: a door's dark, the foot of the well.
-* **The intro's first scene shows the three heroes and not the vampire behind
-  them**, and as they slide down they come round at the top. Task:
-  [`unterwegs-in-dusterburg-the-first-scene-shows-the-heroes-and-not-the-vampire`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/unterwegs-in-dusterburg-the-first-scene-shows-the-heroes-and-not-the-vampire.md).
 * **On the credits' forest, some trees and part of the hut come in late**: more
   events are in view than there are places for.
 * **A grey frame is missing around some speech, when it is at the top.** Task:

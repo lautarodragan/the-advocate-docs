@@ -67,6 +67,34 @@ clear, and what was done:
 
 ## Drawn in another way
 
+### The first scene is one tall picture
+
+**Where:** Intro, map 41, event 1, after "Yes" to "Play Intro?".
+
+**It was:** three big pictures at once, each going down at its own speed for
+five seconds: the three heroes, `Introface3`; the vampire behind them,
+`Wahnfried1`; and the clouds, `Wolken`.
+
+**It is:** one picture twice as tall as the screen, `Wahnfried-Introface`, made
+of those three: the clouds and the vampire where the scene ends, with the
+heroes at his foot. It goes down in the same five seconds, and all three planes
+at one speed: the vampire goes as in the original, and the heroes, slower. The
+last stretch of the clouds is mirrored, behind the heroes. The heroes behind
+the questions are the lower half of the same picture, and the vampire at the
+end its upper half; the eyes and the fangs over them are the game's own
+pictures. The white that ends the scene is those pictures brightening to white,
+and not a white one over them. The sounds and the song are at their moments.
+
+**Why:** the console shows one big picture at a time —[What large pictures do
+not model](../../divergences/what-large-pictures-do-not-model.md)—: the heroes
+went down alone over black, coming round at the top, and the vampire was never
+seen. taro's choice. What else there was: the heroes erased and the vampire
+over black. The screen is black for one frame twice: at the breaking
+glass, when the tall picture takes the heroes' place, and when the camera
+stops, just before the vampire's eyes change.
+
+![Six moments: above, the original; below, the port](changes/first-scene.png)
+
 ### The intro's credits are text over the forest and the snow
 
 **Where:** Wolfswald, map 17, event 1, and the snow of map 37, event 126: the
