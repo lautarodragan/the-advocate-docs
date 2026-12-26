@@ -22,6 +22,16 @@ What is still different:
   on the right. **The gold moved to the right end of the message window**,
   whose line in every mode that shows the party is a short one ("What do
   you want to buy?", "How Many", "Done"). The list keeps its five rows.
+* **The money is right-aligned to the cell, not to the pixel.** RM2k's
+  `DrawCurrencyValue` ends the currency's term at the window's inner edge
+  and the number where the term starts. Here the number ends where the term
+  starts too, but the term starts at a cell, the last one from which it
+  fits: a cell has one palette, and the number and the term have a colour
+  each. What is left over, less than eight pixels, stays at the edge. It
+  holds for the gold and for the total of several, and the converter works
+  the place out from the term: `ti_currency_col`, in `layout.rs` of
+  `rm2k-snes-screens`. Until 2026-12-26 there was room for some two
+  letters, and a longer term went over the frame.
 * **A `ChangeSpriteAssociation` is not followed**: every member is drawn
   with the database's CharSet. The graphic that command gives an actor is
   kept as an index into the current map's table of graphics, not the
