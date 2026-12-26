@@ -212,8 +212,12 @@ it once more with the ones side by side joined, and keeps that if fewer wait
 or are missing and nothing else is lost (`joining_stills` in its `map.rs`).
 
 `joined.rs` says which go together: neighbours in the order RM2k stacks them,
-on the same layer, the same row and in the same palette, with nobody else
-between, as many as their drawn columns fit in 32 pixels. Only events with one
+on the same layer and the same row, with nobody else between, as many as their
+drawn columns fit in 32 pixels. An object has one palette, and the split may
+have given two pieces of a tree two, since it goes by character and looks at
+its twelve poses: they go together in one of theirs if they are drawn in it no
+further from the game's colours than each was in its own, and otherwise
+apart. Only events with one
 look that is always there and that nothing moves, turns, animates, dresses,
 flashes nor erases: nothing at run time ever touches such a row, so the row of
 the first one carries a pose made for all of them, and an X past its cell, in
