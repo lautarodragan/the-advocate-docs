@@ -48,10 +48,15 @@ tile that does not go above the hero; no page walks, animates standing
 still or puts it above the hero; nothing moves it —a route that steps,
 `SetEventLocation`, `SwapEventLocations`—, flashes it —`FlashSprite`, or a
 battle animation on it: the flash tints the object's palette, and drawn
-into the background it has none— or gives it another graphic; it does not turn toward the hero —the console
+into the background it has none— or gives it another graphic. "This event"
+in a common event is whoever calls it, so what one does to it counts for the
+events that can reach that common event, through other calls too, or that call
+by a variable, and for no other. It does not turn toward the hero —the console
 draws that one from the turn slot—; no substitution swaps its cell; and
 it is not translucent. Routes that only turn it are allowed: the turn is
-a pose. The map draws no pictures into itself and does not loop. If it
+a pose. The map draws no pictures into itself and does not loop, and its pages
+swap in no ChipSet that draws it otherwise —a town by night—: the swap numbers
+its blocks again, and with events drawn into them it could not be. If it
 shows a panorama —one it covers everywhere, which goes hidden, is no
 panorama—, only with `[graphics] baked_events_over_panoramas` too —`true`
 or a list of map ids, off when the key is missing: it spends background
