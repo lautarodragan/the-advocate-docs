@@ -18,15 +18,17 @@ changes](changes.md).
 
 What playing the port shows today that the original does not:
 
-* **Eleven maps are not there**, of 356: 175, 178, 205, 216, 217, 220, 221, 298,
-  312, 313 and 314 have no room in the console's video memory. A door
+* **Eight maps are not there**, of 356: 175, 178, 205, 216, 217, 220, 221 and
+  298 have no room in the console's video memory. A door
   to one shows a box that says so. Task:
   [`unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram.md).
-* **On Klipping, map 200, the sea is black, most trees are missing and some
-  people wear others' colours.** Its ground, which passes what a tilemap entry
-  names, leaves the panorama no room, and its 503 events are four times what
-  the console's memory holds. The ground itself has some tiles drawn as the
-  ones most like them: a door's dark, the foot of the well.
+* **In the towns some trees, a gate and some lit windows are missing**, by day
+  and by night. Each has several hundred events, up to four times what the
+  console's memory holds, so what is only a drawing is painted into the map, as
+  much as goes in: the most repeated first. Some of the ground is drawn with the
+  tiles most like its own, and a few people wear others' colours.
+* **On Klipping, map 200, the sea is black**: its ground leaves the panorama no
+  room.
 * **On the credits' forest, some trees and part of the hut come in late**: more
   events are in view than there are places for.
 * **A grey frame is missing around some speech, when it is at the top.** Task:
