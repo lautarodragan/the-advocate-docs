@@ -63,6 +63,13 @@ On 2026-12-08, on Vampires Dawn:
   when the answer can change —after a handover, when the hero changes
   cell, and every eighth tick for those that walk—.
 
+## What makes room first
+
+Still events that stand side by side and fit in one object share it, and its
+slot: see
+[Still events side by side in one slot](../internals/vram.md#still-events-side-by-side-in-one-slot).
+Nobody waits who would not have, and fewer do.
+
 ## How to reproduce it
 
 The test game's map 73, "Throng" in the hub, puts more onlookers on screen
@@ -77,8 +84,8 @@ A place title the map's bank has no room for borrows the cache's last
 slots while it shows (see [the VRAM
 split](../internals/vram.md#a-title-the-bank-has-no-room-for-borrows-the-caches-slots)):
 for those seconds the cache has fewer slots, and **more of the furthest
-wait**, by the same rule. On Vampires Dawn's Klennar, map 6, the title
-takes six of seventeen slots on arrival: the villagers furthest from the
+wait**, by the same rule. On Vampires Dawn's map 239 the title of
+Klennar takes six of seventeen slots on arrival: the villagers furthest from the
 hero are not drawn until it is erased. RM2k draws everyone and the title
 too; without this the title was not drawn at all (taro chose it, the (b)
 of

@@ -202,6 +202,37 @@ of those only after a handover, when the hero changes cell or every eighth
 tick: a crowd full on every frame does not pay for it on every frame. The
 rule and why: [A full sprite cache makes the furthest wait](../divergences/a-full-sprite-cache-makes-the-furthest-wait.md).
 
+### Still events side by side in one slot
+
+A 24x32 pose goes in the middle of a 32x32 object. A piece of a tree cut for
+one cell draws sixteen of those pixels across, so two pieces in neighbouring
+cells are exactly one object. In a map with a cache where somebody waits for a
+slot, or where more events are drawn than the table has rows, `wally` converts
+it once more with the ones side by side joined, and keeps that if fewer wait
+or are missing and nothing else is lost (`joining_stills` in its `map.rs`).
+
+`joined.rs` says which go together: neighbours in the order RM2k stacks them,
+on the same layer and the same row, with nobody else between, as many as their
+drawn columns fit in 32 pixels. An object has one palette, and the split may
+have given two pieces of a tree two, since it goes by character and looks at
+its twelve poses: they go together in one of theirs if they are drawn in it no
+further from the game's colours than each was in its own, and otherwise
+apart. Only events with one
+look that is always there and that nothing moves, turns, animates, dresses,
+flashes nor erases: nothing at run time ever touches such a row, so the row of
+the first one carries a pose made for all of them, and an X past its cell, in
+the cartridge, and the runtime knows nothing of it. The others have no row,
+like an event whose page draws nothing: they run, block and trigger.
+
+The rows it frees go first to the events the table left out (`with_room`):
+those as still as the ones that go together and whose character already has a
+palette on the map, since the palettes are split as if they were not there and
+nobody's colours change for them.
+
+It can also ask for more slots than it saves: pieces that repeat share a slot
+already, and joined with different neighbours they no longer do. That is why it
+is converted both ways and compared.
+
 ## The map comes back whole
 
 A battle, a big picture, a custom menu and the pause menu's screens take the
@@ -1363,7 +1394,7 @@ again and the furthest from the hero wait; the tiles go up a few slots a
 frame through the queue, and the band shows once they are up. Erased, the
 cache has them back —`cache_unlend`—. A battle, the menu or a big picture
 reloads the bank, and `lend_reload` borrows and uploads again. Vampires
-Dawn's Klennar title goes so: on map 6 it borrows six of seventeen slots
+Dawn's Klennar title goes so: on map 239 it borrows six of seventeen slots
 for the seconds it shows. What waits meanwhile:
 [A full sprite cache makes the furthest wait](../divergences/a-full-sprite-cache-makes-the-furthest-wait.md#while-a-title-borrows-its-slots).
 The task:

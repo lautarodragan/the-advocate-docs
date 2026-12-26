@@ -41,8 +41,8 @@ as text.
 * **Sandra's name and the other coloured words have fewer shades** than
   RM2k's gradient, and the message window one colour less: its last entry
   is the box's ink. See [What message escapes do not model](../../divergences/what-message-escapes-do-not-model.md#the-colour).
-* **Some doors, lights and people show up late, or not at all,** on 7
-  maps —the first street (2), the exit (35), the mines (102, 105), the
+* **Some doors, lights and people show up late, or not at all,** on 6
+  maps —the first street (2), the exit (35), a mine (105), the
   workshop's cellar and the vault (137, 138), the old mine settlement
   (172)—: more of them
   stand on screen at once than the sprite cache has slots, and the last

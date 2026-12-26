@@ -191,7 +191,11 @@ the first that fits—:
    see [the band](vram.md#a-picture-too-wide-for-the-objects-is-a-band-of-bg2));
 3. the still events taking turns on a slot ([lossless](../optimizations/lossless/characters-and-sprites.md#distant-still-characters-take-turns-on-one-slot));
 4. a slot cache ([lossless](../optimizations/lossless/characters-and-sprites.md#the-sprite-slots-as-a-cache)),
-   where events may wait for a slot (`events-wait-for-a-slot`);
+   where events may wait for a slot (`events-wait-for-a-slot`). If they may,
+   or if step 7 above left some out, it is converted once more with the still
+   ones side by side in one object, and kept so if fewer wait or are missing
+   and nothing else is lost (`joining_stills`;
+   [lossless](../optimizations/lossless/characters-and-sprites.md#in-a-cache-still-events-side-by-side-share-an-object));
 5. fewer still events animating (`still-animation-dropped`);
 6. without the battle animation box (`battle-animations-not-drawn`);
 7. the background's most alike cells fused, Adeleine's `group_tiles`

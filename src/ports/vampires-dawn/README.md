@@ -133,8 +133,8 @@ as text.
   letters cross the layer above, the roof around them is not drawn while
   the title shows. Draft:
   [`a-band-s-inked-cell-hides-the-layer-above-under-it`](https://github.com/lautarodragan/the-advocate-work/blob/main/tasks/a-band-s-inked-cell-hides-the-layer-above-under-it.md).
-* **While Klennar's title shows, the villagers furthest from the hero are
-  not drawn**: the title borrows their sprite slots for those seconds. See
+* **While Klennar's title shows on one of its two maps, 239, the villagers
+  furthest from the hero are not drawn**: the title borrows their sprite slots for those seconds. See
   [A full sprite cache makes the furthest wait](../../divergences/a-full-sprite-cache-makes-the-furthest-wait.md#while-a-title-borrows-its-slots).
 * **The ending's pictures are not shown**: the map has no room for their
   tiles. Draft:

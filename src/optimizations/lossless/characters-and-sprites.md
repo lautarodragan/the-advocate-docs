@@ -79,6 +79,24 @@ furthest from the hero wait without being drawn until a slot is theirs
   in `rm2k-snes/mapdata/`, `runtime/cache_slots.s`.
 - **More**: [The VRAM split](../../internals/vram.md#when-not-even-taking-turns-is-enough-a-slot-cache).
 
+## In a cache, still events side by side share an object
+
+Some games build what is bigger than a character out of events: a CharSet cut
+in pieces of sixteen pixels, one per cell, each in the middle of its 24x32
+pose. The console's object is 32x32, so each piece was a slot half empty. Where
+events wait for a slot, or are more than the console's table of rows, those
+that stand on one row with nobody between and whose drawings fit in an
+object's width go in one: the first one's row draws them all, and the others
+keep their event with no row. What is seen is the same, pixel by pixel.
+
+- **Saves**: slots of the cache, rows and objects of the OAM —a tree of eight
+  pieces takes four of each—, and the time of placing them. It costs the
+  runtime nothing: the row stands some pixels to the right of its cell, which
+  is a number in the cartridge.
+- **Where**: `rm2k-snes/wally/src/joined.rs`, and `joining_stills` in its
+  `map.rs`.
+- **More**: [The VRAM split](../../internals/vram.md#still-events-side-by-side-in-one-slot).
+
 ## In a cache, the still ones that routes only turn stay still
 
 A still event whose routes only turn it —a face, a turn, a wait, a switch,
