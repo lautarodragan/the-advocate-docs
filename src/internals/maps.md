@@ -319,7 +319,8 @@ it, whatever follows the teleports from map to map sees both, and the runtime
 knows nothing: only the table of RM2k ids has the same number for both.
 
 **What it costs** is the second map: what of it can travel in the `.msu`
-does, in a game that has it there.
+does, in a game that has it there. The music is one package for both, with what
+either plays.
 
 **What is checked**, and stops the build saying which event does it: that no
 page of the map, no common event, no item and no skill changes the switch; that
