@@ -130,8 +130,8 @@ file's path, and the converter's log has the same as text.
 - **`ways_out`**: what somebody can do: a key of `advocate.toml`, an edit of
   the game's `data/` (see [`data/` is the resolved
   view](../decisions/data-is-the-resolved-view.md)), or going without the map.
-  Each with what it is known to give and the page of this book that explains
-  it.
+  Each has `what` in a few words, `how` —the key, or the file and the edit—,
+  what it `gives`, as far as is known, and the page of this book that explains it.
 - **`see_the_original`**: the command that opens the map in [EasyRPG
   Player](https://easyrpg.org/player/), as a new game has its switches.
 
