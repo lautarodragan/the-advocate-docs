@@ -534,8 +534,9 @@ cache lacks it      in turn: a variable's value, and what a block that
 ```
 
 How many letters a block has is its first word, read from the `.msu`: a block
-that says more than the cache can take the list of is not read, and its letters
-come one at a time. No block the converter writes does.
+that says more than the converter's longest, `DBG_BLOCK_MAX`, or whose list does
+not fit in what is left of the cache is not read, and its letters come one at a
+time.
 
 The names go to the buffer the screen does not show, and a page flip waits
 until the text on screen is the last one written: the text layer keeps a
