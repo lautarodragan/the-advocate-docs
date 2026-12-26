@@ -89,8 +89,10 @@ computes it in 24 bits (`runtime/rom_grid.s`). **Only a cartridge with
 such a map assembles any of it** —`rom_grids` in the `.inc`—: every other
 cartridge comes out byte for byte as before. A map is left out only when
 its block table does not fit in WRAM even with no grid in front of it, with
-a warning and a `map-left-out` in `degradations.json`, and a teleport to it
-is the box that says the map is missing.
+a warning and a `map-left-out` in `degradations.json`, whose
+[report](pipeline.md#a-map-left-out-says-why-and-what-can-be-done) says by how
+much the blocks pass, and a teleport to it is the box that says the map is
+missing. Two cells with the same tile below and the same above are one block.
 
 The same happens with the tiles of the background, of the layer above, of
 the sprites, and with the drawings of the ChipSet animation: they travel as

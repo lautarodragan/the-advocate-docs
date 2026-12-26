@@ -99,6 +99,54 @@ is lost, and where, as precisely as whoever lost it knows:
 - **a map**: only `map`, and `events` when it is about some of them;
 - **the cartridge**: no place, for its screens and its battle text.
 
+### A map left out says why, and what can be done
+
+A map the console has no room for is left out of the cartridge
+(`map-left-out`), and the file has, only then, one more key:
+**`maps_left_out`**, a report of each. It is written for whoever has nothing
+else, a person or an AI: `advocate build` ends with a few lines a map and the
+file's path, and the converter's log has the same as text.
+
+- **`map`** and **`name`**, as RPG Maker's editor names it: `Map 0028 "Asgars
+  Schloss"`. The events in the rest are ids, and **`events`** names each:
+  `event 0012 "Guard" at (14, 7)`.
+- **`stats`**: its size, its ChipSet, its panorama, how many events it has, how
+  many the console's RAM left out before, how many are sprites and how many
+  went into the map, and the console's mode and the bits of its ground in the
+  conversion that came nearest.
+- **`problem`**: what is in the way. Whether one kind of tile is too much on
+  its own, in every way tried, or they only do not fit together; how near it
+  came and with what; and what its two layers took before and after events
+  were drawn into them.
+- **`sprites_asked_by`**: the sheets that ask for the sprite tiles, the most
+  first, with their events. With a slot for each drawing, 16 tiles, which is
+  how a map goes that fits.
+- **`strategies_tried`**: each way of making room that was tried: what the map
+  took so (`takes`), the layout that lacked the least (`nearest_layout`), what
+  it lacked (`short_by`) and what else was on at once (`together_with`). One
+  that takes events out of the sprites says which it did not take and why, in
+  `events_not_taken`, with the sprite tiles only those ask for.
+- **`strategies_that_do_not_apply`**: the ones that were not, and why.
+- **`ways_out`**: what somebody can do: a key of `advocate.toml`, an edit of
+  the game's `data/` (see [`data/` is the resolved
+  view](../decisions/data-is-the-resolved-view.md)), or going without the map.
+  Each has `what` in a few words, `how` —the key, or the file and the edit—,
+  what it `gives`, as far as is known, and the page of this book that explains it.
+- **`see_the_original`**: the command that opens the map in [EasyRPG
+  Player](https://easyrpg.org/player/), as a new game has its switches.
+
+**It says only what the conversion measured.** The strategies go in an order,
+each on top of others, and not in every combination: where a number would be a
+guess, the report says it was not worked out.
+
+**No list of strategies is kept by hand.** The ones there are, with their
+names and pages, are the `strategies!` of `report.rs` in
+`rm2k-snes/wally/src`, and each answers from the place that decides it. A
+conversion of the map with something changed is written down by the one
+function that converts it, which takes its whole request apart: a new field
+does not compile until somebody says there whether it is a strategy. One that
+declares itself and never answers is a test in red.
+
 The list is sorted that way —the maps by map, event, page and command,
 then the common events, the troops and the cartridge— and `counts` says
 how many of each kind there are. The converter prints the total as it
