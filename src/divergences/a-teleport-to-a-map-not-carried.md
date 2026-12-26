@@ -22,9 +22,24 @@ since 2026-12-19 when the console has no room for it for any other reason
 —no VRAM layout that holds its tiles, and until 2026-12-25 more than 1024
 distinct background tiles, [which are fused
 now](../optimizations/lossy/tiles.md#similar-background-tiles-are-fused-as-a-last-resort)—: the converter leaves it out on its own, with a warning, a
-`map-left-out` in `degradations.json` and a line at the end of `advocate
-build` (see [The converter's stages](../internals/the-converters-stages.md)).
+`map-left-out` in `degradations.json`, [what can be done about
+it](../internals/pipeline.md#a-map-left-out-says-why-and-what-can-be-done)
+beside it and a few lines at the end of `advocate build` (see [The converter's
+stages](../internals/the-converters-stages.md)).
 Until that day a map without room in VRAM stopped the whole build.
+
+**To leave a map out on purpose**, list it in `advocate.toml`:
+
+```toml
+[maps]
+excluded = [66, 312]
+```
+
+The converter then does not try it, and does not list it as left out. That is
+also the way to stop waiting for a map it leaves out on its own: finding out
+that one does not fit takes longer than converting it, since every strategy
+is tried, though the cache keeps the answer while neither the game nor the
+tools change.
 
 ## How it looks today
 

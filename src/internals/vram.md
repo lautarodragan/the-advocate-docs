@@ -177,7 +177,11 @@ it can turn to —the rest of the twelve point at one of those: see
 [the poses some map can show](../optimizations/lossless/characters-and-sprites.md#the-cartridge-carries-only-the-poses-some-map-can-show)—;
 Zounds' map 96 has fifty-six floor switches
 that turn when pressed, and until 2026-11-02 each wanted a slot of its
-own. `wally` decides it
+own. **It names at most 128 still poses**, since a byte says what a slot
+holds and its other half are the events with a slot of their own
+(`STILLS_MAX`), and all twelve of a character a route turns count: a map whose
+still events ask for more has no cache at all, however few are seen at once.
+`wally` decides it
 —`Mode::Cache` in its `map.rs`, with the count in `sprites::cache`—, and
 gives the cache all the blocks that fit in the best layout for its
 background, after the extras; the table is emitted by `cache_table` in `rm2k-snes-mapdata`,
@@ -783,6 +787,24 @@ In the code they are `LAYOUT_PANORAMA_MODE3`, `LAYOUT_PANORAMA_MODE1`,
 `LAYOUT_PANORAMA_MODE3_BG`, `LAYOUT_PANORAMA_MODE3_BG_SPRITE`,
 `LAYOUT_PANORAMA_MODE3_BG_CEILING`, `LAYOUT_PANORAMA_VEIL`,
 `LAYOUT_PANORAMA_MODE1_VEIL` and `LAYOUT_PANORAMA_MODE1_ABOVE`.
+
+**Which way a map's panorama goes** is chosen before its sprites are weighed:
+the first way that converts, in the order `convert_ways` in Wally's
+`layers.rs` gives. A map left out for its sprites may have had more room
+another way, and a project can ask for one:
+
+```toml
+[maps.panorama_ways]
+205 = "black"
+```
+
+`baked` draws the panorama into the ground, for one that does not move
+against the map; `mode3` gives it the layer above the hero, for a map that
+draws nothing there; `flattened` gives it that layer and draws what goes above
+the hero into the ground; `mode1` is the ground at 4 bits and the panorama at
+2, in a layer of its own; `painted` is for a map that is its panorama, and
+`black` does not draw it, and leaves the map the layouts of one without a
+panorama. A way that cannot go stops the build, and says why.
 
 **The fifth moves BG2's base**, which is at `$5000`, inside the
 background tiles: BG2's first 128 belong to the background, and nobody in
