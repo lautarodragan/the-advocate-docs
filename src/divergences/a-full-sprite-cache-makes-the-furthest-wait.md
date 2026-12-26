@@ -63,6 +63,13 @@ On 2026-12-08, on Vampires Dawn:
   when the answer can change —after a handover, when the hero changes
   cell, and every eighth tick for those that walk—.
 
+## What makes room first
+
+Still events that stand side by side and fit in one object share it, and its
+slot: see
+[Still events side by side in one slot](../internals/vram.md#still-events-side-by-side-in-one-slot).
+Nobody waits who would not have, and fewer do.
+
 ## How to reproduce it
 
 The test game's map 73, "Throng" in the hub, puts more onlookers on screen

@@ -202,6 +202,28 @@ of those only after a handover, when the hero changes cell or every eighth
 tick: a crowd full on every frame does not pay for it on every frame. The
 rule and why: [A full sprite cache makes the furthest wait](../divergences/a-full-sprite-cache-makes-the-furthest-wait.md).
 
+### Still events side by side in one slot
+
+A 24x32 pose goes in the middle of a 32x32 object. A piece of a tree cut for
+one cell draws sixteen of those pixels across, so two pieces in neighbouring
+cells are exactly one object. In a map with a cache where somebody waits for a
+slot, or where more events are drawn than the table has rows, `wally` converts
+it once more with the ones side by side joined, and keeps that if fewer wait
+or are missing and nothing else is lost (`joining_stills` in its `map.rs`).
+
+`joined.rs` says which go together: neighbours in the order RM2k stacks them,
+on the same layer, the same row and in the same palette, with nobody else
+between, as many as their drawn columns fit in 32 pixels. Only events with one
+look that is always there and that nothing moves, turns, animates, dresses,
+flashes nor erases: nothing at run time ever touches such a row, so the row of
+the first one carries a pose made for all of them, and an X past its cell, in
+the cartridge, and the runtime knows nothing of it. The others have no row,
+like an event whose page draws nothing: they run, block and trigger.
+
+It can also ask for more slots than it saves: pieces that repeat share a slot
+already, and joined with different neighbours they no longer do. That is why it
+is converted both ways and compared.
+
 ## The map comes back whole
 
 A battle, a big picture, a custom menu and the pause menu's screens take the
