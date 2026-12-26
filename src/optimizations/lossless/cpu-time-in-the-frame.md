@@ -1,15 +1,17 @@
 # Lossless: CPU time in the frame
 
-## The hottest NPC code in bank 1, unrolled
+## The hottest NPC code, unrolled
 
 What runs for every NPC row on every frame lives in bank 1, run from the
-fast mirror, because bank 0 had no room to make it faster: hiding the 128
-objects at the start of each frame is unrolled, and a row that moved is
-moved to its place in the sorted table in one search and one block move
+fast mirror, because bank 0 had no room to make it faster: a row that moved
+is moved to its place in the sorted table in one search and one block move
 —`mvn`/`mvp`—, instead of re-sorting the table or swapping one place at a
-time.
+time. And hiding the 128 objects at the start of each frame is one store for
+each, with no loop.
 
 - **Saves**: scan lines of every frame, on every map.
+- **Costs**: some four hundred bytes for the hiding, in whichever code bank has
+  room.
 - **Where**: `oam_hide` and `fit_far` in `runtime/far_npcs.s`.
 - **More**: the header of `runtime/far_npcs.s`.
 
@@ -44,9 +46,8 @@ per palette and saturation and kept.
 
 ## An NPC off screen is discarded before its row is built
 
-`build_oam` looks at a row's X before calling anything for it, and before
-asking whether it is drawn, and the rows outside the screen go no further;
-the Y, with the jump's arc, is looked at first thing in `place_npc`. It
+`build_oam` looks at whether a row draws anything and at its X before calling
+anything for it, and the rows outside the screen go no further; the Y, with the jump's arc, is looked at first thing in `place_npc`. It
 discards the same objects as `emit_object` would, so the OAM comes out the
 same.
 
@@ -233,6 +234,19 @@ table looked for.
 - **Saves**: CPU on every frame, for each walker between steps.
 - **Where**: `refresh_npc` in `runtime/npcs.s`.
 - **More**: the comment there.
+
+## A character that keeps its slot of the cache is told so at once
+
+On a map whose sprite slots are a cache, every character on screen asks on
+every frame for the slot that holds its pose, and nearly always it is the one
+it had. That answer has a way of its own, which notes nothing for whoever
+would have to look for another slot.
+
+- **Saves**: CPU on every frame of those maps, over half of what asking cost
+  for each character on screen.
+- **Where**: `runtime/cache_quick.s`, before `cache_want` in
+  `runtime/cache_slots.s`.
+- **More**: its header.
 
 ## A route that ended costs only the question
 
