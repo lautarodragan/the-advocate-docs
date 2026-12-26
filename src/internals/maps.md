@@ -287,6 +287,49 @@ ChipSet with the map's picture and animation brings only its passability
 and terrain, and nothing goes to VRAM. `enter_map` points `map_ofs` back
 at the map's own record.
 
+#### A map for each side of a switch
+
+A game's towns can be two maps in all but their cells: by night, a page
+that runs as the map loads puts up another ChipSet and another panorama, and
+every tree has a page for it, under the night's switch. A variant of the ones
+above does not do —it takes no panorama, no `TileSubstitution` and no event
+drawn otherwise—, and an event of two pages is no single drawing, so nothing
+paints it into the map.
+
+If the switch never changes with the map up, the cartridge can carry it
+**twice, whole**, since 2026-12-26, and a project says which:
+
+```toml
+[[maps.by_switch]]
+switch = 3001
+maps = [200, 312, 314]
+```
+
+`by_switch.rs` in rm2k-snes-convert does it to the game's dump, before any
+stage reads it. The map in its place is the one with the switch off, and the
+one with it on goes last, with a number of its own past the game's. On each,
+a page that asks for the switch loses the condition or goes, and so do the
+ones under a page without conditions, which RM2k never picks; the arm of a
+branch on the switch that is not taken is emptied; and the ChipSet and the
+panorama put up as the map loads, before anything that takes time, are the
+map's own. Every `Teleport` to it, of a map or a common event, becomes a branch
+on the switch with one to each. So for every stage they are two maps like any
+other, each with its colours, its depth, its layout and its events painted into
+it, whatever follows the teleports from map to map sees both, and the runtime
+knows nothing: only the table of RM2k ids has the same number for both.
+
+**What it costs** is the second map: what of it can travel in the `.msu`
+does, in a game that has it there.
+
+**What is checked**, and stops the build saying which event does it: that no
+page of the map, no common event, no item and no skill changes the switch; that
+no page changes it after jumping there; and that none goes on after the jump
+with a `ShowPicture` or a `ChangePBG`, which are numbered in the map's own
+tables. If one of the two does not fit the console, the map is tried whole, as
+if it had not been asked for, with a warning. What it does not do: a
+`RecallToLocation` to a place memorized there goes to the side with the switch
+off, and the build says so if the game has one.
+
 #### A map that loops
 
 A map with RM2k's `scroll_type` loops on that axis —a torus: the hero,
