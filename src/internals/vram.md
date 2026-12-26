@@ -1394,7 +1394,7 @@ again and the furthest from the hero wait; the tiles go up a few slots a
 frame through the queue, and the band shows once they are up. Erased, the
 cache has them back —`cache_unlend`—. A battle, the menu or a big picture
 reloads the bank, and `lend_reload` borrows and uploads again. Vampires
-Dawn's Klennar title goes so: on map 6 it borrows six of seventeen slots
+Dawn's Klennar title goes so: on map 239 it borrows six of seventeen slots
 for the seconds it shows. What waits meanwhile:
 [A full sprite cache makes the furthest wait](../divergences/a-full-sprite-cache-makes-the-furthest-wait.md#while-a-title-borrows-its-slots).
 The task:
