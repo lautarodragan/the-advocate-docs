@@ -41,9 +41,11 @@ painted into the background and stops being an event.
 
 - **Loses**: its animation follows the ChipSet water's rhythm and phase;
   a translucency that does not fit gets dithered, and one above the hero
-  goes under the characters; blocking moves to the grid.
+  goes under the characters; blocking moves to the grid; and where events
+  wait for a slot, some colours of the ground, as many pixels as it lets be
+  seen.
 - **Saves**: sprite tiles, rows and slots.
-- **Where**: `rm2k-snes/wally/src/decor.rs`.
+- **Where**: `rm2k-snes/wally/src/decor.rs` and `waits.rs`.
 - **More**: [Baked decorative events](../../divergences/baked-decorative-events.md).
 
 ## A still wall left out is the map's passability

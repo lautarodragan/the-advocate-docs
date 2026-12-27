@@ -68,6 +68,10 @@ On 2026-12-08, on Vampires Dawn:
 Still events that stand side by side and fit in one object share it, and its
 slot: see
 [Still events side by side in one slot](../internals/vram.md#still-events-side-by-side-in-one-slot).
+Then the layout: a map with a panorama of its own gives it fewer tiles, if they
+go to the sprites. And then the still events that are only a drawing are painted
+into the ground, for what it costs it: see [Baked decorative
+events](baked-decorative-events.md). Each only if the map as a whole shows more.
 Nobody waits who would not have, and fewer do.
 
 ## How to reproduce it

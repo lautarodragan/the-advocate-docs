@@ -823,7 +823,11 @@ Since 2026-10-05, the maps whose panorama Wally gives a layer of its own
 —see `Way` in `background/panorama.rs`—. There are eight, and a map takes
 the first one of its mode where its background, its sprites and its
 panorama fit: Wally converts the panorama with the tiles left by the first
-one that is enough for the background.
+one that is enough for the background. Where
+events wait for a slot of the [cache](#when-not-even-taking-turns-is-enough-a-slot-cache)
+it tries the layouts with the most sprite tiles first, and keeps that if the
+map shows more of its events than the panorama loses: map 37 of Unterwegs in
+Düsterburg goes in `panorama_m1_above`, with sixteen slots where it had eight.
 
 ```text
 panorama                 sprites 384 | map $1800 | bg 256 | panorama 256 | window 256 | window_map | panorama 320 | its tilemap $7800
