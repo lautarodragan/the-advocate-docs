@@ -27,3 +27,7 @@ is one, whichever console it is built for.
   round: `tests/test_layers.py` guards it for the Rust projects.
 - What both need goes to `rm2k/`.
 - What is one game's goes with its port, as for the SNES.
+- **A game whose edits are only the SNES's is played without them**: its
+  `n64.toml` says `data = "original"`. Desert Nightmare is one: its nights, its
+  message box and its titles were changed for what that console cannot draw. An
+  edit made because the game asked for it stays in `data/`, for both.
